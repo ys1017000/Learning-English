@@ -2298,7 +2298,7 @@
     const restBtn = (en, i) => { const on = isResting(en); return '<button class="tiny-btn dr-rest" data-dr="rest"' + (i != null ? ' data-i="' + i + '"' : '') + ' aria-pressed="' + on + '" aria-label="' + (on ? 'お休みをやめて練習に戻す' : 'お休みにする（練習に出さない）') + '" title="お休み（練習に出さない）" style="white-space:nowrap; flex-shrink:0; font-size:1rem; padding:2px 8px;' + (on ? ' background:var(--accent-soft, #eef); border-color:var(--accent, #88a);' : ' opacity:.75;') + '">' + (on ? '💤済' : '💤') + '</button>'; };
     let listed = [];
     function start() {
-      st = { round: 1, queue: shuf(items), i: 0, res: [], hist: [], first: {}, phase: 'card' };
+      st = { round: 1, queue: shuf(items), i: 0, res: [], hist: [], first: {}, phase: 'card', tried: new Set(), quit: false };
       render();
     }
     function render() {
@@ -2307,8 +2307,10 @@
       if (!items.length) { box.innerHTML = '<p class="muted">練習できる文がありません。</p>'; return; }
       if (st.phase === 'roundEnd' || st.phase === 'review') {
         const h = st.hist[st.hist.length - 1], miss = st.res.filter(r => !r.ok);
-        const still = st.phase === 'review' ? items.filter(p => !st.hist.some(x => x.okSet.includes(p[1]))) : miss.map(r => r.p);
+        const pool = st.quit ? items.filter(p => st.tried.has(p[1])) : items;   // 途中でやめたときは、答えたカードだけ
+        const still = st.phase === 'review' ? pool.filter(p => !st.hist.some(x => x.okSet.includes(p[1]))) : miss.map(r => r.p);
         let html = '<h2>' + (st.phase === 'review' ? '📋 ふり返り：' + esc(opts.title || '') : CIRC[h.round] + ' ' + h.round + '回目 おわり') + '</h2>';
+        if (st.phase === 'review' && st.quit) html += '<div class="muted" style="margin-bottom:0.4rem;">途中でやめました（答えた' + pool.length + '枚のふり返り）</div>';
         if (st.phase === 'review') {
           html += '<div class="muted" style="margin-bottom:0.5rem;">' + st.hist.map(x => CIRC[x.round] + ' ' + x.said + '/' + x.total).join(' → ') + '　1回目で言えた：<b>' + st.hist[0].said + '/' + st.hist[0].total + '</b></div>';
         } else {
@@ -2325,14 +2327,15 @@
         } else {
           html += (opts.record ? '<p class="muted" style="margin:0.6rem 0;">1回目の結果は、苦手フレーズと「⏰復習の時期」に反映しました。</p>' : '') +
             '<button class="btn" data-dr="again" style="margin-top:0.5rem;">🔀 もう一度（シャッフル）</button>' +
-            (opts.onClose ? '<button class="btn btn-secondary" data-dr="close" style="margin-top:0.5rem;">閉じる</button>' : '');
+            '<button class="btn btn-secondary" data-dr="close" style="margin-top:0.5rem;">閉じる</button>';
         }
         box.innerHTML = html;
         return;
       }
       const p = st.queue[st.i], j = ja(p);
       box.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><span class="muted">' + esc(opts.title || '') + ' ・ ' + st.round + '回目 ・ ' + (st.i + 1) + '/' + st.queue.length + '</span>' +
-        '<span style="display:flex; gap:6px; flex-shrink:0;">' + favBtn(p[1]) + pinBtn(p[1]) + restBtn(p[1]) + (opts.onClose ? '<button class="tiny-btn" data-dr="close">✕ やめる</button>' : '') + '</span></div>' +
+        '<button class="tiny-btn dr-quit" data-dr="quit" style="white-space:nowrap; flex-shrink:0; padding:4px 12px;">✕ やめる</button></div>' +
+        '<div style="display:flex; justify-content:flex-end; gap:6px; margin-top:0.35rem;">' + favBtn(p[1]) + pinBtn(p[1]) + restBtn(p[1]) + '</div>' +
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
         '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + esc(p[1]) + '</div>' +
@@ -2369,6 +2372,7 @@
       const p = st.queue[st.i];
       stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
       st.res.push({ p, ok });
+      st.tried.add(p[1]);
       if (st.round === 1 && opts.record) recordResult(p, ok, 'recall');
       st.i++;
       if (st.i < st.queue.length) { render(); scrollToCard(box, false); return; }
@@ -2378,6 +2382,26 @@
       st.phase = miss === 0 || st.round >= MAX_ROUND ? 'review' : 'roundEnd';
       if (st.phase === 'review') { const s = getStore(); touchToday(s); saveStore(s); updateStreakBadge(); }
       render();
+    }
+    function stopAll() {
+      stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+    // ✕ やめる：1枚も答えていなければそのまま閉じる。答えていれば、そこまでのふり返りを出す（記録はそのまま残る）
+    function quit() {
+      stopAll();
+      if (!st || !st.tried.size) { close(); return; }
+      if (st.res.length) { const okSet = st.res.filter(r => r.ok).map(r => r.p[1]); st.hist.push({ round: st.round, said: okSet.length, total: st.res.length, okSet }); st.res = []; }
+      st.quit = true; st.phase = 'review';
+      const s = getStore(); touchToday(s); saveStore(s); updateStreakBadge();
+      render(); scrollToCard(box, true);
+    }
+    // 閉じる：ページ側に閉じ方があればそれを使い、なければページを読み直して最初の画面に戻る
+    function close() {
+      stopAll();
+      if (opts.onClose) { opts.onClose(); return; }
+      box.style.display = 'none'; box.innerHTML = '';
+      location.reload();
     }
     box.onclick = e => {
       const t = e.target.closest('[data-dr]'); if (!t) return;
@@ -2433,7 +2457,8 @@
       else if (a === 'next') { const miss = st.res.filter(r => !r.ok).map(r => r.p); st.round++; st.queue = shuf(miss); st.i = 0; st.res = []; st.phase = 'card'; render(); scrollToCard(box, true); }
       else if (a === 'end') { st.phase = 'review'; const s = getStore(); touchToday(s); saveStore(s); updateStreakBadge(); render(); }
       else if (a === 'again') { start(); scrollToCard(box, true); }
-      else if (a === 'close' && opts.onClose) opts.onClose();
+      else if (a === 'quit') quit();
+      else if (a === 'close') close();
     };
     start();
     return { restart: start };
@@ -2456,7 +2481,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v112';
+  const APP_VERSION = 'v113';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
