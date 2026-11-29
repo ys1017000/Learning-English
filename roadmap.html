@@ -94,9 +94,21 @@
       if (kind === 'week') return RM.weekDeck(b, p.week).map(c => ({ c, t: '通し' }));
       if (kind === 'weak') return RM.weakDeck(b, rd.cardLog, p.week).map(c => ({ c, t: '印つき' }));
       if (kind === 'check') return RM.checkDeck(b, p.month, today).map(c => ({ c, t: 'チェック' }));
+      if (kind === 'close') return closeDeck().map(c => ({ c, t: c.t }));
       return [];
     }
-    const DECK_LABEL = { lunch: 'カード暗唱を始める', week: '今週のカードを通しで言う', weak: '言えなかったカードだけ言う', check: '月末チェックを始める' };
+    const DECK_LABEL = { lunch: 'カード暗唱を始める', week: '今週のカードを通しで言う', weak: '言えなかったカードだけ言う', check: '月末チェックを始める', close: '親密な時間のフレーズを言う' };
+    // 🌙 親密な時間：マイ単語の〔親密な時間・…〕から5つ。復習の時期が来た文・苦手な文 → まだやっていない文 → 時期が近い文の順。お休み中は除く
+    const CLOSE_RE = /^〔親密な時間/;
+    function closeDeck() {
+      const st = EA.getStore(), srs = st.srs || {}, weak = st.weakPhrases || {}, rest = new Set(st.resting || []);
+      const seed = Math.floor(Date.parse(today + 'T00:00:00') / 86400000);
+      const pool = EA.getCustomPhrases().filter(p => CLOSE_RE.test(String(p[3] || '')) && !rest.has(p[1]));
+      const rank = p => { const e = srs[p[1]]; if (weak[p[1]] || (e && e.due <= today)) return 0; if (!e) return 1; return 2; };
+      pool.forEach((p, i) => { p._r = rank(p); p._k = p._r === 2 ? srs[p[1]].due : String((i * 7919 + seed * 31) % 10007).padStart(5, '0'); });
+      pool.sort((a, b) => a._r - b._r || (b._r === 0 ? (weak[b[1]] || 0) - (weak[a[1]] || 0) : 0) || (a._k < b._k ? -1 : a._k > b._k ? 1 : 0));
+      return pool.slice(0, 5).map(p => ({ en: p[1], ja: p[2], t: p._r === 0 ? '復習' : (p._r === 1 ? 'はじめて' : 'もう一度') }));
+    }
     // 今日の型 3つ：苦手（🔥）から1つ＋日付で回る型。同じ日は同じ3つ
     function todayPats(day) {
       const all = PT.PATTERNS, st = EA.getPatStats ? EA.getPatStats() : {};
@@ -341,7 +353,7 @@
     /* ---------- カード暗唱（3秒チャレンジ・最大3ラウンド） ---------- */
     const MAX_ROUND = 3;
     const CIRCLE = ['', '①', '②', '③'];
-    const RUN_TITLE = { lunch: '昼のカード暗唱', week: '今週のカードを通しで', weak: '言えなかったカードだけ', check: '月末チェック' };
+    const RUN_TITLE = { lunch: '昼のカード暗唱', week: '今週のカードを通しで', weak: '言えなかったカードだけ', check: '月末チェック', close: '🌙 親密な時間のフレーズ' };
         function startRun(kind, slotId, cards) {
       const p = pos();
       if (p.state !== 'active') return;
@@ -380,6 +392,7 @@
           '<button class="btn" data-act="freeAgain">🔀 もう一度（シャッフル）</button><button class="btn btn-secondary" data-act="closeRun" style="margin-top:0.5rem;">閉じる</button>';
         return html;
       }
+      if (run.kind === 'close') return html + '<p class="muted" style="margin:0.6rem 0;">言えなかった文は、明日の「🌙 親密な時間」に優先して出ます。言えた文は、間をあけてまた出ます。</p><button class="btn" data-act="closeRun">閉じる</button>';
       html += '<p class="muted" style="margin:0.6rem 0;">' + (stillN ? '「まだ」のカードは、明日の昼にもう一度出ます。1回目で言えるようになるまで、毎日1回ずつ出ます。' : '全部言えました！ 1回目で言えなかったカードも、明日の昼にもう一度出て、定着を確かめます。') + '</p>' +
         (run.kind === 'lunch' && window.PT ? '<a class="btn" href="pattern.html?from=noon&auto=1&ids=' + noonPats(run.all).map(x => x.id).join(',') + '" style="display:block; text-align:center; margin-bottom:0.5rem;">▶ 続けて型×3（連続で言う・1分）</a>' : '') +
         '<button class="btn' + (run.kind === 'lunch' ? ' btn-secondary' : '') + '" data-act="closeRun">閉じる</button>';
@@ -443,7 +456,8 @@
       EA.stopRecorder();
       run.res.push({ c, ok });
       if (ok && !run.said[c.en]) run.said[c.en] = round;
-      if (!run.free) update(r => {
+      // 🌙 親密な時間はロードマップのカード記録には入れない（間隔反復・苦手の記録だけ）
+      if (!run.free && run.kind !== 'close') update(r => {
         const prev = r.cardLog[c.en];
         // f = 1回目（初回）に言えたか。ラウンド2以降は「最終的に言えたか」だけ更新する
         r.cardLog[c.en] = round === 1 ? { ok, f: ok, d: today, w: c.w } : { ok, f: prev && typeof prev.f === 'boolean' ? prev.f : false, d: today, w: c.w };
