@@ -2228,8 +2228,26 @@
   // 聞き取り結果を表示（単語の色分け＋点数＋聞き取った文）
   function showHeard(chipsEl, scoreEl, r) {
     if (chipsEl) renderChips(chipsEl, r.words);
+    // 点数は「お手本と同じ単語を言えたか」だけを見ている。別の正しい言い方でも低くなるので、
+    // 低いときは「意味が合っていれば⭕でOK」と出し、聞き取った英文を日本語に戻して意味を確かめられるようにする
+    const low = r.score < PASS_SCORE && r.text;
     if (scoreEl) scoreEl.innerHTML = '🎙️ <b>' + r.score + '点</b>（' + (r.score >= PASS_SCORE ? '合格！' : 'もう一度') + '）' +
-      (r.text ? '<div class="muted" style="font-size:0.8rem; font-weight:normal;">聞き取り：“' + esc(r.text) + '”</div>' : '');
+      (r.text ? '<div class="muted" style="font-size:0.8rem; font-weight:normal;">聞き取り：“' + esc(r.text) + '”</div>' : '') +
+      (low ? '<div class="heard-alt" style="font-size:0.8rem; font-weight:normal; color:#334155; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.5rem; margin-top:0.35rem; text-align:left;">' +
+        '💡 点数は「お手本と同じ単語か」だけを見ています。言い方が違うだけで<b>意味が合っていれば ⭕ でOK</b>。' +
+        '<div style="text-align:center; margin-top:0.3rem;"><button type="button" class="tiny-btn heard-tr" style="opacity:1; -webkit-text-fill-color:currentColor;">🌐 自分の英語を日本語に戻す</button></div>' +
+        '<div class="heard-ja" style="margin-top:0.3rem;"></div></div>' : '');
+    if (low && scoreEl) {
+      const btn = scoreEl.querySelector('.heard-tr'), out = scoreEl.querySelector('.heard-ja');
+      btn.addEventListener('click', async e => {
+        e.stopPropagation();
+        if (btn.dataset.busy) return;
+        btn.dataset.busy = '1'; btn.textContent = '🌐 翻訳中…';
+        const res = await translate(r.text, 'en|ja');
+        out.innerHTML = res.ok ? '🌐 あなたの英語の意味：<b>「' + esc(res.text) + '」</b><div class="muted" style="font-size:0.75rem;">カードの日本語と同じ意味なら ⭕ でOK（機械翻訳なので目安です）</div>' : esc(res.text);
+        btn.textContent = '🌐 もう一度日本語に戻す'; delete btn.dataset.busy;
+      });
+    }
     countSpeak();
   }
   // タイマーのバーをその場で止める
@@ -2438,7 +2456,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v111';
+  const APP_VERSION = 'v112';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
