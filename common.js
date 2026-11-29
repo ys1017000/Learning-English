@@ -978,6 +978,167 @@
     } catch (e) { return []; }
   }
   function saveCustomPhrases(list) { return safeSet(KEY_CUSTOM, JSON.stringify(list)); }
+
+  // アプリに同梱した表現（他アプリから選んだ文など）。初回だけマイ単語へ自動で追加する（読み込み操作は不要）
+  // 新しく足すときは BUNDLED_PACKS に別の id で追加する。1度入った id は二度と入れ直さない（消した文が戻らないように）
+  const KEY_BUNDLED = 'english_app_bundled';
+  const BUNDLED_PACKS = [
+   { id: 'others-20261129', items: [
+    ["I prefer the one by the window.", "窓ぎわの方がいいな（the one＝〜の方。席・お店選びで）", "〔他アプリ・選ぶ〕"],
+    ["Both are good, but this one is amazing!", "どっちもいいけど、こっちは最高！", "〔他アプリ・選ぶ〕"],
+    ["I think I'll go with the pasta.", "パスタにしようかな（go with＝〜に決める）", "〔他アプリ・選ぶ〕"],
+    ["I'd rather not go out tonight.", "今夜は出かけない方がいいな（I'd rather not＝やんわり断る）", "〔他アプリ・選ぶ〕"],
+    ["Would you rather stay in or go out?", "家にいる？それとも出かける？（stay in＝家で過ごす）", "〔他アプリ・選ぶ〕"],
+    ["Let's compromise.", "間をとろうよ（コンプロマイズ）", "〔他アプリ・選ぶ〕"],
+    ["I'm choosing the restaurant this time!", "今回は私がお店を選ぶね！", "〔他アプリ・選ぶ〕"],
+    ["It's perfect for you.", "あなたにぴったりだね", "〔他アプリ・選ぶ〕"],
+    ["I just love the area around here.", "このあたりの雰囲気が大好き", "〔他アプリ・選ぶ〕"],
+    ["What do you look for in a person?", "人に何を求める？（look for in＝〜に求める）", "〔他アプリ・選ぶ〕"],
+    ["If I forget, please remind me.", "もし忘れてたら教えてね（remind＝思い出させる）", "〔他アプリ・もしも〕"],
+    ["If I get tired, I'll take a break.", "疲れたら休むね", "〔他アプリ・もしも〕"],
+    ["If I win, I'll treat you.", "勝ったらおごるね（treat＝ごちそうする）", "〔他アプリ・もしも〕"],
+    ["If I fall asleep, don't wake me up.", "もし寝ちゃったら起こさないで（If I sleep より自然）", "〔他アプリ・もしも〕"],
+    ["If I say no, will you be sad?", "もし断ったら悲しい？", "〔他アプリ・もしも〕"],
+    ["If I made more money, I'd travel more.", "もっと稼げたら、もっと旅行するのに（made＝今の現実と違う話）", "〔他アプリ・もしも〕"],
+    ["Let's leave now, or we might miss the train.", "もう出よう、じゃないと電車に乗り遅れるかも（or＝さもないと）", "〔他アプリ・もしも〕"],
+    ["We can't go unless it stops raining.", "雨がやまないと行けないね（unless＝〜しない限り）", "〔他アプリ・もしも〕"],
+    ["I'll totally understand if you can't make it.", "来られなくても全然大丈夫だよ（make it＝都合がつく）", "〔他アプリ・もしも〕"],
+    ["Better safe than sorry.", "念のためにね（備えあれば憂いなし）", "〔他アプリ・もしも〕"],
+    ["At least we had fun.", "少なくとも楽しかったね", "〔他アプリ・ひとこと〕"],
+    ["Let's never speak of this again.", "このことは二度と話さないでおこう（笑）", "〔他アプリ・ひとこと〕"],
+    ["I saw it first!", "先に見つけたのは私！", "〔他アプリ・ひとこと〕"],
+    ["It was more fun than I expected.", "思ったより楽しかった", "〔他アプリ・ひとこと〕"],
+    ["I don't think I'd be good at that.", "私はそれ、うまくできないと思う", "〔他アプリ・ひとこと〕"],
+    ["I don't regret it at all.", "まったく後悔してないよ", "〔他アプリ・ひとこと〕"],
+    ["It was right up my alley.", "まさに私好みだった（right up my alley＝得意・好み）", "〔他アプリ・ひとこと〕"],
+    ["Everything went according to plan.", "全部計画どおりにいった", "〔他アプリ・ひとこと〕"],
+    ["I can't put into words how I felt.", "どう感じたか言葉にできない", "〔他アプリ・ひとこと〕"],
+    ["I was just about to text you.", "ちょうど連絡しようと思ってた（just about to＝まさに〜するところ）", "〔他アプリ・ひとこと〕"],
+    ["I'm making progress!", "進歩してるよ！", "〔他アプリ・ひとこと〕"],
+    ["Let me finish my thought.", "最後まで言わせて", "〔他アプリ・ひとこと〕"],
+    ["It's not that hard.", "それほど難しくないよ（that＝そんなに）", "〔他アプリ・ひとこと〕"],
+    ["We're more like a family than just friends.", "ただの友達というより家族に近い", "〔他アプリ・ひとこと〕"],
+    ["It can be stressful at times.", "時々ストレスになる（at times＝ときには）", "〔他アプリ・ひとこと〕"],
+    ["There goes my diet.", "ダイエット終了〜（There goes＝〜がパーになった）", "〔他アプリ・ひとこと〕"],
+    ["I'm never bored with you.", "あなたといると全然退屈しない（never は be動詞のあと）", "〔他アプリ・ひとこと〕"],
+    ["We think differently, and that's okay.", "考え方は違うけど、それでいいよね", "〔他アプリ・ひとこと〕"],
+    ["How'd you learn so much about Japan?", "どうやって日本のことをそんなに知ったの？（How'd＝How did）", "〔他アプリ・ひとこと〕"],
+    ["I'm thinking about learning German.", "ドイツ語を習おうかなと思ってる（thinking about＋ing）", "〔他アプリ・ひとこと〕"],
+    ["I'm thinking we can try that place.", "あのお店を試せるかなと思ってる", "〔他アプリ・ひとこと〕"],
+    ["I had some of the best experiences of my life there.", "そこで人生最高の経験をいくつもした", "〔他アプリ・ひとこと〕"],
+    ["Don't be jealous!", "やきもち焼かないで！（ジェラス）", "〔他アプリ・ひとこと〕"],
+    ["I usually spend my weekends at home.", "週末はたいてい家で過ごす（spend＋時間＋場所/ing）", "〔他アプリ・ひとこと〕"],
+    ["Can we take a rain check?", "また今度にしてもいい？（rain check＝延期の約束）", "〔他アプリ・ひとこと〕"],
+    ["I was gonna go, but I changed my mind.", "行くつもりだったけど、気が変わった（gonna＝going to）", "〔他アプリ・ひとこと〕"],
+    ["Do you have any suggestions?", "何かおすすめある？", "〔他アプリ・ひとこと〕"],
+    ["My dad is the best cook ever.", "父は最高の料理人なんだ（ever＝今までで）", "〔他アプリ・ひとこと〕"],
+    ["I have a really bad cough.", "すごくひどい咳が出てる（have＋症状）", "〔他アプリ・ひとこと〕"],
+    ["I've been on a diet for a month.", "1か月ダイエットしてる（on a diet）", "〔他アプリ・ひとこと〕"],
+    ["Could you take this away, please?", "これを下げてもらえますか？（take away＝下げる）", "〔他アプリ・食事・観光〕"],
+    ["I think we should talk somewhere more private.", "もっと静かなところで話した方がいいと思う（private＝人目のない）", "〔他アプリ・食事・観光〕"],
+    ["Let's check if the hotel has rooms before we book.", "予約の前にホテルの空きを確認しよう", "〔他アプリ・食事・観光〕"],
+    ["Go straight ahead.", "まっすぐ進んで（ahead＝前へ）", "〔他アプリ・食事・観光〕"],
+    ["It was incredibly beautiful.", "信じられないくらいきれいだった", "〔他アプリ・食事・観光〕"],
+    ["I live in the suburbs.", "郊外に住んでる（サバーブズ）", "〔他アプリ・食事・観光〕"],
+    ["How did she react?", "彼女はどんな反応だった？（react＝反応する）", "〔他アプリ・食事・観光〕"],
+    ["brand new", "新品の・おろしたての", "〔他アプリ・単語〕 It's brand new!（おろしたてだよ！）"],
+    ["yawn", "あくび（をする）（ヨーン）", "〔他アプリ・単語〕 Sorry, I'm yawning.（あくびしちゃってごめん）"],
+    ["compromise", "妥協（する）・歩み寄り", "〔他アプリ・単語〕 Let's compromise.（間をとろう）"],
+    ["fence", "柵・フェンス", "〔他アプリ・単語〕 We can put up a fence.（柵を立てられるね）"],
+    ["sting", "（虫が）刺す・ヒリヒリする", "〔他アプリ・単語〕 A bee stung me.（ハチに刺された）"],
+    ["beg", "お願いする・せがむ（ベッグ）", "〔他アプリ・単語〕 The dog is begging for food.（犬がエサをねだってる）"],
+    ["I'm leaning toward the pasta.", "パスタに気持ちが傾いてる（leaning toward＝〜寄り）", "〔他アプリ・選ぶ〕"],
+    ["I don't know whether to stay in or go out.", "家にいるか出かけるか迷ってる（whether to A or B）", "〔他アプリ・選ぶ〕"],
+    ["I can't afford it right now.", "今はそれを買う余裕がない（afford＝お金の余裕がある）", "〔他アプリ・選ぶ〕"],
+    ["I was gonna call you, but I fell asleep.", "電話するつもりだったけど寝ちゃった（gonna＝going to）", "〔他アプリ・ひとこと〕"],
+    ["That happens! Life gets busy sometimes.", "よくあるよ！忙しいときもあるよね", "〔他アプリ・ひとこと〕"],
+    ["It was nice chatting with you!", "話せて楽しかった！", "〔他アプリ・ひとこと〕"],
+    ["Basically, it went viral!", "要するに、バズったの！（went viral＝バズる）", "〔他アプリ・ひとこと〕"],
+    ["Those were simpler times.", "あの頃はもっとシンプルだったね", "〔他アプリ・ひとこと〕"],
+    ["Do you ever regret not studying abroad?", "留学しなかったことを後悔したことある？（regret not＋ing）", "〔他アプリ・ひとこと〕"],
+    ["I never take you for granted.", "あなたがいるのを当たり前だと思ってないよ（take for granted）", "〔他アプリ・ひとこと〕"],
+    ["You spoil me!", "甘やかしすぎだよ！（spoil＝甘やかす）", "〔他アプリ・ひとこと〕"],
+    ["I'd do it again in a heartbeat.", "迷わずもう一回やるよ（in a heartbeat＝即座に）", "〔他アプリ・ひとこと〕"],
+    ["I've been saving money for months.", "何か月もお金を貯めてる（have been＋ing）", "〔他アプリ・ひとこと〕"],
+    ["But that's just life, I guess...", "でも、人生ってそういうものかもね…", "〔他アプリ・ひとこと〕"],
+    ["Let me help you cook.", "料理手伝わせて", "〔他アプリ・食事・観光〕"],
+    ["I can hardly hear you.", "ほとんど聞こえない（hardly＝ほとんど〜ない）", "〔他アプリ・食事・観光〕"],
+    ["Did you have a relaxing weekend?", "ゆっくりできた週末だった？", "〔他アプリ・食事・観光〕"],
+    ["It wasn't as cold as yesterday.", "昨日ほど寒くなかった（not as 〜 as）", "〔他アプリ・食事・観光〕"],
+    ["It's about normal for this time of year.", "この時期としては普通くらいだね", "〔他アプリ・食事・観光〕"],
+    ["It's about nine degrees Celsius today.", "今日は9度くらい（ドイツも日本も摂氏＝Celsius セルシウス）", "〔他アプリ・食事・観光〕"],
+    ["chew", "かむ（チュー）", "〔他アプリ・単語〕 This meat is hard to chew.（この肉かみにくい）"],
+    ["afford", "（お金・時間の）余裕がある", "〔他アプリ・単語〕 I can't afford it.（そんな余裕ない）"],
+    ["I gave it a shot.", "試しにやってみた（give it a shot＝やってみる）", "〔他アプリ・ひとこと〕"],
+    ["Give it a shot!", "やってみなよ！", "〔他アプリ・ひとこと〕"],
+    ["It wasn't as good as I expected.", "思ったほど良くなかった（not as 〜 as I expected）", "〔他アプリ・ひとこと〕"],
+    ["I thought it would be hard, but it was a piece of cake!", "難しいと思ったけど、楽勝だった！（a piece of cake＝簡単）", "〔他アプリ・ひとこと〕"],
+    ["I'm torn between these two.", "この2つで本気で迷ってる（torn between＝板ばさみ）", "〔他アプリ・選ぶ〕"],
+    ["What about this one?", "これはどう？", "〔他アプリ・選ぶ〕"],
+    ["Time together is what I value the most.", "一緒の時間がいちばん大事（what I value＝大切にしていること）", "〔他アプリ・ひとこと〕"],
+    ["I don't think I could do that.", "私にはできないと思う", "〔他アプリ・ひとこと〕"],
+    ["I knew it!", "やっぱりね！（そうだと思った）", "〔他アプリ・ひとこと〕"],
+    ["Stop it! You're making me laugh!", "やめてよ！笑っちゃう！", "〔他アプリ・ひとこと〕"],
+    ["I almost didn't recognize you!", "一瞬あなただと分からなかった！（recognize＝見分ける）", "〔他アプリ・ひとこと〕"],
+    ["Sorry I'm late. Did I miss anything?", "遅れてごめん。何か聞き逃した？", "〔他アプリ・ひとこと〕"],
+    ["Yeah, I guess. Why?", "うん、たぶんね。どうして？（I guess＝あいまいに肯定）", "〔他アプリ・ひとこと〕"],
+    ["I'll get back to you soon.", "またすぐ連絡するね（get back to＝折り返す）", "〔他アプリ・ひとこと〕"],
+    ["I accidentally deleted it.", "うっかり消しちゃった（accidentally＝うっかり）", "〔他アプリ・ひとこと〕"],
+    ["recognize", "（見て・聞いて）分かる・気づく（レコグナイズ）", "〔他アプリ・単語〕 I didn't recognize you.（あなただと気づかなかった）"],
+    ["accidentally", "うっかり・誤って", "〔他アプリ・単語〕 I accidentally sent it.（間違えて送っちゃった）"],
+    ["That's a fair question.", "もっともな質問だね（fair＝もっともな）", "〔他アプリ・ひとこと〕"],
+    ["That's fair.", "それはそうだね・もっともだね", "〔他アプリ・ひとこと〕"],
+    ["Sorry, I have to go deal with something.", "ごめん、ちょっと用事を片づけなきゃ（deal with＝対処する）", "〔他アプリ・ひとこと〕"],
+    ["Nice try!", "惜しい！・その手には乗らないよ（笑）", "〔他アプリ・ひとこと〕"],
+    ["You can't change the past. Just focus on the future.", "過去は変えられない。これからに目を向けよう", "〔他アプリ・ひとこと〕"],
+    ["It's okay. I know you didn't mean to.", "大丈夫、わざとじゃないって分かってるよ（mean to＝わざと〜する）", "〔他アプリ・ひとこと〕"],
+    ["You look really good with your hair like that.", "その髪型すごく似合ってる", "〔他アプリ・ひとこと〕"],
+    ["Technically, it's still morning.", "厳密に言えば、まだ午前中だよ（technically＝厳密には）", "〔他アプリ・ひとこと〕"],
+    ["Can't it wait till tomorrow? I'm exhausted!", "明日まで待てない？もうクタクタ！（exhausted＝疲れ切った）", "〔他アプリ・ひとこと〕"],
+    ["I called, but there was no answer.", "電話したけど出なかった", "〔他アプリ・ひとこと〕"],
+    ["I'm so sick of this rain.", "この雨もううんざり（sick of＝うんざり）", "〔他アプリ・食事・観光〕"],
+    ["I never knew what I was capable of.", "自分にこんなことができるなんて知らなかった（capable of）", "〔他アプリ・ひとこと〕"],
+    ["Just so you know, I'll be a bit late.", "一応言っておくと、ちょっと遅れるね（Just so you know＝念のため）", "〔他アプリ・ひとこと〕"],
+    ["I used to love puppet shows when I was a kid.", "子どもの頃は人形劇が大好きだった（used to＝昔は〜だった）", "〔他アプリ・ひとこと〕"],
+    ["That was brutal.", "あれはきつかった・容赦なかった（brutal ブルータル）", "〔他アプリ・ひとこと〕"],
+    ["detour", "回り道（ディートゥア）", "〔他アプリ・単語〕 Let's take a detour.（ちょっと寄り道しよう）"],
+    ["insect bite", "虫刺され", "〔他アプリ・単語〕 I got an insect bite.（虫に刺された）"],
+    ["sleep mask", "アイマスク", "〔他アプリ・単語〕 I can't sleep without my sleep mask.（アイマスクがないと眠れない）"],
+    ["kitten", "子猫", "〔他アプリ・単語〕 Look at that kitten!（あの子猫見て！）"],
+    ["costume", "（仮装の）衣装（コスチューム）", "〔他アプリ・単語〕 What's your Halloween costume?（ハロウィンの仮装なに？）"],
+    ["spooky", "ちょっと不気味な（スプーキー）", "〔他アプリ・単語〕 This place is a little spooky.（ここちょっと不気味）"],
+    ["corkscrew", "ワインオープナー（コークスクリュー）", "〔他アプリ・単語〕 Do you have a corkscrew?（ワインオープナーある？）"],
+    ["ghost", "（急に）連絡を絶つ", "〔他アプリ・単語〕 Don't ghost me!（急に連絡やめないでね！）"],
+    ["Keep that in mind!", "それ覚えておいてね（keep in mind＝心に留める）", "〔他アプリ・ひとこと〕"],
+    ["Let's keep our budget in mind.", "予算のことも考えておこうね", "〔他アプリ・食事・観光〕"],
+    ["I want the one with the balcony.", "バルコニー付きの方がいいな（the one with＝〜がある方）", "〔他アプリ・選ぶ〕"],
+    ["I liked the one with the pool. What did you think?", "プールがある方が好きだった。あなたはどう思った？", "〔他アプリ・選ぶ〕"],
+    ["Let's take advantage of the nice weather.", "いい天気を活かそう（take advantage of＝うまく利用する）", "〔他アプリ・食事・観光〕"],
+    ["Let's meet at a quarter to eight.", "8時15分前（7時45分）に会おう（quarter＝15分）", "〔他アプリ・食事・観光〕"],
+    ["fire exit", "非常口", "〔他アプリ・単語〕 Where's the fire exit?（非常口はどこ？）"]
+   ] }
+  ];
+  function applyBundledPacks() {
+    try {
+      let done = [];
+      try { const v = JSON.parse(safeGet(KEY_BUNDLED)); if (Array.isArray(v)) done = v; } catch (e) {}
+      const todo = BUNDLED_PACKS.filter(pk => done.indexOf(pk.id) < 0);
+      if (!todo.length) return;
+      const cur = getCustomPhrases();
+      const seen = new Set(cur.map(p => String(p[1]).toLowerCase()));
+      todo.forEach(pk => {
+        pk.items.forEach(it => {
+          const k = it[0].toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          cur.push([CUSTOM_CAT, it[0], it[1], it[2] || '']);
+        });
+        done.push(pk.id);
+      });
+      if (saveCustomPhrases(cur) !== false) safeSet(KEY_BUNDLED, JSON.stringify(done));
+    } catch (e) {}
+  }
+  applyBundledPacks();
   function getAllPhrases() {
     const ed = getStore().jaEdits;
     const base = Object.keys(ed).length ? BASE_PHRASES.map(p => ed[p[1]] ? [p[0], p[1], ed[p[1]], p[3]] : p) : BASE_PHRASES;
@@ -2481,7 +2642,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v118';
+  const APP_VERSION = 'v119';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
