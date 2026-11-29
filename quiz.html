@@ -197,7 +197,17 @@
       const items = n ? shuffle(pool).slice(0, n) : shuffle(pool);
       let label = select.options[select.selectedIndex] ? select.options[select.selectedIndex].textContent.replace(/（.*?）\s*$/, '') : '';
       if (isCustomGenre(select.value) && (subCat || subGrp)) label += '・' + (subCat || subGrp.replace(/^\S+\s/, ''));
-      EA.cardDrill(box, { title: label, items, record: true });
+      EA.cardDrill(box, { title: label, items, record: true, onClose: () => drillStopped(label, pool.length) });
+    }
+    // ✕ やめる・閉じる：読み直さずに、その場で「もう一度はじめる」画面にする（ジャンルの選択はそのまま）
+    function drillStopped(label, total) {
+      const box = document.getElementById('drillCard');
+      box.style.display = '';
+      box.innerHTML = '<h2>🗣 声に出すカード</h2><p class="muted" style="margin-bottom:0.75rem;">' + EA.esc(label) + '（' + total + '枚）<br>上でジャンルや枚数を変えてから始めることもできます。</p>' +
+        '<button class="btn" id="drillRestart">▶ はじめる（新しくシャッフル）</button>';
+      document.getElementById('drillRestart').addEventListener('click', startQuiz);
+      EA.updateStreakBadge();
+      window.scrollTo(0, 0);
     }
 
     function startQuiz() {

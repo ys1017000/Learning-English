@@ -139,7 +139,8 @@
     }
     function renderDrill() {
       const T = GR.TOPICS[topicIdx];
-      EA.cardDrill($('viewDrill'), { title: T.short, items: drillItems(T), record: true, autoSpeak: false });
+      // ✕ やめる・閉じる：同じ項目の📖 ノートに戻る（読み直さない）
+      EA.cardDrill($('viewDrill'), { title: T.short, items: drillItems(T), record: true, autoSpeak: false, onClose: () => { EA.updateStreakBadge(); setTab('note'); window.scrollTo(0, 0); } });
     }
 
     /* ---------- 🧩 並べ替え（日本語を見て、単語カードを正しい順に並べる＝文の「形」を体で覚える） ---------- */
