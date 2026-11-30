@@ -1116,6 +1116,44 @@
     ["Let's take advantage of the nice weather.", "いい天気を活かそう（take advantage of＝うまく利用する）", "〔他アプリ・食事・観光〕"],
     ["Let's meet at a quarter to eight.", "8時15分前（7時45分）に会おう（quarter＝15分）", "〔他アプリ・食事・観光〕"],
     ["fire exit", "非常口", "〔他アプリ・単語〕 Where's the fire exit?（非常口はどこ？）"]
+   ] },
+   { id: 'dm-20261130', items: [
+    ["Thank you so much for coming all the way to meet me.", "わざわざ会いに来てくれて本当にありがとう（all the way＝わざわざ遠くから）", "〔DMの表現〕 DM 11/30"],
+    ["I think it's important that we can talk honestly and openly about everything.", "何でも正直にオープンに話せることが大事だと思う（it's important that ～）", "〔DMの表現〕 DM 11/30"],
+    ["In my culture, we tend to communicate directly.", "私の文化では率直に伝える傾向がある（tend to＝〜しがち）", "〔DMの表現〕 DM 11/30"],
+    ["In my culture, we tend to be a bit indirect.", "私の文化では少し遠回しに言いがち", "〔DMの返信〕 DM 11/30 の返信"],
+    ["I hope you can feel comfortable being more open with me.", "もっと気楽に本音を話してほしいな（feel comfortable ～ing）", "〔DMの表現〕 DM 11/30"],
+    ["I notice all the things you do for me.", "あなたがしてくれること、全部ちゃんと気づいてるよ", "〔DMの表現〕 DM 11/30"],
+    ["I'm genuinely grateful.", "心から感謝してる（genuinely ジェニュインリー＝心から）", "〔DMの表現〕 DM 11/30"],
+    ["Please don't ever think that I take your kindness for granted.", "優しさを当たり前だと思ってるなんて、決して思わないでね", "〔DMの表現〕 DM 11/30"],
+    ["I completely understand how you feel.", "あなたの気持ちはよく分かる", "〔DMの表現〕 DM 11/30"],
+    ["However, I would also like you to understand my side.", "でも、私の側のことも分かってほしい（would like you to ～）", "〔DMの表現〕 DM 11/30"],
+    ["For me, Christmas is more about family rather than romance.", "私にとってクリスマスは、恋人より家族の日（rather than＝〜というより）", "〔DMの表現〕 DM 11/30"],
+    ["I seriously considered going back.", "帰ろうか本気で考えた（consider ～ing）", "〔DMの表現〕 DM 11/30"],
+    ["Unfortunately, it's just too expensive.", "残念だけど、高すぎるんだ", "〔DMの表現〕 DM 11/30"],
+    ["I would rather spend Christmas back home.", "クリスマスはむしろ故郷で過ごしたい（would rather・back home＝実家で）", "〔DMの表現〕 DM 11/30"],
+    ["Being away during this time just doesn't feel right to me.", "この時期に家族と離れているのは、しっくりこない", "〔DMの表現〕 DM 11/30"],
+    ["It means so much to me that you explained it.", "説明してくれたことが、すごくうれしい（means so much to me）", "〔DMの返信〕 DM 11/30 の返信"],
+    ["He's coming here specifically to visit me.", "わざわざ私に会うために来てくれる（specifically＝まさに〜のために）", "〔DMの表現〕 DM 11/30"],
+    ["I hope this helps you understand my perspective.", "これで私の考えが伝わるといいな（perspective＝見方・立場）", "〔DMの表現〕 DM 11/30"],
+    ["I don't think I fully expressed my feelings.", "気持ちを十分に伝えられなかった気がする", "〔DMの表現〕 DM 11/30"],
+    ["Your feelings are important to me, too.", "あなたの気持ちも、私にとって大切だよ", "〔DMの表現〕 DM 11/30"],
+    ["I really hope we can spend some days together in December.", "12月に何日か一緒に過ごせたらいいな", "〔DMの表現〕 DM 11/30"],
+    ["Thank you for explaining your feelings so honestly.", "気持ちを正直に説明してくれてありがとう", "〔DMの返信〕 DM 11/30 の返信"],
+    ["Now I understand how important Christmas is to you.", "クリスマスがどれだけ大事か、今はよく分かったよ", "〔DMの返信〕 DM 11/30 の返信"],
+    ["I'll try to be more open and honest with you.", "もっと素直に気持ちを話すようにするね", "〔DMの返信〕 DM 11/30 の返信"],
+    ["Sometimes it's hard for me to say what I feel in English.", "英語で気持ちを言うのが難しいときがあるんだ", "〔DMの返信〕 DM 11/30 の返信"],
+    ["If something bothers me, I'll tell you directly.", "何か気になったら、直接言うね（bother＝気にさせる）", "〔DMの返信〕 DM 11/30 の返信"],
+    ["I'm really glad your friend is coming to see you.", "友達が会いに来てくれて本当によかったね", "〔DMの返信〕 DM 11/30 の返信"],
+    ["I'm sorry you couldn't go home this year.", "今年帰れなくて残念だったね", "〔DMの返信〕 DM 11/30 の返信"],
+    ["Please enjoy the holidays with him.", "彼と楽しい休みを過ごしてね", "〔DMの返信〕 DM 11/30 の返信"],
+    ["Let's find some days for us in December.", "12月に二人の日を見つけよう", "〔DMの返信〕 DM 11/30 の返信"],
+    ["annoyed", "イライラした・ムッとした", "〔DMの表現〕 I get a little annoyed when ～.（〜のとき少しイライラする）"],
+    ["perspective", "見方・立場（パースペクティブ）", "〔DMの表現〕 from my perspective（私の立場からは）"],
+    ["significance", "意味・重要性", "〔DMの表現〕 It has a lot of emotional significance.（気持ちの上でとても大きな意味がある）"],
+    ["deeply rooted", "深く根付いた", "〔DMの表現〕 a deeply rooted tradition（深く根付いた伝統）"],
+    ["disrespectful", "失礼な（ディスリスペクトフル）", "〔DMの表現〕 It would feel disrespectful.（失礼な気がする）"],
+    ["occasion", "行事・特別な機会", "〔DMの表現〕 a romantic occasion（ロマンチックな行事）"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2642,7 +2680,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v121';
+  const APP_VERSION = 'v122';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,

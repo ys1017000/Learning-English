@@ -141,7 +141,61 @@
     { id: 'didnt_take_me', k: 'form', scene: 'tough', re: "\\b(didn'?t|did not) (take|pick|choose|select) me\\b",
       en: "They didn't take me.", ja: '選ばれなかった（落ちた）', note: 'take / pick / choose / select ＋ me で「選ばれる・受かる」。' },
     { id: 'free_day_night', k: 'form', scene: 'invite', re: "\\bi'?m free (this |next )?" + DAY.slice(0, -1) + ")",
-      en: "I'm free this Thursday night!", ja: '今週の木曜の夜は空いてるよ！', note: '自分から空いている日を出してくれている＝会いたいサイン。' }
+      en: "I'm free this Thursday night!", ja: '今週の木曜の夜は空いてるよ！', note: '自分から空いている日を出してくれている＝会いたいサイン。' },
+    // ---- 11/30 大事な話（正直に話すこと・クリスマスの意味） ----
+    { id: 'all_the_way', k: 'form', scene: 'thanks', re: "\\ball the way\\b",
+      en: 'Thank you for coming all the way to meet me!', ja: 'わざわざ（遠くから）会いに来てくれてありがとう！', note: 'all the way＝わざわざ遠くから。来てくれたことへの感謝の定番。',
+      say: ['Thank you for coming all the way to meet me!', 'わざわざ会いに来てくれてありがとう！（all the way：わざわざ遠くから）'] },
+    { id: 'honest_open', k: 'form', scene: 'serious', re: "\\b(honestly and openly|open and honest|openly and honestly)\\b",
+      en: 'talk honestly and openly about everything', ja: '何でも正直にオープンに話す', note: 'マルちゃんがいちばん大事にしていること。気持ちは推測させず、言葉にしてほしい。',
+      say: ["I think it's important that we can talk honestly and openly about everything.", '何でも正直にオープンに話せることが大事だと思う。（it\'s important that ～）'] },
+    { id: 'have_to_guess', k: 'form', scene: 'serious', re: "\\bhave to guess\\b",
+      en: 'I have to guess what the other person is thinking', ja: '相手が何を考えているか推測しなければならない', note: '「察して」は苦手、という気持ち。日本の「言わなくても分かる」とは逆の感覚。',
+      say: ["I don't want you to have to guess what I'm thinking.", '私が何を考えているか、あなたに推測させたくない。'] },
+    { id: 'in_my_culture', k: 'form', scene: 'serious', re: "\\bin my culture\\b|\\bwe tend to\\b",
+      en: 'In my culture, we tend to communicate directly.', ja: '私の文化では、率直に伝える傾向がある', note: 'tend to＝〜しがち・〜する傾向がある。文化の違いを話すときの型。',
+      say: ['In my culture, we tend to be a bit indirect.', '私の文化では、少し遠回しに言いがちなんだ。（tend to：〜しがち）'] },
+    { id: 'feel_comfortable', k: 'form', scene: 'serious', re: "\\bfeel comfortable (being|to)\\b",
+      en: 'I hope you can feel comfortable being more open with me.', ja: '私にもっと気楽に本音を言えるようになってほしい', note: 'feel comfortable ～ing＝気楽に〜できる。責めているのではなく「安心して言ってね」。',
+      say: ['I hope you can feel comfortable being more open with me.', 'もっと気楽に本音を話してほしいな。'] },
+    { id: 'take_for_granted', k: 'form', scene: 'serious', re: "\\btake (\\w+ ){1,4}for granted\\b",
+      en: "Please don't ever think that I take your kindness for granted.", ja: '優しさを当たり前だと思ってるなんて、決して思わないで', note: 'take ～ for granted＝〜を当たり前だと思う（ありがたみを感じない）。',
+      say: ['I never take you for granted.', 'あなたがいることを当たり前だと思ってないよ。'] },
+    { id: 'genuinely', k: 'word', re: "\\bgenuinely\\b",
+      en: "I'm genuinely grateful.", ja: '心から感謝している（genuinely ジェニュインリー＝本当に・心から）', note: 'really より気持ちがこもった「本当に」。',
+      say: ["I'm genuinely grateful.", '心から感謝してる。（genuinely：心から）'] },
+    { id: 'i_would_like_you_to', k: 'form', scene: 'serious', re: "\\bi would (also )?like you to understand\\b|\\bi completely understand\\b",
+      en: 'I completely understand ... However, I would also like you to understand ...', ja: '〜はよく分かる。でも、〜も分かってほしい', note: 'まず相手の気持ちを認めてから、自分の考えを伝える型。話し合いでそのまま使える。',
+      say: ['I completely understand how you feel. However, I would also like you to understand my side.', 'あなたの気持ちはよく分かる。でも、私の側のことも分かってほしい。'] },
+    { id: 'rather_than', k: 'form', re: "\\brather than\\b",
+      en: 'Rather than being a romantic occasion, it is a family tradition.', ja: 'ロマンチックなイベントというより、家族の伝統', note: 'A rather than B＝BというよりA。',
+      say: ["For me, Christmas is more about family rather than romance.", '私にとってクリスマスは、恋人より家族の日なんだ。（rather than：〜というより）'] },
+    { id: 'seriously_considered', k: 'form', re: "\\b(seriously )?considered (going|doing|not|\\w+ing)\\b",
+      en: 'I seriously considered going back.', ja: '帰ることを本気で考えた', note: 'consider ～ing＝〜しようか考える。11/17 の considered not going と同じ型。',
+      say: ['I seriously considered going back.', '帰ろうか本気で考えた。（consider ～ing）'] },
+    { id: 'would_rather', k: 'form', re: "\\bi'?d rather\\b|\\bi would rather\\b",
+      en: "I would rather spend Christmas back home.", ja: 'クリスマスはむしろ故郷で過ごしたい', note: 'would rather＝（どちらかなら）むしろ〜したい。back home＝故郷で・実家で。',
+      say: ["I'd rather stay home tonight.", '今夜はむしろ家にいたいな。（would rather）'] },
+    { id: 'doesnt_feel_right', k: 'form', re: "\\bdoesn'?t feel right\\b",
+      en: "Being away during this time just doesn't feel right to me.", ja: 'この時期に離れているのは、しっくりこない', note: 'doesn\'t feel right＝しっくりこない・違和感がある。主語は「〜すること」（Being away ...）。',
+      say: ["It just doesn't feel right.", 'なんだかしっくりこない。'] },
+    { id: 'means_so_much', k: 'form', scene: 'serious', re: "\\bmeans? (so much|a lot) to me\\b",
+      en: 'It means so much to me that my friend is coming.', ja: '友達が来てくれることは、私にとってすごく大きな意味がある', note: 'It means so much to me that ～＝〜が本当にうれしい・大切。',
+      say: ['It means so much to me that you explained it.', '説明してくれたことが、すごくうれしい。'] },
+    { id: 'specifically', k: 'word', re: "\\bspecifically\\b",
+      en: 'He is coming here specifically to visit me.', ja: 'わざわざ私に会うために来てくれる', note: 'specifically＝特に・まさに〜のために。all the way と同じく「わざわざ」の気持ち。' },
+    { id: 'disrespectful', k: 'word', re: "\\bdisrespectful\\b",
+      en: 'I would feel incredibly disrespectful towards him.', ja: '彼に対してすごく失礼だと感じる', note: 'disrespectful＝失礼な。would feel ＝（もしそうしたら）〜と感じるだろう。' },
+    { id: 'my_perspective', k: 'form', scene: 'serious', re: "\\bmy perspective\\b|\\bhelps? you understand\\b",
+      en: 'I hope this helps you understand my perspective.', ja: 'これで私の考えが少し伝わるといいな', note: 'perspective＝見方・立場。説明のしめくくりの一文。',
+      say: ['I hope this helps you understand my perspective.', 'これで私の考えが伝わるといいな。'] },
+    { id: 'fully_expressed', k: 'form', re: "\\bfully expressed\\b|\\bexpress(ed)? my feelings\\b",
+      en: "I felt that I hadn't fully expressed my feelings.", ja: '気持ちを十分に伝えきれていなかったと感じた', note: 'hadn\'t expressed＝（その時までに）伝えていなかった。後から補足するときの言い方。',
+      say: ["I don't think I fully expressed my feelings.", '気持ちを十分に伝えられなかった気がする。'] },
+    { id: 'in_the_recent_years', k: 'de', re: "\\bin the recent years\\b",
+      en: 'in the recent years', ja: '近年（自然な英語は in recent years）', note: 'ドイツ語の in den letzten Jahren から the が入りやすい。読めればOK。' },
+    { id: 'towards_him', k: 'de', re: "\\btowards (him|her|you|me)\\b",
+      en: 'towards him', ja: '彼に対して（アメリカ英語なら toward）', note: 'towards はイギリス英語寄り。ドイツの学校英語はイギリス式が多い。' }
   ];
 
   var SCENES = [
@@ -193,10 +247,29 @@
       ["It's okay. I'll see you soon!", '大丈夫。またすぐ会おうね！'] ] },
     { id: 'feeling', emoji: '💕', label: '気持ちを伝えられたとき', replies: [
       ['Aww, that makes me so happy!', 'わあ、すごくうれしい！'],
-      ['I miss you too.', '私も会いたいよ。'] ] }
+      ['I miss you too.', '私も会いたいよ。'] ] },
+    { id: 'serious', emoji: '🫶', label: '大事な話・自分の考えを説明されたとき', replies: [
+      ['Thank you for explaining your feelings so honestly.', '気持ちを正直に説明してくれてありがとう。'],
+      ['Now I understand how important Christmas is to you.', 'クリスマスがどれだけ大事か、今はよく分かったよ。'],
+      ["I'll try to be more open and honest with you.", 'もっと素直に気持ちを話すようにするね。'],
+      ["Sometimes it's hard for me to say what I feel in English.", '英語で気持ちを言うのが難しいときがあるんだ。'],
+      ["If something bothers me, I'll tell you directly.", '何か気になったら、直接言うね。'],
+      ["I'm really glad your friend is coming to see you.", '友達が会いに来てくれて本当によかったね。'],
+      ["I'm sorry you couldn't go home this year.", '今年帰れなくて残念だったね。'],
+      ['It means a lot that you told me.', '話してくれたことが、すごくうれしい。'],
+      ["Let's find some days for us in December.", '12月に二人の日を見つけよう。'] ] }
   ];
 
   var NOTES = [
+    { d: '2026-11-30', title: '「正直に話してほしい」とクリスマスの意味（5通目・木曜に会ったあと）', points: [
+      '流れは「会いに来てくれたお礼 → 正直にオープンに話すことの大切さ（推測させられるのは苦手）→ してくれることへの感謝 → クリスマスの意味の説明 → 友達を一人にできない理由 → あなたの気持ちも大切」。',
+      'いちばん伝えたいのは「察してではなく、言葉で言ってほしい」。In my culture, we tend to communicate directly. と文化の違いとして説明している。責めているのではなく I hope you can feel comfortable ... と「安心して言ってね」。',
+      '感謝もはっきり言葉にする人：I notice all the things you do for me / I\'m genuinely grateful / Please don\'t ever think that I take your kindness ... for granted。',
+      '話し合いの型：I completely understand ～. However, I would also like you to understand ～.（まず相手を認めてから自分の考え）／ I hope this helps you understand my perspective.',
+      'クリスマスはドイツでは家族・宗教・伝統の日（rather than ... a romantic occasion）。来年以降は帰国したい（I would rather spend Christmas ... back home）。今年は友達が来るので一緒に過ごす。',
+      '最後は Your feelings are important to me, too. と I really hope we can spend some days together in December で締めている。12月に会う日を決める返信が自然。',
+      'ドイツ語っぽい・イギリス寄り：in the recent years（＝in recent years）、towards（米 toward）、cab（can の打ち間違い）。'
+    ] },
     { d: '2026-11-17', title: 'オーディションの結果と「木曜の夜は空いてる」（4通目）', points: [
       '流れは「元気？誕生日楽しめた？→ おでんの誘いに乗る（We should eat it together! I\'m free this Thursday night!）→ オーディション前の不安 → 行ってよかった → 落ちたけど前向き」。',
       '自分から空いている日を出してくれた。会う日を相手から出すのはこれまでと同じで、会いたいサイン。',
