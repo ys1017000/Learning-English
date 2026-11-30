@@ -2642,7 +2642,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v120';
+  const APP_VERSION = 'v121';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
@@ -2667,7 +2667,7 @@
   const MENU = [
     { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習']] },
     { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
+    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
     { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
     { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
     { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }

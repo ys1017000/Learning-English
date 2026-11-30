@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 長い文の練習</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    .ck-words { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.75rem 0; }
+    .ck-w { border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 0.4rem 0.55rem; font-size: 1.05rem; cursor: pointer; color: var(--text); }
+    .ck-w.no { background: #fee2e2; border-color: #fecaca; animation: ckshake 0.3s; }
+    @keyframes ckshake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .ck-hide { background: #f1f5f9; border: 1px dashed var(--border); border-radius: 10px; padding: 1rem; text-align: center; color: var(--text-muted); margin: 0.75rem 0; }
+    .ck-chunks { display: flex; flex-direction: column; gap: 6px; margin: 0.75rem 0; }
+    .ck-c { border-radius: 10px; padding: 0.45rem 0.6rem; border-left: 5px solid; }
+    .ck-c .en { font-size: 1.05rem; font-weight: bold; }
+    .ck-c .lb { font-size: 0.72rem; font-weight: bold; margin-right: 6px; }
+    .ck-c .ja { font-size: 0.82rem; color: #334155; }
+    .ck-pre { background: #f1f5f9; border-color: #94a3b8; } .ck-pre .lb { color: #475569; }
+    .ck-S { background: #eff6ff; border-color: #3b82f6; } .ck-S .lb { color: #1d4ed8; }
+    .ck-V { background: #fef2f2; border-color: #ef4444; } .ck-V .lb { color: #b91c1c; }
+    .ck-R { background: #f0fdf4; border-color: #22c55e; } .ck-R .lb { color: #15803d; }
+    .ck-aux { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 0.5rem 0.6rem; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .ck-note { font-size: 0.85rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.6rem; margin-bottom: 0.75rem; }
+    .ck-steps { display: flex; gap: 4px; margin: 0.4rem 0 0.6rem; }
+    .ck-steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--border); }
+    .ck-steps span.on { background: var(--primary); }
+    .ck-ja { font-size: 1.25rem; font-weight: bold; margin: 0.6rem 0; line-height: 1.5; }
+    .ck-ans { font-size: 1.1rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0; }
+    .ck-row { display: flex; gap: 8px; margin-top: 0.5rem; }
+    .ck-row .btn { flex: 1; margin: 0; }
+    .ck-src { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0.6rem 0; }
+    .ck-src div { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.2rem; text-align: center; }
+    .ck-src b { display: block; font-size: 1.3rem; color: var(--primary); }
+    .ck-src span { font-size: 0.72rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=65"></script>
+  <script src="chunk-data.js?v=1"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.CHUNK_DATA || [], AUX = window.CHUNK_AUX || {};
+    const KEY = 'english_app_chunk';            // { id: { n: 回数, ok: 最後に完成文を言えたか, d: 最後にやった日 } }
+    const KEY_LISTEN = 'english_app_chunk_listen';
+    const LB = { pre: '外側', S: '主語のかたまり', V: '動詞', R: '残り' };
+    const today = EA.dateKey();
+    const params = new URLSearchParams(location.search);
+    const daily = params.get('daily') === '1';
+
+    function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+    function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+    function listenFirst() { try { return localStorage.getItem(KEY_LISTEN) === '1'; } catch (e) { return false; } }
+    function setListen(on) { try { localStorage.setItem(KEY_LISTEN, on ? '1' : '0'); } catch (e) {} }
+    function mark() { const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge(); }
+    function full(s) { return s.c.map(c => c[1]).join(' '); }
+
+    // 今日の3文：言えなかった文（前日以前）→ まだやっていない文 → 前にやった日が古い文。同じ日は同じ3文
+    function todaySet(n) {
+      const st = load(), seed = Math.floor(Date.parse(today + 'T00:00:00') / 86400000);
+      const rank = s => { const e = st[s.id]; if (!e) return 1; if (e.d === today) return -1; if (!e.ok) return 0; return 2; };
+      const list = DATA.map((s, i) => ({ s, r: rank(s), k: st[s.id] ? st[s.id].d : String((i * 7919 + seed * 31) % 10007).padStart(5, '0') }));
+      // 今日すでにやった文は、今日のセットとしてそのまま残す（やり直しても同じ3文）
+      const doneToday = list.filter(x => x.r === -1).map(x => x.s);
+      const rest = list.filter(x => x.r !== -1).sort((a, b) => a.r - b.r || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0)).map(x => x.s);
+      return doneToday.concat(rest).slice(0, n);
+    }
+    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    let run = null;   // { list, i, part: 'split'|'build', step, miss, shown, results: [] , label, mode }
+
+    /* ---------- はじめの画面 ---------- */
+    function renderSetup() {
+      run = null;
+      const st = load(), tried = Object.keys(st).length, ok = Object.keys(st).filter(k => st[k].ok).length;
+      const set = todaySet(3), doneN = set.filter(s => st[s.id] && st[s.id].d === today).length;
+      let html = '<h2>🧩 長い文の練習</h2>' +
+        '<p class="muted">長い文も、骨組みは「<b style="color:#1d4ed8;">主語のかたまり</b>＋<b style="color:#b91c1c;">is / will / would / could</b>＋残り」。' +
+        '① 動詞を見つけて区切る → ② 短い文から足して言う、の2段階で、聞いて分かる・自分で言えるようにします。</p>' +
+        '<div class="ck-src"><div><b>' + DATA.length + '</b><span>ぜんぶの文</span></div><div><b>' + tried + '</b><span>やった文</span></div><div><b>' + ok + '</b><span>完成文を言えた</span></div></div>' +
+        '<button class="btn" data-act="daily">▶ 今日の3文（約3分）' + (doneN ? '・' + doneN + '/3 済み' : '') + '</button>' +
+        '<div class="ck-row"><button class="btn btn-secondary" data-act="split">🧩 区切るだけ（5文）</button><button class="btn btn-secondary" data-act="build">🔨 足して言うだけ（3文）</button></div>' +
+        '<label style="display:flex; align-items:center; gap:8px; margin-top:0.75rem; font-size:0.9rem;"><input type="checkbox" id="listenChk"' + (listenFirst() ? ' checked' : '') + '> 👂 まず音だけで聞く（文字はあとで出す）</label>' +
+        '<div class="ck-aux" style="margin-top:0.75rem;"><b>助動詞の感覚（ざっくり）</b>' + Object.keys(AUX).map(k => '<div>・<b>' + esc(AUX[k].label) + '</b>：' + esc(AUX[k].mean) + '</div>').join('') + '</div>';
+      $('box').innerHTML = html;
+    }
+
+    function start(list, mode, label) {
+      if (!list.length) { EA.toast('文がありません'); return; }
+      run = { list, i: 0, mode, label, part: mode === 'build' ? 'build' : 'split', step: 0, miss: 0, shown: !listenFirst(), revealed: false, results: [] };
+      render();
+      EA.scrollToCard($('box'), true);
+    }
+    function cur() { return run.list[run.i]; }
+    function head() {
+      return '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="muted">' + esc(run.label) + ' ・ ' + (run.i + 1) + '/' + run.list.length + ' ・ ' + (run.part === 'split' ? '① 区切る' : '② 足して言う') + '</span>' +
+        '<button class="tiny-btn" data-act="quit">✕ やめる</button></div>';
+    }
+    function speakBtns(text) {
+      return '<span style="white-space:nowrap;"><button class="icon-btn" data-say="' + esc(text) + '" aria-label="読み上げ">🔊</button><button class="icon-btn" data-say="' + esc(text) + '" data-slow="1" aria-label="ゆっくり読み上げ">🐢</button></span>';
+    }
+    function chunksHtml(s) {
+      return '<div class="ck-chunks">' + s.c.map(c => '<div class="ck-c ck-' + c[0] + '"><div><span class="lb">' + LB[c[0]] + '</span><span class="en">' + esc(c[1]) + '</span></div><div class="ja">' + esc(c[2]) + '</div></div>').join('') + '</div>';
+    }
+
+    /* ---------- ① 区切る：動詞（is / will / would / could など）をタップ ---------- */
+    function words(s) {
+      const out = []; let vi = -1;
+      s.c.forEach(c => c[1].split(/\s+/).filter(Boolean).forEach((w, j) => { if (c[0] === 'V' && j === 0 && vi < 0) vi = out.length; out.push(w); }));
+      return { out, vi };
+    }
+    function splitHtml(s) {
+      const sent = full(s);
+      let html = head() + '<p style="margin:0.6rem 0 0.2rem; font-weight:bold;">主語のかたまりのすぐ後ろの「動詞」はどれ？</p>' +
+        '<div class="muted" style="font-size:0.82rem;">is / was / will / would / could / should などを探して、その単語をタップ。</div>';
+      if (!run.shown) {
+        html += '<div class="ck-hide">👂 まず音だけで聞いて、どこで区切れるか考えてみよう<div style="margin-top:0.5rem;">' + speakBtns(sent) + '</div></div>' +
+          '<button class="btn btn-secondary" data-act="show">👀 文字を見る</button>';
+        return html;
+      }
+      if (!run.revealed) {
+        const w = words(s);
+        html += '<div style="text-align:right;">' + speakBtns(sent) + '</div><div class="ck-words">' + w.out.map((x, i) => '<button class="ck-w" data-w="' + i + '">' + esc(x) + '</button>').join('') + '</div>' +
+          '<div class="muted" style="font-size:0.82rem;">' + esc(s.ja) + '</div>' +
+          (run.miss ? '<div class="notice" style="margin-top:0.5rem;">' + (run.miss === 1 ? 'おしい！ その前はまだ主語の途中かも。' + (s.c[0][0] === 'pre' ? '先頭の「' + esc(s.c[0][1]) + '」は外側。その後ろの文の動詞を探そう。' : '') : 'ヒント：「' + esc(s.c.find(c => c[0] === 'V')[1].split(' ')[0]) + '」です') + '</div>' : '');
+        return html;
+      }
+      html += '<div style="text-align:right; margin-top:0.4rem;">' + speakBtns(sent) + '</div>' + chunksHtml(s) +
+        '<div class="ck-aux"><b>' + esc((AUX[s.aux] || {}).label || '') + '</b>：' + esc((AUX[s.aux] || {}).mean || '') + '</div>' +
+        '<div class="ck-note">💡 ' + esc(s.note) + '</div>' +
+        '<div class="muted" style="margin-bottom:0.6rem;">' + esc(s.ja) + '</div>' +
+        (run.mode === 'split' ? '<button class="btn" data-act="next">' + (run.i + 1 < run.list.length ? '次の文へ' : 'おわる') + '</button>'
+          : '<button class="btn" data-act="toBuild">▶ ② 短い文から足して言う</button>');
+      return html;
+    }
+
+    /* ---------- ② 足して言う：短い文 → 長い文 ---------- */
+    function buildHtml(s) {
+      const steps = s.steps, st = steps[run.step], last = run.step === steps.length - 1;
+      let html = head() + '<div class="ck-steps">' + steps.map((x, i) => '<span class="' + (i <= run.step ? 'on' : '') + '"></span>').join('') + '</div>' +
+        '<div class="muted" style="font-size:0.82rem;">' + (last ? '🏁 完成の文' : (run.step + 1) + '段め：まず短く') + ' ― 日本語を見て、英語で言ってみよう</div>' +
+        '<div class="ck-ja">' + esc(st[1]) + '</div>';
+      if (run.step > 0) html += '<div class="muted" style="font-size:0.8rem;">前の段：' + esc(steps[run.step - 1][0]) + '</div>';
+      if (!run.revealed) {
+        html += (EA.recognitionSupported ? EA.answerMicHtml() : '') + '<div id="ckHeard" style="margin-bottom:0.4rem;"></div>' +
+          '<button class="btn btn-secondary" data-act="reveal">💡 答えを見る</button>';
+        return html;
+      }
+      html += '<div class="ck-ans">' + esc(st[0]) + ' ' + speakBtns(st[0]) + '</div><div id="ckHeard" style="margin-bottom:0.4rem;"></div>';
+      if (last) html += chunksHtml(s);
+      html += last ? '<div class="ck-row"><button class="btn" data-act="said" data-ok="1">⭕ 言えた</button><button class="btn btn-secondary" data-act="said" data-ok="0">✕ 言えなかった</button></div>'
+        : '<button class="btn" data-act="step">▶ 次の段へ（足して長くする）</button>';
+      return html;
+    }
+
+    function render() {
+      if (!run) { renderSetup(); return; }
+      if (run.i >= run.list.length) { renderEnd(); return; }
+      const s = cur();
+      $('box').innerHTML = run.part === 'split' ? splitHtml(s) : buildHtml(s);
+      if (run.part === 'build') {
+        const mic = $('box').querySelector('.vt-ans');
+        if (mic) EA.attachAnswerMic(mic, {
+          getRef: () => s.steps[run.step][0],
+          onHeard: r => { run.revealed = true; render(); EA.showHeard(null, $('ckHeard'), r); },
+          onError: m => EA.toast(m)
+        });
+      }
+      if (run.part === 'build' && run.revealed) EA.speak(s.steps[run.step][0], 'en-US');
+    }
+    function finishSentence(ok) {
+      const s = cur(), st = load(), e = st[s.id] || { n: 0 };
+      st[s.id] = { n: (e.n || 0) + 1, ok: !!ok, d: today };
+      save(st);
+      run.results.push({ s, ok });
+      mark();
+      nextSentence();
+    }
+    function nextSentence() {
+      run.i += 1; run.part = run.mode === 'build' ? 'build' : 'split'; run.step = 0; run.miss = 0; run.revealed = false; run.shown = !listenFirst();
+      render(); EA.scrollToCard($('box'), false);
+    }
+    function renderEnd() {
+      const r = run.results, okN = r.filter(x => x.ok).length;
+      // 今日の3文を最後までやったら、ロードマップの「🧩 長い文」の枠に✔
+      if (run.mode === 'daily') {
+        try { const rd = EA.getRoadmap(); rd.done = rd.done || {}; rd.done[today] = Array.from(new Set((rd.done[today] || []).concat('chunk'))); EA.saveRoadmap(rd); } catch (e) {}
+      }
+      let html = '<h2>📋 ふり返り：' + esc(run.label) + '</h2>';
+      if (r.length) html += '<div class="muted" style="margin-bottom:0.5rem;">完成の文を言えた：<b>' + okN + '/' + r.length + '</b></div>' +
+        r.map(x => '<div class="item-row"><div style="display:flex; justify-content:space-between; gap:8px;"><div><div class="en-text">' + esc(full(x.s)) + '</div><div class="ja-text muted">' + esc(x.s.ja) + '</div></div><span class="rm-badge' + (x.ok ? ' ok' : ' ng') + '">' + (x.ok ? '⭕' : '✕ また明日') + '</span></div></div>').join('');
+      else html += '<p class="muted">' + run.list.length + '文、区切りの練習をしました。</p>';
+      html += '<p class="muted" style="margin:0.6rem 0;">言えなかった文は、次の日の「今日の3文」に優先して出ます。</p>' +
+        (daily && run.mode === 'daily' ? '<a class="btn" href="roadmap.html" style="display:block; text-align:center; margin-bottom:0.5rem;">🗺 今日のメニューに戻る</a>' : '') +
+        '<button class="btn btn-secondary" data-act="home">閉じる</button>';
+      $('box').innerHTML = html;
+    }
+
+    document.addEventListener('change', e => { if (e.target.id === 'listenChk') setListen(e.target.checked); });
+    document.addEventListener('click', e => {
+      const say = e.target.closest('[data-say]');
+      if (say) { EA.speak(say.dataset.say, 'en-US', say.dataset.slow ? 0.7 : undefined); return; }
+      const w = e.target.closest('[data-w]');
+      if (w && run && run.part === 'split' && !run.revealed) {
+        const t = words(cur());
+        if (+w.dataset.w === t.vi) { run.revealed = true; render(); EA.speak(full(cur()), 'en-US'); }
+        else { run.miss += 1; render(); const b = $('box').querySelector('[data-w="' + w.dataset.w + '"]'); if (b) b.classList.add('no'); }
+        return;
+      }
+      const t = e.target.closest('[data-act]');
+      if (!t || !$('box').contains(t)) return;
+      const a = t.dataset.act;
+      if (a === 'daily') start(todaySet(3), 'daily', '🧩 今日の3文');
+      else if (a === 'split') start(shuffle(DATA).slice(0, 5), 'split', '🧩 区切る練習');
+      else if (a === 'build') start(todaySet(3), 'build', '🔨 足して言う練習');
+      else if (a === 'quit') { if (run && run.results.length) { run.list = run.list.slice(0, run.i); renderEnd(); } else renderSetup(); }
+      else if (a === 'home') { renderSetup(); window.scrollTo(0, 0); }
+      else if (a === 'show') { run.shown = true; render(); }
+      else if (a === 'next') { mark(); nextSentence(); }   // 区切るだけの練習は「言えた」の記録に入れない
+      else if (a === 'toBuild') { run.part = 'build'; run.step = 0; run.revealed = false; render(); EA.scrollToCard($('box'), false); }
+      else if (a === 'reveal') { run.revealed = true; render(); }
+      else if (a === 'step') { run.step += 1; run.revealed = false; render(); }
+      else if (a === 'said') finishSentence(t.dataset.ok === '1');
+    });
+
+    renderSetup();
+    EA.updateStreakBadge();
+    if (daily) start(todaySet(3), 'daily', '🧩 今日の3文');
+  })();
+  </script>
+</body>
+</html>

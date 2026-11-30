@@ -36,6 +36,7 @@
     letter: { label: '💌 メッセージを書く', href: 'letter.html' },
     quiz: { label: '❓ クイズで確認', href: 'quiz.html' },
     weak: { label: '🎯 弱点を復習', href: 'quiz.html?mode=weak' },
+    chunk: { label: '🧩 今日の3文を始める', href: 'chunk.html?daily=1' },
     kobun1: { label: '🗣 構文暗唱（中学レベル・10文）', href: 'quiz.html?format=drill&genre=' + encodeURIComponent('構文暗唱・中学レベル') },
     kobun2: { label: '🗣 構文暗唱（高校基礎・10文）', href: 'quiz.html?format=drill&genre=' + encodeURIComponent('構文暗唱・高校基礎') }
   };
@@ -267,6 +268,10 @@
         slots.push({ id: 'p2', when: '②', title: '彼女宛ての短いメッセージを書く', detail: '実際に送らなくてよい。英語日記に書く（「メッセージの一言」のカードも参考に）。', links: ['diary'] });
       }
     }
+    // 🧩 長い文の練習（毎日・別メニュー）：主語のかたまり＋is/will/would/could を聞き分け、短い文から足して言う
+    slots.push({ id: 'chunk', when: '夜（3分）', extra: true, title: '🧩 長い文の練習（3文）',
+      detail: '動詞（is / will / would / could）を見つけて区切る → 短い文から足して長い文を言う。言えなかった文は次の日にまた出ます。',
+      links: ['chunk'] });
     // 🌙 親密な時間のフレーズ（毎日・別メニュー）。1日の達成判定（full/min）には入れない
     slots.push({ id: 'close', when: '寝る前（3分）', extra: true, title: '🌙 親密な時間のフレーズ',
       detail: 'マイ単語の「親密な時間」から5つ。日本語を見て3秒以内に英語で言う → 音読×1。言えなかった文は次の日にまた出ます。',
