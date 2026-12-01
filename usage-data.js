@@ -1292,6 +1292,15 @@
     "I'm really glad your friend is coming to see you.": "相手の大切な人の話で。",
     "I'm sorry you couldn't go home this year.": "帰省できない相手に。",
     "Please enjoy the holidays with him.": "相手の予定を応援するとき。",
-    "Let's find some days for us in December.": "会う日を決めるとき。"
+    "Let's find some days for us in December.": "会う日を決めるとき。",
+    "Can I tell you how I really feel?": "大事な気持ちを切り出すとき。",
+    "Let me explain my side.": "話し合いで、自分の考えを伝えたいとき。",
+    "I'd like to talk about it honestly.": "気になっていることを話し合いたいとき。",
+    "I should have told you sooner.": "言わずにいたことを打ち明けるとき。",
+    "I didn't say it clearly enough.": "誤解されたかなと思ったとき。",
+    "Am I making sense?": "英語で長く説明している途中に。",
+    "I'm not sure how to say this in English.": "うまく言えないけど伝えたいとき。",
+    "I didn't mean it that way.": "言葉が誤解されたとき。",
+    "I want to hear what you really think.": "相手の気持ちを聞きたいとき。"
   };
 })();

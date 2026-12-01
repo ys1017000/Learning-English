@@ -1177,6 +1177,43 @@
     } catch (e) {}
   }
   applyBundledPacks();
+
+  // ロードマップのカードの入れ替え（1度だけ）。[タグの頭, 元の英文, 新しい英文, 新しい日本語, 新しいタグ]
+  // 元の英文のままのカードだけ入れ替える（自分で直したカードはそのまま）
+  const CARD_SWAPS = [
+   { id: 'w5-swap-20261202', items: [
+    ["第5週カード3", "I felt a little lonely this week.", "Can I tell you how I really feel?", "本当の気持ちを言ってもいい？（how I really feel：本当の気持ち）", "第5週カード3（本音を伝える）"],
+    ["第5週カード5", "I had such a great time today.", "Let me explain my side.", "私の考えも説明させて（my side：自分の側の考え）", "第5週カード5（本音を伝える）"],
+    ["第5週カード11", "I'm so glad we met.", "I'd like to talk about it honestly.", "そのこと、正直に話したいな（honestly：正直に）", "第5週カード11（本音を伝える）"],
+    ["第5週カード45", "I don't want to pressure you, but I miss you.", "I should have told you sooner.", "もっと早く言えばよかった（should have ＋過去分詞：〜すればよかった）", "第5週カード45（本音を伝える）"],
+    ["第5週カード70", "There's no rush.", "I didn't say it clearly enough.", "ちゃんと言葉にできてなかった（clearly enough：十分はっきり）", "第5週カード70（本音を伝える）"],
+    ["第5週カード14", "I've been looking forward to this all week.", "Am I making sense?", "私の言ってること、伝わってる？（make sense：意味が通じる）", "第5週カード14（本音を伝える）"],
+    ["第5週カード31", "You look really nice today.", "I'm not sure how to say this in English.", "英語でどう言えばいいか分からないんだけど（how to say：言い方）", "第5週カード31（本音を伝える）"],
+    ["第5週カード61", "I feel lucky to have met you.", "I didn't mean it that way.", "そういうつもりで言ったんじゃないよ（mean：〜のつもりで言う）", "第5週カード61（本音を伝える）"],
+    ["第5週カード41", "I'm still smiling.", "I want to hear what you really think.", "あなたの本音を聞きたいな（what you really think：本当に思っていること）", "第5週カード41（本音を伝える）"]
+   ] }
+  ];
+  function applyCardSwaps() {
+    try {
+      let done = [];
+      try { const v = JSON.parse(safeGet(KEY_BUNDLED)); if (Array.isArray(v)) done = v; } catch (e) {}
+      const todo = CARD_SWAPS.filter(pk => done.indexOf(pk.id) < 0);
+      if (!todo.length) return;
+      const cur = getCustomPhrases();
+      const have = new Set(cur.map(p => String(p[1]).toLowerCase()));
+      todo.forEach(pk => {
+        pk.items.forEach(it => {
+          const p = cur.find(x => x[1] === it[1] && (String(x[3] || '') === it[0] || String(x[3] || '').indexOf(it[0] + '（') === 0 || String(x[3] || '').indexOf(it[0] + '(') === 0));
+          if (!p || have.has(it[2].toLowerCase())) return;
+          p[1] = it[2]; p[2] = it[3]; p[3] = it[4];
+          have.add(it[2].toLowerCase());
+        });
+        done.push(pk.id);
+      });
+      if (saveCustomPhrases(cur) !== false) safeSet(KEY_BUNDLED, JSON.stringify(done));
+    } catch (e) {}
+  }
+  applyCardSwaps();
   function getAllPhrases() {
     const ed = getStore().jaEdits;
     const base = Object.keys(ed).length ? BASE_PHRASES.map(p => ed[p[1]] ? [p[0], p[1], ed[p[1]], p[3]] : p) : BASE_PHRASES;
@@ -2680,7 +2717,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v123';
+  const APP_VERSION = 'v124';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
