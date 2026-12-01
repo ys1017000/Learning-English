@@ -76,6 +76,12 @@
       <p class="muted" style="margin-top:0.4rem; font-size:0.8rem;">オフにしても、🔊ボタンを押せばいつでも聞けます。会話ページの読み上げは、会話ページの ⚙️ で切り替えます。</p>
     </div>
 
+    <div class="card" id="streakFixCard">
+      <h2>🔥 連続記録を直す</h2>
+      <p class="muted" style="margin-bottom:0.6rem;">勉強したのに記録し忘れた日を「学習した日」にできます（ここ7日のうち、記録がない日だけ）。</p>
+      <div id="streakFixBody"></div>
+    </div>
+
     <div class="card">
       <h2>💾 データのバックアップ</h2>
       <p class="muted" style="margin-bottom:0.75rem;">マイ単語・お気に入り・学習履歴・会話の記録・ピン留め・もらった言葉・予習プラン・手紙の下書き・英語日記・DMノート・お題で話した記録をファイルに保存できます。機種変更やブラウザのデータ削除の前に書き出しておくと安心です。</p>
@@ -362,6 +368,34 @@
       }
       window.addEventListener('hashchange', show); show();
       setTimeout(show, 300);
+    })();
+  </script>
+  <script>
+    // 🔥 連続記録を直す：ここ7日（今日を除く）で history がない日をボタンで出す
+    (function () {
+      const body = document.getElementById('streakFixBody');
+      if (!body) return;
+      const W = ['日', '月', '火', '水', '木', '金', '土'];
+      function render() {
+        const st = EA.getStore(), h = st.history || {};
+        const days = [];
+        for (let i = 1; i <= 7; i++) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); days.push(d); }
+        const miss = days.filter(d => !h[EA.dateKey(d)]);
+        if (!miss.length) { body.innerHTML = '<p class="muted">ここ7日はすべて記録されています。</p>'; return; }
+        body.innerHTML = miss.map(d => '<button class="btn btn-secondary" style="margin-bottom:0.4rem;" data-fix="' + EA.dateKey(d) + '">' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + W[d.getDay()] + '）を学習した日にする</button>').join('');
+      }
+      body.addEventListener('click', e => {
+        const b = e.target.closest('[data-fix]');
+        if (!b) return;
+        const k = b.dataset.fix;
+        if (!confirm(k + ' を「学習した日」にします。よろしいですか？')) return;
+        const st = EA.getStore(); st.history[k] = true; EA.saveStore(st);
+        EA.updateStreakBadge();
+        try { const bd = document.getElementById('streakBadge'), l = document.getElementById('streakLine'); if (bd && l) l.textContent = bd.textContent; } catch (err) {}
+        EA.toast('記録を直しました：' + document.getElementById('streakBadge').textContent);
+        render();
+      });
+      render();
     })();
   </script>
   <script>try { document.getElementById('appVersion').textContent = 'version ' + EA.APP_VERSION; } catch (e) {}</script>
