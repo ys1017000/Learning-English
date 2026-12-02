@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 聞き流し</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    .ls-opt { margin-bottom: 0.75rem; }
+    .ls-opt label.t { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .ls-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ls-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.35rem 0.7rem; font-size: 0.85rem; cursor: pointer; color: var(--text); }
+    .ls-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .ls-now { text-align: center; padding: 1rem 0.25rem; min-height: 8rem; }
+    .ls-now .en { font-size: 1.35rem; font-weight: bold; color: var(--primary); line-height: 1.4; }
+    .ls-now .ja { font-size: 1rem; color: #334155; margin-top: 0.4rem; }
+    .ls-now .st { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .ls-ctrl { display: flex; gap: 8px; justify-content: center; margin: 0.5rem 0; }
+    .ls-ctrl button { font-size: 1.4rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+    .ls-ctrl button.main { background: var(--primary); color: #fff; border-color: var(--primary); width: 4rem; height: 4rem; font-size: 1.6rem; }
+    .ls-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 0.4rem 0; }
+    .ls-bar span { display: block; height: 100%; background: var(--primary); width: 0; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="setBox"></div>
+    <div class="card" id="playBox" style="display:none;"></div>
+  </div>
+  <script src="common.js?v=66"></script>
+  <script src="roadmap-data.js?v=12"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const KEY = 'english_app_listen';   // 前回の設定
+    const today = EA.dateKey();
+    const SRC = [
+      ['lunch', '🍱 今日の昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
+      ['dm', '📩 DMの表現'], ['others', '📱 他アプリから'], ['all', '📚 ぜんぶ（ランダム）']
+    ];
+    const MODES = [['en', '英語だけ'], ['enja', '英語 → 日本語'], ['quiz', '日本語 → 間 → 英語']];
+    const RATES = [['0.8', 'ゆっくり'], ['1', 'ふつう']];
+    const REPS = [['1', '1回'], ['2', '2回'], ['3', '3回']];
+    let cfg = { src: 'lunch', mode: 'en', rate: '1', rep: '2', close: false, shuffle: true };
+    try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+    function saveCfg() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
+
+    function tagOf(p) { const m = /^〔(.+?)〕/.exec(String(p[3] || '')); return m ? m[1] : ''; }
+    function toItem(en, ja) { return { en: en, ja: EA.splitJa(ja).main }; }
+    function listFor(src) {
+      const st = EA.getStore(), rest = new Set(st.resting || []);
+      let out = [];
+      if (src === 'lunch' || src === 'week') {
+        const rd = EA.getRoadmap();
+        if (rd.start && window.RM) {
+          const p = RM.position(rd.start, today), by = RM.cardsByWeek(EA.getCustomPhrases());
+          if (p.state === 'active') {
+            if (src === 'week') out = (by[p.week] || []).map(c => toItem(c.en, c.ja));
+            else { const d = RM.lunchDeck(p, by, rd.start, rd.cardLog || {}, today); out = d.new.concat(d.review, d.carry).map(c => toItem(c.en, c.ja)); }
+          }
+        }
+      } else {
+        let ps = EA.getAllPhrases().filter(p => !rest.has(p[1]));
+        if (src === 'weak') ps = EA.getWeakPhrases();
+        else if (src === 'fav') ps = ps.filter(p => (st.favorites || []).includes(p[1]));
+        else if (src === 'dm') ps = ps.filter(p => /^DM/.test(tagOf(p)) || /DM \d+\/\d+/.test(String(p[3] || '')));
+        else if (src === 'others') ps = ps.filter(p => /^他アプリ/.test(tagOf(p)));
+        out = ps.map(p => toItem(p[1], p[2]));
+      }
+      // 🌙 親密な時間は、オンにしたときだけ（仕事中・外で流しても安心なように）
+      if (!cfg.close) {
+        const close = new Set(EA.getCustomPhrases().filter(p => /^親密な時間/.test(tagOf(p))).map(p => p[1]));
+        out = out.filter(x => !close.has(x.en));
+      }
+      // 同じ文は1回だけ
+      const seen = new Set(); out = out.filter(x => { const k = x.en.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+      if (src === 'all') out = shuffle(out).slice(0, 100);
+      else if (cfg.shuffle) out = shuffle(out);
+      return out;
+    }
+    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function chips(name, opts) { return '<div class="ls-chips">' + opts.map(o => '<button type="button" data-set="' + name + '" data-v="' + o[0] + '" class="' + (String(cfg[name]) === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>'; }
+
+    function renderSet() {
+      const n = listFor(cfg.src).length;
+      $('setBox').innerHTML = '<h2>🎧 聞き流し</h2>' +
+        '<p class="muted" style="margin-bottom:0.75rem;">アプリの英語を、自動でくり返し読み上げます。作業しながら耳を慣らす用です。</p>' +
+        '<div class="ls-opt"><label class="t">何を流す？</label>' + chips('src', SRC) + '<div class="muted" style="font-size:0.8rem; margin-top:0.3rem;">→ ' + n + '文</div></div>' +
+        '<div class="ls-opt"><label class="t">流し方</label>' + chips('mode', MODES) + '</div>' +
+        '<div class="ls-opt"><label class="t">1文を何回？</label>' + chips('rep', REPS) + '</div>' +
+        '<div class="ls-opt"><label class="t">速さ</label>' + chips('rate', RATES) + '</div>' +
+        '<label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:0.4rem;"><input type="checkbox" id="shufChk"' + (cfg.shuffle ? ' checked' : '') + '> 順番をシャッフル</label>' +
+        '<label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:0.75rem;"><input type="checkbox" id="closeChk"' + (cfg.close ? ' checked' : '') + '> 🌙 親密な時間のフレーズも入れる</label>' +
+        '<button class="btn" data-act="start"' + (n ? '' : ' disabled') + '>▶ 再生をはじめる</button>' +
+        (n ? '' : '<p class="muted" style="margin-top:0.5rem;">この中にはまだ文がありません。別のものを選んでください。</p>') +
+        '<div class="notice" style="margin-top:0.75rem; font-size:0.8rem;">📱 スマホは<b>画面を開いたまま</b>にしてください（画面ロックや別のアプリに切り替えると読み上げが止まります）。再生中は画面が消えないようにしています。</div>';
+    }
+
+    /* ---------- 再生 ---------- */
+    let pl = null;   // { list, i, playing, timer, token }
+    let wake = null;
+    async function keepAwake(on) {
+      try {
+        if (on && 'wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+        if (!on && wake) { await wake.release(); wake = null; }
+      } catch (e) {}
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && pl && pl.playing) keepAwake(true); });
+
+    function start() {
+      const list = listFor(cfg.src);
+      if (!list.length) return;
+      pl = { list, i: 0, playing: false, timer: null, token: 0, loops: 0, step: '' };
+      $('setBox').style.display = 'none'; $('playBox').style.display = '';
+      const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
+      play();
+    }
+    function stopSpeech() { try { window.speechSynthesis.cancel(); } catch (e) {} clearTimeout(pl && pl.timer); }
+    function play() { if (!pl) return; pl.playing = true; keepAwake(true); runItem(); }
+    function pause() { if (!pl) return; pl.playing = false; pl.token++; stopSpeech(); keepAwake(false); renderPlay(); }
+    function go(d) {
+      if (!pl) return;
+      pl.token++; stopSpeech();
+      pl.i = (pl.i + d + pl.list.length) % pl.list.length;
+      if (pl.playing) runItem(); else renderPlay();
+    }
+    function renderPlay() {
+      const it = pl.list[pl.i], showEn = pl.step !== 'ja-wait' && pl.step !== 'ja';
+      $('playBox').innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + esc((SRC.find(x => x[0] === cfg.src) || [, ''])[1]) + ' ・ ' + (pl.i + 1) + '/' + pl.list.length + (pl.loops ? ' ・ ' + (pl.loops + 1) + '周目' : '') + '</span>' +
+        '<button class="tiny-btn" data-act="stop">✕ 終わる</button></div>' +
+        '<div class="ls-bar"><span style="width:' + Math.round((pl.i + 1) / pl.list.length * 100) + '%"></span></div>' +
+        '<div class="ls-now"><div class="st">' + esc(pl.playing ? (pl.step === 'ja-wait' ? '🤔 英語で言ってみよう…' : '🔊 再生中') : '⏸ 一時停止中') + '</div>' +
+        '<div class="en">' + (showEn ? (window.FR ? FR.enHtml(it.en) : esc(it.en)) : '<span style="color:#cbd5e1;">？？？</span>') + '</div>' +
+        '<div class="ja">' + esc(it.ja) + '</div></div>' +
+        '<div class="ls-ctrl"><button data-act="prev" aria-label="前の文">⏮</button><button class="main" data-act="toggle" aria-label="再生・一時停止">' + (pl.playing ? '⏸' : '▶') + '</button><button data-act="next" aria-label="次の文">⏭</button></div>' +
+        '<p class="muted" style="text-align:center; font-size:0.8rem;">' + esc((MODES.find(x => x[0] === cfg.mode) || [, ''])[1]) + ' ・ 1文' + cfg.rep + '回 ・ ' + esc((RATES.find(x => x[0] === cfg.rate) || [, ''])[1]) + '</p>';
+    }
+    // 1文ぶんの流れを順番に実行する
+    function runItem() {
+      const tk = ++pl.token, it = pl.list[pl.i], rate = parseFloat(cfg.rate) || 1, reps = parseInt(cfg.rep, 10) || 1;
+      const steps = [];
+      if (cfg.mode === 'quiz') { steps.push(['ja', it.ja, 'ja-JP']); steps.push(['ja-wait', 3000]); }
+      for (let r = 0; r < reps; r++) { steps.push(['en', it.en, 'en-US']); if (r < reps - 1) steps.push(['gap', 900]); }
+      if (cfg.mode === 'enja') { steps.push(['gap', 500]); steps.push(['jaafter', it.ja, 'ja-JP']); }
+      steps.push(['gap', 1500]);
+      let k = 0;
+      const next = () => {
+        if (!pl || tk !== pl.token || !pl.playing) return;
+        if (k >= steps.length) {
+          pl.i += 1;
+          if (pl.i >= pl.list.length) { pl.i = 0; pl.loops += 1; if (cfg.shuffle) pl.list = shuffle(pl.list); }
+          runItem(); return;
+        }
+        const s = steps[k++]; pl.step = s[0]; renderPlay();
+        if (s[0] === 'gap' || s[0] === 'ja-wait') { pl.timer = setTimeout(next, s[1]); return; }
+        EA.speakThen(s[1], s[2], s[2] === 'ja-JP' ? 1 : rate, next);
+      };
+      next();
+    }
+
+    document.addEventListener('change', e => {
+      if (e.target.id === 'shufChk') { cfg.shuffle = e.target.checked; saveCfg(); renderSet(); }
+      if (e.target.id === 'closeChk') { cfg.close = e.target.checked; saveCfg(); renderSet(); }
+    });
+    document.addEventListener('click', e => {
+      const c = e.target.closest('[data-set]');
+      if (c) { cfg[c.dataset.set] = c.dataset.v; saveCfg(); renderSet(); return; }
+      const t = e.target.closest('[data-act]');
+      if (!t) return;
+      const a = t.dataset.act;
+      if (a === 'start') start();
+      else if (a === 'toggle') { if (pl.playing) pause(); else play(); }
+      else if (a === 'prev') go(-1);
+      else if (a === 'next') go(1);
+      else if (a === 'stop') { pause(); pl = null; $('playBox').style.display = 'none'; $('setBox').style.display = ''; renderSet(); }
+    });
+    window.addEventListener('pagehide', () => { try { window.speechSynthesis.cancel(); } catch (e) {} });
+
+    renderSet();
+    EA.updateStreakBadge();
+  })();
+  </script>
+  <script src="frame-data.js?v=1"></script>
+</body>
+</html>

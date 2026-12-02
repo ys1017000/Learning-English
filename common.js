@@ -1589,6 +1589,22 @@
     if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 120); }
     else go();
   }
+  // 読み終わったら onEnd を呼ぶ読み上げ（🎧 聞き流し用）。読み上げが使えないときは時間で次へ進める
+  function speakThen(text, lang, rate, onEnd) {
+    let called = false;
+    const fin = () => { if (called) return; called = true; clearTimeout(guard); if (onEnd) onEnd(); };
+    // 端末によって onend が来ないことがあるので、文字数から長めの時間で保険をかける
+    const guard = setTimeout(fin, 2500 + String(text || '').length * 180 / (rate || 1));
+    if (!('speechSynthesis' in window) || !text) { setTimeout(fin, 300); return; }
+    const synth = window.speechSynthesis;
+    if (!cachedVoices.length) loadVoices();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || 'en-US'; u.rate = rate || 1.0;
+    const v = pickVoice(u.lang); if (v) u.voice = v;
+    u.onend = fin; u.onerror = fin;
+    try { synth.resume(); } catch (e) {}
+    synth.speak(u);
+  }
   // iPhone の Safari は「最初の読み上げ」が画面タップの中で起きないと、その後のタイマーからの読み上げを出さない。
   // 最初のタップで無音の読み上げを1回して、読み上げを使える状態にしておく
   (function unlockSpeech() {
@@ -2786,8 +2802,9 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v129';
+  const APP_VERSION = 'v130';
   window.EA = {
+    speakThen,
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
     esc, dateKey, getStore, saveStore, getCustomPhrases, saveCustomPhrases, getAllPhrases,
@@ -2811,7 +2828,7 @@
   const MENU = [
     { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習']] },
     { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
+    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['listen.html', '🎧 聞き流し'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
     { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
     { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
     { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }
