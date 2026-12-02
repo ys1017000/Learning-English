@@ -12,6 +12,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
   <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    /* ホームの「今日のメニュー」：タップでその枠へ */
+    .rm-home-slots { flex-wrap: wrap; }
+    .rm-home-slots a { flex: 1 1 28%; text-align: center; font-size: 0.8rem; padding: 0.45rem 0.2rem; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; }
+    .rm-home-slots a:active { background: #eef2ff; }
+    .rm-home-slots a.done { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 600; }
+  </style>
 </head>
 <body>
   <header>
@@ -266,7 +273,12 @@
       } else {
         const W = RM.WEEKS[p.week - 1], slots = RM.planFor(p, RM.cardsByWeek(EA.getCustomPhrases()), rd.start), done = rd.done[today] || [];
         box.innerHTML = '<div class="muted">第' + p.week + '週 / 12 ・ ' + EA.esc(W.theme) + '</div>' +
-          '<div class="rm-home-slots">' + slots.map(s => '<span class="' + (done.includes(s.id) ? 'done' : '') + '">' + (done.includes(s.id) ? '✔ ' : '') + EA.esc(s.when) + '</span>').join('') + '</div>' +
+          '<div class="rm-home-slots">' + slots.map(s => {
+            // タップでその枠へ。カードの練習がある枠（昼・🌙 親密な時間など）はすぐ始まる
+            const href = 'roadmap.html?' + (s.deck ? 'start=' + encodeURIComponent(s.deck) + '&' : '') + 'slot=' + encodeURIComponent(s.id);
+            const em = (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0];
+            return '<a href="' + href + '" class="' + (done.includes(s.id) ? 'done' : '') + '">' + (done.includes(s.id) ? '✔ ' : (em ? em + ' ' : '')) + EA.esc(s.when) + '</a>';
+          }).join('') + '</div>' +
           '<a href="roadmap.html" class="btn">▶ 今日のメニューを開く</a>';
       }
     }

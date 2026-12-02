@@ -152,7 +152,7 @@
         const n = dayCardsOf(day).length;
         if (n) deckBtn += '<button class="btn btn-secondary rm-deck" data-act="freeDay" data-day="' + day + '" style="margin-top:0.4rem;">🔁 この日のカードをもう一回（' + n + '枚・記録なし）</button>';
       }
-      return '<div class="rm-slot' + (done ? ' done' : '') + '">' +
+      return '<div class="rm-slot' + (done ? ' done' : '') + '" data-slot-id="' + esc(s.id) + '">' +
         '<button class="rm-check" data-act="toggle" data-id="' + s.id + '" data-day="' + day + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(s.title) + 'を' + (done ? '未完了に戻す' : '完了にする') + '">' + (done ? '✔' : '') + '</button>' +
         '<div class="rm-slot-body"><div class="muted">' + (ICON[s.id] || '') + ' ' + esc(s.when) + '</div><div class="rm-title">' + esc(s.title) + '</div>' +
         (s.detail ? '<div class="muted">' + esc(s.detail) + '</div>' : '') +
@@ -586,6 +586,21 @@
       if (tab === 'today') renderToday(); else renderWeeks();
     }
     render();
+    // ホームの「今日のメニュー」から来たとき：?start=デッキ名 ならその練習を始める／?slot=枠 ならその枠まで動かす
+    (function () {
+      const q = new URLSearchParams(location.search), st = q.get('start'), sl = q.get('slot');
+      if (!st && !sl) return;
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      setTimeout(() => {
+        const view = $('viewToday');
+        if (st) {
+          const b = view && view.querySelector('[data-act="deck"][data-deck="' + st + '"]');
+          if (b) { b.click(); return; }
+        }
+        const el = view && view.querySelector('[data-slot-id="' + (sl || '') + '"]');
+        if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.style.outline = '3px solid var(--primary)'; setTimeout(() => { el.style.outline = ''; }, 2000); }
+      }, 50);
+    })();
     EA.updateStreakBadge();
 
   </script>
