@@ -1154,6 +1154,27 @@
     ["deeply rooted", "深く根付いた", "〔DMの表現〕 a deeply rooted tradition（深く根付いた伝統）"],
     ["disrespectful", "失礼な（ディスリスペクトフル）", "〔DMの表現〕 It would feel disrespectful.（失礼な気がする）"],
     ["occasion", "行事・特別な機会", "〔DMの表現〕 a romantic occasion（ロマンチックな行事）"]
+   ] },
+   // マルちゃんがDMでよく使う形容詞・強調の言葉（例文欄に本人の元の文）
+   { id: 'dm-adj-20261202', items: [
+    ["It's been a stressful week.", "今週はストレスの多い一週間だった（ポイント：stressful は物事が主語。人なら I'm stressed.）", "〔DMの形容詞〕 マルちゃん：The last days were really stressful（11/7）"],
+    ["It was so beautiful!", "すごくきれいだった！（ポイント：景色・物にも使う。so をのばして so～ beautiful で感動を強調）", "〔DMの形容詞〕 マルちゃん：It was soo beautiful!! 😍（11/7 紅葉）"],
+    ["I've been really busy with work.", "最近仕事ですごく忙しい（ポイント：busy with ＋名詞／busy ＋ -ing：busy working）", "〔DMの形容詞〕 マルちゃん：really busy / a lot to do（11/5・11/7）"],
+    ["I was really anxious before the audition.", "オーディション前、すごく不安だった（ポイント：anxious about ～＝〜が心配。nervous は本番直前のドキドキ、anxious は不安が続く感じ）", "〔DMの形容詞〕 マルちゃん：I had really bad anxiety（11/17）"],
+    ["It's really important to me.", "それは私にとってすごく大事（ポイント：important to me＝気持ちの上で大切／important for me＝私に必要・ためになる）", "〔DMの形容詞〕 マルちゃん：I really think it's important that ～（11/30）"],
+    ["I get a little annoyed when people aren't direct.", "はっきり言ってもらえないと少しイライラする（ポイント：I'm annoyed＝自分がムッとする／It's annoying＝物事がイライラさせる）", "〔DMの形容詞〕 マルちゃん：I sometimes get a little annoyed when ～（11/30）"],
+    ["I felt really depressed about it.", "そのことで本当に気分が落ち込んだ（ポイント：depressed は重めの「落ち込む」。軽く言うなら I felt a bit down.）", "〔DMの形容詞〕 マルちゃん：I actually felt really depressed about ～（11/30）"],
+    ["Flights are so expensive in December.", "12月は飛行機がすごく高い（ポイント：物が主語なら expensive／price が主語なら high：The price is high.）", "〔DMの形容詞〕 マルちゃん：it's just too expensive（11/30）"],
+    ["In Japan, Christmas is a romantic occasion.", "日本ではクリスマスはロマンチックな行事（ポイント：occasion＝お祝いの場・特別な機会。event より「特別な日」の感じ）", "〔DMの形容詞〕 マルちゃん：a romantic or festive occasion（11/30）"],
+    ["The city looks so festive!", "街がすごくお祝いムード！（ポイント：festive は年末・祝日のにぎやかさ。ふつうの「楽しい」は fun）", "〔DMの形容詞〕 マルちゃん：festive occasion（11/30）"],
+    ["It's a meaningful tradition for me.", "私にとって意味のある伝統（ポイント：meaningful＝心に意味がある。important より気持ちが深い）", "〔DMの形容詞〕 マルちゃん：meaningful traditions（11/30）"],
+    ["I got a little emotional.", "ちょっとジーンときちゃった（ポイント：get emotional＝涙ぐむ・胸がいっぱい。「感情的に怒る」の意味ではないことが多い）", "〔DMの形容詞〕 マルちゃん：a lot of emotional significance（11/30）"],
+    ["I'll try to be more direct.", "もっとはっきり言うようにするね（ポイント：be direct with 人＝人にはっきり言う。動詞を修飾するときは directly：talk directly）", "〔DMの形容詞〕 マルちゃん：we tend to communicate directly（11/30）"],
+    ["Let's be open and honest with each other.", "お互い素直に正直でいようね（ポイント：honest with 人。to ではなく with）", "〔DMの形容詞〕 マルちゃん：talk honestly and openly / more open and honest（11/30）"],
+    ["We've gotten really close.", "すごく仲良くなったね（ポイント：close to 人＝〜と親しい。発音は「クロウス」、閉める close は「クロウズ」）", "〔DMの形容詞〕 マルちゃん：people we are close to（11/30）"],
+    ["There are some cultural differences.", "ちょっとした文化の違いがあるね（ポイント：cultural は形容詞、culture は名詞：a different culture）", "〔DMの形容詞〕 マルちゃん：a deeply rooted cultural and religious celebration（11/30）"],
+    ["I'm incredibly grateful.", "ものすごく感謝してる（ポイント：incredibly は very より強い。grateful for ～：I'm grateful for your help.）", "〔DMの形容詞〕 マルちゃん：incredibly disrespectful / genuinely grateful（11/30）"],
+    ["I seriously thought about it.", "本気で考えた（ポイント：seriously＝本気で。文だけで Seriously? と言うと「マジで？」）", "〔DMの形容詞〕 マルちゃん：I seriously considered going back（11/30）"]
    ] }
   ];
   function applyBundledPacks() {
@@ -1191,6 +1212,12 @@
     ["第5週カード31", "You look really nice today.", "I'm not sure how to say this in English.", "英語でどう言えばいいか分からないんだけど（how to say：言い方）", "第5週カード31（本音を伝える）"],
     ["第5週カード61", "I feel lucky to have met you.", "I didn't mean it that way.", "そういうつもりで言ったんじゃないよ（mean：〜のつもりで言う）", "第5週カード61（本音を伝える）"],
     ["第5週カード41", "I'm still smiling.", "I want to hear what you really think.", "あなたの本音を聞きたいな（what you really think：本当に思っていること）", "第5週カード41（本音を伝える）"]
+   ] },
+   // 2回目：1回目で「正直に話す」系が増えすぎたので、3枚を別の気持ちの表現へ
+   { id: 'w5-swap-20261202b', items: [
+    ["第5週カード3", "Can I tell you how I really feel?", "Your voice always calms me down.", "あなたの声を聞くと、いつも落ち着く（calm ～ down：〜を落ち着かせる）", "第5週カード3（好意）"],
+    ["第5週カード11", "I'd like to talk about it honestly.", "I keep replaying our day in my head.", "あの日のことを何度も思い出しちゃう（replay：頭の中で再生する）", "第5週カード11（会えてよかった）"],
+    ["第5週カード41", "I want to hear what you really think.", "I feel like I've known you for years.", "何年も前から知ってるみたいな気がする（feel like ＋文：〜な気がする）", "第5週カード41（好意）"]
    ] }
   ];
   function applyCardSwaps() {
@@ -1214,6 +1241,48 @@
     } catch (e) {}
   }
   applyCardSwaps();
+
+  // 入った文の日本語・補足を書き直す（1度だけ）。[英文, 新しい日本語]  ※タグ（例文欄）の頭が prefix の文だけ
+  const PHRASE_UPDATES = [
+   { id: 'dm-adj-notes-20261202', prefix: '〔DMの形容詞〕', items: [
+    ["It's been a stressful week.", "今週はストレスの多い一週間だった（ポイント：stressful は物事が主語。人なら I'm stressed.）"],
+    ["It was so beautiful!", "すごくきれいだった！（ポイント：景色・物にも使う。so をのばして so～ beautiful で感動を強調）"],
+    ["I've been really busy with work.", "最近仕事ですごく忙しい（ポイント：busy with ＋名詞／busy ＋ -ing：busy working）"],
+    ["I was really anxious before the audition.", "オーディション前、すごく不安だった（ポイント：anxious about ～＝〜が心配。nervous は本番直前のドキドキ、anxious は不安が続く感じ）"],
+    ["It's really important to me.", "それは私にとってすごく大事（ポイント：important to me＝気持ちの上で大切／important for me＝私に必要・ためになる）"],
+    ["I get a little annoyed when people aren't direct.", "はっきり言ってもらえないと少しイライラする（ポイント：I'm annoyed＝自分がムッとする／It's annoying＝物事がイライラさせる）"],
+    ["I felt really depressed about it.", "そのことで本当に気分が落ち込んだ（ポイント：depressed は重めの「落ち込む」。軽く言うなら I felt a bit down.）"],
+    ["Flights are so expensive in December.", "12月は飛行機がすごく高い（ポイント：物が主語なら expensive／price が主語なら high：The price is high.）"],
+    ["In Japan, Christmas is a romantic occasion.", "日本ではクリスマスはロマンチックな行事（ポイント：occasion＝お祝いの場・特別な機会。event より「特別な日」の感じ）"],
+    ["The city looks so festive!", "街がすごくお祝いムード！（ポイント：festive は年末・祝日のにぎやかさ。ふつうの「楽しい」は fun）"],
+    ["It's a meaningful tradition for me.", "私にとって意味のある伝統（ポイント：meaningful＝心に意味がある。important より気持ちが深い）"],
+    ["I got a little emotional.", "ちょっとジーンときちゃった（ポイント：get emotional＝涙ぐむ・胸がいっぱい。「感情的に怒る」の意味ではないことが多い）"],
+    ["I'll try to be more direct.", "もっとはっきり言うようにするね（ポイント：be direct with 人＝人にはっきり言う。動詞を修飾するときは directly：talk directly）"],
+    ["Let's be open and honest with each other.", "お互い素直に正直でいようね（ポイント：honest with 人。to ではなく with）"],
+    ["We've gotten really close.", "すごく仲良くなったね（ポイント：close to 人＝〜と親しい。発音は「クロウス」、閉める close は「クロウズ」）"],
+    ["There are some cultural differences.", "ちょっとした文化の違いがあるね（ポイント：cultural は形容詞、culture は名詞：a different culture）"],
+    ["I'm incredibly grateful.", "ものすごく感謝してる（ポイント：incredibly は very より強い。grateful for ～：I'm grateful for your help.）"],
+    ["I seriously thought about it.", "本気で考えた（ポイント：seriously＝本気で。文だけで Seriously? と言うと「マジで？」）"]
+   ] }
+  ];
+  function applyPhraseUpdates() {
+    try {
+      let done = [];
+      try { const v = JSON.parse(safeGet(KEY_BUNDLED)); if (Array.isArray(v)) done = v; } catch (e) {}
+      const todo = PHRASE_UPDATES.filter(pk => done.indexOf(pk.id) < 0);
+      if (!todo.length) return;
+      const cur = getCustomPhrases();
+      todo.forEach(pk => {
+        pk.items.forEach(it => {
+          const p = cur.find(x => x[1] === it[0] && String(x[3] || '').indexOf(pk.prefix) === 0);
+          if (p) p[2] = it[1];
+        });
+        done.push(pk.id);
+      });
+      if (saveCustomPhrases(cur) !== false) safeSet(KEY_BUNDLED, JSON.stringify(done));
+    } catch (e) {}
+  }
+  applyPhraseUpdates();
   function getAllPhrases() {
     const ed = getStore().jaEdits;
     const base = Object.keys(ed).length ? BASE_PHRASES.map(p => ed[p[1]] ? [p[0], p[1], ed[p[1]], p[3]] : p) : BASE_PHRASES;
@@ -2574,8 +2643,8 @@
         '<div style="display:flex; justify-content:flex-end; gap:6px; margin-top:0.35rem;">' + favBtn(p[1]) + pinBtn(p[1]) + restBtn(p[1]) + '</div>' +
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
-        '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + esc(p[1]) + '</div>' +
-        '<div class="muted dr-note" style="text-align:center; white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) +
+        '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
+        '<div class="muted dr-note" style="text-align:center; white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : '') +
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
@@ -2717,7 +2786,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v125';
+  const APP_VERSION = 'v129';
   window.EA = {
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,

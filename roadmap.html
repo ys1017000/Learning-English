@@ -33,6 +33,7 @@
   <script src="usage-data.js?v=37"></script>
   <script src="roadmap-data.js?v=11"></script>
   <script src="pattern-data.js?v=11"></script>
+  <script src="frame-data.js?v=1"></script>
   <script>
     const RM = window.RM;
     const $ = id => document.getElementById(id);
@@ -409,7 +410,7 @@
         box.innerHTML = '<h2>' + CIRCLE[h.round] + ' ' + h.round + '回目 おわり</h2>' +
           '<div class="stats-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:0.75rem;"><div><div class="stat-number">' + h.said + '/' + h.total + '</div><div class="stat-label">' + EA.drillSecs() + '秒以内に言えた</div></div>' +
           '<div><div class="stat-number" style="color:var(--bad);">' + miss.length + '</div><div class="stat-label">言えなかった</div></div></div>' +
-          '<div class="muted" style="margin-bottom:0.5rem;">言えなかったカード</div>' + miss.map(r => '<div class="item-row"><div class="en-text">' + esc(r.c.en) + '</div><div class="ja-text muted">' + esc(r.c.ja) + '</div>' + usageHtml(r.c.en) + '</div>').join('') +
+          '<div class="muted" style="margin-bottom:0.5rem;">言えなかったカード</div>' + miss.map(r => '<div class="item-row"><div class="en-text">' + (window.FR ? FR.enHtml(r.c.en) : esc(r.c.en)) + '</div><div class="ja-text muted">' + esc(r.c.ja) + '</div>' + usageHtml(r.c.en) + '</div>').join('') +
           '<button class="btn" data-act="nextRound" style="margin-top:0.75rem;">▶ ' + (run.round + 1) + '回目：言えなかった' + miss.length + '枚だけ</button>' +
           '<button class="btn btn-secondary" data-act="endSession" style="margin-top:0.5rem;">ここでおわる（ふり返りを見る）</button>';
         return;
@@ -419,7 +420,7 @@
         ' <span class="rm-badge">' + esc(cur.t) + '</span></span><button class="tiny-btn" data-act="closeRun">✕ やめる</button></div>' +
         '<div class="rm-ja">' + esc(EA.splitJa(c.ja).main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill" id="timerFill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + EA.drillSecs() + '秒以内に声に出して言ってみよう</p>' +
-        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + esc(c.en) + '</div>' + '<div class="muted" id="noteLine" style="text-align:center; margin-top:0.2rem; white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) +
+        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + '<div class="muted" id="noteLine" style="text-align:center; margin-top:0.2rem; white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') +
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +

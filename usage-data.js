@@ -1301,6 +1301,27 @@
     "Am I making sense?": "英語で長く説明している途中に。",
     "I'm not sure how to say this in English.": "うまく言えないけど伝えたいとき。",
     "I didn't mean it that way.": "言葉が誤解されたとき。",
-    "I want to hear what you really think.": "相手の気持ちを聞きたいとき。"
+    "I want to hear what you really think.": "相手の気持ちを聞きたいとき。",
+    "Your voice always calms me down.": "電話のあとや、疲れた日に。",
+    "I keep replaying our day in my head.": "会ったあとのメッセージで。",
+    "I feel like I've known you for years.": "打ち解けたと感じたとき。",
+    "It's been a stressful week.": "忙しかった週の話で。",
+    "It was so beautiful!": "景色や旅行の感想で。",
+    "I've been really busy with work.": "近況を聞かれたとき。",
+    "I was really anxious before the audition.": "緊張・不安だった話で。",
+    "It's really important to me.": "大事にしていることを伝えるとき。",
+    "I get a little annoyed when people aren't direct.": "苦手なことを伝えるとき。",
+    "I felt really depressed about it.": "へこんだ話をするとき。",
+    "Flights are so expensive in December.": "旅行の値段の話で。",
+    "In Japan, Christmas is a romantic occasion.": "文化の違いを話すとき。",
+    "The city looks so festive!": "イルミネーションや年末の街で。",
+    "It's a meaningful tradition for me.": "家族の行事を話すとき。",
+    "I got a little emotional.": "感動した・泣きそうになったとき。",
+    "I'll try to be more direct.": "「察して」ではなく言葉で伝えたいとき。",
+    "Let's be open and honest with each other.": "二人の約束として。",
+    "We've gotten really close.": "関係が近くなったと感じたとき。",
+    "There are some cultural differences.": "すれ違いを前向きに話すとき。",
+    "I'm incredibly grateful.": "強めに気持ちを伝えるとき（very の代わり）。",
+    "I seriously thought about it.": "迷ったことを話すとき。"
   };
 })();

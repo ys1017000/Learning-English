@@ -60,6 +60,7 @@
   </div>
 
   <script src="common.js?v=63"></script>
+  <script src="frame-data.js?v=1"></script>
   <script src="usage-data.js?v=37"></script>
   <script>
     const QUIZ_SIZE = 10;
@@ -115,7 +116,7 @@
       const ex = String(p[3] || ''), t = subTag(p);
       const w = /^第(\d+)週カード/.exec(ex);
       if (w) return '📅 第' + w[1] + '週のカード';
-      if (t === 'DMの表現' || t === 'DMの返信') return '📩 DM';
+      if (/^DMの/.test(t)) return '📩 DM';   // DMの表現・DMの返信・DMの形容詞
       if (/^質問/.test(t)) return '❓ 質問の言い方';
       if (/^自分の言葉/.test(t)) return '🙋 自分の言葉（日記から）';
       if (t === '会話アプリの文') return '🗨️ 会話アプリの文';
