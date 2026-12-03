@@ -195,7 +195,39 @@
     { id: 'in_the_recent_years', k: 'de', re: "\\bin the recent years\\b",
       en: 'in the recent years', ja: '近年（自然な英語は in recent years）', note: 'ドイツ語の in den letzten Jahren から the が入りやすい。読めればOK。' },
     { id: 'towards_him', k: 'de', re: "\\btowards (him|her|you|me)\\b",
-      en: 'towards him', ja: '彼に対して（アメリカ英語なら toward）', note: 'towards はイギリス英語寄り。ドイツの学校英語はイギリス式が多い。' }
+      en: 'towards him', ja: '彼に対して（アメリカ英語なら toward）', note: 'towards はイギリス英語寄り。ドイツの学校英語はイギリス式が多い。' },
+    // ---- 12/1・12/2 週末の写真・出張のねぎらい ----
+    { id: 'enjoy_your', k: 'form', scene: 'travel', re: "\\benjoy your \\w+",
+      en: 'Enjoy your business trip in Osaka!', ja: '大阪出張楽しんでね！', note: 'Enjoy your ＋名詞！＝〜を楽しんでね。出かける相手への定番。',
+      say: ['Enjoy your weekend!', '週末楽しんでね！'] },
+    { id: 'tell_me_everything', k: 'form', scene: 'enjoyed', re: "\\btell me everything\\b",
+      en: 'Tell me everything about it later!', ja: 'あとで全部聞かせてね！', note: '相手の話を楽しみにしている気持ち。マルちゃんは after で終えたが、英語では later／afterwards。',
+      say: ['Tell me everything about it later!', 'あとで全部聞かせてね！'] },
+    { id: 'pictures_of', k: 'form', scene: 'enjoyed', re: "\\b(these are )?(some )?pictures of\\b",
+      en: 'These are some pictures of my weekend.', ja: 'これ、週末の写真だよ', note: '写真を送るときのひとこと。of のあとに「いつ・どこ」。',
+      say: ['These are some pictures of my trip.', 'これ、旅行の写真だよ。'] },
+    { id: 'glad_went_well', k: 'form', scene: 'thanks', re: "\\bglad (that )?everything went well\\b|\\bwent well\\b",
+      en: "I'm glad everything went well on your trip!", ja: '出張がうまくいってよかったね！', note: 'went well＝うまくいった。I\'m glad ＋文でねぎらう。',
+      say: ["I'm glad everything went well!", '全部うまくいってよかったね！'] },
+    { id: 'im_sure_happy', k: 'form', scene: 'busy', re: "\\bi'?m sure (the |they |he |she |you )",
+      en: "I'm sure the clients were happy with your work!", ja: 'きっとお客さんも満足してたよ！', note: 'I\'m sure ～＝きっと〜だよ。相手をはげます・ほめるときの型。',
+      say: ["I'm sure they were happy with your work!", 'きっと満足してたよ！'] },
+    { id: 'excited_for', k: 'form', scene: 'enjoyed', re: "\\bexcited for\\b",
+      en: "I'm excited for the souvenirs!", ja: 'お土産楽しみ！', note: 'excited for ＋名詞／excited to ＋動詞。',
+      say: ["I'm excited for our date!", 'デート楽しみ！'] },
+    { id: 'so_much_fun_ing', k: 'form', scene: 'enjoyed', re: "\\bso+ much fun\\b",
+      en: 'It was soo much fun shooting!!', ja: '撃つのすごく楽しかった！！', note: 'It was so much fun ～ing＝〜するのがすごく楽しかった。soo は気持ちの強さ。',
+      say: ['It was so much fun talking with you!', '話せてすごく楽しかった！'] },
+    { id: 'need_to_go_again', k: 'form', scene: 'enjoyed', re: "\\bneed to go (there )?again\\b",
+      en: 'I need to go again!!', ja: 'また行かなきゃ！！', note: 'need to ＝〜しなきゃ。楽しかったことを強調する言い方。',
+      say: ['We need to go again!', 'また行かなきゃね！'] },
+    { id: 'tell_me_what_you_think', k: 'form', scene: 'serious', re: "\\btell me what you think\\b",
+      en: 'Yes, please tell me what you think!', ja: 'うん、どう思うか聞かせてね！', note: '考えを聞きたいときの型。11/30 の「正直に話してほしい」とつながる。',
+      say: ['Please tell me what you think.', 'どう思うか聞かせてね。'] },
+    { id: 'after_end', k: 'de', re: "\\babout it after[!.]",
+      en: 'Tell me everything about it after!', ja: 'あとで（自然な英語は later / afterwards）', note: 'ドイツ語 danach（そのあとで）の感覚。after は文の最後に単独ではあまり使わない。' },
+    { id: 'quick_adverb', k: 'de', re: "\\bfalling of+ too quick\\b|\\btoo quick[.!]",
+      en: 'The leaves are falling of too quick.', ja: '葉っぱが落ちるのが早すぎる（自然な英語は falling off too quickly）', note: '動きを説明するときは quickly（副詞）。話し言葉では quick もよく聞く。of は off の打ち間違い。' }
   ];
 
   var SCENES = [
@@ -232,7 +264,10 @@
     { id: 'enjoyed', emoji: '🍁', label: '楽しかった話を聞いたとき', replies: [
       ["I'm glad you had a great time!", '楽しめたみたいでよかった！'],
       ["I'd love to see the photos!", '写真見たいな！'],
-      ['The autumn leaves must have been beautiful!', '紅葉、きっと綺麗だったんだろうね！（must have been：〜だったに違いない）'] ] },
+      ['The autumn leaves must have been beautiful!', '紅葉、きっと綺麗だったんだろうね！（must have been：〜だったに違いない）'],
+      ['I\'ll give it a try because you made it sound so fun!', '君が楽しそうに話すから、やってみるね！'],
+      ['The pictures look really nice!', '写真すごくいいね！'],
+      ['I wish we could see them together someday.', 'いつか一緒に見られたらいいな。'] ] },
     { id: 'invite', emoji: '📅', label: '誘い・代わりの日の提案', replies: [
       ['That works for me!', 'それで大丈夫だよ！（～ works for me：～で都合がいい。Thursday night works for me! のように日にちも入れられる）'],
       ["Sounds great! I'm looking forward to it.", 'いいね！楽しみにしてるね。'],
@@ -261,6 +296,22 @@
   ];
 
   var NOTES = [
+    { d: '2026-12-03', title: 'ようちゃんからの長文（クリスマス・お正月への返事）', points: [
+      '11/30 の「正直に話してほしい」に、自分で英語の長文で答えた（日本語訳つき）。推測し続けるのはしんどい → キャンプ以降、距離感が分からず思い込んでいた → これからは遠慮せず伝える → 説明へのお礼 → 日本のクリスマスとお正月 → 年末年始を勝手に楽しみにしていた（早とちり）→ 友達が来てよかった → 横須賀のカウントダウン花火の提案 → 真剣に考えているから伝えた。',
+      '自分で使えた表現：It\'s difficult to keep guessing ～ / I want us to be able to talk openly about what\'s on our minds / I felt like you were trying to keep some distance from me / so that I wouldn\'t get my hopes up / These assumptions might have caused stress for both of us / without holding back / I guess I just got ahead of myself / I genuinely care about you and take our relationship seriously.',
+      '文化の説明：初日の出（first sunrise of the year）・初詣（first shrine visit of the year）、イブはカップルの日、大晦日は終夜運転（trains run all night）、よこすかカウントダウン（ヴェルニー公園・約500発・汽笛とサーチライト）。'
+    ] },
+    { d: '2026-12-02', title: '出張のねぎらい・射撃が楽しかった・紅葉', points: [
+      '出張報告・お土産・バイク旅の写真への返事。ねぎらいは I\'m glad everything went well / I\'m sure the clients were happy with your work! と I\'m sure でほめる。',
+      '楽しかったことは It was soo much fun shooting!! I need to go again!! と、so の重ね・!! で強調（いつもの傾向）。',
+      '「クリスマスとお正月のことは別で返信するね」に Yes, please tell me what you think! と返してくれた。考えを聞きたい人。',
+      'ドイツ語っぽい・打ち間違い：falling of too quick（＝falling off too quickly）、I\' sure（I\'m）。'
+    ] },
+    { d: '2026-12-01', title: '週末の写真（射撃場・クリスマスマーケット・舞台・日独クリスマス会）', points: [
+      '大阪出張の連絡への返事。Enjoy your business trip in Osaka! Tell me everything about it after! と、まず相手の予定を応援してから自分の近況。',
+      'These are some pictures of my weekend. のあとに、射撃場・クリスマスマーケット・演技の先生の舞台・教会の日独クリスマスイベント（ドイツ語の授業の前に生徒と上司と）。',
+      'ドイツ語っぽい・打ち間違い：Tell me ... after!（英語なら later / afterwards。ドイツ語 danach の感覚）、teachers（teacher\'s）、wen（went）。呼び方は「ようちゃん」で定着。'
+    ] },
     { d: '2026-11-30', title: '「正直に話してほしい」とクリスマスの意味（5通目・木曜に会ったあと）', points: [
       '流れは「会いに来てくれたお礼 → 正直にオープンに話すことの大切さ（推測させられるのは苦手）→ してくれることへの感謝 → クリスマスの意味の説明 → 友達を一人にできない理由 → あなたの気持ちも大切」。',
       'いちばん伝えたいのは「察してではなく、言葉で言ってほしい」。In my culture, we tend to communicate directly. と文化の違いとして説明している。責めているのではなく I hope you can feel comfortable ... と「安心して言ってね」。',

@@ -1175,6 +1175,34 @@
     ["There are some cultural differences.", "ちょっとした文化の違いがあるね（ポイント：cultural は形容詞、culture は名詞：a different culture）", "〔DMの形容詞〕 マルちゃん：a deeply rooted cultural and religious celebration（11/30）"],
     ["I'm incredibly grateful.", "ものすごく感謝してる（ポイント：incredibly は very より強い。grateful for ～：I'm grateful for your help.）", "〔DMの形容詞〕 マルちゃん：incredibly disrespectful / genuinely grateful（11/30）"],
     ["I seriously thought about it.", "本気で考えた（ポイント：seriously＝本気で。文だけで Seriously? と言うと「マジで？」）", "〔DMの形容詞〕 マルちゃん：I seriously considered going back（11/30）"]
+   ] },
+   // マルちゃんのDM 12/1・12/2 と、その返信用
+   { id: 'dm-20261203', items: [
+    ["Enjoy your business trip!", "出張楽しんでね！（Enjoy your ～!：〜を楽しんでね）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["Tell me everything about it later!", "あとで全部聞かせてね！（マルちゃんは after と書いた。英語では later / afterwards）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["These are some pictures of my weekend.", "これ、週末の写真だよ", "〔DMの表現〕 DM 12/1・12/2"],
+    ["I went to the shooting range.", "射撃場に行ってきた", "〔DMの表現〕 DM 12/1・12/2"],
+    ["I watched my acting teacher's theater performance.", "演技の先生の舞台を観てきた（teacher's：先生の）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["I'm glad everything went well on your trip!", "出張がうまくいってよかったね！（went well：うまくいった）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["I'm sure the clients were happy with your work!", "きっとお客さんも満足してたよ！（I'm sure ～：きっと〜）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["I'm excited for the souvenirs!", "お土産楽しみ！（excited for ＋名詞）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["It was so much fun! I need to go again!", "すごく楽しかった！また行かなきゃ！（need to：〜しなきゃ）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["The pictures look really nice!", "写真すごくいいね！（look nice：よく見える）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["The leaves are falling off so quickly this year.", "今年は葉っぱが落ちるのがすごく早い（fall off：落ちる）", "〔DMの表現〕 DM 12/1・12/2"],
+    ["Yes, please tell me what you think!", "うん、どう思うか聞かせてね！", "〔DMの表現〕 DM 12/1・12/2"],
+    ["Things are moving slowly, but we're making a little progress.", "ゆっくりだけど、少しずつ進んでるよ（make progress：進む）", "〔DMの返信〕 DM 12/2 の返信"],
+    ["My friend happened to invite me to airsoft.", "たまたま友達にサバゲーに誘われたんだ（happen to：たまたま〜する）", "〔DMの返信〕 DM 12/2 の返信"],
+    ["I'll give it a try because you made it sound so fun!", "君が楽しそうに話すから、やってみるね！（make it sound fun：楽しそうに聞こえさせる）", "〔DMの返信〕 DM 12/2 の返信"],
+    ["I wish we could see them together someday.", "いつか一緒に見られたらいいな（I wish we could ～）", "〔DMの返信〕 DM 12/2 の返信"],
+    ["I'll send you my thoughts about it soon!", "それについての考え、すぐ送るね！（my thoughts：私の考え）", "〔DMの返信〕 DM 12/2 の返信"],
+    ["shooting range", "射撃場（シューティング・レンジ）", "〔DMの表現〕 I went to the shooting range.（射撃場に行った）"],
+    ["theater performance", "舞台・公演（シアター・パフォーマンス）", "〔DMの表現〕 I watched a theater performance.（舞台を観た）"],
+    ["airsoft", "サバゲー（エアソフト。survival game は和製英語）", "〔DMの表現〕 Have you ever played airsoft?（サバゲーやったことある？）"],
+    ["souvenir", "お土産（スーヴェニア）", "〔DMの表現〕 I got you a souvenir from Osaka.（大阪のお土産があるよ）"],
+    ["first sunrise of the year", "初日の出", "〔DMの表現〕 Let's watch the first sunrise of the year.（初日の出を見に行こう）"],
+    ["first shrine visit of the year", "初詣（はつもうで）", "〔DMの表現〕 We go to a shrine for our first visit of the year.（年の初めに神社へお参りする）"],
+    ["countdown", "カウントダウン（年越しの）", "〔DMの表現〕 There's a countdown with fireworks in Yokosuka.（横須賀で花火のカウントダウンがある）"],
+    ["run all night", "（電車が）終夜運転する", "〔DMの表現〕 Some trains run all night on New Year's Eve.（大晦日は一晩中走る電車がある）"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2802,7 +2830,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v130';
+  const APP_VERSION = 'v131';
   window.EA = {
     speakThen,
     APP_VERSION,

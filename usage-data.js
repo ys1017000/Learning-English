@@ -1322,6 +1322,23 @@
     "We've gotten really close.": "関係が近くなったと感じたとき。",
     "There are some cultural differences.": "すれ違いを前向きに話すとき。",
     "I'm incredibly grateful.": "強めに気持ちを伝えるとき（very の代わり）。",
-    "I seriously thought about it.": "迷ったことを話すとき。"
+    "I seriously thought about it.": "迷ったことを話すとき。",
+    "Enjoy your business trip!": "相手が出かけるときに。",
+    "Tell me everything about it later!": "相手の予定の前に。",
+    "These are some pictures of my weekend.": "写真を送るときに。",
+    "I went to the shooting range.": "週末の出来事を話すとき。",
+    "I watched my acting teacher's theater performance.": "観に行ったものを話すとき。",
+    "I'm glad everything went well on your trip!": "相手の予定がうまくいったと聞いたとき。",
+    "I'm sure the clients were happy with your work!": "仕事をがんばった相手に。",
+    "I'm excited for the souvenirs!": "お土産の話が出たとき。",
+    "It was so much fun! I need to go again!": "楽しかった体験の感想で。",
+    "The pictures look really nice!": "写真を送ってもらったとき。",
+    "The leaves are falling off so quickly this year.": "季節の話で。",
+    "Yes, please tell me what you think!": "相手が考えを送ると言ったとき。",
+    "Things are moving slowly, but we're making a little progress.": "仕事や準備の進み具合を聞かれたとき。",
+    "My friend happened to invite me to airsoft.": "偶然の出来事を話すとき。",
+    "I'll give it a try because you made it sound so fun!": "相手の話をきっかけにやってみるとき。",
+    "I wish we could see them together someday.": "景色や写真の話で。",
+    "I'll send you my thoughts about it soon!": "大事な話にあとで返事するとき。"
   };
 })();
