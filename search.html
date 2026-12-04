@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 検索</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    .sr-top { position: sticky; top: 0; z-index: 5; background: var(--bg, #f8fafc); padding-top: 0.25rem; }
+    .sr-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
+    .sr-chips button { flex-shrink: 0; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.3rem 0.65rem; font-size: 0.82rem; cursor: pointer; color: var(--text); white-space: nowrap; }
+    .sr-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sr-chips button .n { font-size: 0.72rem; opacity: 0.8; margin-left: 2px; }
+    .sr-src { display: inline-block; font-size: 0.72rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-right: 4px; background: #eef2ff; color: #3730a3; }
+    .sr-src.pt { background: #fef3c7; color: #92400e; } .sr-src.gr { background: #dcfce7; color: #166534; }
+    .sr-src.ck { background: #e0f2fe; color: #075985; } .sr-src.dm { background: #fce7f3; color: #9d174d; } .sr-src.w1 { background: #ede9fe; color: #5b21b6; }
+    .sr-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .sr-note { font-size: 0.8rem; color: #475569; margin-top: 0.25rem; }
+    .sr-acts { display: flex; gap: 2px; flex-shrink: 0; }
+    .sr-acts button { background: none; border: none; cursor: pointer; font-size: 1.15rem; padding: 0 2px; }
+    .sr-link { display: inline-block; font-size: 0.8rem; margin-top: 0.3rem; color: var(--primary); text-decoration: none; cursor: pointer; background: none; border: none; padding: 0; }
+    mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="sr-top">
+      <input type="search" id="q" class="search-box" placeholder="🔍 英語でも日本語でも（例：miss、会いたい、would）" aria-label="アプリの中を検索" autocomplete="off">
+      <div class="sr-chips" id="chips"></div>
+    </div>
+    <div id="count" class="muted" style="margin-bottom:0.6rem;"></div>
+    <div id="list"></div>
+  </div>
+
+  <script src="common.js?v=67"></script>
+  <script src="usage-data.js?v=38"></script>
+  <script src="roadmap-data.js?v=12"></script>
+  <script src="pattern-data.js?v=11"></script>
+  <script src="grammar-data.js?v=44"></script>
+  <script src="chunk-data.js?v=2"></script>
+  <script src="dm-data.js?v=10"></script>
+  <script src="reading-data.js?v=2"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const SRC = [
+      ['all', 'すべて'], ['ph', '📚 フレーズ・単語'], ['pt', '🔁 型'], ['gr', '📖 文法'], ['ck', '🧩 長い文'], ['rd', '📰 長文'], ['dm', '📩 DMの型']
+    ];
+    const MAX = 80;
+    let src = 'all';
+    const norm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[　\s]+/g, ' ');
+
+    /* ---------- 探す対象を1つのリストにまとめる ---------- */
+    function build() {
+      const out = [], seen = new Set();
+      // フレーズ・単語（内蔵＋マイ単語。ロードマップのカードもここに入っている）
+      EA.getAllPhrases().forEach(p => {
+        const k = 'ph|' + norm(p[1]); if (seen.has(k)) return; seen.add(k);
+        const tag = (/^〔(.+?)〕/.exec(String(p[3] || '')) || [])[1] || '';
+        const u = EA.usageFor ? EA.usageFor(p[1]) : '';
+        out.push({ s: 'ph', en: p[1], ja: p[2], sub: p[0] + (tag ? '・' + tag : ''), note: (p[3] && !/^〔[^〕]+〕\s*$/.test(p[3]) ? '例文: ' + String(p[3]).replace(/^〔[^〕]+〕\s*/, '') : '') + (u ? (p[3] ? '\n' : '') + '🎬 ' + u : ''), p: p });
+      });
+      // 第1週のカード（アプリに内蔵）
+      if (window.RM && RM.WEEK1_CARDS) RM.WEEK1_CARDS.forEach(c => {
+        const k = 'ph|' + norm(c[0]); if (seen.has(k)) return; seen.add(k);
+        out.push({ s: 'ph', en: c[0], ja: c[1], sub: '第1週のカード' + (c[2] ? '・' + c[2] : ''), note: c[3] || '', w1: true });
+      });
+      // 型練習
+      if (window.PT) PT.PATTERNS.forEach(p => {
+        const ex = (p.slots || []).slice(0, 3).map(sl => PT.sentence(p, sl[1]) + '（' + PT.jaOf(p, sl) + '）');
+        out.push({ s: 'pt', en: p.chunk, ja: p.group, sub: '型練習', note: (p.note || '') + (ex.length ? '\n例：' + ex.join(' ／ ') : ''), pid: p.id,
+          extra: (p.slots || []).map(sl => sl.join(' ')).join(' ') });
+      });
+      // 文法ノート（項目のタイトルと、各形の例文）
+      if (window.GR) GR.TOPICS.forEach((t, ti) => {
+        out.push({ s: 'gr', en: '', ja: t.title, sub: '文法ノート', note: t.short || '', gid: t.id });
+        (t.groups || []).forEach(g => (g.forms || []).forEach(f => {
+          if (f.ex && f.ex[0]) out.push({ s: 'gr', en: f.ex[0], ja: f.ex[1] || '', sub: '文法：' + t.title, note: (f.label || '') + (f.nuance ? '\n' + f.nuance : ''), gid: t.id });
+        }));
+      });
+      // 🧩 長い文の練習
+      (window.CHUNK_DATA || []).forEach(c => out.push({ s: 'ck', en: c.c.map(x => x[1]).join(' '), ja: c.ja, sub: '🧩 長い文の練習', note: c.note || '' }));
+      // 📰 長文を読む（練習用の長文。1文ずつ）
+      (window.READING || []).forEach(d => d.s.forEach(x => { if (x === '¶') return;
+        out.push({ s: 'rd', en: x[0].replace(/\[\[|\]\]/g, ''), ja: x[1], sub: '📰 長文：' + d.title, note: x[2] || '', rid: d.id }); }));
+      (window.LISTEN_LONG || []).forEach(d => d.s.forEach(x => out.push({ s: 'rd', en: x[0].replace(/\{\{(.+?)\}\}/g, (m, a) => a.split('|')[0]), ja: x[1], sub: '🎧 長文リスニング：' + d.title, note: '', lid: d.id })));
+      // 📩 DMノートの型
+      if (window.DM && DM.PATTERNS) DM.PATTERNS.forEach(p => out.push({ s: 'dm', en: p.en, ja: p.ja, sub: p.k === 'de' ? 'DM：ドイツ語っぽい言い方' : 'DMノートの型', note: p.note || '' }));
+      out.forEach(x => { x.h = norm([x.en, x.ja, x.sub, x.note, x.extra || ''].join(' ')); });
+      return out;
+    }
+    let ALL = build();
+
+    function hl(text, toks) {
+      let h = esc(text || '');
+      toks.forEach(t => {
+        if (!t) return;
+        const re = new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+        h = h.replace(re, '<mark>$1</mark>');
+      });
+      return h;
+    }
+    function search(q) {
+      const toks = norm(q).split(' ').filter(Boolean);
+      if (!toks.length) return { toks, hits: [] };
+      // すべての言葉を含むもの。英語・日本語に直接あるものを上に
+      const hits = ALL.filter(x => toks.every(t => x.h.includes(t)));
+      const score = x => toks.reduce((n, t) => n + (norm(x.en).includes(t) ? 3 : 0) + (norm(x.ja).includes(t) ? 2 : 0) + (norm(x.en).startsWith(t) ? 1 : 0), 0) - (x.en || x.ja).length / 200;
+      hits.sort((a, b) => score(b) - score(a));
+      return { toks, hits };
+    }
+
+    function render() {
+      const q = $('q').value;
+      const r = search(q);
+      const counts = {}; r.hits.forEach(x => { counts[x.s] = (counts[x.s] || 0) + 1; });
+      $('chips').innerHTML = SRC.map(s => {
+        const n = s[0] === 'all' ? r.hits.length : (counts[s[0]] || 0);
+        return '<button type="button" data-src="' + s[0] + '" class="' + (src === s[0] ? 'on' : '') + '">' + esc(s[1]) + (r.toks.length ? '<span class="n">' + n + '</span>' : '') + '</button>';
+      }).join('');
+      if (!r.toks.length) {
+        $('count').textContent = '';
+        $('list').innerHTML = '<div class="card"><p class="muted" style="margin:0;">アプリに入っているフレーズ・単語・ロードマップのカード・型練習・文法ノート・長い文・長文・DMの型を、まとめて探せます（' + ALL.length + '件）。<br>英語の一部（miss、would）でも、日本語（会いたい、楽しい）でもOK。スペースで区切ると、両方を含むものだけ出ます。</p></div>';
+        return;
+      }
+      const list = src === 'all' ? r.hits : r.hits.filter(x => x.s === src);
+      $('count').textContent = list.length + ' 件' + (list.length > MAX ? '（上から' + MAX + '件を表示）' : '');
+      if (!list.length) { $('list').innerHTML = '<div class="muted" style="text-align:center; padding:1.5rem;">見つかりませんでした。別の言い方や、短い言葉で探してみてください。</div>'; return; }
+      const favs = EA.getStore().favorites || [];
+      $('list').innerHTML = list.slice(0, MAX).map((x, i) => {
+        const lab = { ph: x.w1 ? ['w1', '第1週'] : ['', 'フレーズ'], pt: ['pt', '型'], gr: ['gr', '文法'], ck: ['ck', '長い文'], rd: ['ck', '長文'], dm: ['dm', 'DM'] }[x.s];
+        let acts = '';
+        if (x.en) acts += '<button type="button" data-say="' + esc(x.en) + '" aria-label="読み上げ">🔊</button>';
+        if (x.s === 'ph' && x.p) acts = '<button type="button" data-fav="' + esc(x.en) + '" aria-label="お気に入り" style="color:' + (favs.includes(x.en) ? 'var(--fav)' : '#cbd5e1') + ';">★</button>' + acts;
+        let link = '';
+        if (x.pid) link = '<a class="sr-link" href="pattern.html?ids=' + encodeURIComponent(x.pid) + '&auto=1">🔁 この型で練習する →</a>';
+        else if (x.gid) link = '<button type="button" class="sr-link" data-gr="' + esc(x.gid) + '">📖 文法ノートで開く →</button>';
+        else if (x.lid) link = '<a class="sr-link" href="longlisten.html?id=' + x.lid + '">🎧 この長文を聞く →</a>';
+        else if (x.rid) link = '<a class="sr-link" href="reading.html?id=' + x.rid + '">📰 この長文を読む →</a>';
+        else if (x.s === 'ck') link = '<a class="sr-link" href="chunk.html">🧩 長い文の練習へ →</a>';
+        else if (x.s === 'dm') link = '<a class="sr-link" href="dmnote.html">📩 DMノートへ →</a>';
+        return '<div class="phrase-card">' +
+          '<div><span class="sr-src ' + lab[0] + '">' + lab[1] + '</span><span class="sr-sub">' + hl(x.sub, r.toks) + '</span></div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-top:0.25rem;">' +
+          '<div style="min-width:0;">' + (x.en ? '<div class="en-text">' + hl(x.en, r.toks) + '</div>' : '') + '<div class="' + (x.en ? 'ja-text' : 'en-text') + '">' + hl(x.ja, r.toks) + '</div></div>' +
+          '<div class="sr-acts">' + acts + '</div></div>' +
+          (x.note ? '<div class="sr-note">' + hl(x.note, r.toks).replace(/\n/g, '<br>') + '</div>' : '') + link + '</div>';
+      }).join('');
+    }
+
+    let timer = null;
+    $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { try { sessionStorage.setItem('english_app_search_q', $('q').value); } catch (e) {} render(); }, 150); });
+    document.addEventListener('click', e => {
+      const c = e.target.closest('[data-src]'); if (c) { src = c.dataset.src; render(); return; }
+      const s = e.target.closest('[data-say]'); if (s) { EA.speak(s.dataset.say, 'en-US', 1.0); return; }
+      const f = e.target.closest('[data-fav]'); if (f) { const on = EA.toggleFavorite(f.dataset.fav); f.style.color = on ? 'var(--fav)' : '#cbd5e1'; return; }
+      const g = e.target.closest('[data-gr]'); if (g) { try { localStorage.setItem('english_app_grammar_topic', g.dataset.gr); } catch (err) {} location.href = 'grammar.html'; }
+    });
+    // ほかのページから戻ってきたら、前の検索語を残しておく
+    try { const prev = sessionStorage.getItem('english_app_search_q'); if (prev) $('q').value = prev; } catch (e) {}
+    const qp = new URLSearchParams(location.search).get('q'); if (qp) $('q').value = qp;
+    render();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>

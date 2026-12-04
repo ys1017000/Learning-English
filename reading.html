@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 長文を読む</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    .rd-item { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 0.8rem; margin-bottom: 0.5rem; cursor: pointer; color: var(--text); font-size: 0.95rem; }
+    .rd-item b { display: block; margin-bottom: 0.15rem; }
+    .rd-item .meta { font-size: 0.78rem; color: var(--text-muted); }
+    .rd-item .done { color: var(--ok); font-weight: bold; }
+    .rd-lv { color: #f59e0b; letter-spacing: 1px; }
+    .rd-tabs { display: flex; gap: 4px; margin: 0.2rem 0 0.8rem; }
+    .rd-tabs button { flex: 1; white-space: nowrap; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 0.4rem 0.1rem; font-size: 0.74rem; cursor: pointer; color: var(--text-muted); }
+    .rd-tabs button.on { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
+    .rd-text { font-size: 1.08rem; line-height: 1.75; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.6rem 0; }
+    .rd-text p { margin: 0 0 0.8rem; } .rd-text p:last-child { margin-bottom: 0; }
+    .rd-hide { background: #f1f5f9; border: 1px dashed var(--border); border-radius: 12px; padding: 1.4rem 1rem; text-align: center; color: var(--text-muted); margin: 0.6rem 0; }
+    .rd-timer { font-size: 1.6rem; font-weight: bold; text-align: center; color: var(--primary); font-variant-numeric: tabular-nums; }
+    .rd-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0.6rem 0; }
+    .rd-result div { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.2rem; text-align: center; }
+    .rd-result b { display: block; font-size: 1.3rem; color: var(--primary); }
+    .rd-result span { font-size: 0.72rem; color: var(--text-muted); }
+    .rd-self { display: flex; gap: 6px; margin: 0.4rem 0; }
+    .rd-self button { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 0.55rem 0.2rem; font-size: 0.85rem; cursor: pointer; color: var(--text); }
+    .rd-self button.on { background: #eef2ff; border-color: var(--primary); font-weight: bold; }
+    .rd-q { margin-bottom: 1rem; }
+    .rd-q .question { font-size: 1rem; margin-bottom: 0.4rem; }
+    .rd-q .feedback { font-size: 0.85rem; }
+    .rd-sent { border-bottom: 1px solid var(--border); padding: 0.55rem 0.1rem; }
+    .rd-sent.para { border-top: 2px solid #e0e7ff; margin-top: 0.3rem; }
+    .rd-sent.now { background: #fef9c3; border-radius: 8px; }
+    .rd-sent .en { font-size: 1.02rem; line-height: 1.55; }
+    .rd-sent .en b { color: #3730a3; background: #eef2ff; border-radius: 4px; padding: 0 2px; }
+    .rd-sent .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .rd-sent .acts { display: flex; gap: 2px; flex-shrink: 0; }
+    .rd-sent .acts button { background: none; border: none; cursor: pointer; font-size: 1.1rem; padding: 0 2px; }
+    .rd-sent .ja { font-size: 0.88rem; color: #334155; margin-top: 0.2rem; }
+    .rd-sent .ja.off { color: var(--text-muted); background: #f1f5f9; border-radius: 6px; cursor: pointer; font-size: 0.78rem; padding: 0.25rem 0.5rem; display: inline-block; }
+    .rd-sent .note { font-size: 0.8rem; color: #475569; margin-top: 0.2rem; }
+    .rd-flow { font-size: 0.88rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 0.5rem 0.65rem; margin-bottom: 0.7rem; }
+    .rd-tip { font-size: 0.85rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.65rem; margin-bottom: 0.7rem; }
+    .rd-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .rd-bar .btn { margin: 0; flex: 1; padding: 0.5rem 0.4rem; font-size: 0.85rem; }
+    .rd-reply { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; gap: 8px; }
+    .rd-reply .acts button { background: none; border: none; cursor: pointer; font-size: 1.15rem; padding: 0 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div id="box" aria-live="polite"></div>
+  </div>
+
+  <script src="common.js?v=68"></script>
+  <script src="reading-data.js?v=2"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.READING || [];
+    // 読んだ記録（この端末だけ・バックアップ対象外。🧩 長い文の練習と同じ扱い）
+    // { key: { n: 読んだ回数, best: いちばん速いwpm, w: 前回のwpm, q: '2/3', self: 'ok'|'mid'|'ng', d: 最後の日 } }
+    const KEY = 'english_app_reading';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const saveRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    const LV = n => '★★★'.slice(0, n) + '<span style="color:#e2e8f0;">' + '★★★'.slice(n) + '</span>';
+    const plain = s => String(s).replace(/\[\[|\]\]/g, '');
+    const bold = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+    // 語数（英字を含むかたまりだけ数える。日本語の呼び名や絵文字は数えない）
+    const countWords = sents => sents.reduce((n, s) => n + (plain(s.en).match(/[A-Za-z0-9][A-Za-z0-9'’-]*/g) || []).length, 0);
+
+    // DMノートと同じ分け方（訳の番号がずれないように）。各行の最初の文に段落の印を付ける
+    function splitDm(text) {
+      const out = [];
+      String(text).split(/\n+/).forEach(line => {
+        line = line.trim(); if (!line) return;
+        const parts = line.split(/([.!?…]+(?:\p{Extended_Pictographic}|️|‍)*)\s+/u);
+        const sents = [];
+        for (let i = 0; i < parts.length; i += 2) { const s = (parts[i] || '') + (parts[i + 1] || ''); if (s.trim()) sents.push(s.trim()); }
+        for (let i = 1; i < sents.length; i++) {
+          const m = /^[^A-Za-z0-9"'‘’“(]+/.exec(sents[i]);
+          if (m) { sents[i - 1] += ' ' + m[0].trim(); sents[i] = sents[i].slice(m[0].length).trim(); }
+        }
+        sents.filter(s => s).forEach((s, i) => out.push({ en: s, p: i === 0 }));
+      });
+      return out;
+    }
+    function fromData(d) {
+      const sents = []; let para = true;
+      d.s.forEach(x => { if (x === '¶') { para = true; return; } sents.push({ en: x[0], ja: x[1], note: x[2] || '', p: para }); para = false; });
+      return { key: d.id, title: d.title, lv: d.lv, flow: d.flow, sents, q: d.q || [], re: d.re || [] };
+    }
+    const mdLabel = d => { const k = EA.parseKey(d); return k ? (k.getMonth() + 1) + '/' + k.getDate() : d; };
+    function fromDm(n) {
+      const sents = splitDm(n.text).map((s, i) => Object.assign(s, { ja: n.tr[i] || '', note: '' }));
+      const first = plain(sents.length ? sents[0].en : '').slice(0, 40);
+      return { key: 'dm:' + n.id, dmId: n.id, title: 'DM ' + mdLabel(n.d) + '「' + first + (first.length >= 40 ? '…' : '') + '」', lv: 0, flow: n.memo || '', sents, q: [], re: [] };
+    }
+
+    let cur = null, step = 0, t0 = 0, tick = null, readSec = 0, quiz = {}, showAll = false, playing = false;
+    function stopAll() { clearInterval(tick); tick = null; playing = false; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+
+    /* ---------- 一覧 ---------- */
+    function renderList() {
+      stopAll(); cur = null;
+      const rec = getRec();
+      const dms = (EA.getDmNotes ? EA.getDmNotes() : []).filter(n => /[A-Za-z]{3,}/.test(n.text));
+      const doneN = DATA.filter(d => rec[d.id]).length;
+      let h = '<div class="card"><h2 style="margin:0 0 0.4rem; font-size:1.15rem;">📰 長文を読む</h2>' +
+        '<div class="rd-tip">DMくらいの長さの英文を、<b>止まらずに最後まで読む</b>練習です。<br>① 時間をはかって通して読む → ② 内容チェック → ③ 1文ずつ確認（訳・メモ・音声）→ ④ 返すならこの一言。<br>分からない単語があっても、まずは「誰が・何があって・どうしたい」の流れだけつかめばOK。</div>' +
+        '<div class="section-title" style="margin-top:0.6rem;">💬 DM風の長文（練習用）<span class="muted" style="font-size:0.78rem; font-weight:normal;">　' + doneN + ' / ' + DATA.length + ' 読んだ</span></div>' +
+        '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">マルちゃんのDMの書き方（Heyy・soo・絵文字・ドイツ語っぽい言い方）をまねて作った文です。</p>';
+      DATA.forEach(d => {
+        const it = fromData(d), r = rec[d.id];
+        h += '<button type="button" class="rd-item" data-open="' + d.id + '"><b>' + esc(d.title) + '</b><span class="meta"><span class="rd-lv">' + LV(d.lv) + '</span>　' + countWords(it.sents) + '語' +
+          (r ? '　<span class="done">✓ ' + r.n + '回</span>' + (r.best ? '・最速 ' + r.best + '語/分' : '') + (r.q ? '・内容 ' + r.q : '') : '') + '</span></button>';
+      });
+      h += '<div class="section-title" style="margin-top:1rem;">📩 DMノートのDMを読み直す</div>';
+      if (!dms.length) h += '<p class="muted" style="font-size:0.85rem;">DMノートに保存したDMがここに出ます。実際に届いたDMを、時間をはかって読み直せます。<br><a href="dmnote.html">📩 DMノートへ →</a></p>';
+      else dms.slice(0, 30).forEach(n => {
+        const it = fromDm(n), r = rec[it.key], noTr = it.sents.filter(s => !s.ja).length;
+        h += '<button type="button" class="rd-item" data-dm="' + esc(n.id) + '"><b>' + esc(it.title) + '</b><span class="meta">' + countWords(it.sents) + '語・' + it.sents.length + '文' +
+          (noTr ? '・訳なし ' + noTr + '文' : '・訳あり') + (r ? '　<span class="done">✓ ' + r.n + '回</span>' + (r.best ? '・最速 ' + r.best + '語/分' : '') : '') + '</span></button>';
+      });
+      h += '</div>';
+      $('box').innerHTML = h;
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 読む画面 ---------- */
+    function open(item) { cur = item; step = 0; readSec = 0; quiz = {}; showAll = false; render(); window.scrollTo(0, 0); }
+    const STEPS = ['① 通して読む', '② 内容', '③ 1文ずつ', '④ 返す'];
+    function render() {
+      if (!cur) return renderList();
+      const tabs = '<div class="rd-tabs">' + STEPS.map((s, i) => '<button type="button" data-step="' + i + '" class="' + (i === step ? 'on' : '') + '">' + s + '</button>').join('') + '</div>';
+      let h = '<div class="card"><button type="button" class="tiny-btn" data-back="1">← 一覧</button>' +
+        '<h2 style="margin:0.5rem 0 0.2rem; font-size:1.08rem;">' + esc(cur.title) + '</h2>' +
+        '<div class="muted" style="font-size:0.8rem; margin-bottom:0.4rem;">' + (cur.lv ? '<span class="rd-lv">' + LV(cur.lv) + '</span>　' : '') + countWords(cur.sents) + '語・' + cur.sents.length + '文</div>' + tabs;
+      h += [stepRead, stepQuiz, stepSent, stepReply][step]();
+      h += '</div>';
+      $('box').innerHTML = h;
+    }
+    function paraHtml(sents) {
+      let h = '', p = '';
+      sents.forEach((s, i) => { if (s.p && i) { h += '<p>' + p + '</p>'; p = ''; } p += (p ? ' ' : '') + esc(plain(s.en)); });
+      return h + '<p>' + p + '</p>';
+    }
+    function stepRead() {
+      const words = countWords(cur.sents);
+      if (!t0 && !readSec) {
+        return '<div class="rd-tip">⏱ 時間をはかります。<b>日本語に訳しながらではなく、英語の順番のまま</b>読むのがコツ。分からない単語は飛ばして、最後まで止まらずに。</div>' +
+          '<div class="rd-hide">「読み始める」を押すと英文が出ます</div>' +
+          '<button type="button" class="btn" data-start="1" style="width:100%;">▶ 読み始める</button>';
+      }
+      if (t0) {
+        return '<div class="rd-timer" id="timer">0:00</div><div class="rd-text">' + paraHtml(cur.sents) + '</div>' +
+          '<button type="button" class="btn" data-finish="1" style="width:100%;">✅ 読み終わった</button>';
+      }
+      const wpm = Math.round(words / Math.max(readSec, 1) * 60);
+      const r = getRec()[cur.key] || {};
+      const msg = wpm < 70 ? 'まずは最後まで読めたらOK。③で確認してからもう一度読むと、ぐっと速くなります。' :
+        wpm < 120 ? 'いいペース！DMを読むには十分です。2回目はもう少し速く読めるはず。' : 'かなり速い！内容チェックで、ちゃんと分かっていたか確かめよう。';
+      return '<div class="rd-result"><div><b>' + fmt(readSec) + '</b><span>かかった時間</span></div><div><b>' + wpm + '</b><span>語/分</span></div><div><b>' + (r.best || '–') + '</b><span>これまでの最速</span></div></div>' +
+        '<p style="font-size:0.88rem; margin:0.3rem 0 0.6rem;">' + msg + '</p>' +
+        '<div class="muted" style="font-size:0.8rem;">どのくらい分かった？</div>' +
+        '<div class="rd-self">' + [['ok', '◎ ほぼ分かった'], ['mid', '○ 半分くらい'], ['ng', '△ あまり']].map(x => '<button type="button" data-self="' + x[0] + '" class="' + (cur.self === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>' +
+        '<div class="rd-text">' + paraHtml(cur.sents) + '</div>' +
+        '<div class="rd-bar"><button type="button" class="btn btn-secondary" data-again="1">🔁 もう一度はかる</button><button type="button" class="btn" data-step="' + (cur.q.length ? 1 : 2) + '">次へ →</button></div>';
+    }
+    function stepQuiz() {
+      if (!cur.q.length) {
+        return '<div class="rd-tip">実際のDMなので、内容チェックの問題はありません。<br>読んだ内容を<b>日本語で1〜2文にまとめて</b>、頭の中で言ってみよう（誰が・何があって・どうしたい？）。そのあと ③ で答え合わせ。</div>' +
+          (cur.flow ? '<div class="rd-flow">📝 DMノートのメモ：' + esc(cur.flow) + '</div>' : '') +
+          '<button type="button" class="btn" data-step="2" style="width:100%;">③ 1文ずつ確認へ →</button>';
+      }
+      let h = '<p class="muted" style="font-size:0.82rem; margin:0 0 0.6rem;">英文を見ないで答えてみよう（分からなければ ① に戻ってOK）。</p>';
+      cur.q.forEach((q, qi) => {
+        const a = quiz[qi];
+        h += '<div class="rd-q"><div class="question">Q' + (qi + 1) + '. ' + esc(q[0]) + '</div><div class="options">' +
+          q[1].map((o, oi) => '<button type="button" class="option-btn' + (a != null ? (oi === q[2] ? ' correct' : oi === a ? ' wrong' : '') : '') + '" data-q="' + qi + '" data-o="' + oi + '"' + (a != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>' +
+          (a != null ? '<div class="feedback ' + (a === q[2] ? 'correct' : 'wrong') + '">' + (a === q[2] ? '⭕ 正解！' : '❌ 正解は「' + esc(q[1][q[2]]) + '」') + '　' + esc(q[3]) + '</div>' : '') + '</div>';
+      });
+      const done = Object.keys(quiz).length === cur.q.length;
+      if (done) {
+        const ok = cur.q.filter((q, i) => quiz[i] === q[2]).length;
+        h += '<div class="rd-flow">🧭 流れ：' + esc(cur.flow) + '</div><p style="font-weight:bold; text-align:center;">' + ok + ' / ' + cur.q.length + ' 問正解</p>' +
+          '<button type="button" class="btn" data-step="2" style="width:100%;">③ 1文ずつ確認へ →</button>';
+      }
+      return h;
+    }
+    function stepSent() {
+      let h = '<div class="rd-tip">英文を読んで意味を考えてから、グレーのところをタップして訳を確認。<b>太字</b>は使える言い方、🇩🇪 はドイツ語っぽい言い方（読めればOK）。</div>' +
+        '<div class="rd-bar"><button type="button" class="btn btn-secondary" data-all="1">' + (showAll ? '🙈 訳を隠す' : '👀 訳を全部見る') + '</button>' +
+        '<button type="button" class="btn btn-secondary" data-play="1">' + (playing ? '⏹ 止める' : '🔊 全文を聞く') + '</button></div>';
+      const missing = cur.dmId ? cur.sents.filter(s => !s.ja).length : 0;
+      if (missing) h += '<button type="button" class="tiny-btn" data-trall="1" style="margin-bottom:0.4rem;">🌐 訳がない文をまとめて翻訳（' + missing + '文）</button>';
+      cur.sents.forEach((s, i) => {
+        const ja = s.ja ? (showAll || s.open ? '<div class="ja">' + esc(s.ja) + '</div>' : '<div class="ja off" data-ja="' + i + '">👆 タップで訳を見る</div>') :
+          '<div class="ja"><button type="button" class="tiny-btn" data-tr="' + i + '">🌐 訳す</button></div>';
+        h += '<div class="rd-sent' + (s.p && i ? ' para' : '') + '" id="s' + i + '"><div class="row"><div class="en">' + bold(s.en) + '</div>' +
+          '<div class="acts"><button type="button" data-say="' + i + '" aria-label="読み上げ">🔊</button></div></div>' + ja +
+          (s.note ? '<div class="note">💡 ' + esc(s.note) + '</div>' : '') + '</div>';
+      });
+      h += '<div class="rd-bar" style="margin-top:0.8rem;"><button type="button" class="btn btn-secondary" data-again="1">⏱ もう一度通して読む</button>' +
+        '<button type="button" class="btn" data-step="3">' + (cur.re.length ? '④ 返すなら →' : '✅ 終わる') + '</button></div>';
+      return h;
+    }
+    function stepReply() {
+      finish();
+      let h = '';
+      if (cur.re.length) {
+        h += '<p class="muted" style="font-size:0.85rem; margin:0 0 0.6rem;">このDMに返すなら、こんな一言。💾 でマイ単語に保存すると、クイズ・復習に出ます。</p>';
+        cur.re.forEach((r, i) => {
+          h += '<div class="rd-reply"><div><div class="en-text" style="font-size:1rem;">' + esc(r[0]) + '</div><div class="ja-text">' + esc(r[1]) + '</div></div>' +
+            '<div class="acts"><button type="button" data-rsay="' + i + '" aria-label="読み上げ">🔊</button><button type="button" data-rsave="' + i + '" aria-label="マイ単語に保存">💾</button></div></div>';
+        });
+      } else {
+        h += '<div class="rd-tip">実際に返信を書くなら、📩 DMノートの「返信の下書き」や、英作文で練習できます。<br><a href="dmnote.html">📩 DMノートへ →</a></div>';
+      }
+      h += '<p style="text-align:center; font-weight:bold; margin:0.8rem 0 0.4rem;">🎉 おつかれさま！</p>' +
+        '<div class="rd-tip">おすすめ：③で確認したあと、<b>もう一度 ① で通して読む</b>と、1回目より速く・楽に読めるのを実感できます。</div>' +
+        '<div class="rd-bar"><button type="button" class="btn btn-secondary" data-again="1">⏱ もう一度通して読む</button><button type="button" class="btn" data-back="1">一覧へ</button></div>';
+      return h;
+    }
+    const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+
+    // 記録（④を開いたとき・タイムをはかったとき）。今日の学習にもなる
+    let finished = false;
+    function finish() {
+      if (finished) return; finished = true;
+      const rec = getRec(), r = rec[cur.key] || { n: 0 };
+      r.n = (r.n || 0) + 1; r.d = EA.dateKey();
+      if (cur.self) r.self = cur.self;
+      if (cur.q.length && Object.keys(quiz).length === cur.q.length) r.q = cur.q.filter((q, i) => quiz[i] === q[2]).length + '/' + cur.q.length;
+      rec[cur.key] = r; saveRec(rec);
+      const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
+    }
+    function saveTime(wpm) {
+      const rec = getRec(), r = rec[cur.key] || { n: 0 };
+      r.w = wpm; r.best = Math.max(r.best || 0, wpm); r.d = EA.dateKey();
+      rec[cur.key] = r; saveRec(rec);
+      const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
+    }
+
+    function playFrom(i) {
+      if (!playing || !cur || i >= cur.sents.length) { playing = false; document.querySelectorAll('.rd-sent.now').forEach(e => e.classList.remove('now')); if (step === 2) render(); return; }
+      document.querySelectorAll('.rd-sent.now').forEach(e => e.classList.remove('now'));
+      const el = $('s' + i); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      EA.speakThen(plain(cur.sents[i].en), 'en-US', 0.9, () => setTimeout(() => playFrom(i + 1), 250));
+    }
+    async function translateOne(i) {
+      const s = cur.sents[i];
+      const r = await EA.translate(plain(s.en), 'en|ja');
+      if (!r.ok) { EA.toast(r.text); return false; }
+      s.ja = r.text; s.open = true;
+      const list = EA.getDmNotes(), n = list.find(x => x.id === cur.dmId);
+      if (n) { n.tr[i] = r.text; n.u = Date.now(); EA.saveDmNotes(list); }   // DMノートにも訳を残す
+      return true;
+    }
+
+    document.addEventListener('click', async e => {
+      const t = e.target.closest('button, [data-ja]'); if (!t) return;
+      const d = t.dataset;
+      if (d.open) { finished = false; return open(fromData(DATA.find(x => x.id === d.open))); }
+      if (d.dm) { const n = EA.getDmNotes().find(x => x.id === d.dm); if (n) { finished = false; open(fromDm(n)); } return; }
+      if (d.back) { history.replaceState(null, '', 'reading.html'); return renderList(); }
+      if (d.step != null) { stopAll(); if (t0) { t0 = 0; } step = Number(d.step); render(); window.scrollTo(0, 0); return; }
+      if (d.start) {
+        t0 = Date.now(); render();
+        tick = setInterval(() => { const el = $('timer'); if (el) el.textContent = fmt(Math.floor((Date.now() - t0) / 1000)); }, 500);
+        return;
+      }
+      if (d.finish) {
+        readSec = Math.max(1, Math.round((Date.now() - t0) / 1000)); t0 = 0; clearInterval(tick);
+        const wpm = Math.round(countWords(cur.sents) / readSec * 60);
+        if (wpm <= 400) saveTime(wpm); else EA.toast('速すぎるので、タイムは記録しませんでした（流し読みでなく、内容をつかみながら読もう）');
+        render(); window.scrollTo(0, 0); return;
+      }
+      if (d.again) { stopAll(); step = 0; readSec = 0; t0 = 0; render(); window.scrollTo(0, 0); return; }
+      if (d.self) { cur.self = d.self; const rec = getRec(); if (rec[cur.key]) { rec[cur.key].self = d.self; saveRec(rec); } render(); return; }
+      if (d.q != null && d.o != null) { quiz[Number(d.q)] = Number(d.o); render(); return; }
+      if (d.all) { showAll = !showAll; cur.sents.forEach(s => { s.open = false; }); render(); return; }
+      if (d.ja != null) { const s = cur.sents[Number(d.ja)]; s.open = true; t.classList.remove('off'); t.removeAttribute('data-ja'); t.textContent = s.ja; return; }
+      if (d.say != null) { stopAll(); EA.speak(plain(cur.sents[Number(d.say)].en), 'en-US', 0.9); return; }
+      if (d.play) { if (playing) { stopAll(); render(); } else { stopAll(); playing = true; render(); playFrom(0); } return; }
+      if (d.tr != null) { t.textContent = '翻訳中…'; t.disabled = true; await translateOne(Number(d.tr)); render(); return; }
+      if (d.trall) {
+        t.disabled = true;
+        for (let i = 0; i < cur.sents.length; i++) { if (cur.sents[i].ja) continue; t.textContent = '翻訳中… ' + (i + 1) + '/' + cur.sents.length; if (!(await translateOne(i))) break; }
+        render(); return;
+      }
+      if (d.rsay != null) { EA.speak(cur.re[Number(d.rsay)][0], 'en-US', 0.9); return; }
+      if (d.rsave != null) {
+        const r = cur.re[Number(d.rsave)], res = EA.addCustomPhrase(r[0], r[1], '〔長文リーディング〕 ' + cur.title);
+        t.textContent = '✅';
+        EA.toast(res.added ? '💾 マイ単語に保存しました（クイズ・復習に出ます）' : res.reason === 'exists' ? 'すでにフレーズ集にあります' : '保存できませんでした');
+      }
+    });
+    window.addEventListener('pagehide', stopAll);
+
+    // ?id=r03 / ?dm=ID で直接開ける
+    const qs = new URLSearchParams(location.search);
+    const qid = qs.get('id'), qdm = qs.get('dm');
+    if (qid && DATA.some(x => x.id === qid)) open(fromData(DATA.find(x => x.id === qid)));
+    else if (qdm && EA.getDmNotes().some(x => x.id === qdm)) open(fromDm(EA.getDmNotes().find(x => x.id === qdm)));
+    else renderList();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>

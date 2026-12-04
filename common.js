@@ -2830,7 +2830,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v131';
+  const APP_VERSION = 'v132';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -2854,9 +2854,9 @@
 
   /* ---------- ☰ メニュー（全ページ共通。画面下のナビとページ内のリンク列の代わり） ---------- */
   const MENU = [
-    { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習']] },
+    { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習'], ['search.html', '🔍 検索']] },
     { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['listen.html', '🎧 聞き流し'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
+    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
     { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
     { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
     { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }
