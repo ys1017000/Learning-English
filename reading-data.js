@@ -173,9 +173,31 @@
         ['ようちゃんにお願いしていることは？', ['日本語を少し教えてほしい', '旅行の計画を立ててほしい', '写真を送ってほしい'], 0, 'Maybe you could teach me a little?'],
         ['オーディションについての考えは？', ['もう受けない', '落ちても何か学べる', '合格するまで休む'], 1, "Even if I fail, I'll learn something."]
       ],
-      re: [["Of course! I'd be happy to teach you Japanese.", 'もちろん！日本語教えるよ。'], ['My goal is to speak English more naturally.', '目標は英語をもっと自然に話すこと。'], ["Let's travel somewhere together!", '一緒にどこか旅行しよう！']] }
+      re: [["Of course! I'd be happy to teach you Japanese.", 'もちろん！日本語教えるよ。'], ['My goal is to speak English more naturally.', '目標は英語をもっと自然に話すこと。'], ["Let's travel somewhere together!", '一緒にどこか旅行しよう！']] },
+    { id: 'r09', lv: 2, title: '補足と「分からなかったら言ってね」', flow: '補足（ドイツの大晦日）→ お願い（分からないときは正直に）→ 理由（言葉どおりに受け取って）→ 相手への質問',
+      s: [
+        ['Hey ようちゃん! [[Just a small clarification]]:', 'ようちゃん！ちょっと補足だけど：', 'clarification＝はっきりさせること。説明を足すときの書き出し。'],
+        ["In Germany, we celebrate New Year's Eve with fireworks, not with a shrine visit.", 'ドイツでは大晦日は花火でお祝いするの。初詣じゃなくて。', "New Year's Eve＝大晦日（ドイツ語では Silvester）。"],
+        ["It's [[pretty]] loud and chaotic, but I love it! 😂", 'けっこううるさくてめちゃくちゃだけど、大好き！', 'chaotic＝ごちゃごちゃした。マルちゃんが自分のことを言うときにも使う。'],
+        '¶',
+        ['Also, when I explain something in English, [[please don\'t just say "I understand."]]', 'それと、私が英語で何か説明したときは、「分かった」とだけ言わないでね。', 'just＝ただ〜だけ。'],
+        ["[[If you didn't quite understand]], just tell me!", 'よく分からなかったら、そう言って！', 'not quite＝あまり〜ない（やわらかい言い方）。'],
+        ["[[I'd much rather]] explain it again [[than]] have a misunderstanding.", '誤解したままより、もう一回説明したい。', "I'd much rather A than B＝BよりAのほうがずっといい。"],
+        ["[[You don't need to read between the lines]], because [[I mean what I say]]. ☺️", '行間は読まなくていいよ。思ったことをそのまま言ってるから。', 'read between the lines＝行間を読む（日本語の「察する」に近い）。'],
+        '¶',
+        ["[[One more thing I wonder about]]: what do you usually do on New Year's Day?", 'もう一つ気になってるのは、元日はいつも何してるの？', 'I wonder ～＝〜かなと思う・気になる。'],
+        ["Do you eat special food? [[I'm curious]]!", '特別なもの食べるの？気になる！', ''],
+        ['[[I hope this makes sense]]! 💕', '伝わってるといいな！', 'make sense＝意味が通じる。長い説明の最後によく使う。']
+      ],
+      q: [
+        ['ドイツの大晦日は？', ['花火でお祝いする', '神社に行く', '静かに家で過ごす'], 0, "we celebrate New Year's Eve with fireworks"],
+        ['分からないとき、どうしてほしい？', ['「分かった」で終わらせず、分からないと言ってほしい', '翻訳アプリを使ってほしい', 'あとでまとめて聞いてほしい'], 0, "please don't just say \"I understand.\" / If you didn't quite understand, just tell me!"],
+        ['最後に聞いていることは？', ['元日に何をするか', '大晦日の予定', '好きな食べ物'], 0, "what do you usually do on New Year's Day?"]
+      ],
+      re: [["Sorry, I didn't quite understand that part.", 'ごめん、そこがよく分からなかった。'], ['Let me check if I understood you correctly.', 'ちゃんと分かってるか確認させて。'], ["On New Year's Day, I usually eat osechi with my family.", '元日はたいてい家族とおせちを食べるよ。']] }
   ];
 })();
+
 
 /* 🎧 長文リスニング（longlisten.html）のデータ
    マルちゃんがDMでよく使う形容詞・副詞・動詞を、話し言葉の長文にたくさん入れたもの（作った文。実際のDMではない）。
@@ -209,7 +231,15 @@
     // 動詞
     'consider': ['verb', 'よく考える・検討する', 'コンスィダー', 1], 'realize': ['verb', '気づく・分かる', 'リーアライズ', 0], 'miss': ['verb', '〜がいなくてさびしい', 'ミス', 1],
     'guess': ['verb', '推測する・当てる', 'ゲス', 1], 'notice': ['verb', '気づく', 'ノウティス', 1], 'appreciate': ['verb', 'ありがたく思う', 'アプリーシエイト', 0],
-    'figure out': ['verb', '考えて分かる・答えを見つける', 'フィギュア・アウト', 0], 'manage': ['verb', 'なんとかやる', 'マネッジ', 0], 'look forward to': ['verb', '楽しみにする', 'ルック・フォーワード・トゥ', 1]
+    'figure out': ['verb', '考えて分かる・答えを見つける', 'フィギュア・アウト', 0], 'manage': ['verb', 'なんとかやる', 'マネッジ', 0], 'look forward to': ['verb', '楽しみにする', 'ルック・フォーワード・トゥ', 1],
+    // 12月上旬のDMから
+    'unfamiliar': ['adj', 'なじみがない', 'アンファミリア', 1], 'confusing': ['adj', 'ややこしい・混乱させる', 'コンフューズィング', 1], 'explicit': ['adj', 'はっきりした・明確な', 'イクスプリスィット', 1],
+    'casual': ['adj', 'くだけた・気楽な', 'キャジュアル', 1], 'chaotic': ['adj', 'ごちゃごちゃした・大雑把な', 'ケイアティック', 1], 'polite': ['adj', '礼儀正しい', 'ポライト', 1],
+    'compatible': ['adj', '相性がいい', 'コンパティブル', 1], 'patient': ['adj', '根気強い・気長な', 'ペイシェント', 0],
+    'openly': ['adv', 'オープンに・隠さずに', 'オウプンリィ', 1], 'directly': ['adv', '率直に・直接', 'ダイレクトリィ', 1], 'clearly': ['adv', 'はっきりと', 'クリアリィ', 1],
+    'exactly': ['adv', '正確に・ちょうど', 'イグザクトリィ', 1], 'necessarily': ['adv', '必ずしも（〜ない）', 'ネセセラリィ', 1], 'eventually': ['adv', '最終的に・いつか', 'イヴェンチュアリィ', 1],
+    'explicitly': ['adv', 'はっきりと・明確に', 'イクスプリスィットリィ', 1], 'unintentionally': ['adv', 'うっかり・意図せずに', 'アンインテンショナリィ', 1], 'fully': ['adv', '十分に・完全に', 'フリィ', 1],
+    'wonder': ['verb', '〜かなと思う・気になる', 'ワンダー', 1], 'struggle': ['verb', '苦労する・悩む', 'ストラグル', 1]
   };
 
   window.LISTEN_LONG = [
@@ -285,6 +315,19 @@
         ['Hokkaido looks {{amazing}} in winter.', '冬の北海道、すごくよさそう。'],
         ["I'm {{really}} {{looking forward to|look forward to}} it.", 'すごく楽しみにしてる。'],
         ['What about you? Do you have any goals?', 'ようちゃんは？目標ある？']
+      ] },
+    { id: 'L07', lv: 3, title: '話し方の文化の違い', q: [['ドイツでは気持ちをどう話す？', ['けっこうオープンに話す', 'ほとんど話さない', '手紙で伝える'], 0], ['最後にお願いしていることは？', ['分からなかったら正直に言ってほしい', 'もっとドイツ語を勉強してほしい', '毎日電話してほしい'], 0]],
+      s: [
+        ['In Germany, people usually talk about their feelings {{pretty}} {{openly}}.', 'ドイツでは、みんな気持ちをけっこうオープンに話すの。'],
+        ['We say things {{directly}} and {{clearly}}, even with people we just met.', '知り合ったばかりの人にも、はっきり率直に言う。'],
+        ['So reading between the lines is {{completely}} {{unfamiliar}} to me.', 'だから行間を読むのは、私には全然なじみがない。'],
+        ["When someone doesn't say what they {{exactly}} mean, it gets {{a little bit}} {{confusing}}.", '相手が何を言いたいのかはっきり言わないと、ちょっと混乱しちゃう。'],
+        ["That doesn't {{necessarily}} mean one way is better.", 'どっちのやり方がいいってわけじゃないけどね。'],
+        ['Japanese people are often very {{polite}}, and I {{genuinely}} like that.', '日本の人はとても礼儀正しいことが多くて、それは本当にいいなと思う。'],
+        ["But with my friends, I'm {{pretty}} {{casual}} and a bit {{chaotic}}.", 'でも友達といるときは、けっこうくだけてて、ちょっと大雑把なの。'],
+        ['I {{wonder}} which style feels more {{comfortable}} for you.', 'ようちゃんにとっては、どっちが気楽なのかな。'],
+        ['I hope we can {{eventually}} find a way that works for both of us.', 'いつか、二人に合うやり方を見つけられたらいいな。'],
+        ["If you don't understand me, just tell me {{honestly}}.", '分からなかったら、正直に言ってね。']
       ] }
   ];
 })();

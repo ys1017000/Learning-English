@@ -1203,6 +1203,47 @@
     ["first shrine visit of the year", "初詣（はつもうで）", "〔DMの表現〕 We go to a shrine for our first visit of the year.（年の初めに神社へお参りする）"],
     ["countdown", "カウントダウン（年越しの）", "〔DMの表現〕 There's a countdown with fireworks in Yokosuka.（横須賀で花火のカウントダウンがある）"],
     ["run all night", "（電車が）終夜運転する", "〔DMの表現〕 Some trains run all night on New Year's Eve.（大晦日は一晩中走る電車がある）"]
+   ] },
+   { id: 'dm-20261204', items: [
+    ["I didn't quite understand what you just said.", "今言ったこと、よく分からなかった（not quite：あまり〜ない）", "〔DMの表現〕 DM 12月上旬"],
+    ["You don't need to read between the lines.", "行間を読まなくていいよ（言葉の裏を考えなくていい）", "〔DMの表現〕 DM 12月上旬"],
+    ["I genuinely mean what I say.", "本当に思ったことをそのまま言ってるよ（mean：本気で言う）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'd much rather explain it again.", "何度でも説明し直したい（I'd much rather：〜のほうがずっといい）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'd really appreciate it if you told me honestly.", "正直に言ってくれたら本当にうれしい（I'd appreciate it if ～：〜してくれるとありがたい）", "〔DMの表現〕 DM 12月上旬"],
+    ["Just a small clarification:", "ちょっと補足だけど（clarification：はっきりさせること）", "〔DMの表現〕 DM 12月上旬"],
+    ["It depends on the topic.", "話題によるよ（depend on：〜による）", "〔DMの表現〕 DM 12月上旬"],
+    ["What do you mean exactly?", "具体的にどういう意味？（exactly：正確には）", "〔DMの表現〕 DM 12月上旬"],
+    ["One more thing I wonder about is this.", "もう一つ気になっているのはこれ（wonder：〜かなと思う）", "〔DMの表現〕 DM 12月上旬"],
+    ["What exactly do you like about me?", "私のどんなところが好きなの？", "〔DMの表現〕 DM 12月上旬"],
+    ["It wasn't clear to me at all.", "私には全然分からなかった（not ～ at all：全然〜ない）", "〔DMの表現〕 DM 12月上旬"],
+    ["That's very unfamiliar to me.", "それは私にはすごくなじみがない", "〔DMの表現〕 DM 12月上旬"],
+    ["Not everyone communicates in the same way.", "みんなが同じ話し方をするわけじゃない（not everyone：全員が〜というわけではない）", "〔DMの表現〕 DM 12月上旬"],
+    ["I want to give it a try.", "やってみたい・試してみたい（give it a try）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'm still struggling with it, to be honest.", "正直、まだそのことで悩んでる（struggle with：〜で苦労する・悩む）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'm still trying to figure it out.", "まだ考えているところ（figure out：考えて答えを出す）", "〔DMの表現〕 DM 12月上旬"],
+    ["Sometimes we might miscommunicate.", "ときどき、うまく伝わらないことがあるかも（miscommunicate）", "〔DMの表現〕 DM 12月上旬"],
+    ["It feels like a bit of a dilemma.", "ちょっとジレンマみたいな感じ", "〔DMの表現〕 DM 12月上旬"],
+    ["I find it really difficult to put into words.", "言葉にするのが本当に難しい（put into words：言葉にする）", "〔DMの表現〕 DM 12月上旬"],
+    ["I hope what I'm trying to say makes sense.", "言いたいこと、伝わってるといいな（make sense：意味が通じる）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'm just trying to be as honest as possible.", "できるだけ正直でいようとしてるだけ（as ～ as possible：できるだけ〜）", "〔DMの表現〕 DM 12月上旬"],
+    ["It's better to talk about it now than later.", "あとより今のうちに話したほうがいい", "〔DMの表現〕 DM 12月上旬"],
+    ["Sorry, I didn't quite understand that part.", "ごめん、そこがよく分からなかった", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["Could you say it in a different way?", "別の言い方で言ってくれる？", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["Let me check if I understood you correctly.", "ちゃんと分かってるか確認させて", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["So you mean ～, right?", "つまり〜ってことだよね？", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["I said I understood, but I actually wasn't sure.", "「分かった」って言ったけど、実は自信がなかった", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["I'll tell you honestly when I don't understand.", "分からないときは正直に言うね", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["Thank you for explaining it again.", "もう一度説明してくれてありがとう", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["Let me think about it, and I'll reply properly.", "少し考えさせて。ちゃんと返事するね", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["For me, it depends on the topic, too.", "僕も話題によると思う", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["compatible", "相性がいい（コンパティブル）", "〔DMの表現〕 We have to find out if we're compatible.（相性がいいか確かめないと）"],
+    ["on the same wavelength", "波長が合う（ウェイヴレングス）", "〔DMの表現〕 We're on the same wavelength.（波長が合うね）"],
+    ["common sense", "常識（コモン・センス）", "〔DMの表現〕 It's just common sense.（ただの常識だよ）"],
+    ["explicitly", "はっきりと・明確に（イクスプリスィットリィ）", "〔DMの表現〕 We usually ask explicitly.（ふつうははっきり聞く）"],
+    ["misunderstanding", "誤解（ミスアンダースタンディング）", "〔DMの表現〕 I want to avoid misunderstandings.（誤解は避けたい）"],
+    ["unintentionally", "うっかり・意図せずに（アンインテンショナリィ）", "〔DMの表現〕 I don't want to hurt you unintentionally.（意図せず傷つけたくない）"],
+    ["casual", "くだけた・気楽な（キャジュアル）", "〔DMの表現〕 I'm very casual with my friends.（友達とはすごくくだけてる）"],
+    ["chaotic", "ごちゃごちゃした・大雑把な（ケイアティック）", "〔DMの表現〕 I can be really chaotic.（私、けっこう大雑把なの）"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2830,7 +2871,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v132';
+  const APP_VERSION = 'v133';
   window.EA = {
     speakThen,
     APP_VERSION,
