@@ -2588,14 +2588,63 @@
       { situation: 'もう疲れすぎて、何もできない。', sentence: "I'm so tired, I can't ___ think.", options: ['even', 'ever', 'yet', 'still'], answer: 'even', full: "I'm so tired, I can't even think.", why: "can't の後ろ・動詞の前に even で「〜すらできない」。" },
       { situation: '彼女は週末でさえ勉強してる。', sentence: 'She studies ___ on weekends.', options: ['even', 'ever', 'yet', 'just'], answer: 'even', full: 'She studies even on weekends.', why: '時の言葉（on weekends）の前に even で「〜でさえ」。' }
     ]
+  }, {
+    id: 'expected-supposed',
+    title: '〜するのが当然・〜することになってる：be expected to / be supposed to',
+    short: '「〜するのが当然」（be expected to / be supposed to）',
+    intro: 'どちらも「〜することになっている」ですが、出どころがちがいます。be expected to は「周りの人がそう期待している（当然と思われている）」。不満や疑問を言うときによく使います（Why am I always expected to pay?）。be supposed to は「決まり・予定・約束でそうなっている」。「本当は〜のはずなのに」という気持ちもよく乗ります。',
+    groups: [
+      {
+        name: '① be expected to（〜するのが当然と思われている）',
+        note: '「周りから期待されている」→「当たり前・前提になっている」。主語は期待される人。',
+        forms: [
+          { key: 'be expected to', kana: 'イクスペクティッド トゥ', kanaNote: '', label: '主語 ＋ be expected to ＋ 動詞', ja: '〜するのが当然とされている', nuance: '周りの期待・暗黙のルール。自分のことに使うと「当たり前みたいにされてる」という不満が出やすい。',
+            ex: ["I'm expected to work overtime every day.", '毎日残業するのが当たり前みたいになってる。'], tone: 'You are expected to arrive on time.（時間通りに来るのが当然とされている）は、ルールの説明。' },
+          { key: 'Why am I always expected to', kana: '', kanaNote: '', label: 'Why am I always expected to ～?', ja: 'なんでいつも私が〜するのが当然なの？', nuance: '疑問の形で不満をやわらかく出す。always を入れると「毎回」の気持ちが強まる。',
+            ex: ['Why am I always expected to pay?', 'なんでいつも私が払うのが当然みたいになってるの？'], tone: '言い方しだいで強く聞こえる。冗談っぽく言うか、I feel like ～ をつけるとやわらかい。' }
+        ]
+      },
+      {
+        name: '② be supposed to（決まり・予定で〜することになっている）',
+        note: '「本来はそうなっている」。予定・決まり・人から聞いた話に使う。',
+        forms: [
+          { key: 'be supposed to', kana: 'サポウズド トゥ', kanaNote: 'd はほぼ聞こえず「サポウストゥ」', label: '主語 ＋ be supposed to ＋ 動詞', ja: '〜することになっている／〜のはず', nuance: '決まり・予定。過去形 was supposed to は「〜するはずだった（のにしなかった）」。',
+            ex: ["We're not supposed to walk in late.", '遅れて入っちゃいけないことになってる。'], tone: "I was supposed to call you yesterday. Sorry!（昨日電話するはずだったのに、ごめん）" },
+          { key: 'is supposed to be', kana: '', kanaNote: '', label: 'be supposed to be ＋ 形容詞', ja: '〜だと言われている', nuance: '人から聞いた評判。「〜らしいよ」に近い。',
+            ex: ['This restaurant is supposed to be the best in town.', 'このお店、町でいちばんらしいよ。'], tone: "It's supposed to rain tomorrow.（明日は雨らしい）も同じ使い方。" }
+        ]
+      }
+    ],
+    compare: {
+      lead: '例：「（私が）払うことになってる」',
+      rows: [
+        ["I'm expected to pay.", '私が払うのが当然と思われてる。（周りの期待・不満が出やすい）'],
+        ["I'm supposed to pay.", '私が払うことになってる。（約束・決まり）'],
+        ['Why am I always expected to pay?', 'なんでいつも私が払う前提なの？'],
+        ['You could have at least offered to split the bill!', 'せめて割り勘にしようって言ってくれてもよかったのに！'],
+        ["Let's split the bill.", '割り勘にしよう。']
+      ]
+    },
+    cautions: [
+      'be expected to は受け身の形。I expect to ～ は「私は〜するつもり・予定」で意味がちがう。',
+      'be supposed to の d はほぼ聞こえない：「サポウストゥ」。聞き取りで注意。',
+      'Why am I always expected to ～? は不満がはっきり出る。相手に言うときは笑顔や I feel like をつけるとやわらかい。'
+    ],
+    quiz: [
+      { situation: '「なんでいつも私が払うのが当然なの？」', sentence: 'Why am I always ___ to pay?', options: ['expected', 'expecting', 'expect', 'supposing'], answer: 'expected', full: 'Why am I always expected to pay?', why: '「期待される」側なので受け身 be expected to。' },
+      { situation: '「明日は雨らしいよ」', sentence: "It's ___ to rain tomorrow.", options: ['supposed', 'expected me', 'suppose', 'supposing'], answer: 'supposed', full: "It's supposed to rain tomorrow.", why: '聞いた話・予報は be supposed to。' },
+      { situation: '「昨日電話するはずだったのに、ごめん」', sentence: 'I ___ supposed to call you yesterday.', options: ['was', 'am', 'were', 'have'], answer: 'was', full: 'I was supposed to call you yesterday.', why: 'was supposed to ＝〜するはずだった（のにしなかった）。' },
+      { situation: '「せめて割り勘にしようって言ってくれてもよかったのに！」', sentence: 'You could have at least ___ to split the bill!', options: ['offered', 'offer', 'offering', 'to offer'], answer: 'offered', full: 'You could have at least offered to split the bill!', why: 'could have ＋ 過去分詞で「〜してくれてもよかったのに」。' }
+    ]
   }];
+
 
 
   // 項目のジャンル（文法ノートの2段階選択）。ここにない項目は「その他」に入る
   var GROUPS = [
     { name: '🧱 基本の語順', ids: ['word-order', 'svoc', 'adverb-position', 'prepositions'] },
     { name: '🕐 時制・いつのこと', ids: ['present-perfect', 'past-perfect', 'there-have-been', 'frequency', 'time-someday', 'lately-recently', 'long-time'] },
-    { name: '💭 気持ち・仮定（would / could）', ids: ['would-could', 'would-distance', 'modal-perfect', 'thought-would', 'hope-wish', 'intend'] },
+    { name: '💭 気持ち・仮定（would / could）', ids: ['would-could', 'would-distance', 'modal-perfect', 'thought-would', 'hope-wish', 'intend', 'expected-supposed'] },
     { name: '⚖️ 比べる', ids: ['comparative', 'as-as'] },
     { name: '🧩 語の形・語順（名詞・形容詞・副詞・受け身）', ids: ['adj-noun', 'adj-noun-2', 'adverb-position', 'get-adj', 'being-done'] },
     { name: '🔀 似た表現の使い分け', ids: ['prepositions', 'lately-recently', 'else-other', 'even', 'think-of-about', 'remember', 'for-usage', 'small-mistakes'] },

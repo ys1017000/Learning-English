@@ -29,7 +29,7 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=64"></script>
+  <script src="common.js?v=69"></script>
   <script src="usage-data.js?v=37"></script>
   <script src="roadmap-data.js?v=11"></script>
   <script src="pattern-data.js?v=12"></script>
@@ -42,7 +42,7 @@
     const ICON = { am: '🌅', noon: '☀️', night: '🌙' };
     const SYM = { full: '◎', min: '〇', skip: '✕', none: '・', future: '', before: '' };
     let rd = EA.getRoadmap();
-    let tab = 'today', minimal = false, editStart = false, run = null;
+    let tab = 'today', minimal = false, editStart = false, run = null, askRepeat = false;
     let viewDay = null;   // 過去・先の日のメニューを見ているときの日付（null＝今日）
 
     const cardsMap = () => RM.cardsByWeek(EA.getCustomPhrases());
@@ -197,6 +197,18 @@
         '<button class="tiny-btn" data-act="minimal" aria-pressed="' + minimal + '">' + (minimal ? '全部のメニューを見る' : '⏱ 時間がない日（最低ラインだけ）') + '</button>' +
         '<button class="tiny-btn" data-act="skip">' + (rd.skipped[today] ? '↩︎ 「捨てた」を取り消す' : '🗑 今日の残りは捨てる') + '</button></div>';
       html += '<p class="muted" style="margin-bottom:1rem;">最低ラインは「朝の単語＋昼のカード」です。できなかった分は翌週に詰め込まず、捨てて大丈夫です。</p>';
+      // ⏪ 前の週をもう一度：開始日を1週間うしろにずらす（記録は日付ごとに残るので消えない）
+      if (p.week >= 2) {
+        const pw = p.week - 1, PW = RM.WEEKS[pw - 1];
+        if (askRepeat) {
+          html += '<div class="card" style="border:2px solid var(--accent, #6366f1);"><b>⏪ 第' + pw + '週「' + esc(PW.theme) + '」をもう一度やりますか？</b>' +
+            '<p class="muted" style="margin:0.4rem 0;">予定全体（朝・昼・夜）を1週間うしろにずらします。今日から第' + pw + '週の内容になり、12週間の終わりも1週間のびます。これまでの記録は消えません。</p>' +
+            '<button class="btn" data-act="repeatWeek">はい、第' + pw + '週をもう一度</button>' +
+            '<button class="btn btn-secondary" data-act="repeatCancel" style="margin-top:0.5rem;">やめる</button></div>';
+        } else {
+          html += '<button class="tiny-btn" data-act="repeatAsk" style="margin-bottom:1rem;">⏪ 第' + pw + '週の内容をもう一度やる（予定を1週ずらす）</button>';
+        }
+      }
       // ⏰ すきま時間：ロードマップとは別に、復習の時期が来た文・苦手・言えなかったカードをくり返す
       html += '<a class="btn btn-secondary" href="sukima.html" style="display:block; text-align:center; margin-bottom:1rem;">⏰ すきま時間に復習する（くり返しで覚える）</a>';
       if (cards.length) {
@@ -501,6 +513,13 @@
         update(r => { r.start = v; }); editStart = false; render(); return;
       }
       if (a === 'cancelStart') { editStart = false; render(); return; }
+      if (a === 'repeatAsk') { askRepeat = true; render(); return; }
+      if (a === 'repeatCancel') { askRepeat = false; render(); return; }
+      if (a === 'repeatWeek') {
+        const pw = pos().week - 1;
+        update(r => { r.start = RM.addDaysKey(r.start, 7); });
+        askRepeat = false; render(); EA.toast('第' + pw + '週をもう一度やります'); return;
+      }
       if (a === 'editStart') { editStart = true; setTab('today'); return; }
       if (a === 'tabWeeks') { setTab('weeks'); return; }
       if (a === 'toggle') {
