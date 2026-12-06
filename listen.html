@@ -38,8 +38,9 @@
     <div class="card" id="setBox"></div>
     <div class="card" id="playBox" style="display:none;"></div>
   </div>
-  <script src="common.js?v=70"></script>
+  <script src="common.js?v=71"></script>
   <script src="roadmap-data.js?v=12"></script>
+  <script src="reading-data.js?v=4"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -48,7 +49,7 @@
     const today = EA.dateKey();
     const SRC = [
       ['lunch', '🍱 今日の昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
-      ['dm', '📩 DMの表現'], ['others', '📱 他アプリから'], ['all', '📚 ぜんぶ（ランダム）']
+      ['dm', '📩 DMの表現'], ['dmw', '💬 彼女の形容詞・副詞'], ['others', '📱 他アプリから'], ['all', '📚 ぜんぶ（ランダム）']
     ];
     const MODES = [['en', '英語だけ'], ['enja', '英語 → 日本語'], ['quiz', '日本語 → 間 → 英語']];
     const RATES = [['0.8', 'ゆっくり'], ['1', 'ふつう']];
@@ -71,6 +72,10 @@
             else { const d = RM.lunchDeck(p, by, rd.start, rd.cardLog || {}, today); out = d.new.concat(d.review, d.carry).map(c => toItem(c.en, c.ja)); }
           }
         }
+      } else if (src === 'dmw') {
+        // 💬 彼女がDMでよく使う形容詞・副詞・動詞（reading-data.js の LISTEN_WORDS で DM に出た語）を、短い例文で
+        const W = window.LISTEN_WORDS || {}, EX = window.DM_WORD_EX || {};
+        out = Object.keys(W).filter(k => W[k][3] && EX[k]).map(k => ({ en: EX[k][0], ja: EX[k][1] }));
       } else {
         let ps = EA.getAllPhrases().filter(p => !rest.has(p[1]));
         if (src === 'weak') ps = EA.getWeakPhrases();

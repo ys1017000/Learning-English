@@ -1314,6 +1314,36 @@
     ["a whirlwind romance", "電撃的な恋", "〔他アプリ・単語〕 It was my dream to have a whirlwind romance."],
     ["at the eleventh hour", "ギリギリになって", "〔他アプリ・単語〕 Don't start your homework at the eleventh hour."],
     ["a trip down memory lane", "思い出をふり返ること", "〔他アプリ・単語〕"]
+   ] },
+   { id: 'dm-spont-20261207', items: [
+    ["spontaneous", "思いつきで動く・その場のノリの（スパンテイニアス）", "〔DMの表現〕 I'm a pretty spontaneous person.（私けっこう思いつきで動くタイプ）"],
+    ["spontaneously", "思いつきで・その場の勢いで（スパンテイニアスリィ）", "〔DMの表現〕 We decided to go spontaneously.（思いつきで行くことにしたの）"]
+   ] },
+   { id: 'w6-cards-20261207', items: [
+    ["I wasn't sure how to act around you.", "どう接したらいいか分からなかった（act around 人：〜の前でふるまう）", "第6週カード1（不安を伝える）"],
+    ["I felt like you were keeping some distance.", "距離を置かれている気がした（keep distance：距離を置く）", "第6週カード2（不安を伝える）"],
+    ["I didn't want to get my hopes up.", "期待しすぎないようにしてた（get one's hopes up：期待をふくらませる）", "第6週カード3（不安を伝える）"],
+    ["I was a little anxious about it.", "それがちょっと不安だった（anxious：アンクシャス）", "第6週カード4（不安を伝える）"],
+    ["I guess I got ahead of myself.", "早とちりしちゃったみたい（get ahead of oneself：先走る）", "第6週カード5（すれ違いを防ぐ）"],
+    ["I might have misunderstood you.", "私が誤解してたかも（might have＋過去分詞：〜したかも）", "第6週カード6（すれ違いを防ぐ）"],
+    ["Sorry, I didn't quite get that.", "ごめん、ちょっとよく分からなかった（get：理解する／not quite：完全には〜ない）", "第6週カード7（すれ違いを防ぐ）"],
+    ["It's difficult to keep guessing what you're thinking.", "何を考えてるか推測し続けるのはしんどい（keep -ing：〜し続ける）", "第6週カード8（すれ違いを防ぐ）"],
+    ["I'd rather you tell me directly.", "はっきり言ってくれるほうがいい（I'd rather you ～：あなたに〜してほしい）", "第6週カード9（すれ違いを防ぐ）"],
+    ["That's not necessarily a bad thing.", "それは必ずしも悪いことじゃないよ（necessarily：ネセセラリィ）", "第6週カード10（すれ違いを防ぐ）"],
+    ["I'm sorry if that caused any misunderstandings.", "誤解させていたらごめん（cause：引き起こす）", "第6週カード11（謝る）"],
+    ["I'm sorry if I hurt your feelings unintentionally.", "意図せず傷つけていたらごめん（unintentionally：アンインテンショナリィ）", "第6週カード12（謝る）"],
+    ["Sorry, I can be a bit too spontaneous sometimes.", "ごめん、ときどき思いつきで動きすぎちゃうんだ（spontaneous：スパンテイニアス）", "第6週カード13（謝る）"],
+    ["I genuinely care about you.", "心から大切に思ってる（genuinely：ジェニュインリィ）", "第6週カード14（気遣う）"],
+    ["I totally get why you feel that way.", "そう感じる理由、すごくよく分かる（get：分かる／totally：完全に）", "第6週カード15（気遣う）"],
+    ["You can be honest with me.", "正直に言っていいよ（be honest with 人）", "第6週カード16（気遣う）"],
+    ["I want to share my feelings without holding back.", "遠慮せずに気持ちを伝えたい（hold back：遠慮する・抑える）", "第6週カード17（気遣う）"],
+    ["I'll try to be more open with you.", "もっとオープンに話すようにするね（open：隠さない）", "第6週カード18（気遣う）"],
+    ["Honestly, I'm not completely comfortable with that.", "正直、それはあまり気が進まないかな（やわらかく断る）", "第6週カード19（やわらかく断る）"],
+    ["It's totally fine if you're busy.", "忙しかったら全然大丈夫だよ（相手の断りを受け止める）", "第6週カード20（やわらかく断る）"],
+    ["Maybe another time?", "また今度にしない？（やわらかく断る・延期）", "第6週カード21（やわらかく断る）"],
+    ["Take your time.", "ゆっくりでいいよ（急がなくていい）", "第6週カード22（ペースを尊重）"],
+    ["I don't want to put pressure on you.", "プレッシャーをかけたくない（put pressure on 人）", "第6週カード23（ペースを尊重）"],
+    ["I don't want to rush you.", "急かしたくないんだ（rush：急かす）", "第6週カード24（ペースを尊重）"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2941,7 +2971,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v137';
+  const APP_VERSION = 'v138';
   window.EA = {
     speakThen,
     APP_VERSION,

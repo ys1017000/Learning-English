@@ -194,7 +194,9 @@
         ['分からないとき、どうしてほしい？', ['「分かった」で終わらせず、分からないと言ってほしい', '翻訳アプリを使ってほしい', 'あとでまとめて聞いてほしい'], 0, "please don't just say \"I understand.\" / If you didn't quite understand, just tell me!"],
         ['最後に聞いていることは？', ['元日に何をするか', '大晦日の予定', '好きな食べ物'], 0, "what do you usually do on New Year's Day?"]
       ],
-      re: [["Sorry, I didn't quite understand that part.", 'ごめん、そこがよく分からなかった。'], ['Let me check if I understood you correctly.', 'ちゃんと分かってるか確認させて。'], ["On New Year's Day, I usually eat osechi with my family.", '元日はたいてい家族とおせちを食べるよ。']] }
+      re: [["Sorry, I didn't quite understand that part.", 'ごめん、そこがよく分からなかった。'], ['Let me check if I understood you correctly.', 'ちゃんと分かってるか確認させて。'], ["On New Year's Day, I usually eat osechi with my family.", '元日はたいてい家族とおせちを食べるよ。']] },
+    {"id": "r10", "lv": 2, "title": "思いつきのお出かけと、正直な気持ち", "flow": "うれしい報告 → 提案（思いつきのお出かけ）→ 正直な気持ち（急すぎたらごめん）→ 感謝・楽しみ", "s": [["Hey! Guess what? I'm [[so excited]] right now! 😆", "ねえ、聞いて！今すごくわくわくしてるの！", "Guess what?＝ねえ聞いて（ニュースの前置き）。"], ["My boss gave me Friday off, so I have a long weekend.", "上司が金曜を休みにしてくれたから、連休なの。", "give 人 a day off＝休みをくれる。"], ["I [[spontaneously]] looked up trains to Kyoto last night. 😂", "昨日の夜、思いつきで京都行きの電車を調べちゃった。", "spontaneously＝思いつきで・その場の勢いで（スパンテイニアスリィ）。"], "¶", ["[[Honestly]], it's [[a little bit]] [[expensive]], but I think it would be [[incredibly]] [[beautiful]] in winter.", "正直ちょっと高いけど、冬はすごくきれいだと思うの。", "incredibly＝信じられないくらい。beautiful を強める。"], ["Would you [[consider]] coming with me? No pressure at all!", "一緒に来るのを考えてみてくれない？無理しなくていいからね！", "consider -ing＝〜することを検討する。No pressure＝無理しないで。"], ["I know I can be [[pretty]] [[spontaneous]], and I [[notice]] that it sometimes makes people [[anxious]].", "私けっこう思いつきで動くタイプで、それがときどき人を不安にさせるのも分かってる。", "spontaneous＝その場のノリの・思いつきで動く（スパンテイニアス）。notice＝気づく。"], "¶", ["So please be [[honest]] with me. If it's [[too sudden]], that's [[completely]] fine.", "だから正直に言ってね。急すぎたら、全然大丈夫だから。", "completely fine＝まったく問題ない。"], ["I'm [[genuinely]] [[grateful]] that you always listen to my crazy ideas. 💕", "いつも私のむちゃなアイデアを聞いてくれて、心から感謝してる。", "genuinely＝心から。grateful＝感謝している。"], ["[[Either way]], I'm [[really]] [[looking forward to]] seeing you soon!", "どっちにしても、早く会えるのを本当に楽しみにしてる！", "look forward to -ing＝〜を楽しみにする（to のあとは -ing）。"]], "q": [["なぜわくわくしている？", ["金曜が休みになって連休だから", "旅行が当たったから", "新しい仕事が決まったから"], 0, "My boss gave me Friday off"], ["何を提案している？", ["一緒に京都に行くこと", "家で映画を見ること", "ドイツに行くこと"], 0, "Would you consider coming with me?"], ["相手にお願いしていることは？", ["急すぎたら正直に言ってほしい", "電車を予約してほしい", "すぐに返事してほしい"], 0, "please be honest with me. If it's too sudden, that's completely fine."]], "re": [["I'd love to come! That sounds so fun.", "ぜひ行きたい！すごく楽しそう。"], ["Honestly, it's a bit sudden for me. Can I check my schedule first?", "正直ちょっと急かな。先に予定を確認してもいい？"], ["I like how spontaneous you are.", "あなたの思いつきで動くところ、好きだよ。"]]},
+    {"id": "r11", "lv": 2, "title": "ちょっと落ち込んだ日", "flow": "返信が遅れたおわび → 今日あったこと（落ち込んだ）→ 理由（はっきり言ってほしい）→ 感謝・相手への質問", "s": [["Hey, sorry I didn't reply earlier.", "ねえ、返信遅くなってごめんね。", ""], ["Today was [[really]] [[stressful]] and [[busy]] at work.", "今日は仕事がすごくストレスで、忙しかったの。", ""], ["[[Actually]], I felt [[a little bit]] [[depressed]] this afternoon. 😔", "実は、午後ちょっと落ち込んでた。", "Actually＝実は（本音の前置き）。depressed＝落ち込んだ（軽い意味でもよく使う）。"], "¶", ["My manager was [[annoyed]] with me, but he didn't say [[specifically]] what was wrong.", "上司にイラッとされたんだけど、何が悪かったのか具体的に言ってくれなかったの。", "specifically＝具体的に。"], ["That's [[so]] [[difficult]] for me, because I prefer people to be [[direct]].", "それがすごくつらくて。はっきり言ってくれるほうがいいから。", "direct＝率直な。ドイツの話し方らしいところ。"], ["I [[guess]] I'm just [[emotional]] because I'm tired.", "たぶん疲れてて気持ちが揺れてるだけだと思う。", "I guess＝たぶん〜だと思う。emotional＝感情が動きやすい。"], "¶", ["Thank you for always being so [[open]] with me.", "いつも隠さず話してくれてありがとう。", "open＝オープンな・隠さない。"], ["[[It's important to me that]] we can talk about bad days too.", "嫌な日のことも話せるのが、私には大切なの。", "It's important to me that ～＝〜が私には大切。"], ["I'm [[still]] a bit tired, but talking to you makes me feel better. ☺️", "まだちょっと疲れてるけど、話してたら元気になってきた。", "still＝まだ。"], ["How was your day? I [[miss]] you! 💕", "そっちはどうだった？会いたいな！", "miss＝会えなくてさびしい。"]], "q": [["今日はどんな日だった？", ["仕事がストレスで忙しかった", "休みでゆっくりした", "旅行に行っていた"], 0, "Today was really stressful and busy at work."], ["何がつらかった？", ["上司が何が悪いか具体的に言わなかったこと", "仕事が少なかったこと", "電車が遅れたこと"], 0, "he didn't say specifically what was wrong"], ["最後はどんな気持ち？", ["まだ疲れているけど、話して元気になってきた", "もっと落ち込んだ", "早く寝たい"], 0, "talking to you makes me feel better"]], "re": [["I'm sorry you had a hard day.", "大変な一日だったね。"], ["Do you want to talk about it?", "そのこと話したい？"], ["You can always tell me about bad days.", "嫌な日のことも、いつでも話してね。"]]}
   ];
 })();
 
@@ -239,7 +241,8 @@
     'openly': ['adv', 'オープンに・隠さずに', 'オウプンリィ', 1], 'directly': ['adv', '率直に・直接', 'ダイレクトリィ', 1], 'clearly': ['adv', 'はっきりと', 'クリアリィ', 1],
     'exactly': ['adv', '正確に・ちょうど', 'イグザクトリィ', 1], 'necessarily': ['adv', '必ずしも（〜ない）', 'ネセセラリィ', 1], 'eventually': ['adv', '最終的に・いつか', 'イヴェンチュアリィ', 1],
     'explicitly': ['adv', 'はっきりと・明確に', 'イクスプリスィットリィ', 1], 'unintentionally': ['adv', 'うっかり・意図せずに', 'アンインテンショナリィ', 1], 'fully': ['adv', '十分に・完全に', 'フリィ', 1],
-    'wonder': ['verb', '〜かなと思う・気になる', 'ワンダー', 1], 'struggle': ['verb', '苦労する・悩む', 'ストラグル', 1]
+    'wonder': ['verb', '〜かなと思う・気になる', 'ワンダー', 1], 'struggle': ['verb', '苦労する・悩む', 'ストラグル', 1],
+    'spontaneous': ['adj', 'その場のノリの・思いつきで動く', 'スパンテイニアス', 1], 'spontaneously': ['adv', '思いつきで・その場の勢いで', 'スパンテイニアスリィ', 1]
   };
 
   window.LISTEN_LONG = [
@@ -328,6 +331,245 @@
         ['I {{wonder}} which style feels more {{comfortable}} for you.', 'ようちゃんにとっては、どっちが気楽なのかな。'],
         ['I hope we can {{eventually}} find a way that works for both of us.', 'いつか、二人に合うやり方を見つけられたらいいな。'],
         ["If you don't understand me, just tell me {{honestly}}.", '分からなかったら、正直に言ってね。']
-      ] }
+      ] },
+    {"id": "L08", "lv": 3, "title": "思いつきで動くタイプ", "q": [["自分をどんな人だと言っている？", ["思いつきで動くタイプ", "計画をしっかり立てるタイプ", "家にいるのが好きなタイプ"], 0], ["お願いしていることは？", ["好みや計画があるならはっきり言ってほしい", "旅行の計画を全部立ててほしい", "ドイツ語で話してほしい"], 0]], "s": [["I'm a pretty {{spontaneous}} person, to be honest.", "正直、私けっこう思いつきで動くタイプなの。"], ["Sometimes I decide {{spontaneously}} to go somewhere for the weekend.", "ときどき、週末どこかに行くのをその場で決めちゃう。"], ["I think surprise trips are really {{romantic}}.", "サプライズ旅行って本当にロマンチックだと思う。"], ["But I know planning ahead is a big {{cultural}} thing in Japan.", "でも日本では、前もって計画するのが大事な文化なのは知ってる。"], ["My {{close}} friends always laugh because I decide things so {{quickly}}.", "親しい友達は、私が何でもすぐ決めるからいつも笑うの。"], ["So if you prefer a plan, please be {{explicit}} about it.", "だから計画があるほうがいいなら、はっきり言ってね。"], ["I sometimes rush people {{unintentionally}}, and I don't want to do that to you.", "ときどき意図せず人を急かしちゃうから、あなたにはそうしたくない。"], ["I'm still {{struggling|struggle}} a bit with planning everything in advance.", "何でも前もって計画するのは、まだちょっと苦手。"], ["I don't {{fully}} understand the Japanese way yet, but I want to learn.", "日本のやり方はまだ完全には分かってないけど、知りたいな。"], ["Just tell me {{explicitly}} what you like, okay?", "何が好きか、はっきり教えてね。"], ["I really think we're {{compatible}}, even if our styles are different.", "スタイルは違っても、私たち相性いいって本当に思う。"]]}
   ];
+})();
+
+/* 💬 彼女がよく使う形容詞・副詞の例文（listen.html の「彼女の形容詞・副詞」で流す）。{ 語: [英文, 日本語] } */
+(function () {
+  window.DM_WORD_EX = {
+   "stressful": [
+    "This week was really stressful.",
+    "今週は本当にストレスがたまった。"
+   ],
+   "busy": [
+    "I've been so busy with work lately.",
+    "最近、仕事ですごく忙しかった。"
+   ],
+   "beautiful": [
+    "The view is so beautiful at night.",
+    "夜の景色がすごくきれい。"
+   ],
+   "festive": [
+    "The city looks so festive in December.",
+    "12月の街はすごく華やか。"
+   ],
+   "expensive": [
+    "It's a little expensive, but it's worth it.",
+    "ちょっと高いけど、その価値はある。"
+   ],
+   "anxious": [
+    "I was a little anxious before the meeting.",
+    "会議の前、ちょっと不安だった。"
+   ],
+   "emotional": [
+    "I got a bit emotional when I read your message.",
+    "メッセージを読んで、ちょっとうるっときた。"
+   ],
+   "important": [
+    "It's important to me that we're honest.",
+    "正直でいることが、私には大切。"
+   ],
+   "meaningful": [
+    "That was a really meaningful conversation.",
+    "本当に意味のある会話だった。"
+   ],
+   "depressed": [
+    "I felt a little depressed this afternoon.",
+    "午後、ちょっと落ち込んでた。"
+   ],
+   "grateful": [
+    "I'm really grateful for your help.",
+    "助けてくれて本当に感謝してる。"
+   ],
+   "honest": [
+    "Please be honest with me.",
+    "正直に言ってね。"
+   ],
+   "open": [
+    "I want to be open with you.",
+    "あなたには隠さず話したい。"
+   ],
+   "direct": [
+    "I prefer people to be direct.",
+    "はっきり言ってくれる人のほうがいい。"
+   ],
+   "annoyed": [
+    "I was a bit annoyed, but I'm fine now.",
+    "ちょっとイラッとしたけど、もう大丈夫。"
+   ],
+   "comfortable": [
+    "I feel really comfortable with you.",
+    "あなたといると本当に安心する。"
+   ],
+   "excited": [
+    "I'm so excited to see you!",
+    "会えるのがすごく楽しみ！"
+   ],
+   "difficult": [
+    "It's difficult to put it into words.",
+    "言葉にするのは難しい。"
+   ],
+   "romantic": [
+    "That's such a romantic idea.",
+    "すごくロマンチックなアイデアだね。"
+   ],
+   "cultural": [
+    "I think it's a cultural difference.",
+    "それは文化の違いだと思う。"
+   ],
+   "close": [
+    "She's one of my close friends.",
+    "彼女は親しい友達の一人。"
+   ],
+   "really": [
+    "I really appreciate it.",
+    "本当にありがたい。"
+   ],
+   "so": [
+    "That's so sweet of you.",
+    "すごく優しいね。"
+   ],
+   "completely": [
+    "I completely understand.",
+    "すごくよく分かるよ。"
+   ],
+   "incredibly": [
+    "The food was incredibly good.",
+    "料理が信じられないくらいおいしかった。"
+   ],
+   "a little bit": [
+    "I'm a little bit tired today.",
+    "今日はちょっとだけ疲れてる。"
+   ],
+   "actually": [
+    "Actually, I've never been there.",
+    "実は、そこに行ったことがないの。"
+   ],
+   "seriously": [
+    "I'm seriously thinking about it.",
+    "本気で考えてる。"
+   ],
+   "still": [
+    "I'm still thinking about it.",
+    "まだ考えてるところ。"
+   ],
+   "specifically": [
+    "What specifically did you like?",
+    "具体的にどこが気に入った？"
+   ],
+   "probably": [
+    "I'll probably be home by seven.",
+    "たぶん7時までには家にいる。"
+   ],
+   "genuinely": [
+    "I genuinely care about you.",
+    "心から大切に思ってる。"
+   ],
+   "quickly": [
+    "I decide things too quickly sometimes.",
+    "ときどき物事をすぐ決めすぎちゃう。"
+   ],
+   "consider": [
+    "Would you consider coming with me?",
+    "一緒に来ることを考えてみてくれる？"
+   ],
+   "miss": [
+    "I miss you so much.",
+    "すごく会いたい。"
+   ],
+   "guess": [
+    "I guess I'm just tired.",
+    "たぶん疲れてるだけだと思う。"
+   ],
+   "notice": [
+    "I noticed you seemed a bit quiet.",
+    "ちょっと静かだなって気づいたよ。"
+   ],
+   "look forward to": [
+    "I'm looking forward to seeing you.",
+    "会えるのを楽しみにしてる。"
+   ],
+   "unfamiliar": [
+    "This is completely unfamiliar to me.",
+    "これは私には全然なじみがない。"
+   ],
+   "confusing": [
+    "It's a little confusing for me.",
+    "私にはちょっとややこしい。"
+   ],
+   "explicit": [
+    "Please be explicit about what you want.",
+    "どうしたいか、はっきり言ってね。"
+   ],
+   "casual": [
+    "I'm pretty casual with my friends.",
+    "友達とはけっこうくだけてる。"
+   ],
+   "chaotic": [
+    "My week was a bit chaotic.",
+    "今週はちょっとバタバタだった。"
+   ],
+   "polite": [
+    "Japanese people are very polite.",
+    "日本の人はとても礼儀正しい。"
+   ],
+   "compatible": [
+    "I think we're really compatible.",
+    "私たち、すごく相性いいと思う。"
+   ],
+   "openly": [
+    "We can talk openly about anything.",
+    "何でも隠さず話せるね。"
+   ],
+   "directly": [
+    "If something bothers me, I'll tell you directly.",
+    "何か気になったら、はっきり言うね。"
+   ],
+   "clearly": [
+    "Could you say it more clearly?",
+    "もう少しはっきり言ってくれる？"
+   ],
+   "exactly": [
+    "That's exactly what I meant.",
+    "まさにそういう意味。"
+   ],
+   "necessarily": [
+    "That's not necessarily a bad thing.",
+    "それは必ずしも悪いことじゃない。"
+   ],
+   "eventually": [
+    "I'm sure we'll figure it out eventually.",
+    "最後にはきっと分かり合えるよ。"
+   ],
+   "explicitly": [
+    "We usually ask explicitly.",
+    "ふつうは、はっきり聞くの。"
+   ],
+   "unintentionally": [
+    "I don't want to hurt you unintentionally.",
+    "意図せずあなたを傷つけたくない。"
+   ],
+   "fully": [
+    "I don't fully understand it yet.",
+    "まだ完全には分かってない。"
+   ],
+   "wonder": [
+    "I wonder what you're doing now.",
+    "今何してるのかなあ。"
+   ],
+   "struggle": [
+    "I'm struggling a bit with planning.",
+    "計画を立てるのがちょっと苦手。"
+   ],
+   "spontaneous": [
+    "I'm a pretty spontaneous person.",
+    "私けっこう思いつきで動くタイプ。"
+   ],
+   "spontaneously": [
+    "We decided to go spontaneously.",
+    "思いつきで行くことにしたの。"
+   ]
+  };
 })();
