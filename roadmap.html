@@ -29,7 +29,7 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=69"></script>
+  <script src="common.js?v=70"></script>
   <script src="usage-data.js?v=37"></script>
   <script src="roadmap-data.js?v=11"></script>
   <script src="pattern-data.js?v=12"></script>
@@ -390,7 +390,7 @@
     }
     function reviewHtml() {
       const first = run.hist[0], stillN = run.all.filter(c => !run.said[c.en]).length;
-      let html = '<h2>📋 ふり返り：' + esc(run.label || RUN_TITLE[run.kind]) + '</h2>' +
+      let html = '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;"><h2 style="margin:0;">📋 ふり返り：' + esc(run.label || RUN_TITLE[run.kind]) + '</h2><button class="tiny-btn" data-act="closeRun" style="flex-shrink:0;">✕ 閉じる</button></div>' +
         '<div class="stats-grid" style="margin-bottom:0.75rem;"><div><div class="stat-number">' + first.said + '/' + first.total + '</div><div class="stat-label">1回目で言えた</div></div>' +
         '<div><div class="stat-number">' + Math.round(first.said * 100 / first.total) + '%</div><div class="stat-label">目標 ' + RM.PASS_RATE + '%</div></div>' +
         '<div><div class="stat-number" style="color:' + (stillN ? 'var(--bad)' : 'var(--ok)') + ';">' + stillN + '</div><div class="stat-label">まだ言えない</div></div></div>' +
