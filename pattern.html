@@ -123,7 +123,7 @@
     </section>
   </div>
   <script src="common.js?v=64"></script>
-  <script src="pattern-data.js?v=11"></script>
+  <script src="pattern-data.js?v=12"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -133,6 +133,8 @@
     let tab = 'slot';
     let timers = [];
     let slot = null;   // 連続で言うの実行状態
+    // 🔥 今日の練習（roadmap.html）から来たときは、おわる・✕ で今日の練習に戻る
+    const FROM_MENU = new URLSearchParams(location.search).has('from');
     let quiz = null;   // クイズの実行状態
     let selected = null;
 
@@ -261,8 +263,9 @@
         const last = slot.qi >= slot.queue.length - 1;
         $('slotRun').innerHTML = head(p) + '<div class="pt-stage"><div class="pt-ja" style="font-size:1.3rem;">記録しました</div></div>' +
           (last ? '' : '<button class="btn" data-act="nextPat">▶ 次の型：' + esc(PT.frame(slot.queue[slot.qi + 1])) + '</button>') +
-          '<button class="btn' + (last ? '' : ' btn-secondary') + '" data-act="again" style="margin-top:0.5rem;">🔁 この型をもう一回</button>' +
-          '<button class="btn btn-secondary" data-act="stop" style="margin-top:0.5rem;">おわる</button>';
+          (last && FROM_MENU ? '<button class="btn" data-act="stop">✅ 今日の練習に戻る</button>' : '') +
+          '<button class="btn' + (last && !FROM_MENU ? '' : ' btn-secondary') + '" data-act="again" style="margin-top:0.5rem;">🔁 この型をもう一回</button>' +
+          (last && FROM_MENU ? '' : '<button class="btn btn-secondary" data-act="stop" style="margin-top:0.5rem;">' + (FROM_MENU ? '🔥 今日の練習に戻る' : 'おわる') + '</button>');
         return;
       }
       const x = slot.items[slot.i];
@@ -449,7 +452,7 @@
       if (t.dataset.count) { EA.setPref('patCount', +t.dataset.count); renderSetup(); return; }
       if (t.dataset.pid) { selected = t.dataset.pid; startSlot([t.dataset.pid]); return; }
       const a = t.dataset.act;
-      if (a === 'stop') { stopAll(); renderSetup(); return; }
+      if (a === 'stop') { stopAll(); if (FROM_MENU) { location.href = 'roadmap.html'; return; } renderSetup(); return; }
       if (a === 'pause') {
         if (!slot) return;
         slot.paused = !slot.paused; clearTimers();

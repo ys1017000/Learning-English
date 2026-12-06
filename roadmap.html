@@ -32,7 +32,7 @@
   <script src="common.js?v=64"></script>
   <script src="usage-data.js?v=37"></script>
   <script src="roadmap-data.js?v=11"></script>
-  <script src="pattern-data.js?v=11"></script>
+  <script src="pattern-data.js?v=12"></script>
   <script src="frame-data.js?v=1"></script>
   <script>
     const RM = window.RM;
@@ -146,7 +146,7 @@
       // 🌙 夜：その日の昼のカードに出てきた型を、型練習（連続で言う）で応用
       if ((s.id === 'diary1' || (s.links || []).includes('diary')) && window.PT) {
         const pats = PT.patternsInCards(dayCardsOf(day).map(c => c.en)).slice(0, 5);
-        if (pats.length) deckBtn += '<a class="btn btn-secondary rm-deck" href="pattern.html?ids=' + pats.map(x => x.id).join(',') + '" style="margin-top:0.4rem; display:block; text-align:center;">🔁 昼のカードの型で応用（' + pats.length + '型・連続で言う）</a>';
+        if (pats.length) deckBtn += '<a class="btn btn-secondary rm-deck" href="pattern.html?from=night&ids=' + pats.map(x => x.id).join(',') + '" style="margin-top:0.4rem; display:block; text-align:center;">🔁 昼のカードの型で応用（' + pats.length + '型・連続で言う）</a>';
       }
       // 🔁 終わった日・終わった枠でも、その日のカードをもう一回（記録なし）
       if (s.deck === 'lunch' && (day !== today || done)) {

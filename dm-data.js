@@ -372,10 +372,10 @@
       '型：give it a try / I\'m still struggling with ～ / figure out whether ～ / as honest and open as possible / put into words / I hope what I\'m trying to say makes sense.',
       'ドイツ語っぽい・打ち間違い：a very logic thing（logical）、on one waive length（on the same wavelength）、I thought we are（were）、started a little bit confusing（形容詞を副詞の代わりに）、hight（height）、feminin（feminine）、know（now）。'
     ] },
-    { d: '2026-12-03', title: 'ようちゃんからの長文（クリスマス・お正月への返事）', points: [
-      '11/30 の「正直に話してほしい」に、自分で英語の長文で答えた（日本語訳つき）。推測し続けるのはしんどい → キャンプ以降、距離感が分からず思い込んでいた → これからは遠慮せず伝える → 説明へのお礼 → 日本のクリスマスとお正月 → 年末年始を勝手に楽しみにしていた（早とちり）→ 友達が来てよかった → 横須賀のカウントダウン花火の提案 → 真剣に考えているから伝えた。',
+    { d: '2026-12-03', title: '自分からの長文（クリスマス・お正月への返事）', points: [
+      '11/30 の「正直に話してほしい」に、自分で英語の長文で答えた（日本語訳つき）。推測し続けるのはしんどい → キャンプ以降、距離感が分からず思い込んでいた → これからは遠慮せず伝える → 説明へのお礼 → 日本のクリスマスとお正月 → 年末年始を勝手に楽しみにしていた（早とちり）→ 友達が来てよかった → 年越しのカウントダウン花火の提案 → 真剣に考えているから伝えた。',
       '自分で使えた表現：It\'s difficult to keep guessing ～ / I want us to be able to talk openly about what\'s on our minds / I felt like you were trying to keep some distance from me / so that I wouldn\'t get my hopes up / These assumptions might have caused stress for both of us / without holding back / I guess I just got ahead of myself / I genuinely care about you and take our relationship seriously.',
-      '文化の説明：初日の出（first sunrise of the year）・初詣（first shrine visit of the year）、イブはカップルの日、大晦日は終夜運転（trains run all night）、よこすかカウントダウン（ヴェルニー公園・約500発・汽笛とサーチライト）。'
+      '文化の説明：初日の出（first sunrise of the year）・初詣（first shrine visit of the year）、イブはカップルの日、大晦日は終夜運転（trains run all night）。'
     ] },
     { d: '2026-12-02', title: '出張のねぎらい・射撃が楽しかった・紅葉', points: [
       '出張報告・お土産・バイク旅の写真への返事。ねぎらいは I\'m glad everything went well / I\'m sure the clients were happy with your work! と I\'m sure でほめる。',
@@ -386,7 +386,7 @@
     { d: '2026-12-01', title: '週末の写真（射撃場・クリスマスマーケット・舞台・日独クリスマス会）', points: [
       '大阪出張の連絡への返事。Enjoy your business trip in Osaka! Tell me everything about it after! と、まず相手の予定を応援してから自分の近況。',
       'These are some pictures of my weekend. のあとに、射撃場・クリスマスマーケット・演技の先生の舞台・教会の日独クリスマスイベント（ドイツ語の授業の前に生徒と上司と）。',
-      'ドイツ語っぽい・打ち間違い：Tell me ... after!（英語なら later / afterwards。ドイツ語 danach の感覚）、teachers（teacher\'s）、wen（went）。呼び方は「ようちゃん」で定着。'
+      'ドイツ語っぽい・打ち間違い：Tell me ... after!（英語なら later / afterwards。ドイツ語 danach の感覚）、teachers（teacher\'s）、wen（went）。呼び方は日本語のニックネームで定着。'
     ] },
     { d: '2026-11-30', title: '「正直に話してほしい」とクリスマスの意味（5通目・木曜に会ったあと）', points: [
       '流れは「会いに来てくれたお礼 → 正直にオープンに話すことの大切さ（推測させられるのは苦手）→ してくれることへの感謝 → クリスマスの意味の説明 → 友達を一人にできない理由 → あなたの気持ちも大切」。',
@@ -407,12 +407,12 @@
     { d: '2026-11-11', title: 'プレゼン続きの近況と「木曜に会おう」（3通目）', points: [
       '流れは「連絡できなかったお詫び → 応援へのお礼 → 近況（プレゼン2つ終わった・あと3つ）→ 相手への質問（元気？土曜楽しめた？）→ 会う約束」。今回も自分の話のあとに相手のことを聞いてくれる。',
       'お詫びは I\'m sorry for not texting so much ...（sorry for not ～ing）、お礼は Thank you for wishing me the best for ...。',
-      '相手の予定を覚えていて I hope you had fun with your coworkers in Machida on Saturday! と気遣ってくれる。こちらも次に会ったとき・DMで相手の予定（プレゼン）を聞き返すと喜ばれる。',
+      '相手の予定を覚えていて I hope you had fun with your coworkers on Saturday! と気遣ってくれる。こちらも次に会ったとき・DMで相手の予定（プレゼン）を聞き返すと喜ばれる。',
       '忙しさは今回も It\'s a lot to do! 😣 と軽く。11月はプレゼンが続くので、ねぎらいの一言（You\'ve been working so hard. / Great job on your presentations!）が使いどころ。',
       'ドイツ語っぽい言い方：the last days（＝the last few days）、I have still 3 more（＝I still have 3 more）。読めればOK。'
     ] },
     { d: '2026-11-07', title: '日帰り旅行の帰りのDM（2通目）', points: [
-      '書き出しは Heyy ようちゃん！☺️ と日本語のニックネーム。Heyy / soo のように文字を重ねて、明るい気持ちを出している。',
+      '書き出しは Heyy ＋日本語のニックネーム＋☺️。Heyy / soo のように文字を重ねて、明るい気持ちを出している。',
       '流れは「自分の近況（忙しかった）→ 相手への質問（仕事どう？元気？）→ 楽しかった話 → これからの予定（何時に着く）」。相手のことも必ず聞いてくれる。',
       '忙しさは really stressful / a lot to do / until late at night で伝える。前回の It\'s getting a little bit much. と同じく、課題とプレゼンの話。',
       '楽しかったことは It was soo beautiful!! 😍 のように、強調の so と !! と絵文字で表現する。',
