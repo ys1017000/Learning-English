@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - かみくだき英語</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=23">
+  <style>
+    .kd-ja { font-size: 1.3rem; font-weight: bold; line-height: 1.5; margin: 0.5rem 0 0.3rem; }
+    .kd-scene { font-size: 0.85rem; color: #9a3412; background: #fff7ed; border-left: 4px solid #fb923c; border-radius: 8px; padding: 0.35rem 0.55rem; margin-bottom: 0.5rem; }
+    .kd-ng { font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .kd-ng span { display: inline-block; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 0 6px; margin: 2px 3px 0 0; text-decoration: line-through; }
+    .kd-step { border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem 0.7rem; margin-bottom: 0.6rem; background: #fff; }
+    .kd-step h3 { font-size: 0.92rem; margin: 0 0 0.35rem; }
+    .kd-easy { font-size: 1.05rem; font-weight: bold; color: #0f766e; }
+    .kd-hint { font-size: 0.85rem; color: #334155; background: #f1f5f9; border-radius: 8px; padding: 0.35rem 0.5rem; margin-top: 0.4rem; }
+    .kd-in { width: 100%; box-sizing: border-box; min-height: 4.2em; font-size: 1.02rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; }
+    .kd-row { display: flex; gap: 8px; margin-top: 0.5rem; flex-wrap: wrap; }
+    .kd-row .btn { flex: 1; margin: 0; min-width: 8em; }
+    .kd-ans { border-radius: 12px; padding: 0.5rem 0.65rem; margin-bottom: 0.45rem; border-left: 5px solid; }
+    .kd-ans .lb { font-size: 0.75rem; font-weight: bold; }
+    .kd-ans .en { font-size: 1.05rem; font-weight: bold; margin-top: 0.15rem; display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+    .kd-ans .en button { background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 0; }
+    .kd-stiff { background: #f8fafc; border-color: #94a3b8; } .kd-stiff .lb { color: #475569; } .kd-stiff .en { color: #64748b; font-weight: normal; }
+    .kd-nat { background: #eef2ff; border-color: #4f46e5; } .kd-nat .lb { color: #4338ca; }
+    .kd-simple { background: #f0fdf4; border-color: #22c55e; } .kd-simple .lb { color: #15803d; }
+    .kd-meter { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin: 0.3rem 0; background: #e2e8f0; }
+    .kd-meter .h { background: #22c55e; } .kd-meter .r { background: #94a3b8; }
+    .kd-tones { display: flex; gap: 6px; flex-wrap: wrap; margin: 0.4rem 0; }
+    .kd-tones button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.2rem 0.7rem; font-size: 0.85rem; cursor: pointer; }
+    .kd-tones button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .kd-point { font-size: 0.88rem; background: #fefce8; border: 1px solid #fde68a; border-radius: 10px; padding: 0.45rem 0.6rem; margin: 0.5rem 0; }
+    .kd-item { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 0.7rem; margin-bottom: 0.4rem; cursor: pointer; color: var(--text); font-size: 0.92rem; }
+    .kd-item .m { font-size: 0.75rem; color: var(--text-muted); }
+    .kd-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.4rem 0 0.8rem; }
+    .kd-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.3rem 0.75rem; font-size: 0.85rem; cursor: pointer; }
+    .kd-mine { font-size: 1rem; background: #fff; border: 1px dashed var(--border); border-radius: 10px; padding: 0.45rem 0.6rem; margin-bottom: 0.4rem; }
+    .kd-warn { color: #b91c1c; font-size: 0.85rem; font-weight: bold; }
+    .kd-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0.6rem 0; }
+    .kd-mode { text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0.55rem 0.6rem; cursor: pointer; color: var(--text); }
+    .kd-mode b { display: block; font-size: 0.95rem; } .kd-mode span { font-size: 0.75rem; color: var(--text-muted); }
+    .kd-opt { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; margin-bottom: 0.45rem; cursor: pointer; font-size: 1rem; color: var(--text); }
+    .kd-opt.best { background: #f0fdf4; border-color: #22c55e; } .kd-opt.bad { background: #fef2f2; border-color: #fca5a5; }
+    .kd-opt .imp { display: block; font-size: 0.8rem; color: #475569; margin-top: 0.2rem; }
+    .kd-stat { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; margin: 0.15rem 0; }
+    .kd-stat .bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; } .kd-stat .bar i { display: block; height: 100%; background: #22c55e; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=79"></script>
+  <script src="kudaki-data.js?v=2"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.KUDAKI || [], CATS = window.KUDAKI_CATS || [], EXP = window.KUDAKI_EXPLAIN || [], CMP = window.KUDAKI_COMPARE || [];
+    const EASY = new Set(window.KUDAKI_EASY || []), STIFF = new Set(window.KUDAKI_STIFF || []);
+    // 記録（この端末だけ）：{ 記録ID: { n: 回数, best: 'ok'|'so'|'ng', d: 最後の日, due: 次の復習日, st: 連続で言えた回数 } }
+    //   記録ID：ニュアンス変換＝お題の id、言い換え＝'r:'＋id、説明チャレンジ＝'x-…'、表現比較＝'c-…'
+    const KEY = 'english_app_kudaki';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const setRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const today = EA.dateKey();
+    const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return EA.dateKey(d); };
+    const MODES = {
+      nuance: { t: '01 ニュアンス変換', d: '日本語の気持ちを、かんたんな英語に' },
+      rewrite: { t: '02 言い換え', d: '硬い英文を、自然で短く' },
+      explain: { t: '03 説明チャレンジ', d: 'その単語を使わずに説明' },
+      compare: { t: '04 表現比較', d: '場面に合う言い方を選ぶ' }
+    };
+    let run = null;   // { mode, list, i, title, results, easyShown, hintShown, revealed, mine, tone, pick }
+
+    /* ---------- 人間味メーター ---------- */
+    function meter(text) {
+      const toks = String(text || '').toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+      if (!toks.length) return null;
+      const easy = toks.filter(w => EASY.has(w)).length, stiff = toks.filter(w => STIFF.has(w));
+      const avg = toks.reduce((n, w) => n + w.length, 0) / toks.length;
+      let h = Math.round(easy / toks.length * 100 - stiff.length * 20 - Math.max(0, avg - 4.5) * 12 - Math.max(0, toks.length - 14) * 2);
+      return { h: Math.max(0, Math.min(100, h)), stiff };
+    }
+    const ngUsed = (text, ng) => (ng || []).filter(w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(text || ''));
+
+    /* ---------- 復習の間隔：まだ・だいたい→翌日、言えた→3・7・14・30日後 ---------- */
+    function record(rid, v) {
+      const rec = getRec(), r = rec[rid] || { n: 0, best: 'ng', st: 0 };
+      const rank = { ng: 0, so: 1, ok: 2 };
+      r.n += 1; if (rank[v] > rank[r.best]) r.best = v; r.d = today;
+      if (v === 'ok') { r.st = (r.st || 0) + 1; r.due = addDays([3, 7, 14, 30][Math.min(r.st - 1, 3)]); }
+      else { r.st = 0; r.due = addDays(1); }
+      rec[rid] = r; setRec(rec);
+      { const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); } EA.updateStreakBadge();
+    }
+    // 復習の対象（期限が来たもの）：[mode, item]
+    function dueList() {
+      const rec = getRec(), out = [];
+      DATA.forEach(x => { if (rec[x.id] && rec[x.id].due && rec[x.id].due <= today) out.push(['nuance', x]); if (rec['r:' + x.id] && rec['r:' + x.id].due <= today) out.push(['rewrite', x]); });
+      EXP.forEach(x => { if (rec[x.id] && rec[x.id].due <= today) out.push(['explain', x]); });
+      CMP.forEach(x => { if (rec[x.id] && rec[x.id].due <= today) out.push(['compare', x]); });
+      return out;
+    }
+
+    /* ---------- 一覧 ---------- */
+    function renderSetup() {
+      run = null;
+      const rec = getRec(), due = dueList();
+      let h = '<h2 style="margin:0 0 0.4rem; font-size:1.15rem;">🔄 かみくだき英語</h2>' +
+        '<div class="kd-point" style="margin-top:0;"><b>Simple English, Deep Meaning</b>：むずかしい単語を使わずに、日本語の細かい気持ちを伝える練習。<br>' +
+        '日本語は「行動」で言うことが多いけど（傷つけないようにした）、英語では「気持ち」で言うと（傷つけたくなかった）かんたんに伝わることがよくあります。</div>' +
+        (due.length ? '<button type="button" class="btn" data-act="due" style="width:100%; margin:0.4rem 0;">🔁 今日の復習（' + due.length + '）</button>' : '<p class="muted" style="font-size:0.8rem; margin:0.3rem 0;">🔁 今日の復習はありません。言えた → 3・7・14・30日後、まだ → 翌日にもう一度出ます。</p>') +
+        '<div class="kd-modes">' + Object.keys(MODES).map(k => '<button type="button" class="kd-mode" data-mode="' + k + '"><b>' + MODES[k].t + '</b><span>' + MODES[k].d + '</span></button>').join('') + '</div>';
+      // 苦手の見える化：分類ごとの「言えた率」（ニュアンス変換）
+      h += '<div class="section-title" style="margin-top:0.6rem;">📊 分類ごとの言えた率</div>';
+      CATS.forEach(c => {
+        const xs = DATA.filter(x => x.cat === c), tried = xs.filter(x => rec[x.id]), ok = tried.filter(x => rec[x.id].best === 'ok').length;
+        const pct = tried.length ? Math.round(ok / tried.length * 100) : 0;
+        h += '<div class="kd-stat"><span style="width:8.5em;">' + esc(c) + '</span><span class="bar"><i style="width:' + pct + '%"></i></span><span style="width:6.5em; text-align:right;">' + (tried.length ? pct + '%（' + tried.length + '/' + xs.length + '）' : 'まだ') + '</span></div>';
+      });
+      h += '<div class="kd-chips" style="margin-top:0.6rem;">' + CATS.map(c => '<button type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+      CATS.forEach(c => {
+        h += '<div class="section-title" style="margin-top:0.6rem;">' + esc(c) + '</div>';
+        DATA.filter(x => x.cat === c).forEach(x => {
+          const r = rec[x.id];
+          h += '<button type="button" class="kd-item" data-one="' + x.id + '">' + esc(x.ja) + ' <span class="m">' + (r ? (r.best === 'ok' ? '◎' : r.best === 'so' ? '○' : '△') + ' ' + r.n + '回' : '') + '</span></button>';
+        });
+      });
+      $('box').innerHTML = h;
+      window.scrollTo(0, 0);
+    }
+
+    /* ---------- 練習 ---------- */
+    // list: [[mode, item], ...]
+    function start(list, title) {
+      if (!list.length) { EA.toast('お題がありません'); return; }
+      run = { list, i: 0, title, results: [] }; resetItem(); render(); window.scrollTo(0, 0);
+    }
+    function resetItem() { Object.assign(run, { easyShown: false, hintShown: false, revealed: false, mine: '', tone: '', pick: -1 }); }
+    const curMode = () => run.list[run.i][0], cur = () => run.list[run.i][1];
+    function ansRow(cls, label, en) {
+      return '<div class="kd-ans ' + cls + '"><div class="lb">' + label + '</div><div class="en"><span>' + esc(en) + '</span><button type="button" data-say="' + esc(en) + '" aria-label="読み上げ">🔊</button></div></div>';
+    }
+    function topBar() {
+      return '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted" style="font-size:0.8rem;">' + esc(run.title) + '　' + (run.i + 1) + ' / ' + run.list.length + (run.title === MODES[curMode()].t ? '' : '　' + esc(MODES[curMode()].t)) + '</span>' +
+        '<button type="button" class="tiny-btn" data-act="quit">✕ やめる</button></div>';
+    }
+    function inputBox(ph) {
+      return '<textarea class="kd-in" id="kdIn" placeholder="' + ph + '">' + esc(run.mine) + '</textarea>' +
+        '<div class="kd-row"><button type="button" class="btn btn-secondary" id="kdMic"' + ((window.SpeechRecognition || window.webkitSpeechRecognition) ? '' : ' style="display:none;"') + '>🎙 声で言う</button>' +
+        '<button type="button" class="btn btn-secondary" data-act="hint">💡 ヒント</button></div>';
+    }
+    function mineBlock(ng) {
+      if (!run.mine.trim()) return '';
+      const m = meter(run.mine), used = ngUsed(run.mine, ng);
+      return '<div class="kd-mine">あなた：' + esc(run.mine) + '</div>' +
+        (m ? '<div style="font-size:0.82rem;">🧑 人間味 <b>' + m.h + '%</b>　🤖 ロボット度 ' + (100 - m.h) + '%</div><div class="kd-meter"><div class="h" style="width:' + m.h + '%"></div><div class="r" style="width:' + (100 - m.h) + '%"></div></div>' +
+          (m.stiff.length ? '<div style="font-size:0.8rem; color:#475569;">硬めの単語：' + m.stiff.map(esc).join(', ') + '</div>' : '') : '') +
+        (used.length ? '<div class="kd-warn">🚫 使わない単語が入っています：' + used.map(esc).join(', ') + '</div>' : '');
+    }
+    const rateBtns = () => '<div style="font-size:0.85rem; font-weight:bold; margin-top:0.7rem;">言えた？</div><div class="kd-row">' +
+      '<button type="button" class="btn" data-said="ok">◎ 言えた</button><button type="button" class="btn btn-secondary" data-said="so">○ だいたい</button><button type="button" class="btn btn-secondary" data-said="ng">△ まだ</button></div>';
+    const aiBtns = (save) => '<div class="kd-row">' + (save ? '<button type="button" class="btn btn-secondary" data-act="save">💾 おすすめをマイ単語に</button>' : '') + '<button type="button" class="btn btn-secondary" data-act="ai">📋 AIに添削してもらう</button></div>' +
+      '<p class="muted" style="font-size:0.75rem; margin:0.3rem 0 0;">📋 を押すと、5項目で採点してもらうお願いの文がコピーされます。Gemini や ChatGPT にそのまま貼ってください。</p>';
+
+    function render() {
+      const mode = curMode(), x = cur();
+      let h = topBar();
+      if (mode === 'compare') h += renderCompare(x);
+      else if (mode === 'explain') h += renderExplain(x);
+      else h += renderNuance(x, mode === 'rewrite');
+      $('box').innerHTML = h;
+      const ta = $('kdIn');
+      if (ta) { ta.addEventListener('input', () => { run.mine = ta.value; liveCheck(); }); liveCheck(); setupMic(); }
+    }
+    function renderNuance(x, rewrite) {
+      let h = '<div class="kd-ja">「' + esc(x.ja) + '」</div><div class="kd-scene">🎬 ' + esc(x.scene) + '</div>';
+      if (rewrite) h += '<div class="kd-ans kd-stiff"><div class="lb">🤖 この英語を、もっとかんたんで自然に言い換えよう</div><div class="en"><span>' + esc(x.stiff) + '</span><button type="button" data-say="' + esc(x.stiff) + '">🔊</button></div></div>';
+      if (x.ng && x.ng.length) h += '<div class="kd-ng">🚫 使わない：' + x.ng.map(w => '<span>' + esc(w) + '</span>').join('') + '</div>';
+      if (!rewrite) h += '<div class="kd-step"><h3>① つまり、どういうこと？</h3>' +
+        (run.easyShown ? '<div class="kd-easy">→ ' + esc(x.easy) + '</div>' : '<p class="muted" style="font-size:0.82rem; margin:0 0 0.4rem;">子どもに説明するつもりで、日本語をかんたんに言い直してみよう。</p><button type="button" class="tiny-btn" data-act="easy">👀 かみくだいた日本語を見る</button>') + '</div>';
+      h += '<div class="kd-step"><h3>' + (rewrite ? '✏️ 言い換えてみる' : '② かんたんな英語で言ってみる') + '</h3>' + inputBox(rewrite ? 'もっと短く・かんたんに' : 'ここに書く（🎙 で声でもOK）') +
+        (run.hintShown ? '<div class="kd-hint">💡 ' + esc(x.hint) + '</div>' : '') + '<div id="kdLive"></div>' +
+        (!run.revealed ? '<button type="button" class="btn" data-act="reveal" style="width:100%; margin-top:0.6rem;">' + (rewrite ? '答えとくらべる' : '③ 答えとくらべる') + '</button>' : '') + '</div>';
+      if (run.revealed) {
+        h += '<div class="kd-step"><h3>' + (rewrite ? '👀 くらべてみよう' : '③ くらべてみよう') + '</h3>' + mineBlock(x.ng) +
+          (rewrite ? '' : ansRow('kd-stiff', '🤖 直訳っぽい（通じるけど硬い）', x.stiff)) + ansRow('kd-nat', '🧑 会話で自然（おすすめ）', x.natural) + ansRow('kd-simple', '🐣 超シンプル（中1レベルの単語だけ）', x.simple);
+        if (x.tone) {
+          const ks = Object.keys(x.tone);
+          h += '<div style="font-size:0.85rem; font-weight:bold; margin-top:0.4rem;">🌡 相手で言い方を変えると</div><div class="kd-tones">' + ks.map(k => '<button type="button" data-tone="' + esc(k) + '" class="' + (run.tone === k ? 'on' : '') + '">' + esc(k) + '</button>').join('') + '</div>' +
+            (run.tone ? ansRow('kd-nat', esc(run.tone), x.tone[run.tone]) : '');
+        }
+        h += '<div class="kd-point">💡 ' + esc(x.point) + '</div>' + aiBtns(true) + rateBtns() + '</div>';
+      }
+      return h;
+    }
+    function renderExplain(x) {
+      let h = '<div class="kd-ja" style="font-size:1.6rem;">' + esc(x.w) + '</div><div class="muted" style="margin-bottom:0.4rem;">' + esc(x.ja) + '</div>' +
+        '<div class="kd-scene">🎬 この単語を知らない相手に、<b>この単語を使わずに</b>英語で説明しよう（2文まで）</div>' +
+        '<div class="kd-ng">🚫 使わない：' + x.ng.map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
+        '<div class="kd-step"><h3>✏️ 説明してみる</h3><p class="muted" style="font-size:0.8rem; margin:0 0 0.4rem;">型：Someone who ～.（〜な人）／ You feel ～ when ～.（〜のときの気持ち）／ When ～.（〜なとき）</p>' + inputBox('Someone who ...') +
+        (run.hintShown ? '<div class="kd-hint">💡 ' + esc(x.hint) + '</div>' : '') + '<div id="kdLive"></div>' +
+        (!run.revealed ? '<button type="button" class="btn" data-act="reveal" style="width:100%; margin-top:0.6rem;">説明の例を見る</button>' : '') + '</div>';
+      if (run.revealed) h += '<div class="kd-step"><h3>👀 くらべてみよう</h3>' + mineBlock(x.ng) + ansRow('kd-simple', '🐣 説明の例', x.ex) +
+        '<div class="kd-point">💡 知らない単語が出てきても、「どんな人／どんなときの気持ち」と言い換えれば会話は止まりません。</div>' + aiBtns(false) + rateBtns() + '</div>';
+      return h;
+    }
+    function renderCompare(x) {
+      let h = '<div class="kd-ja">「' + esc(x.ja) + '」</div><div class="kd-scene">🎬 ' + esc(x.scene) + '</div>' +
+        '<p style="font-size:0.88rem; margin:0 0 0.4rem;">この場面に<b>いちばん合う</b>のは？</p>';
+      x.opts.forEach((o, k) => {
+        const cls = run.pick < 0 ? '' : (k === x.best ? 'best' : (k === run.pick ? 'bad' : ''));
+        h += '<button type="button" class="kd-opt ' + cls + '" data-pick="' + k + '">' + (run.pick >= 0 && k === x.best ? '✅ ' : '') + esc(o[0]) + (run.pick >= 0 ? '<span class="imp">' + esc(o[1]) + '</span>' : '') + '</button>';
+      });
+      if (run.pick >= 0) {
+        h += '<div class="kd-point">' + (run.pick === x.best ? '⭕ 正解！ ' : '💡 ') + esc(x.why) + '</div>' +
+          '<div class="kd-row"><button type="button" class="btn btn-secondary" data-say="' + esc(x.opts[x.best][0]) + '">🔊 いちばん合う言い方を聞く</button><button type="button" class="btn" data-act="cnext">次へ →</button></div>';
+      }
+      return h;
+    }
+    function liveCheck() {
+      const el = $('kdLive'); if (!el || run.revealed) return;
+      const used = ngUsed(run.mine, cur().ng);
+      el.innerHTML = used.length ? '<div class="kd-warn" style="margin-top:0.4rem;">🚫 「' + used.map(esc).join('」「') + '」は使わずに言ってみよう</div>' : '';
+    }
+    function setupMic() {
+      const mic = $('kdMic'); if (!mic || mic.style.display === 'none') return;
+      const rec = EA.createRecognizer({
+        lang: 'en-US',
+        onState: on => { mic.textContent = on ? '⏹ 聞き取り中…' : '🎙 声で言う'; },
+        onInterim: t => { const el = $('kdLive'); if (el) el.innerHTML = '<div class="muted" style="font-size:0.85rem; margin-top:0.3rem;">… ' + esc(t) + '</div>'; },
+        onFinal: alts => { run.mine = alts[0] || ''; const ta = $('kdIn'); if (ta) ta.value = run.mine; liveCheck(); EA.countSpeak && EA.countSpeak(); },
+        onError: m => { const el = $('kdLive'); if (el) el.innerHTML = '<div class="muted" style="font-size:0.85rem;">' + esc(m) + '</div>'; }
+      });
+      mic.addEventListener('click', () => { if (!rec) return; if (rec.listening) rec.stop(); else rec.start(); });
+    }
+    // 📋 AI添削のお願い文（5項目100点・簡単な英語と自然な英語の両方・発想の違い）
+    function aiPrompt() {
+      const mode = curMode(), x = cur(), mine = run.mine.trim();
+      const task = mode === 'explain'
+        ? '単語「' + x.w + '」（' + x.ja + '）を、その単語を使わずに、かんたんな英語で説明する練習'
+        : mode === 'rewrite' ? '硬い英文「' + x.stiff + '」を、かんたんで自然な英語に言い換える練習（元の日本語：「' + x.ja + '」、場面：' + x.scene + '）'
+        : '日本語「' + x.ja + '」（場面：' + x.scene + '）の気持ちを、むずかしい単語を使わずに英語で伝える練習';
+      return 'あなたは日本人に教える英語の先生です。学習者は TOEIC 600点くらいで、ドイツ人の恋人との会話のために勉強しています。\n' +
+        'むずかしい単語にたよらず、かんたんで自然な英語で、日本語の細かい意味を伝えられるように手伝ってください。\n\n' +
+        '【練習】' + task + '\n' + (x.ng && x.ng.length ? '【使わない単語】' + x.ng.join(', ') + '\n' : '') +
+        '【学習者の英語】' + (mine ? mine : '（まだ書いていません。お手本と考え方だけください）') + '\n\n' +
+        '次の順に、日本語で短く答えてください。\n' +
+        '1. 採点（100点）：意味の再現 30／簡潔さ 20／自然さ 20／文法 15／ニュアンス 15。むずかしい単語を使っても高得点にしない。かんたんでも意味が伝われば高く評価する\n' +
+        '2. 文法の直し（あれば）\n' +
+        '3. かんたんな英語でのおすすめ（中学レベルの単語だけ）\n' +
+        '4. 会話で自然なおすすめ（3と同じでよければ「同じでOK」）\n' +
+        '5. 2つの言い方の印象の違い\n' +
+        '6. 日本語から英語にするときの考え方（日本語と英語の発想の違い）\n' +
+        '7. 同じ考え方で言える別の例文を1つ\n' +
+        '正解は1つと決めつけず、元の日本語の意味を変えないでください。';
+    }
+    async function copy(text) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+      try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok; } catch (e) { return false; }
+    }
+    function next() {
+      if (run.i + 1 < run.list.length) { run.i += 1; resetItem(); render(); window.scrollTo(0, 0); }
+      else renderEnd();
+    }
+    function said(v) {
+      const mode = curMode(), x = cur();
+      record(mode === 'rewrite' ? 'r:' + x.id : x.id, v);
+      run.results.push({ mode, x, v, mine: run.mine });
+      next();
+    }
+    function renderEnd() {
+      const R = run.results, ok = R.filter(r => r.v === 'ok').length;
+      let h = '<h2 style="margin:0 0 0.4rem;">おつかれさま！</h2><p>◎ できた：<b>' + ok + ' / ' + R.length + '</b></p>';
+      R.forEach(r => {
+        const en = r.mode === 'compare' ? r.x.opts[r.x.best][0] : r.mode === 'explain' ? r.x.ex : r.x.natural;
+        const title = r.mode === 'explain' ? r.x.w : r.x.ja;
+        h += '<div class="kd-ans kd-nat"><div class="lb">' + (r.v === 'ok' ? '◎' : r.v === 'so' ? '○' : '△') + ' ' + esc(title) + '</div><div class="en"><span>' + esc(en) + '</span><button type="button" data-say="' + esc(en) + '">🔊</button></div>' + (r.mine ? '<div class="muted" style="font-size:0.8rem;">あなた：' + esc(r.mine) + '</div>' : '') + '</div>';
+      });
+      h += '<div class="kd-row"><button type="button" class="btn btn-secondary" data-act="home">一覧へ</button></div>';
+      $('box').innerHTML = h; run = null; window.scrollTo(0, 0);
+    }
+    function startMode(mode) {
+      const rec = getRec();
+      if (mode === 'explain') start(shuffle(EXP).slice(0, 5).map(x => ['explain', x]), MODES.explain.t);
+      else if (mode === 'compare') start(shuffle(CMP).slice(0, 5).map(x => ['compare', x]), MODES.compare.t);
+      else if (mode === 'rewrite') start(shuffle(DATA).sort((a, b) => (rec['r:' + a.id] ? 1 : 0) - (rec['r:' + b.id] ? 1 : 0)).slice(0, 5).map(x => ['rewrite', x]), MODES.rewrite.t);
+      else start(shuffle(DATA).sort((a, b) => (rec[a.id] ? 1 : 0) - (rec[b.id] ? 1 : 0)).slice(0, 5).map(x => ['nuance', x]), MODES.nuance.t);
+    }
+
+    $('box').addEventListener('click', async e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const d = t.dataset;
+      if (d.say) { EA.speak(d.say, 'en-US', 0.95); return; }
+      if (d.mode) { startMode(d.mode); return; }
+      if (d.one) { start([['nuance', DATA.find(x => x.id === d.one)]], '1問'); return; }
+      if (d.cat) { start(shuffle(DATA.filter(x => x.cat === d.cat)).map(x => ['nuance', x]), d.cat); return; }
+      if (d.tone) { run.tone = run.tone === d.tone ? '' : d.tone; render(); if (run.tone) EA.speak(cur().tone[run.tone], 'en-US', 0.95); return; }
+      if (d.said) { said(d.said); return; }
+      if (d.pick != null && run && run.pick < 0) {
+        run.pick = +d.pick; const x = cur(), ok = run.pick === x.best;
+        record(x.id, ok ? 'ok' : 'ng'); run.results.push({ mode: 'compare', x, v: ok ? 'ok' : 'ng', mine: '' });
+        render(); EA.speak(x.opts[x.best][0], 'en-US', 0.95); return;
+      }
+      const a = d.act;
+      if (a === 'due') start(shuffle(dueList()).slice(0, 10), '🔁 今日の復習');
+      else if (a === 'home' || a === 'quit') renderSetup();
+      else if (a === 'cnext') next();
+      else if (a === 'easy') { run.easyShown = true; render(); }
+      else if (a === 'hint') { run.hintShown = !run.hintShown; render(); }
+      else if (a === 'reveal') { run.revealed = true; render(); const x = cur(); EA.speak(curMode() === 'explain' ? x.ex : x.natural, 'en-US', 0.95); }
+      else if (a === 'save') { const x = cur(); const r = EA.addCustomPhrase(x.natural, x.ja + '（' + x.easy + '）', '〔かみくだき英語〕 ' + x.point); EA.toast(r && r.added ? '💾 マイ単語に追加しました' : 'もうマイ単語に入っています'); }
+      else if (a === 'ai') { const ok = await copy(aiPrompt()); EA.toast(ok ? '📋 コピーしました。Gemini や ChatGPT に貼ってください' : 'コピーできませんでした'); }
+    });
+
+    renderSetup();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>
