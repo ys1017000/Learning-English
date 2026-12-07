@@ -2847,6 +2847,11 @@
     }
     let mr = null, chunks = [], url = null, stream = null, timer = null, audio = null;
     if (playBtn) playBtn.disabled = true;
+    // 🎙️ 声で答えたときの録音があれば、👂 ですぐ聞けるようにする
+    if (pendingVoice) {
+      const pv = pendingVoice; pendingVoice = null;
+      pv.then(u => { if (!u || url) return; url = u; if (playBtn) { playBtn.disabled = false; playBtn.classList.add('has-voice'); playBtn.title = '声で答えたときの録音を聞く'; } handlers.onVoice && handlers.onVoice(); });
+    }
     const api = {
       stop() { if (mr && mr.state === 'recording') mr.stop(); },
       get recording() { return !!(mr && mr.state === 'recording'); }
@@ -2921,12 +2926,47 @@
   // タイマーのバーをその場で止める
   function freezeBar(el) { if (!el) return; const w = getComputedStyle(el).width; el.style.transition = 'none'; el.style.width = w; }
   // 答える前の 🎙️：押したらタイマーを止め、聞き取れたら onHeard(result)。opts: { getRef, bar, onStart, onHeard, onError }
+  /* ---------- 🎙️ 声で答えるときに同時に録音 ----------
+     声で答えている間だけ録音して、答えのあとの 👂 でそのまま聞けるようにする（設定 prefs.recWithMic、初期は ON）。
+     録音は端末のメモリの中だけ。次のカードに進むと捨てる */
+  let pendingVoice = null, voiceRec = null;
+  const recWithMic = () => recordSupported && getPrefs().recWithMic !== false;
+  async function voiceStart() {
+    voiceStop(true);
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return; }
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    let mr; try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) { stream.getTracks().forEach(t => t.stop()); return; }
+    const chunks = [];
+    const cur = { mr, stream, done: null };
+    cur.done = new Promise(res => {
+      mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); res(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || type || 'audio/webm' })) : null); };
+    });
+    voiceRec = cur;
+    mr.start();
+    cur.timer = setTimeout(() => { if (voiceRec === cur) voiceStop(); }, 20000);   // 止め忘れ防止
+  }
+  // 録音を止めて、答えのあとの 👂 に渡す（discard なら捨てる）
+  function voiceStop(discard) {
+    const cur = voiceRec; voiceRec = null;
+    if (!cur) return;
+    clearTimeout(cur.timer);
+    try { if (cur.mr.state !== 'inactive') cur.mr.stop(); else cur.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    if (!discard) pendingVoice = cur.done;
+  }
   function attachAnswerMic(btn, opts) {
     if (!btn) return null;
+    pendingVoice = null; voiceStop(true);   // 新しいカード：前の録音は使わない
     return attachPronunciation(btn, opts.getRef, {
-      beforeStart: () => { freezeBar(opts.bar); opts.onStart && opts.onStart(); },
-      onResult: r => opts.onHeard(r),
-      onError: m => opts.onError && opts.onError(m)
+      beforeStart: () => { freezeBar(opts.bar); opts.onStart && opts.onStart(); if (recWithMic()) voiceStart(); },
+      onResult: r => { voiceStop(); opts.onHeard(r); },
+      onError: m => {
+        voiceStop();
+        // 端末によっては、聞き取りと録音を同時にするとマイクを取り合う。そのときは同時録音を自動でやめる
+        if (/マイクが見つかりません/.test(m) && recWithMic()) { setPref('recWithMic', false); m += '（同時に録音するとマイクを取り合うようなので、同時録音を止めました。設定で戻せます）'; }
+        opts.onError && opts.onError(m);
+      }
     }, { idle: '🎙️ もう一回言う', on: '⏹ 聞き取り中…（言い終わったらタップ）' });
   }
   function renderChips(container, words) {
@@ -3149,7 +3189,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v146';
+  const APP_VERSION = 'v147';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -3165,7 +3205,7 @@
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
-    attachPronunciation, renderChips, PASS_SCORE, cardDrill, attachRecorder, stopRecorder, recordBtnsHtml, answerMicHtml, showHeard, attachAnswerMic, freezeBar, recordSupported, drillSecs, scrollToCard,
+    attachPronunciation, renderChips, PASS_SCORE, cardDrill, attachRecorder, stopRecorder, recWithMic, recordBtnsHtml, answerMicHtml, showHeard, attachAnswerMic, freezeBar, recordSupported, drillSecs, scrollToCard,
     getProfile, saveProfile, getLetters, saveLetters, getDiary, saveDiary, addDiaryEntry, MOODS,
     getNihongo, saveNihongo, getRoadmap, saveRoadmap, getMeetings, saveMeetings, summarizePlan, archivePlan, newId,
     getDmNotes, saveDmNotes, getTalks, saveTalks

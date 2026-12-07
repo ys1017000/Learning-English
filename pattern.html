@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
-  <link rel="stylesheet" href="common.css?v=23">
+  <link rel="stylesheet" href="common.css?v=24">
   <style>
     /* 🔁 型練習 */
     .pt-tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 0.75rem; }
@@ -96,6 +96,7 @@
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optStep"> 日本語を「前半 → ＋後半」の2段階で出す</label>
         <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optSpeak"> 答えの英語を読み上げる</label>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optRecMic"> 🎙️ 声で答えるとき、同時に録音する（答えのあと 👂 で聞ける）</label>
         <div class="pt-label">答え方</div>
         <div class="chip-row" id="modeChips" style="margin-bottom:0.6rem;">
           <button class="chip" data-mode="card">🃏 カード（日本語→英語で言う）</button>
@@ -122,7 +123,7 @@
       <div class="card" id="statsBox"></div>
     </section>
   </div>
-  <script src="common.js?v=79"></script>
+  <script src="common.js?v=80"></script>
   <script src="pattern-data.js?v=13"></script>
   <script>
   (function () {
@@ -177,6 +178,7 @@
       document.querySelectorAll('#secsChips .chip').forEach(b => b.classList.toggle('active', +b.dataset.secs === pr.secs));
       document.querySelectorAll('#countChips .chip').forEach(b => b.classList.toggle('active', +b.dataset.count === pr.count));
       $('optStep').checked = pr.step; $('optSpeak').checked = pr.speak;
+      $('optRecMic').checked = EA.recWithMic(); $('optRecMic').disabled = !EA.recordSupported;
       document.querySelectorAll('#modeChips .chip').forEach(b => b.classList.toggle('active', (b.dataset.mode === 'card') === pr.card));
       const wk = weakIds();
       $('pickWeak').textContent = '🔥 苦手な型から（' + wk.length + '）';
@@ -333,10 +335,10 @@
         // 🔊 お手本 ／ 🎙️ 発音チェック ／ 🔴 録音 ／ 👂 自分の声 → 自分で判定して次へ
         $('ptBtns').innerHTML = '<div class="pt-tools"><button class="icon-btn" data-act="sayAgain" aria-label="お手本をもう一回聞く">🔊</button><button class="icon-btn" data-act="saySlow" aria-label="ゆっくり聞く">🐢</button>' +
           (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '</div>' +
-          '<div class="muted" style="font-size:0.75rem; text-align:center; margin-bottom:0.4rem;">🎙️ 発音チェック ・ 🔴 録音 → 👂 自分の声で聞き比べ</div>' +
+          '<div class="muted" id="ptVoiceNote" style="font-size:0.75rem; text-align:center; margin-bottom:0.4rem;">🎙️ 発音チェック ・ 🔴 録音 → 👂 自分の声で聞き比べ</div>' +
           '<div class="pt-row"><button class="btn" data-act="cardOk" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="cardNg" style="background:#be123c;">❌ 出なかった</button></div>';
         if ($('ptMic')) EA.attachPronunciation($('ptMic'), () => en, { onResult: r => heard(r), onError: m => { $('ptScore').textContent = m; } });
-        EA.attachRecorder($('ptBtns').querySelector('.vt-rec'), $('ptBtns').querySelector('.vt-play'), { onError: m => { $('ptScore').textContent = m; } });
+        EA.attachRecorder($('ptBtns').querySelector('.vt-rec'), $('ptBtns').querySelector('.vt-play'), { onError: m => { $('ptScore').textContent = m; }, onVoice: () => { const n = $('ptVoiceNote'); if (n) n.innerHTML = '<b style="color:#15803d;">👂 をタップすると、さっき声で答えた自分の声が聞けます</b>'; } });
         return;
       }
       const wait = slot.pr.speak ? Math.max(1200, en.split(' ').length * 330) : 900;
@@ -494,6 +496,7 @@
       if (a === 'toSlot') { const ids = t.dataset.ids.split(',').filter(Boolean); setTab('slot'); startSlot(ids); return; }
     });
     ['optStep', 'optSpeak'].forEach(id => $(id).addEventListener('change', () => EA.setPref(id === 'optStep' ? 'patStep' : 'patSpeak', $(id).checked)));
+    $('optRecMic').addEventListener('change', () => EA.setPref('recWithMic', $('optRecMic').checked));
     $('pickWeak').addEventListener('click', e => { e.stopPropagation(); const w = weakIds(); if (w.length) startSlot(w); });
     $('pickRandom').addEventListener('click', e => { e.stopPropagation(); startSlot(shuffle(inGroup().map(p => p.id)).slice(0, 3)); });
     // 画面を離れたらタイマーを止める

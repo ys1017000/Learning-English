@@ -278,3 +278,6 @@ header .menu-left { display: flex; align-items: center; min-width: 0; }
 .menu-drawer a.active { background: #eef2ff; color: var(--primary); font-weight: 700; border-left-color: var(--primary); }
 .menu-sep { border: none; border-top: 1px solid var(--border); margin: 0.7rem 0; }
 body.menu-open { overflow: hidden; }
+
+/* 🎙️ 声で答えたときの録音が 👂 で聞けるとき */
+.vt-play.has-voice { background: #dcfce7; border-color: #22c55e; box-shadow: 0 0 0 2px #bbf7d0; }
