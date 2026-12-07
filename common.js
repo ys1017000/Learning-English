@@ -937,7 +937,7 @@
 
   /* ---------- 学習データ ---------- */
   function defaultStore() {
-    return { studied: [], quizStats: { correct: 0, total: 0 }, speakCount: 0, history: {}, weaknesses: {}, weakPhrases: {}, favorites: [], resting: [], srs: {}, jaEdits: {} };
+    return { studied: [], quizStats: { correct: 0, total: 0 }, speakCount: 0, history: {}, weaknesses: {}, weakPhrases: {}, favorites: [], resting: [], srs: {}, jaEdits: {}, quotes: [] };
   }
   function normalizeStore(s) {
     const d = defaultStore();
@@ -951,6 +951,11 @@
     if (s.jaEdits && typeof s.jaEdits === 'object' && !Array.isArray(s.jaEdits)) Object.keys(s.jaEdits).slice(0, 3000).forEach(k => {
       const v = s.jaEdits[k];
       if (typeof k === 'string' && k.length <= 500 && typeof v === 'string' && v.trim()) d.jaEdits[k] = v.slice(0, 3000);
+    });
+    // ⭐ 保存した名言 [{ en, ja, who, d }]（2026-12-07 追加。無くても可）
+    d.quotes = [];
+    if (Array.isArray(s.quotes)) s.quotes.slice(0, 500).forEach(q => {
+      if (q && typeof q.en === 'string' && q.en.trim() && !d.quotes.some(x => x.en === q.en)) d.quotes.push({ en: q.en.slice(0, 500), ja: String(q.ja || '').slice(0, 500), who: String(q.who || '').slice(0, 100), d: String(q.d || '').slice(0, 10) });
     });
     d.quizStats = { correct: Number(qs.correct) || 0, total: Number(qs.total) || 0 };
     d.speakCount = Number(s.speakCount) || 0;
@@ -1471,6 +1476,15 @@
     const s = getStore(); s.jaEdits[en] = ja; return saveStore(s);
   }
 
+  // ⭐ 今日の名言の保存
+  function getSavedQuotes() { return getStore().quotes.slice(); }
+  function isQuoteSaved(en) { return getStore().quotes.some(q => q.en === en); }
+  function toggleQuote(q) {
+    const s = getStore(), i = s.quotes.findIndex(x => x.en === q.en);
+    if (i >= 0) s.quotes.splice(i, 1); else s.quotes.unshift({ en: q.en, ja: q.ja || '', who: q.who || '', d: dateKey() });
+    saveStore(s);
+    return i < 0;
+  }
   function isFavorite(en) { return getStore().favorites.includes(en); }
   function toggleFavorite(en) {
     const s = getStore();
@@ -2049,7 +2063,8 @@
         weaknesses: maxMerge(cur.weaknesses, inc.weaknesses),
         weakPhrases: maxMerge(cur.weakPhrases, inc.weakPhrases),
         srs: mergeSrs(cur.srs, inc.srs),
-        jaEdits: Object.assign({}, inc.jaEdits, cur.jaEdits)
+        jaEdits: Object.assign({}, inc.jaEdits, cur.jaEdits),
+        quotes: cur.quotes.concat(inc.quotes.filter(q => !cur.quotes.some(x => x.en === q.en)))
       };
       const curCustom = getCustomPhrases();
       // 補足の書き換え用ファイル（updateCustom: true）は、同じ英文の日本語・タグを新しい内容で上書きする
@@ -2977,13 +2992,13 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v139';
+  const APP_VERSION = 'v140';
   window.EA = {
     speakThen,
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
     esc, dateKey, getStore, saveStore, getCustomPhrases, saveCustomPhrases, getAllPhrases,
-    isFavorite, toggleFavorite, touchToday, isResting, toggleResting, setResting, markStudied, recordResult, countSpeak, getWeakPhrases, calcStreak, updateStreakBadge,
+    isFavorite, toggleFavorite, getSavedQuotes, isQuoteSaved, toggleQuote, touchToday, isResting, toggleResting, setResting, markStudied, recordResult, countSpeak, getWeakPhrases, calcStreak, updateStreakBadge,
     splitJa, usageFor, renderUsage, autoSpeak, setGenre, getPhrasesFor, populateGenreSelect, ensureNonEmpty,
     speak, createRecognizer, compareText, bestMatch,
     downloadBackup, importBackup,
