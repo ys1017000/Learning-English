@@ -935,6 +935,140 @@
   function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function safeSet(key, val) { try { localStorage.setItem(key, val); return true; } catch (e) { return false; } }
 
+
+  /* ---------- 👆 単語タップで意味（長文リスニングなど） ----------
+     EA.wordTap(root)：root の中の .wt-en の英文を単語ごとにタップできるようにする。
+     意味は ① word-data.js の熟語（WT_IDIOMS）と、文に入っているマイ単語・フレーズの短い表現 ② LISTEN_WORDS ③ WT_DICT ④ 無ければ翻訳API（端末に保存） */
+  const WT_CACHE = 'english_app_wtcache';
+  function wtCss() {
+    if (document.getElementById('wtStyle')) return;
+    const st = document.createElement('style'); st.id = 'wtStyle';
+    st.textContent = '.wt{cursor:pointer;border-radius:3px;}.wt:active,.wt.on{background:#fde68a;}' +
+      '#wtPop{position:absolute;z-index:9999;max-width:min(320px,92vw);background:#1e293b;color:#fff;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,0.25);}' +
+      '#wtPop b{color:#fde68a;}#wtPop .id{border-top:1px solid #475569;margin-top:0.35rem;padding-top:0.35rem;}#wtPop .id b{color:#a5f3fc;}' +
+      '#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}';
+    document.head.appendChild(st);
+  }
+  function wtWrap(el) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
+    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/([A-Za-z][A-Za-z'’]*)/).forEach((part, i) => {
+        if (!part) return;
+        if (i % 2) { const sp = document.createElement('span'); sp.className = 'wt'; sp.textContent = part; frag.appendChild(sp); }
+        else frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  const wtToks = t => String(t).toLowerCase().replace(/[’]/g, "'").replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  function wtLemmas(w) {
+    w = w.toLowerCase().replace(/[’]/g, "'");
+    const out = [w];
+    if (/'s$/.test(w)) out.push(w.slice(0, -2));
+    if (/ies$/.test(w)) out.push(w.slice(0, -3) + 'y');
+    if (/ied$/.test(w)) out.push(w.slice(0, -3) + 'y');
+    if (/es$/.test(w)) out.push(w.slice(0, -2));
+    if (/s$/.test(w)) out.push(w.slice(0, -1));
+    if (/ed$/.test(w)) { out.push(w.slice(0, -2)); out.push(w.slice(0, -1)); if (/(.)\1ed$/.test(w)) out.push(w.slice(0, -3)); }
+    if (/ing$/.test(w)) { out.push(w.slice(0, -3)); out.push(w.slice(0, -3) + 'e'); if (/(.)\1ing$/.test(w)) out.push(w.slice(0, -4)); }
+    if (/ly$/.test(w)) out.push(w.slice(0, -2));
+    return out;
+  }
+  // 型（"a|b * c"）が単語列のどこかに合えば、その範囲を返す
+  function wtMatch(pat, toks) {
+    const P = pat.split(' ');
+    for (let st = 0; st < toks.length; st++) {
+      let ti = st, ok = true;
+      for (let k = 0; k < P.length && ok; k++) {
+        if (P[k] === '*') {
+          const nx = P[k + 1]; if (!nx) break;
+          const alts = nx.split('|'); let f = -1;
+          for (let g = ti; g <= Math.min(ti + 3, toks.length - 1); g++) if (alts.includes(toks[g])) { f = g; break; }
+          if (f < 0) ok = false; else { ti = f + 1; k++; }
+        } else if (ti < toks.length && P[k].split('|').includes(toks[ti])) ti++;
+        else ok = false;
+      }
+      if (ok) return [st, ti - 1];
+    }
+    return null;
+  }
+  function wtIdioms(sentence, wi) {
+    const toks = wtToks(sentence), out = [], seen = new Set();
+    (window.WT_IDIOMS || []).forEach(([pat, ja]) => {
+      const r = wtMatch(pat, toks);
+      if (r && wi >= r[0] && wi <= r[1]) { const t = toks.slice(r[0], r[1] + 1).join(' '); if (!seen.has(t)) { seen.add(t); out.push([t, ja]); } }
+    });
+    // マイ単語・フレーズの短い表現（2〜4語）で、この文に入っているもの
+    try {
+      getAllPhrases().forEach(p => {
+        if (out.length >= 4) return;
+        const en = String(p[1] || ''); if (/[～~]/.test(en)) return;
+        const pt = wtToks(en); if (pt.length < 2 || pt.length > 4) return;
+        const r = wtMatch(pt.join(' '), toks);
+        if (r && wi >= r[0] && wi <= r[1] && !seen.has(pt.join(' '))) { seen.add(pt.join(' ')); out.push([en.replace(/[.!?]+$/, ''), splitJa(p[2]).main]); }
+      });
+    } catch (e) {}
+    return out.sort((a, b) => b[0].split(' ').length - a[0].split(' ').length).slice(0, 3);
+  }
+  function wtLocal(w) {
+    const L = window.LISTEN_WORDS || {}, D = window.WT_DICT || {};
+    for (const k of wtLemmas(w)) {
+      if (L[k]) return { k, ja: L[k][1] + (L[k][2] ? '（' + L[k][2] + '）' : ''), pos: { adj: '形容詞', adv: '副詞', verb: '動詞' }[L[k][0]] || '' };
+      if (D[k]) return { k, ja: D[k] };
+    }
+    return null;
+  }
+  function wtClose() { const p = document.getElementById('wtPop'); if (p) p.remove(); document.querySelectorAll('.wt.on').forEach(e => e.classList.remove('on')); }
+  async function wtShow(span) {
+    wtClose(); wtCss(); span.classList.add('on');
+    const word = span.textContent, host = span.closest('.wt-en');
+    const words = Array.from(host.querySelectorAll('.wt')), wi = words.indexOf(span);
+    const sentence = words.map(e => e.textContent).join(' ');
+    const loc = wtLocal(word), ids = wtIdioms(sentence, wi);
+    const pop = document.createElement('div'); pop.id = 'wtPop';
+    const body = mean => '<div><b>' + esc(word) + '</b>' + (loc && loc.pos ? ' <span style="opacity:0.7;font-size:0.75rem;">' + loc.pos + '</span>' : '') + '　' + mean + '</div>' +
+      ids.map(x => '<div class="id">💡 <b>' + esc(x[0]) + '</b>　' + esc(x[1]) + '</div>').join('') +
+      '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
+    let mean = loc ? esc(loc.ja) : '<span style="opacity:0.7;">調べています…</span>';
+    pop.innerHTML = body(mean);
+    document.body.appendChild(pop);
+    const place = () => {
+      const r = span.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+      let left = r.left + window.scrollX + r.width / 2 - pw / 2;
+      left = Math.max(window.scrollX + 8, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 8));
+      let top = r.bottom + window.scrollY + 6;
+      if (r.bottom + ph + 12 > window.innerHeight && r.top > ph + 12) top = r.top + window.scrollY - ph - 6;
+      pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    };
+    place();
+    if (!loc) {
+      const key = word.toLowerCase();
+      let c = {}; try { c = JSON.parse(localStorage.getItem(WT_CACHE) || '{}'); } catch (e) {}
+      let ja = c[key];
+      if (!ja) { const r = await translate(word, 'en|ja'); ja = r && r.ok ? r.text : ''; if (ja) { c[key] = ja; try { localStorage.setItem(WT_CACHE, JSON.stringify(c)); } catch (e) {} } }
+      if (document.getElementById('wtPop') !== pop) return;
+      pop.innerHTML = body(ja ? esc(ja) + ' <span style="opacity:0.6;font-size:0.7rem;">（自動翻訳）</span>' : '<span style="opacity:0.7;">辞書にない単語です（翻訳もできませんでした）</span>');
+      place();
+    }
+  }
+  function wordTap(root) {
+    if (!root) return;
+    root.querySelectorAll('.wt-en').forEach(el => { if (!el.dataset.wt) { el.dataset.wt = '1'; wtWrap(el); } });
+    if (!document.body.dataset.wtOn) {
+      document.body.dataset.wtOn = '1';
+      document.addEventListener('click', e => {
+        const say = e.target.closest('[data-wtsay]');
+        if (say) { e.stopPropagation(); speak(say.dataset.wtsay, 'en-US', 0.85); return; }
+        if (e.target.closest('[data-wtclose]')) { wtClose(); return; }
+        const sp = e.target.closest('.wt');
+        if (sp) { e.stopPropagation(); wtShow(sp); return; }
+        if (!e.target.closest('#wtPop')) wtClose();
+      }, true);
+    }
+  }
+
   /* ---------- 学習データ ---------- */
   function defaultStore() {
     return { studied: [], quizStats: { correct: 0, total: 0 }, speakCount: 0, history: {}, weaknesses: {}, weakPhrases: {}, favorites: [], resting: [], srs: {}, jaEdits: {}, quotes: [] };
@@ -3005,7 +3139,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v142';
+  const APP_VERSION = 'v143';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -3017,7 +3151,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    getDuePhrases, daysUntil, parseKey, toast, translate, decodeEntities, normJa,
+    getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

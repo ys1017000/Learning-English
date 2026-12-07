@@ -63,8 +63,9 @@
     <div id="box" aria-live="polite"></div>
   </div>
 
-  <script src="common.js?v=75"></script>
+  <script src="common.js?v=76"></script>
   <script src="reading-data.js?v=4"></script>
+  <script src="word-data.js?v=1"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -151,6 +152,8 @@
       h += [stepRead, stepQuiz, stepSent, stepReply][step]();
       h += '</div>';
       $('box').innerHTML = h;
+      { const p = document.getElementById('wtPop'); if (p) p.remove(); }
+      if (step === 2) EA.wordTap($('box'));
     }
     function paraHtml(sents) {
       let h = '', p = '';
@@ -201,7 +204,7 @@
       return h;
     }
     function stepSent() {
-      let h = '<div class="rd-tip">英文を読んで意味を考えてから、グレーのところをタップして訳を確認。<b>太字</b>は使える言い方、🇩🇪 はドイツ語っぽい言い方（読めればOK）。</div>' +
+      let h = '<div class="rd-tip">英文を読んで意味を考えてから、グレーのところをタップして訳を確認。<b>太字</b>は使える言い方、🇩🇪 はドイツ語っぽい言い方（読めればOK）。<br>👆 英文の単語をタップすると、意味と熟語が出ます。</div>' +
         '<div class="rd-bar"><button type="button" class="btn btn-secondary" data-all="1">' + (showAll ? '🙈 訳を隠す' : '👀 訳を全部見る') + '</button>' +
         '<button type="button" class="btn btn-secondary" data-play="1">' + (playing ? '⏹ 止める' : '🔊 全文を聞く') + '</button></div>';
       const missing = cur.dmId ? cur.sents.filter(s => !s.ja).length : 0;
@@ -209,7 +212,7 @@
       cur.sents.forEach((s, i) => {
         const ja = s.ja ? (showAll || s.open ? '<div class="ja">' + esc(s.ja) + '</div>' : '<div class="ja off" data-ja="' + i + '">👆 タップで訳を見る</div>') :
           '<div class="ja"><button type="button" class="tiny-btn" data-tr="' + i + '">🌐 訳す</button></div>';
-        h += '<div class="rd-sent' + (s.p && i ? ' para' : '') + '" id="s' + i + '"><div class="row"><div class="en">' + bold(s.en) + '</div>' +
+        h += '<div class="rd-sent' + (s.p && i ? ' para' : '') + '" id="s' + i + '"><div class="row"><div class="en wt-en">' + bold(s.en) + '</div>' +
           '<div class="acts"><button type="button" data-say="' + i + '" aria-label="読み上げ">🔊</button></div></div>' + ja +
           (s.note ? '<div class="note">💡 ' + esc(s.note) + '</div>' : '') + '</div>';
       });

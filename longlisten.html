@@ -66,8 +66,9 @@
     <div class="card" id="box" aria-live="polite"></div>
   </div>
 
-  <script src="common.js?v=75"></script>
+  <script src="common.js?v=76"></script>
   <script src="reading-data.js?v=4"></script>
+  <script src="word-data.js?v=1"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -154,7 +155,10 @@
         '<div class="ll-tabs">' + STEPS.map((s, i) => '<button type="button" data-step="' + i + '" class="' + (i === step ? 'on' : '') + '">' + s + '</button>').join('') + '</div>';
       h += [sPrep, sListen, sWords, sBlank, sScript][step]();
       $('box').innerHTML = h;
+      if (step >= 3) EA.wordTap($('box'));
+      wtCloseIfAny();
     }
+    function wtCloseIfAny() { const p = document.getElementById('wtPop'); if (p) p.remove(); }
     function wordRow(k) {
       const w = W[k];
       return '<div class="ll-word"><div class="w"><span class="t-' + w[0] + '">' + esc(k) + '</span>' + (w[3] ? '<span class="ll-dm">DM</span>' : '') + '<small>' + esc(w[2]) + '</small><div class="m">' + esc(w[1]) + '</div></div>' +
@@ -202,20 +206,20 @@
       return h + '<div class="ll-bar"><button type="button" class="btn btn-secondary" data-step="1">② もう一度聞く</button><button type="button" class="btn" data-step="3">④ 穴埋め →</button></div>';
     }
     function sBlank() {
-      let h = '<div class="ll-tip">🔊 で1文ずつ聞いて、空欄に入る単語を考えてから、空欄をタップして確認。（形）＝形容詞、（副）＝副詞、（動）＝動詞。</div>';
+      let h = '<div class="ll-tip">🔊 で1文ずつ聞いて、空欄に入る単語を考えてから、空欄をタップして確認。（形）＝形容詞、（副）＝副詞、（動）＝動詞。<br>👆 英文の単語をタップすると、意味と熟語が出ます。</div>';
       cur.s.forEach((x, i) => {
         let n = 0;
         const en = esc(x[0]).replace(/\{\{(.+?)\}\}/g, (m, a) => { const k = keyOf(a), w = W[k]; return '<button type="button" class="ll-blank" data-reveal="' + esc(a.split('|')[0]) + '" data-t="' + (w ? w[0] : 'adj') + '">（' + (w ? { adj: '形', adv: '副', verb: '動' }[w[0]] : '?') + '）</button>'; });
-        h += '<div class="ll-sent" id="s' + i + '"><div class="row"><div class="en">' + en + '</div><div class="acts"><button type="button" data-ssay="' + i + '" aria-label="読み上げ">🔊</button></div></div></div>';
+        h += '<div class="ll-sent" id="s' + i + '"><div class="row"><div class="en wt-en">' + en + '</div><div class="acts"><button type="button" data-ssay="' + i + '" aria-label="読み上げ">🔊</button></div></div></div>';
       });
       return h + '<div class="ll-bar" style="margin-top:0.8rem;"><button type="button" class="btn btn-secondary" data-revealall="1">全部見る</button><button type="button" class="btn" data-step="4">⑤ 英文と訳 →</button></div>';
     }
     function sScript() {
-      let h = '<p class="ll-legend"><span class="t-adj">■形容詞</span>　<span class="t-adv">■副詞</span>　<span class="t-verb">■動詞</span></p>' +
+      let h = '<p class="ll-legend"><span class="t-adj">■形容詞</span>　<span class="t-adv">■副詞</span>　<span class="t-verb">■動詞</span>　👆 単語をタップで意味</p>' +
         '<div class="ll-bar"><button type="button" class="btn btn-secondary" data-ja="1">' + (showJa ? '🙈 訳を隠す' : '👀 訳を見る') + '</button>' +
         '<button type="button" class="btn btn-secondary" data-play="1">' + (playing ? '⏹ 止める' : '🔊 英文を見ながら聞く') + '</button></div>';
       cur.s.forEach((x, i) => {
-        h += '<div class="ll-sent" id="s' + i + '"><div class="row"><div class="en">' + marked(x[0]) + '</div><div class="acts"><button type="button" data-ssay="' + i + '" aria-label="読み上げ">🔊</button></div></div>' +
+        h += '<div class="ll-sent" id="s' + i + '"><div class="row"><div class="en wt-en">' + marked(x[0]) + '</div><div class="acts"><button type="button" data-ssay="' + i + '" aria-label="読み上げ">🔊</button></div></div>' +
           (showJa ? '<div class="ja">' + esc(x[1]) + '</div>' : '') + '</div>';
       });
       return h + '<div class="ll-tip" style="margin-top:0.8rem;">おすすめ：英文を見ながら1回聞いたら、② に戻って<b>もう一度耳だけで</b>聞いてみよう。さっきより聞き取れるはず。</div>' +
