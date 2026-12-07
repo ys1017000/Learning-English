@@ -144,6 +144,34 @@
       slots: [['日本の冬', 'Japanese winters'], ['この店', 'this place'], ['東京の電車', 'the trains in Tokyo'], ['このアイデア', 'this idea'], ['おでん', 'oden']] }
 ,
     // ===== 2026-11-20 追加：want（現実）と would / could（頭の中の想像） =====
+    // ---- How ＋形容詞・副詞（どれくらい？）2026-12-07 ----
+    { id: 'how-adj', chunk: 'How ＋形容詞 ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How', post: '?', head: '',
+      note: 'How のすぐ後ろに形容詞・副詞をくっつけて「どれくらい〜？」。How tall / How far / How long のように2語で1つと覚える。',
+      slots: [['身長はどれくらい？', 'tall are you'], ['駅までどれくらい遠い？', 'far is the station'], ['そのお店、どれくらい混んでた？', 'crowded was the restaurant'], ['旅行はどれくらいの長さだった？', 'long was your trip'], ['その映画、どれくらい怖かった？', 'scary was the movie']] },
+    { id: 'how-much-know', chunk: 'How much do you know about ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How much do you know about', post: '?', head: 'について、どれくらい知ってる？', prep: 'about',
+      note: 'How much ＝「どれくらいの量」。数えられないもの（知識・お金・時間）に。知っている「量」を聞くので much。',
+      slots: [['日本の文化', 'Japanese culture'], ['ドイツの歴史', 'German history'], ['アニメ', 'anime'], ['日本料理', 'Japanese food'], ['このあたり', 'this area']] },
+    { id: 'how-much-is', chunk: 'How much is ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How much is', post: '?', head: 'はいくら？',
+      note: 'How much ＝値段も聞ける。複数のものなら How much are ～?',
+      slots: [['これ', 'this'], ['チケット', 'the ticket'], ['京都までの電車', 'the train to Kyoto'], ['このコート', 'this coat'], ['1泊', 'one night']] },
+    { id: 'how-many', chunk: 'How many ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How many', post: '?', head: '',
+      note: 'How many ＋数えられる名詞の複数形＝「何人・何個・何回」。much と many の違いは「数えられるかどうか」。',
+      slots: [['兄弟は何人いる？', 'siblings do you have'], ['何か国語話せる？', 'languages do you speak'], ['何人来るの？', 'people are coming'], ['ドイツには何回行った？', 'times have you been to Germany'], ['日本に何年いるの？', 'years have you been in Japan']] },
+    { id: 'how-long-take', chunk: 'How long does it take to ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How long does it take to', post: '?', head: '', headFirst: true, tailJa: 'のに、どれくらいかかる？',
+      note: 'How long ＝「どれくらいの時間（長さ）」。It takes ～.（〜かかる）で答える。',
+      slots: [['駅まで歩く', 'walk to the station'], ['ドイツまで飛行機で行く', 'fly to Germany'], ['これを作る', 'make this'], ['日本語を覚える', 'learn Japanese'], ['家に帰る', 'get home']] },
+    { id: 'how-long-have', chunk: 'How long have you ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How long have you', post: '?', head: '', headFirst: true, tailJa: 'どれくらい？',
+      note: 'How long have you ＋過去分詞?＝「〜してどれくらい？」（今も続いていること）。答えは For two years. / Since April.',
+      slots: [['日本に住んで', 'lived in Japan'], ['ドイツ語を教えて', 'been teaching German'], ['演技を習って', 'been taking acting classes'], ['ここで待って', 'been waiting here'], ['その友達と知り合って', 'known that friend']] },
+    { id: 'how-often', chunk: 'How often do you ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How often do you', post: '?', head: 'どれくらいの頻度で', headFirst: true, tailJa: '？',
+      note: 'How often ＝「どれくらいよく（頻度）」。答えは every day / once a week / sometimes。',
+      slots: [['家族と話す', 'talk to your family'], ['料理する', 'cook'], ['ドイツに帰る', 'go back to Germany'], ['映画館に行く', 'go to the movies'], ['運動する', 'work out']] },
+    { id: 'how-far', chunk: 'How far is ～ from here?', group: 'How ＋形容詞（どれくらい？）', pre: 'How far is', post: ' from here?', head: 'ここから', headFirst: true, tailJa: 'まで、どれくらい？',
+      note: 'How far ＝「どれくらい遠い（距離）」。答えは It\'s about 10 minutes on foot. のように時間で答えてもOK。',
+      slots: [['駅', 'the station'], ['あなたの家', 'your place'], ['ホテル', 'the hotel'], ['空港', 'the airport'], ['そのお店', 'the restaurant']] },
+    { id: 'how-well', chunk: 'How well do you ～?', group: 'How ＋形容詞（どれくらい？）', pre: 'How well do you', post: '?', head: 'どれくらい', headFirst: true, tailJa: '？',
+      note: 'How well ＝「どれくらい上手に・よく」。well は good の副詞。',
+      slots: [['日本語を話せる', 'speak Japanese'], ['その人のことを知ってる', 'know her'], ['料理できる', 'cook'], ['ギターを弾ける', 'play the guitar'], ['夜は眠れてる', 'sleep at night']] },
     { id: 'i-want-to', chunk: 'I want to ～!（現実）', group: '想像の would / could', pre: 'I want to', post: '!', head: 'たい！',
       note: 'want＝今すぐ・本当に〜したい（現実）。続くのは Let\'s go!（行こう！）。次の I\'d love to ～, but と同じ言葉で言い比べてみよう。',
       slots: [['会い', 'see you'], ['イルミネーション見', 'see the Christmas lights'], ['一緒に行き', 'go with you'], ['もっと一緒にい', 'stay longer'], ['もっと話し', 'talk more']] },
@@ -494,6 +522,7 @@
   // 🌙 カードの英文 → 使われている型（ロードマップの「昼のカード → 夜に型で応用」用）
   //   基本は型の前半（pre）か後半（post）が文に入っているか。ずれる型だけ MATCH で上書き（null＝自動で探さない）
   var MATCH = {
+    'how-adj': null, 'how-many': /^How many\b/i,
     'it-means': /\b(it|that) means\b|" means\b/i, 'okay-with-you': /\bokay with you\?/i, 'what-mean': /\bwhat do(es)? (you|it|that|this|that word)\b.*\bmean\b/i,
     'while-contrast': /^While (?!I was)/, 'while-ing': /\bwhile (I|I'm|you|you're)\b/i, 'while-was': /\bwhile I was\b/i, 'during-noun': /\bduring\b/i,
     'i-could-offer': /\bI could (?!be)\w/i, 'id-love-but': /\bI'd love to\b/i, 'id-like-to': /\bI'd like to\b/i, 'would-be-nice': /\b(it|that) would be (nice|fun|great)\b|\bit'd be (nice|fun|great)\b/i,

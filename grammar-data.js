@@ -2636,6 +2636,73 @@
       { situation: '「昨日電話するはずだったのに、ごめん」', sentence: 'I ___ supposed to call you yesterday.', options: ['was', 'am', 'were', 'have'], answer: 'was', full: 'I was supposed to call you yesterday.', why: 'was supposed to ＝〜するはずだった（のにしなかった）。' },
       { situation: '「せめて割り勘にしようって言ってくれてもよかったのに！」', sentence: 'You could have at least ___ to split the bill!', options: ['offered', 'offer', 'offering', 'to offer'], answer: 'offered', full: 'You could have at least offered to split the bill!', why: 'could have ＋ 過去分詞で「〜してくれてもよかったのに」。' }
     ]
+  }, {
+    id: 'how-adj',
+    title: 'どれくらい〜？：How ＋形容詞・副詞',
+    short: '「どれくらい〜？」（How much / many / long / often / far / well）',
+    intro: '日本語の「どれくらい」は1つですが、英語は「何がどれくらいか」で How のあとの語が変わります。量なら much、数なら many、時間なら long、回数なら often、距離なら far、上手さなら well。How と形容詞・副詞をくっつけて、2語で1つの疑問詞として覚えると言いやすくなります。',
+    groups: [
+      {
+        name: '① 量・数・値段',
+        note: '数えられないもの（知識・お金・時間・水）は much、数えられるもの（人・国・回数）は many。',
+        forms: [
+          { key: 'How much', kana: 'ハウ マッチ', kanaNote: '', label: 'How much ＋ 疑問文?', ja: 'どれくらい（量）？／いくら？', nuance: '知識の量、値段、時間の量など。',
+            ex: ['How much do you know about Japanese culture?', '日本の文化について、どれくらい知ってる？'], tone: 'How much is this?（これはいくら？）' },
+          { key: 'How many', kana: 'ハウ メニィ', kanaNote: '', label: 'How many ＋ 名詞の複数形 ～?', ja: 'いくつ・何人・何回？', nuance: 'many のすぐ後ろに数えたいものを置く。',
+            ex: ['How many languages do you speak?', '何か国語話せる？'], tone: 'How many people are coming?（何人来る？）' }
+        ]
+      },
+      {
+        name: '② 時間・回数・距離',
+        note: '「どれくらいかかる・続いてる」は long、「どれくらいよく」は often、「どれくらい遠い」は far。',
+        forms: [
+          { key: 'How long', kana: 'ハウ ロング', kanaNote: '', label: 'How long ～?', ja: 'どれくらいの時間・長さ？', nuance: 'かかる時間（does it take）、続いている期間（have you ～）。',
+            ex: ['How long does it take to get there?', 'そこまでどれくらいかかる？'], tone: 'How long have you lived in Japan?（日本に住んでどれくらい？）' },
+          { key: 'How often', kana: 'ハウ オーフン', kanaNote: '', label: 'How often do you ～?', ja: 'どれくらいの頻度で？', nuance: '習慣を聞く。答えは every day / once a week。',
+            ex: ['How often do you go back to Germany?', 'どれくらいの頻度でドイツに帰るの？'], tone: '「何回」そのものなら How many times ～?' },
+          { key: 'How far', kana: 'ハウ ファー', kanaNote: '', label: 'How far is ～ (from here)?', ja: 'どれくらい遠い？', nuance: '距離。答えは時間でもOK（It\'s 10 minutes on foot.）。',
+            ex: ['How far is the station from here?', 'ここから駅まで、どれくらい？'], tone: '' }
+        ]
+      },
+      {
+        name: '③ 程度（形容詞をそのまま）',
+        note: 'How ＋ 形容詞 ＋ be動詞 ＋ 主語? の形で、どんな形容詞でも「どれくらい〜？」が作れる。',
+        forms: [
+          { key: 'How + 形容詞', kana: '', kanaNote: '', label: 'How ＋ 形容詞 ＋ is / was ＋ 主語?', ja: 'どれくらい〜？', nuance: '形容詞を How のすぐ後ろへ。is / was は主語の前。',
+            ex: ['How tall are you?', '身長はどれくらい？'], tone: 'How crowded was the restaurant?（お店、どれくらい混んでた？）／How cold is it in Germany now?（今ドイツはどれくらい寒い？）' },
+          { key: 'How well', kana: 'ハウ ウェル', kanaNote: '', label: 'How well do you ～?', ja: 'どれくらい上手に・よく？', nuance: 'well は good の副詞。動詞の上手さ・よさを聞く。',
+            ex: ['How well do you speak Japanese?', 'どれくらい日本語を話せる？'], tone: '' }
+        ]
+      }
+    ],
+    compare: {
+      lead: '例：「どれくらい？」の言い分け',
+      rows: [
+        ['How much water?', 'どれくらいの量の水？（数えない）'],
+        ['How many bottles?', '何本？（数える）'],
+        ['How long did you wait?', 'どれくらい待った？（時間）'],
+        ['How often do you cook?', 'どれくらいの頻度で料理する？（回数）'],
+        ['How far is it?', 'どれくらい遠い？（距離）'],
+        ['How well do you know him?', '彼のこと、どれくらい知ってる？（よさ・深さ）']
+      ]
+    },
+    cautions: [
+      '「どれくらい知ってる？」は How much do you know ～?。How many はダメ（知識は数えない）。',
+      'How と形容詞は離さない：×How is the station far? → ○How far is the station?',
+      'How long は時間・期間、How far は距離。「駅まで歩いてどれくらい？」はどちらでも聞けるが、時間なら How long does it take to walk to the station?'
+    ],
+    quiz: [
+      { situation: '日本の文化について、どれくらい知ってる？', sentence: 'How ___ do you know about Japanese culture?', options: ['much', 'many', 'long', 'often'], answer: 'much', full: 'How much do you know about Japanese culture?', why: '知識は数えないので much。' },
+      { situation: '何か国語話せる？', sentence: 'How ___ languages do you speak?', options: ['many', 'much', 'often', 'well'], answer: 'many', full: 'How many languages do you speak?', why: '言語は数えられる（複数形）ので many。' },
+      { situation: 'そこまでどれくらいかかる？', sentence: 'How ___ does it take to get there?', options: ['long', 'far', 'much', 'often'], answer: 'long', full: 'How long does it take to get there?', why: 'かかる時間は How long。' },
+      { situation: 'どれくらいの頻度でドイツに帰るの？', sentence: 'How ___ do you go back to Germany?', options: ['often', 'many', 'long', 'far'], answer: 'often', full: 'How often do you go back to Germany?', why: '頻度は How often。' },
+      { situation: 'ここから駅まで、どれくらい？（距離）', sentence: 'How ___ is the station from here?', options: ['far', 'long', 'much', 'well'], answer: 'far', full: 'How far is the station from here?', why: '距離は How far。' },
+      { situation: 'どれくらい日本語を話せる？', sentence: 'How ___ do you speak Japanese?', options: ['well', 'good', 'much', 'many'], answer: 'well', full: 'How well do you speak Japanese?', why: '動詞（speak）の上手さは副詞 well。good は形容詞。' },
+      { situation: '身長はどれくらい？', sentence: 'How ___ are you?', options: ['tall', 'high', 'long', 'big'], answer: 'tall', full: 'How tall are you?', why: '人の身長は tall。high は山や建物の高さ。' },
+      { situation: '日本に住んでどれくらい？', sentence: 'How long ___ you lived in Japan?', options: ['have', 'do', 'are', 'did'], answer: 'have', full: 'How long have you lived in Japan?', why: '今も続いている期間は現在完了 have ＋過去分詞。' },
+      { situation: 'お店、どれくらい混んでた？', sentence: 'How ___ was the restaurant?', options: ['crowded', 'much', 'many', 'often'], answer: 'crowded', full: 'How crowded was the restaurant?', why: 'How ＋形容詞（crowded）＋ was ＋主語。' },
+      { situation: 'これ、いくら？', sentence: 'How ___ is this?', options: ['much', 'many', 'expensive', 'price'], answer: 'much', full: 'How much is this?', why: '値段は How much。' }
+    ]
   }];
 
 
@@ -2647,7 +2714,7 @@
     { name: '💭 気持ち・仮定（would / could）', ids: ['would-could', 'would-distance', 'modal-perfect', 'thought-would', 'hope-wish', 'intend', 'expected-supposed'] },
     { name: '⚖️ 比べる', ids: ['comparative', 'as-as'] },
     { name: '🧩 語の形・語順（名詞・形容詞・副詞・受け身）', ids: ['adj-noun', 'adj-noun-2', 'adverb-position', 'get-adj', 'being-done'] },
-    { name: '🔀 似た表現の使い分け', ids: ['prepositions', 'lately-recently', 'else-other', 'even', 'think-of-about', 'remember', 'for-usage', 'small-mistakes'] },
+    { name: '🔀 似た表現の使い分け', ids: ['how-adj', 'prepositions', 'lately-recently', 'else-other', 'even', 'think-of-about', 'remember', 'for-usage', 'small-mistakes'] },
     { name: '🗣 話し言葉・発音', ids: ['contractions', 'linking'] },
     { name: '🔄 日本語→英語の発想', ids: ['think-person', 'think-have', 'think-naru', 'think-phrases', 'think-simple', 'think-thing', 'think-soft', 'think-image', 'would-distance'] }
   ];
