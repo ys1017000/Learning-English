@@ -951,7 +951,7 @@
   }
   function wtWrap(el) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
-    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
+    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt,.no-wt') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
     nodes.forEach(n => {
       const frag = document.createDocumentFragment();
       n.nodeValue.split(/([A-Za-z][A-Za-z'’]*)/).forEach((part, i) => {
@@ -1908,7 +1908,7 @@
     return cachedVoices.find(v => v.lang === lang) ||
       cachedVoices.find(v => v.lang.replace('_', '-').startsWith(base)) || null;
   }
-  function speak(text, lang, rate) {
+  function speak(text, lang, rate, who) {
     if (!('speechSynthesis' in window) || !text) return;
     const synth = window.speechSynthesis;
     if (!cachedVoices.length) loadVoices();
@@ -1916,8 +1916,9 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang || 'en-US';
       u.rate = rate || 1.0;
-      const v = pickVoice(u.lang);
+      const v = who ? voiceFor(u.lang, who) : pickVoice(u.lang);
       if (v) u.voice = v;
+      if (who === 'A') u.pitch = 0.9; else if (who === 'B') u.pitch = 1.2;
       try { synth.resume(); } catch (e) {}
       synth.speak(u);
     };
@@ -1926,7 +1927,15 @@
     else go();
   }
   // 読み終わったら onEnd を呼ぶ読み上げ（🎧 聞き流し用）。読み上げが使えないときは時間で次へ進める
-  function speakThen(text, lang, rate, onEnd) {
+  // 💬 会話の読み上げ：B は別の声（無ければ声の高さ）で読む。A は少し低め
+  function voiceFor(lang, who) {
+    const base = pickVoice(lang);
+    if (who !== 'B') return base;
+    const b = lang.split('-')[0];
+    const alts = cachedVoices.filter(v => v.lang.replace('_', '-').startsWith(b) && (!base || v.name !== base.name));
+    return alts.find(v => v.lang.replace('_', '-') === lang) || alts[0] || base;
+  }
+  function speakThen(text, lang, rate, onEnd, who) {
     let called = false;
     const fin = () => { if (called) return; called = true; clearTimeout(guard); if (onEnd) onEnd(); };
     // 端末によって onend が来ないことがあるので、文字数から長めの時間で保険をかける
@@ -1936,7 +1945,8 @@
     if (!cachedVoices.length) loadVoices();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang || 'en-US'; u.rate = rate || 1.0;
-    const v = pickVoice(u.lang); if (v) u.voice = v;
+    const v = who ? voiceFor(u.lang, who) : pickVoice(u.lang); if (v) u.voice = v;
+    if (who === 'A') u.pitch = 0.9; else if (who === 'B') u.pitch = 1.2;
     u.onend = fin; u.onerror = fin;
     try { synth.resume(); } catch (e) {}
     synth.speak(u);
@@ -3139,7 +3149,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v143';
+  const APP_VERSION = 'v144';
   window.EA = {
     speakThen,
     APP_VERSION,
