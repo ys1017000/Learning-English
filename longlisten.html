@@ -66,7 +66,7 @@
     <div class="card" id="box" aria-live="polite"></div>
   </div>
 
-  <script src="common.js?v=74"></script>
+  <script src="common.js?v=75"></script>
   <script src="reading-data.js?v=4"></script>
   <script>
   (function () {
@@ -94,7 +94,20 @@
     function marked(en) { return esc(en).replace(/\{\{(.+?)\}\}/g, (m, a) => { const k = keyOf(a), w = W[k]; return '<mark class="t-' + (w ? w[0] : 'adj') + '">' + a.split('|')[0] + '</mark>'; }); }
 
     let cur = null, step = 0, rate = 0.9, loop = false, playing = false, pos = 0, picks = new Set(), checked = false, opts = [], showJa = false, playTag = 0, listenedOnce = false;
-    function stop() { playing = false; playTag++; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+    // 📱 再生中は画面を消さない（Wake Lock。iPhone は iOS 16.4 以降。読み上げは画面が消えると止まるため）
+    let wake = null, wantWake = false;
+    async function syncWake() {
+      try {
+        if (wantWake && !wake && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+          const w = await navigator.wakeLock.request('screen');
+          if (!wantWake) { w.release(); return; }
+          wake = w; w.addEventListener('release', () => { if (wake === w) wake = null; });
+        } else if (!wantWake && wake) { const w = wake; wake = null; await w.release(); }
+      } catch (e) {}
+    }
+    function keepAwake(on) { wantWake = on; syncWake(); }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && playing) keepAwake(true); });
+    function stop() { playing = false; playTag++; keepAwake(false); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
 
     /* ---------- 一覧 ---------- */
     function renderList() {
@@ -163,6 +176,7 @@
         '<div class="ll-player"><button type="button" class="ll-big" data-play="1" aria-label="' + (playing ? '止める' : '再生') + '">' + (playing ? '⏸' : '▶') + '</button>' +
         '<div class="ll-prog"><div style="width:' + pct + '%"></div></div><div class="muted" style="font-size:0.8rem;" id="posLabel">' + Math.min(pos + (playing ? 1 : 0), cur.s.length) + ' / ' + cur.s.length + ' 文</div>' +
         '<div class="ll-ctrl"><button type="button" class="s" data-prev="1">⏮ 1文もどる</button><button type="button" class="s' + (loop ? ' on' : '') + '" data-loop="1">🔁 くり返し</button></div>' +
+        '<p class="muted" style="font-size:0.72rem; text-align:center; margin:0.2rem 0 0;">📱 再生中は画面が自動で消えないようにしています（電源ボタンで画面を消したり、ほかのアプリに切り替えたりすると止まります）</p>' +
         '<div class="ll-ctrl">' + [0.75, 0.9, 1.0].map(r => '<button type="button" class="s' + (rate === r ? ' on' : '') + '" data-rate="' + r + '">' + (r === 0.75 ? 'ゆっくり' : r === 0.9 ? 'ふつう' : '速め') + '</button>').join('') + '</div></div>' +
         (cur.q && cur.q.length ? '<div class="ll-sec">聞きながら考えよう</div>' + cur.q.map((q, i) => '<div style="font-size:0.88rem; margin-bottom:0.2rem;">Q' + (i + 1) + '. ' + esc(q[0]) + '</div>').join('') +
           '<p class="muted" style="font-size:0.75rem;">答えは ③ のあとに出ます。</p>' : '') +
@@ -210,13 +224,13 @@
 
     /* ---------- 再生 ---------- */
     function play(from) {
-      stop(); playing = true; pos = from; const tag = playTag; render();
+      stop(); playing = true; keepAwake(true); pos = from; const tag = playTag; render();
       const nextOne = () => {
         if (tag !== playTag || !cur) return;
         if (pos >= cur.s.length) {
           if (!listenedOnce) { listenedOnce = true; const r = getRec(), p = r.p[cur.id] || { n: 0 }; p.n++; p.d = EA.dateKey(); r.p[cur.id] = p; saveRec(r); mark(); }
           if (loop && step === 1) { pos = 0; setTimeout(nextOne, 1200); return; }
-          playing = false; pos = step === 1 ? cur.s.length : 0; render(); return;
+          playing = false; keepAwake(false); pos = step === 1 ? cur.s.length : 0; render(); return;
         }
         if (step === 1) { const pl = $('posLabel'); if (pl) pl.textContent = (pos + 1) + ' / ' + cur.s.length + ' 文'; const bar = document.querySelector('.ll-prog div'); if (bar) bar.style.width = Math.round((pos + 1) / cur.s.length * 100) + '%'; }
         if (step === 4) { document.querySelectorAll('.ll-sent.now').forEach(e => e.classList.remove('now')); const el = $('s' + pos); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
@@ -225,9 +239,9 @@
       nextOne();
     }
     function playWords(list, withEx) {   // 単語（と例文）を順に読む
-      stop(); playing = true; const tag = playTag; let i = 0;
+      stop(); playing = true; keepAwake(true); const tag = playTag; let i = 0;
       const next = () => {
-        if (tag !== playTag || i >= list.length) { if (tag === playTag) { playing = false; if (!cur) renderList(); } return; }
+        if (tag !== playTag || i >= list.length) { if (tag === playTag) { playing = false; keepAwake(false); if (!cur) renderList(); } return; }
         const k = list[i++], ex = withEx ? exampleOf(k) : null;
         EA.speakThen(k, 'en-US', 0.8, () => {
           if (tag !== playTag) return;
