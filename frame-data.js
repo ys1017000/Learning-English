@@ -32,7 +32,7 @@
     { re: /^(Your voice always )(.+?)([.!?]*)$/i, tip: '主語（Your voice）を変えても使える', alts: [['makes me smile', '笑顔にしてくれる'], ['cheers me up', '元気にしてくれる'], ['helps me sleep', 'よく眠れる']] },
     { re: /^(You make me )(.+?)([.!?]*)$/i, tip: 'make me ＋気持ち／動詞＝私を〜にする', alts: [['feel special', '特別な気持ちにさせてくれる'], ['so happy', 'すごく幸せにしてくれる'], ['want to study harder', 'もっと勉強したくさせる']] },
     { re: /^((?:That|It|This) makes me )(.+?)([.!?]*)$/i, tip: 'makes me ＋形容詞＝私を〜にする', alts: [['so happy', 'すごくうれしい'], ['a little sad', 'ちょっと悲しい'], ['want to try it', 'やってみたくなる']] },
-    { re: /^(You're (?:so |really )?)(.+?)([.!?]*)$/i, tip: '形容詞を変えるだけで、いろいろほめられる', alts: [['so sweet', '優しいね'], ['really funny', '本当に面白いね'], ['so easy to be with', '一緒にいて楽だね']] },
+    { re: /^(You're )(.+?)([.!?]*)$/i, tip: '形容詞を変えるだけで、いろいろほめられる', alts: [['so sweet', '優しいね'], ['really funny', '本当に面白いね'], ['so easy to be with', '一緒にいて楽だね']] },
     // ---- 会いたい・誘う ----
     { re: /^(I wish we could )(.+?)([.!?]*)$/i, tip: 'I wish we could ～＝〜できたらいいのに', alts: [['talk every day', '毎日話せたら'], ['travel together', '一緒に旅行できたら'], ['stay longer', 'もっと長くいられたら']] },
     { re: /^(I was hoping we could )(.+?)([.!?]*)$/i, tip: 'ひかえめなお願い・誘い', alts: [['have dinner together', '一緒に夕食を'], ['talk tonight', '今夜話せたら'], ['go there together', '一緒に行けたら']] },
@@ -105,14 +105,60 @@
     { re: /^(I feel (?:a little |a bit |so |really )?)([a-z]+)([.!?]*)$/i, tip: '気持ちの形容詞を変える（a little でやわらかく）', alts: [['tired', '疲れてる'], ['nervous', '緊張してる'], ['excited', 'ワクワクしてる']] },
     { re: /^(I'm not )(.+?)([.!?]*)$/i, tip: 'I\'m not ＋様子＝〜じゃない', alts: [['sure', 'よく分からない'], ['ready yet', 'まだ準備できてない'], ['mad at all', '全然怒ってない']] },
     { re: /^(I'm (?:a little |a bit |so |really |kind of )?)([a-z]+)([.!?]*)$/i, tip: '気持ちの形容詞を変える（a little・so で強さも変わる）', alts: [['relieved', 'ほっとした'], ['exhausted', 'くたくた'], ['so excited', 'すごくワクワク']] },
-    { re: /^(I'll )(.+?)([.!?]*)$/i, tip: 'I\'ll ＋動詞＝〜するね（その場で決めたこと）', alts: [['call you tonight', '今夜電話する'], ['text you later', 'あとで連絡する'], ['pick you up', '迎えに行く']] }
+    { re: /^(I'll )(.+?)([.!?]*)$/i, tip: 'I\'ll ＋動詞＝〜するね（その場で決めたこと）', alts: [['call you tonight', '今夜電話する'], ['text you later', 'あとで連絡する'], ['pick you up', '迎えに行く']] },
+    // ---- 追加（第2〜6週のカードでよく出る型） ----
+    { re: /^(I've been )(.+?)([.!?]*)$/i, tip: 'I\'ve been ＋様子＝最近ずっと〜（今まで続いている）', alts: [['really busy', 'すごく忙しかった'], ['doing well', '元気にしてた'], ['a little tired lately', '最近ちょっと疲れてる']] },
+    { re: /^(I've never )(.+?)([.!?]*)$/i, tip: 'I\'ve never ＋過去分詞＝一度も〜したことがない', alts: [['been to Germany', 'ドイツに行った'], ['tried that', 'それを試した'], ['seen snow like this', 'こんな雪を見た']] },
+    { re: /^(Have you ever )(.+?)(\?)$/i, tip: 'Have you ever ＋過去分詞?＝〜したことある？', alts: [['been to Kyoto', '京都に行った'], ['tried natto', '納豆を食べた'], ['seen Mt. Fuji', '富士山を見た']] },
+    { re: /^(I thought it would )(.+?)([.!?]*)$/i, tip: 'I thought it would ～＝〜だろうと思った（would は過去から見た予想）', alts: [['be fun', '楽しいだろうと'], ['make you smile', '笑顔になってくれると'], ['rain today', '今日は雨だと']] },
+    { re: /^(I thought )(.+?)([.!?]*)$/i, tip: 'I thought ＋文＝〜だと思った（思い込み・予想）', alts: [['you were busy', '忙しいと'], ['you\'d like it', '気に入ると'], ['it was tomorrow', '明日だと']] },
+    { re: /^(You must have )(.+?)([.!?]*)$/i, tip: 'must have ＋過去分詞＝〜したに違いない（過去の推測）', alts: [['been so tired', 'すごく疲れたでしょう'], ['had a great time', '楽しかったんだね'], ['practiced a lot', 'たくさん練習したんだね']] },
+    { re: /^(You must be )(.+?)([.!?]*)$/i, tip: 'must be ＋様子＝きっと〜でしょう（今の推測）', alts: [['so tired', 'すごく疲れてる'], ['excited', 'ワクワクしてる'], ['really busy', 'すごく忙しい']] },
+    { re: /^(Was it as )(.+?)( as you expected\?)$/i, tip: 'as ～ as you expected＝思っていたくらい〜', alts: [['fun', '楽しかった'], ['busy', '忙しかった'], ['good', 'よかった']] },
+    { re: /^(It was )(.+?)([.!?]*)$/i, tip: 'It was ＋感想＝〜だった', alts: [['so much fun', 'すごく楽しかった'], ['harder than I expected', '思ってたより大変'], ['really beautiful', 'すごくきれい']] },
+    { re: /^(It's for )(.+?)([.!?]*)$/i, tip: 'It\'s for ＋人／目的＝〜のためのもの', alts: [['people who love sweets', '甘いもの好きな人のため'], ['my family', '家族へのもの'], ['our trip', '旅行用']] },
+    { re: /^(How was )(.+?)(\?)$/i, tip: 'How was ＋名詞?＝〜はどうだった？', alts: [['your day', '今日'], ['the movie', '映画'], ['your trip', '旅行']] },
+    { re: /^(Did you )(.+?)(\?)$/i, tip: 'Did you ＋動詞?＝〜した？', alts: [['sleep well', 'よく眠れた'], ['have lunch', 'お昼食べた'], ['get home safely', '無事に帰れた']] },
+    { re: /^(Do you want to )(.+?)(\?)$/i, tip: 'Do you want to ～?＝〜しない？（気軽な誘い）', alts: [['grab dinner', 'ごはん行か'], ['take a walk', '散歩し'], ['watch a movie', '映画見']] },
+    { re: /^(Would you like to )(.+?)(\?)$/i, tip: 'Would you like to ～?＝〜しませんか（ていねい）', alts: [['come with me', '一緒に来'], ['try some', '少し食べてみ'], ['sit here', 'ここに座り']] },
+    { re: /^(How about )(.+?)(\?)$/i, tip: 'How about ＋名詞／-ing?＝〜はどう？', alts: [['ramen', 'ラーメン'], ['meeting at six', '6時に会うの'], ['this weekend', '今週末']] },
+    { re: /^(I hope )(.+?)([.!?]*)$/i, tip: 'I hope ＋文＝〜だといいな', alts: [['you had a good day', 'いい1日だったら'], ['you feel better soon', '早くよくなると'], ['we can go together', '一緒に行けると']] },
+    { re: /^(I'm sure )(.+?)([.!?]*)$/i, tip: 'I\'m sure ＋文＝きっと〜だよ', alts: [['you\'ll do great', 'うまくいく'], ['she\'ll love it', '彼女は気に入る'], ['it\'ll be fine', '大丈夫']] },
+    { re: /^(We should )(.+?)([.!?]*)$/i, tip: 'We should ～＝〜しようよ（提案）', alts: [['go there together', '一緒に行こう'], ['try that café', 'あのカフェに行ってみよう'], ['do this again', 'またやろう']] },
+    { re: /^(I used to )(.+?)([.!?]*)$/i, tip: 'used to ＋動詞＝前はよく〜した（今はしない）', alts: [['play soccer', 'サッカーをしてた'], ['live in Osaka', '大阪に住んでた'], ['hate vegetables', '野菜が嫌いだった']] },
+    { re: /^(I wonder )(.+?)([.!?]*)$/i, tip: 'I wonder if／what ～＝〜かなあ', alts: [['if it\'ll snow', '雪が降るかな'], ['what you\'re doing now', '今何してるかな'], ['if she liked it', '気に入ったかな']] },
+    { re: /^(I'd rather )(.+?)([.!?]*)$/i, tip: 'I\'d rather ～＝どちらかと言えば〜したい', alts: [['stay home tonight', '今夜は家にいたい'], ['walk', '歩きたい'], ['talk in person', '会って話したい']] },
+    { re: /^(Is it okay if )(.+?)(\?)$/i, tip: 'Is it okay if ＋文?＝〜してもいい？', alts: [['I call you later', 'あとで電話して'], ['I bring a friend', '友達を連れて行って'], ['we leave early', '早めに出て']] },
+    { re: /^(It's not )(.+?)([.!?]*)$/i, tip: 'It\'s not ～＝〜じゃない', alts: [['your fault', 'あなたのせい'], ['a big deal', 'たいしたこと'], ['that far', 'そんなに遠く']] },
+    // ---- 第6週（気遣い・不安・すれ違い） ----
+    { re: /^(I wasn't sure )(.+?)([.!?]*)$/i, tip: 'I wasn\'t sure ＋ how to／if ～＝〜か分からなかった', alts: [['what to say', '何て言えばいいか'], ['if you were busy', '忙しいかどうか'], ['how to ask you', 'どう聞けばいいか']] },
+    { re: /^(I felt like )(.+?)([.!?]*)$/i, tip: 'I felt like ＋文＝〜な気がした（過去の気持ち）', alts: [['you were upset', '怒ってるみたいな'], ['I was bothering you', 'じゃましてるような'], ['I\'d known you for years', 'ずっと前から知ってるような']] },
+    { re: /^(I didn't want to )(.+?)([.!?]*)$/i, tip: 'I didn\'t want to ＋動詞＝〜したくなかった', alts: [['bother you', 'じゃましたく'], ['make you worry', '心配させたく'], ['say it the wrong way', '変な言い方をしたく']] },
+    { re: /^(I was (?:a little |a bit |really |so )?)([a-z]+)( about .+)$/i, tip: '気持ちの形容詞＋ about ～＝〜について…だった', alts: [['nervous', '緊張してた'], ['worried', '心配してた'], ['excited', 'ワクワクしてた']] },
+    { re: /^(I guess )(.+?)([.!?]*)$/i, tip: 'I guess ＋文＝たぶん〜だと思う（やわらかく言う）', alts: [['I was just tired', '疲れてただけ'], ['you\'re right', 'あなたの言う通り'], ['I misunderstood', '誤解してた']] },
+    { re: /^(I might have )(.+?)([.!?]*)$/i, tip: 'might have ＋過去分詞＝〜したかも（自信がない過去）', alts: [['misread your message', 'メッセージを読み違えた'], ['said it the wrong way', '言い方を間違えた'], ['forgotten to tell you', '言い忘れてた']] },
+    { re: /^(Sorry, )(.+?)([.!?]*)$/i, tip: 'Sorry, ＋理由＝ごめん、〜', alts: [['I\'m running late', '遅れてる'], ['I missed your call', '電話に出られなかった'], ['I forgot to reply', '返信を忘れてた']] },
+    { re: /^(It's (?:so |really )?difficult to )(.+?)([.!?]*)$/i, tip: 'It\'s difficult to ＋動詞＝〜するのは難しい', alts: [['explain in English', '英語で説明する'], ['say no', '断る'], ['choose just one', '1つだけ選ぶ']] },
+    { re: /^(I (?:genuinely |really )?care about )(.+?)([.!?]*)$/i, tip: 'care about ＋人／こと＝〜を大切に思う', alts: [['your feelings', 'あなたの気持ちを'], ['us', '私たちのことを'], ['what you think', 'あなたの考えを']] },
+    { re: /^(I (?:totally |completely )?get )(.+?)([.!?]*)$/i, tip: 'get＝分かる（understand の話し言葉）', alts: [['what you mean', '言いたいことが'], ['how you feel', '気持ちが'], ['why you said that', 'そう言った理由が']] },
+    { re: /^(You can be )(.+?)( with me[.!?]*)$/i, tip: 'with me＝私の前では', alts: [['open', '隠さずに'], ['yourself', 'ありのままで'], ['direct', 'はっきり']] },
+    { re: /^(Honestly, )(.+?)([.!?]*)$/i, tip: 'Honestly, ＋本音＝正直に言うと〜', alts: [['I\'m a little tired', 'ちょっと疲れてる'], ['I loved it', 'すごく気に入った'], ['I\'m not sure yet', 'まだ分からない']] },
+    { re: /^(It's (?:totally |completely )?fine if )(.+?)([.!?]*)$/i, tip: 'It\'s fine if ＋文＝〜でも大丈夫', alts: [['you\'re late', '遅れても'], ['you can\'t come', '来られなくても'], ['you change your mind', '気が変わっても']] },
+    { re: /^(Maybe )(another time)(\?)$/i, tip: 'Maybe ＋時？＝〜にしない？（やわらかい延期）', alts: [['next week', '来週'], ['this weekend', '今週末'], ['after work', '仕事のあと']] }
   ];
 
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function norm(en) { return String(en || '').replace(/[’‘]/g, "'").trim(); }
+  function find1(t) {
+    for (var i = 0; i < F.length; i++) { var m = F[i].re.exec(t); if (m && m[2] && m[2].trim() && !/[.!?]\s/.test(m[2])) return { f: F[i], m: m, rest: '' }; }
+    return null;
+  }
+  // 文全体で合わなければ、最初の1文だけで探す（2文のカード：Can I walk you home? I won't come in. など）
   function find(en) {
-    var t = norm(en);
-    for (var i = 0; i < F.length; i++) { var m = F[i].re.exec(t); if (m && m[2] && m[2].trim()) return { f: F[i], m: m }; }
+    var t = norm(en), r = find1(t);
+    if (r) return r;
+    var sp = /^(.+?[.!?])\s+(.+)$/.exec(t);
+    if (sp) { r = find1(sp[1]); if (r) { r.rest = ' ' + sp[2]; return r; } }
     return null;
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -121,7 +167,7 @@
     var r = find(en);
     if (!r) return esc(norm(en));
     var m = r.m;
-    return '<span class="fr-fix">' + esc(m[1]) + '</span><span class="fr-slot">' + esc(m[2]) + '</span><span class="fr-fix">' + esc(m[3] || '') + '</span>';
+    return '<span class="fr-fix">' + esc(m[1]) + '</span><span class="fr-slot">' + esc(m[2]) + '</span><span class="fr-fix">' + esc(m[3] || '') + '</span>' + (r.rest ? esc(r.rest) : '');
   }
   // 入れ替え例（同じ型で別のことを言う）
   function altsHtml(en) {
@@ -133,6 +179,9 @@
       (r.f.tip ? '<div class="fr-tip">💡 ' + esc(r.f.tip) + '</div>' : '') +
       alts.map(function (a) {
         var head = m[1]; if (!head) a = [cap(a[0]), a[1]];
+        // 「so」「really」などが二重にならないように（You're so ＋ so sweet → You're so sweet）
+        var INT = /(?:so|really|a little|a bit|kind of|incredibly) $/i;
+        if (INT.test(head) && /^(?:so|really|a little|a bit|kind of|incredibly)\b/i.test(a[0])) head = head.replace(INT, '');
         return '<div class="fr-alt"><span class="fr-fix">' + esc(head) + '</span><span class="fr-slot">' + esc(a[0]) + '</span><span class="fr-fix">' + esc(m[3] || '') + '</span>' +
           '<button class="fr-say" type="button" data-frsay="' + esc(head + a[0] + (m[3] || '')) + '" aria-label="読み上げ">🔊</button><div class="fr-ja">' + esc(a[1]) + '</div></div>';
       }).join('') + '</div>';

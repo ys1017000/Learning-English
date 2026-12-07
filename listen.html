@@ -38,7 +38,7 @@
     <div class="card" id="setBox"></div>
     <div class="card" id="playBox" style="display:none;"></div>
   </div>
-  <script src="common.js?v=71"></script>
+  <script src="common.js?v=72"></script>
   <script src="roadmap-data.js?v=12"></script>
   <script src="reading-data.js?v=4"></script>
   <script>
@@ -48,13 +48,13 @@
     const KEY = 'english_app_listen';   // 前回の設定
     const today = EA.dateKey();
     const SRC = [
-      ['lunch', '🍱 今日の昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
+      ['lunch', '🍱 昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
       ['dm', '📩 DMの表現'], ['dmw', '💬 彼女の形容詞・副詞'], ['others', '📱 他アプリから'], ['all', '📚 ぜんぶ（ランダム）']
     ];
     const MODES = [['en', '英語だけ'], ['enja', '英語 → 日本語'], ['quiz', '日本語 → 間 → 英語']];
     const RATES = [['0.8', 'ゆっくり'], ['1', 'ふつう']];
     const REPS = [['1', '1回'], ['2', '2回'], ['3', '3回']];
-    let cfg = { src: 'lunch', mode: 'en', rate: '1', rep: '2', close: false, shuffle: true };
+    let cfg = { src: 'lunch', day: 'today', mode: 'en', rate: '1', rep: '2', close: false, shuffle: true };
     try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
     function saveCfg() { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }
 
@@ -69,6 +69,7 @@
           const p = RM.position(rd.start, today), by = RM.cardsByWeek(EA.getCustomPhrases());
           if (p.state === 'active') {
             if (src === 'week') out = (by[p.week] || []).map(c => toItem(c.en, c.ja));
+            else if (cfg.day && cfg.day !== 'today') out = RM.dayCards(by, rd.start, p.week, +cfg.day).map(c => toItem(c.en, c.ja));
             else { const d = RM.lunchDeck(p, by, rd.start, rd.cardLog || {}, today); out = d.new.concat(d.review, d.carry).map(c => toItem(c.en, c.ja)); }
           }
         }
@@ -98,11 +99,25 @@
     function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
     function chips(name, opts) { return '<div class="ls-chips">' + opts.map(o => '<button type="button" data-set="' + name + '" data-v="' + o[0] + '" class="' + (String(cfg[name]) === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>'; }
 
+    // 🍱 昼のカード：今週のほかの曜日も選べる（今日の分は復習・持ち越しも入る）
+    function dayChips() {
+      if (cfg.src !== 'lunch') return '';
+      const rd = EA.getRoadmap();
+      if (!rd.start || !window.RM) return '';
+      const p = RM.position(rd.start, today);
+      if (p.state !== 'active' || RM.WEEKS[p.week - 1].buffer) return '';
+      const by = RM.cardsByWeek(EA.getCustomPhrases());
+      const opts = [['today', '今日（' + RM.DOW_JA[p.dow - 1] + '）']];
+      for (let d = 1; d <= 5; d++) { if (RM.dayCards(by, rd.start, p.week, d).length) opts.push([String(d), RM.DOW_JA[d - 1] + '曜']); }
+      if (!opts.some(o => o[0] === String(cfg.day))) cfg.day = 'today';
+      return '<div style="margin-top:0.4rem;"><span class="muted" style="font-size:0.8rem;">第' + p.week + '週の何曜日？</span>' + chips('day', opts) + '</div>';
+    }
     function renderSet() {
+      const dc = dayChips();
       const n = listFor(cfg.src).length;
       $('setBox').innerHTML = '<h2>🎧 聞き流し</h2>' +
         '<p class="muted" style="margin-bottom:0.75rem;">アプリの英語を、自動でくり返し読み上げます。作業しながら耳を慣らす用です。</p>' +
-        '<div class="ls-opt"><label class="t">何を流す？</label>' + chips('src', SRC) + '<div class="muted" style="font-size:0.8rem; margin-top:0.3rem;">→ ' + n + '文</div></div>' +
+        '<div class="ls-opt"><label class="t">何を流す？</label>' + chips('src', SRC) + dc + '<div class="muted" style="font-size:0.8rem; margin-top:0.3rem;">→ ' + n + '文</div></div>' +
         '<div class="ls-opt"><label class="t">流し方</label>' + chips('mode', MODES) + '</div>' +
         '<div class="ls-opt"><label class="t">1文を何回？</label>' + chips('rep', REPS) + '</div>' +
         '<div class="ls-opt"><label class="t">速さ</label>' + chips('rate', RATES) + '</div>' +
@@ -198,6 +213,6 @@
     EA.updateStreakBadge();
   })();
   </script>
-  <script src="frame-data.js?v=1"></script>
+  <script src="frame-data.js?v=2"></script>
 </body>
 </html>

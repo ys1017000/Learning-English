@@ -1387,6 +1387,10 @@
     ["第5週カード3", "Can I tell you how I really feel?", "Your voice always calms me down.", "あなたの声を聞くと、いつも落ち着く（calm ～ down：〜を落ち着かせる）", "第5週カード3（好意）"],
     ["第5週カード11", "I'd like to talk about it honestly.", "I keep replaying our day in my head.", "あの日のことを何度も思い出しちゃう（replay：頭の中で再生する）", "第5週カード11（会えてよかった）"],
     ["第5週カード41", "I want to hear what you really think.", "I feel like I've known you for years.", "何年も前から知ってるみたいな気がする（feel like ＋文：〜な気がする）", "第5週カード41（好意）"]
+   ] },
+   // 3回目：日本語の「年が明けてすぐ」が英語に入っていなかったので直す（日本語・タグはそのまま）
+   { id: 'w3-fix-20261207', items: [
+    ["第3週カード", "It's for people who go to shrines right after midnight.", "It's for people who go to shrines right after the New Year begins.", null, null]
    ] }
   ];
   function applyCardSwaps() {
@@ -1399,9 +1403,11 @@
       const have = new Set(cur.map(p => String(p[1]).toLowerCase()));
       todo.forEach(pk => {
         pk.items.forEach(it => {
-          const p = cur.find(x => x[1] === it[1] && (String(x[3] || '') === it[0] || String(x[3] || '').indexOf(it[0] + '（') === 0 || String(x[3] || '').indexOf(it[0] + '(') === 0));
+          // タグの頭が「第3週カード」のように番号なしなら、その週のどのカードでもよい（番号は今のまま）
+          const anyNum = /カード$/.test(it[0]);
+          const p = cur.find(x => x[1] === it[1] && (String(x[3] || '') === it[0] || String(x[3] || '').indexOf(it[0] + '（') === 0 || String(x[3] || '').indexOf(it[0] + '(') === 0 || (anyNum && new RegExp('^' + it[0] + '\\d').test(String(x[3] || '')))));
           if (!p || have.has(it[2].toLowerCase())) return;
-          p[1] = it[2]; p[2] = it[3]; p[3] = it[4];
+          p[1] = it[2]; if (it[3]) p[2] = it[3]; if (it[4]) p[3] = it[4];
           have.add(it[2].toLowerCase());
         });
         done.push(pk.id);
@@ -2971,7 +2977,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v138';
+  const APP_VERSION = 'v139';
   window.EA = {
     speakThen,
     APP_VERSION,
