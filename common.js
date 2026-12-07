@@ -1349,6 +1349,19 @@
     ["Take your time.", "ゆっくりでいいよ（急がなくていい）", "第6週カード22（ペースを尊重）"],
     ["I don't want to put pressure on you.", "プレッシャーをかけたくない（put pressure on 人）", "第6週カード23（ペースを尊重）"],
     ["I don't want to rush you.", "急かしたくないんだ（rush：急かす）", "第6週カード24（ペースを尊重）"]
+   ] },
+   { id: 'gemini-20261207', items: [
+    ["I suppose I might actually be quite serious.", "どうやら私って、意外と真面目なタイプなのかも（I suppose：〜なのかな。少し考えて控えめに納得する感じ）", "〔Gemini〕 Maybe I'm actually quite serious. でもOK（よりシンプルでカジュアル）"],
+    ["Maybe I'm actually quite serious.", "もしかしたら私って結構真面目なのかも（Maybe：シンプルに可能性を言う）", "〔Gemini〕 I suppose ～ のほうが「考えてみたらそうかも」という気づきが出る"],
+    ["I'd like to know more about you.", "あなたのことをもっと知りたいな（know more about 人：趣味・過去・考えなどの話をもっと聞きたい）", "〔Gemini〕 know you more より自然。know more about ＋人・もの"],
+    ["I'd like to get to know you better.", "あなたのことをもっと知っていきたい（get to know：人となりを知って距離を縮める）", "〔Gemini〕 know は「もう知っている状態」なので、これから知っていくときは get to を入れる。I'd like to get to know you more. でもOK"],
+    ["Fair enough.", "なるほど、それもそうだね（納得・歩み寄り。「まあ、いいよ」の感じも）", "〔Gemini〕 A: I can't come tonight because I have an early flight tomorrow. B: Fair enough.（それなら仕方ないね）"],
+    ["That's fair.", "それはもっともだね（Fair enough. と同じく相手の言い分を認める）", "〔Gemini〕 意見の食い違いを収めるときにも"],
+    ["I didn't realize what time it was.", "もうこんな時間だって気づかなかった（realize：頭の中でハッと気づく・理解する）", "〔Gemini〕 realize のあとは that 節（〜ということ）が多い"],
+    ["I suddenly realized I left my phone at home.", "家にスマホを忘れたことに突然気づいた（realize ＋文）", "〔Gemini〕 realize＝事実や自分の気持ちに気づく"],
+    ["I didn't recognize you with glasses.", "メガネをかけてたから、君だと分からなかった（recognize：見て・聞いて誰か分かる）", "〔Gemini〕 recognize のあとは人・もの（名詞）。記憶と照らし合わせて見分ける"],
+    ["I recognized her voice immediately.", "すぐに彼女の声だと分かった（recognize ＋人・もの）", "〔Gemini〕 realize（頭で気づく）と recognize（見分ける）の違い"],
+    ["Did you walk all the way home?", "家までずっと歩いて帰ったの？（all the way：道のりをずっと・わざわざ）", "〔Gemini〕 Thanks for coming all the way here.（わざわざ来てくれてありがとう）は「会う直前・会ったとき」に入っています"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2992,7 +3005,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v140';
+  const APP_VERSION = 'v141';
   window.EA = {
     speakThen,
     APP_VERSION,
