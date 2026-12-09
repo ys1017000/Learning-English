@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 聞いて言い直す</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=24">
+  <style>
+    .rp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
+    .rp-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.85rem; cursor: pointer; color: var(--text); }
+    .rp-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .rp-tip { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.7rem; }
+    .rp-forms { font-size: 0.85rem; line-height: 1.7; }
+    .rp-forms b { color: var(--primary); }
+    .rp-listen { display: flex; gap: 10px; justify-content: center; align-items: center; margin: 0.8rem 0; }
+    .rp-big { width: 4.4rem; height: 4.4rem; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 1.8rem; cursor: pointer; }
+    .rp-small { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 1.2rem; cursor: pointer; }
+    .rp-hidden { text-align: center; color: #cbd5e1; font-size: 1.1rem; letter-spacing: 0.2em; margin: 0.3rem 0 0.6rem; }
+    .rp-en { font-size: 1.12rem; font-weight: bold; color: var(--primary); line-height: 1.5; }
+    .rp-ja { color: #334155; margin: 0.2rem 0 0.6rem; }
+    .rp-ex { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0.4rem 0; border-bottom: 1px dashed var(--border); }
+    .rp-ex:last-child { border-bottom: none; }
+    .rp-kw { display: inline-block; border-radius: 999px; padding: 0.1rem 0.55rem; margin: 2px; font-size: 0.8rem; border: 1px solid var(--border); }
+    .rp-kw.hit { background: #dcfce7; border-color: #86efac; color: #15803d; font-weight: bold; }
+    .rp-row { display: flex; gap: 8px; margin-top: 0.75rem; }
+    .rp-row .btn { flex: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=82"></script>
+  <script src="rephrase-data.js?v=1"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.REPHRASE || [], SC = window.REPHRASE_SCENES || {}, FORMS = window.REPHRASE_FORMS || [];
+    // 記録（この端末だけ）{ id: { n: やった回数, ok: 最後に伝わりそうだったか, d: 日付 } }
+    const KEY = 'english_app_rephrase';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const saveRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    let scene = 'all', count = 5, run = null, rec = null;
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+    function formsHtml() {
+      return '<div class="rp-forms">' + FORMS.map(f => '<div><b>' + esc(f[0]) + '</b>　<span class="muted">' + esc(f[1]) + '</span></div>').join('') + '</div>';
+    }
+    function renderSetup() {
+      stopAll(); run = null;
+      const r = getRec(), done = DATA.filter(x => r[x[0]]).length, miss = DATA.filter(x => r[x[0]] && !r[x[0]].ok).length;
+      const chips = (name, opts, cur) => '<div class="rp-chips">' + opts.map(o => '<button type="button" data-' + name + '="' + o[0] + '" class="' + (String(cur) === String(o[0]) ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+      $('box').innerHTML = '<h2>👂 聞いて言い直す</h2>' +
+        '<div class="rp-tip">相手の英語を<b>文字を見ないで</b>聞いて、<b>自分の簡単な英語で「つまり〜ってこと？」と確かめる</b>練習です。<br>全部聞き取れなくてOK。聞こえた単語をつなげて、短く言い直せれば合格です。</div>' +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">使える言い直しの型</div>' + formsHtml() +
+        '<div style="font-weight:bold; font-size:0.9rem; margin:0.8rem 0 0.3rem;">場面</div>' + chips('scene', [['all', 'ぜんぶ']].concat(Object.keys(SC).map(k => [k, SC[k]])), scene) +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">何問？</div>' + chips('count', [[5, '5問'], [10, '10問']], count) +
+        '<button class="btn" data-act="start" style="width:100%;">▶ はじめる</button>' +
+        '<p class="muted" style="font-size:0.8rem; margin-top:0.6rem;">やった：' + done + ' / ' + DATA.length + '問' + (miss ? '　・　もう一回の問題：' + miss + '問（先に出ます）' : '') + '</p>' +
+        '<p class="muted" style="font-size:0.75rem;">相手の英文は、会話でよく聞きそうな言い方で作った例です。</p>';
+    }
+    function start() {
+      const r = getRec();
+      const pool = DATA.filter(x => scene === 'all' || x[1] === scene);
+      const missed = shuffle(pool.filter(x => r[x[0]] && !r[x[0]].ok)), fresh = shuffle(pool.filter(x => !r[x[0]])), rest = shuffle(pool.filter(x => r[x[0]] && r[x[0]].ok));
+      const list = missed.concat(fresh, rest).slice(0, count);
+      run = { list, i: 0, shown: false, heard: null, res: [] };
+      renderCard(); setTimeout(() => say(1), 300);
+    }
+    // 相手の声（会話の B の声）で読む
+    function say(rate) { const x = run && run.list[run.i]; if (x) { if (rec && rec.listening) rec.abort(); EA.speak(x[2], 'en-US', rate, 'B'); } }
+    function stopAll() { try { window.speechSynthesis.cancel(); } catch (e) {} if (rec && rec.listening) rec.abort(); }
+    function hits(x, text) {
+      const t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9' ]/g, ' ') + ' ';
+      return x[5].map(g => g.some(w => t.includes(' ' + w.toLowerCase() + ' ') || t.includes(' ' + w.toLowerCase() + 's ')));
+    }
+    function kwHtml(x, text) {
+      const h = text != null ? hits(x, text) : x[5].map(() => false);
+      return x[5].map((g, i) => '<span class="rp-kw' + (h[i] ? ' hit' : '') + '">' + (h[i] ? '✅ ' : '') + esc(g.join(' / ')) + '</span>').join('');
+    }
+    function renderCard() {
+      const x = run.list[run.i];
+      let h = '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + (run.i + 1) + ' / ' + run.list.length + '　' + esc(SC[x[1]] || '') + '</span><button class="tiny-btn" data-act="quit">✕ やめる</button></div>' +
+        '<div class="rp-listen"><button class="rp-small" data-act="slow" aria-label="ゆっくり聞く">🐢</button><button class="rp-big" data-act="say" aria-label="もう一回聞く">🔊</button><span style="width:3rem;"></span></div>';
+      if (!run.shown) {
+        h += '<div class="rp-hidden">• • • 文字は隠しています • • •</div>' +
+          '<div class="rp-tip" style="text-align:center;">何て言ってた？　<b>自分の簡単な英語</b>で確かめてみよう<br><span class="muted" style="font-size:0.8rem;">例：So you mean …? ／ You want to …?</span></div>' +
+          (EA.recognitionSupported ? '<button class="btn btn-record" id="rpMic" style="width:100%; margin-bottom:0.4rem;">🎙️ 声で言い直す</button><div id="rpHeard" style="text-align:center; font-size:0.88rem; min-height:1.2em; margin-bottom:0.4rem;"></div>' : '') +
+          '<button class="btn btn-secondary" data-act="show" style="width:100%;">💡 答え（相手の英語と言い直しの例）を見る</button>';
+        $('box').innerHTML = h;
+        if (run.heard) showHeard(run.heard);
+        attachMic();
+        return;
+      }
+      h += '<div class="rp-en wt-en">' + esc(x[2]) + '</div><div class="rp-ja">' + esc(x[3]) + '</div>' +
+        '<div style="font-size:0.85rem; margin-bottom:0.3rem;">聞き取れたらOKの単語：' + kwHtml(x, run.heard) + '</div>' +
+        (run.heard ? '<div class="muted" style="font-size:0.82rem; margin-bottom:0.4rem;">あなたの言い直し：“' + esc(run.heard) + '”</div>' : '') +
+        '<div style="font-weight:bold; font-size:0.9rem; margin:0.5rem 0 0.2rem;">言い直しの例</div>' +
+        x[4].map((e, i) => '<div class="rp-ex"><span>' + esc(e) + '</span><button class="icon-btn" data-ex="' + i + '" aria-label="読み上げ">🔊</button></div>').join('') +
+        '<div class="rp-tip" style="margin-top:0.6rem;">💡 ' + esc(x[6]) + '</div>' +
+        '<div class="rp-row"><button class="btn" data-act="ok" style="background:#16a34a;">⭕ 伝わりそう</button><button class="btn" data-act="ng" style="background:#be123c;">❌ もう一回</button></div>';
+      $('box').innerHTML = h;
+      EA.wordTap && EA.wordTap($('box'));
+    }
+    function showHeard(text) {
+      const el = $('rpHeard'); if (!el) return;
+      const x = run.list[run.i], n = hits(x, text).filter(Boolean).length;
+      el.innerHTML = '🎙️ “' + esc(text) + '”<div style="margin-top:0.2rem;">' + (n ? '<b style="color:#15803d;">大事な単語を ' + n + ' 個言えています</b>' : '<span class="muted">大事な単語は入っていないかも。もう一回聞いてみよう</span>') + '</div>';
+    }
+    function attachMic() {
+      const btn = $('rpMic'); if (!btn) return;
+      rec = EA.createRecognizer({
+        lang: 'en-US',
+        onState: on => { btn.classList.toggle('recording', on); btn.textContent = on ? '⏹ 聞き取り中…（言い終わったらタップ）' : '🎙️ もう一回言い直す'; },
+        onInterim: t => { const el = $('rpHeard'); if (el) el.textContent = t; },
+        onFinal: alts => { run.heard = alts[0]; showHeard(alts[0]); },
+        onError: m => { const el = $('rpHeard'); if (el) el.textContent = m; }
+      });
+      btn.addEventListener('click', () => { if (!rec) return; if (rec.listening) rec.stop(); else { EA.stopRecorder && EA.stopRecorder(); rec.start(); } });
+    }
+    function answer(ok) {
+      const x = run.list[run.i], r = getRec(), p = r[x[0]] || { n: 0 };
+      p.n++; p.ok = ok; p.d = EA.dateKey(); r[x[0]] = p; saveRec(r);
+      run.res.push({ x, ok });
+      run.i++; run.shown = false; run.heard = null;
+      if (run.i >= run.list.length) return renderEnd();
+      renderCard(); window.scrollTo(0, 0); setTimeout(() => say(1), 300);
+    }
+    function renderEnd() {
+      stopAll();
+      const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
+      const ok = run.res.filter(r => r.ok).length;
+      $('box').innerHTML = '<h2>📋 ふり返り</h2><p style="font-weight:bold;">伝わりそう：' + ok + ' / ' + run.res.length + '</p>' +
+        run.res.map(r => '<div class="item-row"><div style="display:flex; justify-content:space-between; gap:8px;"><div><div class="en-text">' + esc(r.x[2]) + '</div><div class="ja-text muted">' + esc(r.x[3]) + '</div><div style="font-size:0.82rem; color:var(--primary);">→ ' + esc(r.x[4][0]) + '</div></div><span class="rm-badge' + (r.ok ? ' ok' : ' ng') + '">' + (r.ok ? '⭕' : '❌') + '</span></div></div>').join('') +
+        '<p class="muted" style="margin:0.6rem 0;">❌ の問題は、次にやるとき先に出ます。</p>' +
+        '<button class="btn" data-act="start" style="width:100%; margin-bottom:0.5rem;">▶ もう一回（' + count + '問）</button><button class="btn btn-secondary" data-act="setup" style="width:100%;">最初の画面へ</button>';
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const d = t.dataset;
+      if (d.scene) { scene = d.scene; return renderSetup(); }
+      if (d.count) { count = Number(d.count); return renderSetup(); }
+      if (d.ex != null && run) { const x = run.list[run.i]; return EA.speak(x[4][Number(d.ex)], 'en-US', 1); }
+      const a = d.act; if (!a) return;
+      if (a === 'start') start();
+      else if (a === 'setup' || a === 'quit') renderSetup();
+      else if (a === 'say') say(1);
+      else if (a === 'slow') say(0.75);
+      else if (a === 'show') { stopAll(); run.shown = true; renderCard(); }
+      else if (a === 'ok') answer(true);
+      else if (a === 'ng') answer(false);
+    });
+    window.addEventListener('pagehide', stopAll);
+    renderSetup();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>

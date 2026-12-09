@@ -18,7 +18,7 @@
     .ll-item .meta { font-size: 0.78rem; color: var(--text-muted); }
     .ll-item .done { color: var(--ok); font-weight: bold; }
     .ll-lv { color: #f59e0b; letter-spacing: 1px; }
-    .ll-tabs { display: flex; gap: 3px; margin: 0.2rem 0 0.8rem; }
+    .ll-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin: 0.2rem 0 0.8rem; }
     .ll-tabs button { flex: 1; white-space: nowrap; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 0.4rem 0; font-size: 0.72rem; cursor: pointer; color: var(--text-muted); }
     .ll-tabs button.on { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
     .ll-tip { font-size: 0.85rem; color: #334155; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.65rem; margin-bottom: 0.7rem; }
@@ -68,7 +68,7 @@
     <div class="card" id="box" aria-live="polite"></div>
   </div>
 
-  <script src="common.js?v=81"></script>
+  <script src="common.js?v=82"></script>
   <script src="reading-data.js?v=5"></script>
   <script src="word-data.js?v=2"></script>
   <script>
@@ -98,6 +98,7 @@
     const whoLine = p => p.who ? '<div style="font-size:0.82rem; margin:0.3rem 0;"><span class="ll-who A">A</span>' + esc(p.who.A) + '　<span class="ll-who B">B</span>' + esc(p.who.B) + '</div>' : '';
     function marked(en) { return esc(en).replace(/\{\{(.+?)\}\}/g, (m, a) => { const k = keyOf(a), w = W[k]; return '<mark class="t-' + (w ? w[0] : 'adj') + '">' + a.split('|')[0] + '</mark>'; }); }
 
+    let shScript = true, shRep = 1, shN = 0;   // 🗣 シャドーイング：英文を見せるか／1文を何回／今の回数
     let cur = null, step = 0, rate = 0.9, loop = false, playing = false, pos = 0, picks = new Set(), checked = false, opts = [], showJa = false, playTag = 0, listenedOnce = false;
     // 📱 再生中は画面を消さない（Wake Lock。iPhone は iOS 16.4 以降。読み上げは画面が消えると止まるため）
     let wake = null, wantWake = false;
@@ -124,9 +125,13 @@
         '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">文はマルちゃんの話し方をまねて作ったものです（実際のDMではありません）。</p>';
       const item = p => {
         const r = rec.p[p.id], ts = targets(p), na = ts.filter(k => W[k][0] === 'adj').length, nv = ts.filter(k => W[k][0] === 'adv').length;
-        return '<button type="button" class="ll-item" data-open="' + p.id + '"><b>' + esc(p.title) + '</b><span class="meta"><span class="ll-lv">' + LV(p.lv) + '</span>　' + p.s.length + '文・形容詞' + na + '・副詞' + nv +
-          (r ? '　<span class="done">✓ ' + r.n + '回</span>' + (r.hit ? '・聞き取り ' + r.hit : '') : '') + '</span></button>';
+        const fav = EA.isLlFav(p.id);
+        return '<div style="position:relative;"><button type="button" class="ll-item" data-open="' + p.id + '" style="padding-right:2.6rem;"><b>' + esc(p.title) + '</b><span class="meta"><span class="ll-lv">' + LV(p.lv) + '</span>　' + p.s.length + '文・形容詞' + na + '・副詞' + nv +
+          (r ? '　<span class="done">✓ ' + r.n + '回</span>' + (r.hit ? '・聞き取り ' + r.hit : '') : '') + '</span></button>' +
+          '<button type="button" data-llfav="' + p.id + '" aria-pressed="' + fav + '" aria-label="聞き流しお気に入り" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:1.3rem; cursor:pointer; color:' + (fav ? 'var(--fav)' : '#94a3b8') + ';">' + (fav ? '★' : '☆') + '</button></div>';
       };
+      const favs = DATA.filter(p => EA.isLlFav(p.id));
+      if (favs.length) h += '<div class="ll-sec">☆ お気に入り（聞き流し用）</div>' + favs.map(item).join('') + '<div style="margin-bottom:0.8rem;"></div>';
       h += '<div class="ll-sec">🗣 ひとりで話す（DMの話し方）</div>' + DATA.filter(p => !p.who).map(item).join('');
       h += '<div class="ll-sec" style="margin-top:0.8rem;">💬 A と B の会話</div><p class="muted" style="font-size:0.78rem; margin:0 0 0.4rem;">2人の声を変えて読みます（端末に英語の声が1つしかないときは、声の高さで分けます）。社会のニュースや恋愛の話題です。</p>' + DATA.filter(p => p.who).map(item).join('');
       h += '<div class="ll-sec" style="margin-top:1rem;">🔁 聞き逃した単語</div>';
@@ -144,7 +149,7 @@
     }
 
     /* ---------- 練習画面 ---------- */
-    const STEPS = ['① 予習', '② 聞く', '③ 単語', '④ 穴埋め', '⑤ 英文'];
+    const STEPS = ['① 予習', '② 聞く', '③ 単語', '④ 穴埋め', '⑤ 英文', '⑥ シャドーイング'];
     function openP(p) { cur = p; step = 0; pos = 0; picks = new Set(); checked = false; showJa = false; listenedOnce = false; opts = makeOpts(p); render(); window.scrollTo(0, 0); }
     function makeOpts(p) {
       const ts = targets(p).filter(k => W[k][0] !== 'verb');
@@ -156,12 +161,12 @@
     function render() {
       if (!cur) return renderList();
       let h = '<button type="button" class="tiny-btn" data-back="1">← 一覧</button>' +
-        '<h2 style="margin:0.5rem 0 0.2rem; font-size:1.08rem;">' + esc(cur.title) + '</h2>' +
+        '<h2 style="margin:0.5rem 0 0.2rem; font-size:1.08rem; display:flex; justify-content:space-between; gap:8px;"><span>' + esc(cur.title) + '</span><button type="button" data-llfav="' + cur.id + '" aria-label="聞き流しお気に入り" style="background:none; border:none; font-size:1.3rem; cursor:pointer; flex-shrink:0; color:' + (EA.isLlFav(cur.id) ? 'var(--fav)' : '#94a3b8') + ';">' + (EA.isLlFav(cur.id) ? '★' : '☆') + '</button></h2>' +
         '<div class="muted" style="font-size:0.8rem; margin-bottom:0.4rem;"><span class="ll-lv">' + LV(cur.lv) + '</span>　' + cur.s.length + '文</div>' +
         '<div class="ll-tabs">' + STEPS.map((s, i) => '<button type="button" data-step="' + i + '" class="' + (i === step ? 'on' : '') + '">' + s + '</button>').join('') + '</div>';
-      h += [sPrep, sListen, sWords, sBlank, sScript][step]();
+      h += [sPrep, sListen, sWords, sBlank, sScript, sShadow][step]();
       $('box').innerHTML = h;
-      if (step >= 3) EA.wordTap($('box'));
+      if (step >= 3 && step <= 4) EA.wordTap($('box'));
       wtCloseIfAny();
     }
     function wtCloseIfAny() { const p = document.getElementById('wtPop'); if (p) p.remove(); }
@@ -229,21 +234,50 @@
           (showJa ? '<div class="ja">' + esc(x[1]) + '</div>' : '') + '</div>';
       });
       return h + '<div class="ll-tip" style="margin-top:0.8rem;">おすすめ：英文を見ながら1回聞いたら、② に戻って<b>もう一度耳だけで</b>聞いてみよう。さっきより聞き取れるはず。</div>' +
-        '<div class="ll-bar"><button type="button" class="btn btn-secondary" data-step="1">② 耳だけで聞く</button><button type="button" class="btn" data-back="1">一覧へ</button></div>';
+        '<div class="ll-bar"><button type="button" class="btn btn-secondary" data-step="1">② 耳だけで聞く</button><button type="button" class="btn" data-step="5">⑥ シャドーイング →</button></div>';
+    }
+    // 🗣 シャドーイング：1文ずつ「お手本 → 同じくらいの間」。間のあいだに、聞こえた音をまねして言う
+    const shadowMs = en => Math.round((900 + plain(en).split(/\s+/).length * 380) / rate);
+    function sShadow() {
+      let h = '<div class="ll-tip">1文読んだら、<b>同じくらいの長さの間</b>が空きます。その間に、聞こえた音を<b>そのまままねして</b>言ってみよう。意味より<b>音・リズム・つながり</b>を優先。<br>おすすめ：1回目は英文を見ながら → 慣れたら「英文を隠す」で耳だけ。</div>' +
+        '<div class="ll-ctrl" style="justify-content:center; margin-bottom:0.3rem;"><button type="button" class="s' + (shScript ? ' on' : '') + '" data-shscript="1">' + (shScript ? '👀 英文を表示中' : '🙈 英文を隠し中') + '</button>' +
+        [1, 2].map(n => '<button type="button" class="s' + (shRep === n ? ' on' : '') + '" data-shrep="' + n + '">1文' + n + '回</button>').join('') + '</div>' +
+        '<div class="ll-ctrl" style="justify-content:center;">' + [0.75, 0.9, 1.0].map(r => '<button type="button" class="s' + (rate === r ? ' on' : '') + '" data-rate="' + r + '">' + (r === 0.75 ? 'ゆっくり' : r === 0.9 ? 'ふつう' : '速め') + '</button>').join('') + '</div>' +
+        '<div class="ll-bar" style="margin:0.5rem 0;"><button type="button" class="btn" data-play="1">' + (playing ? '⏹ 止める' : (pos > 0 && pos < cur.s.length ? '▶ ' + (pos + 1) + '文めから' : '▶ はじめる')) + '</button>' +
+        '<button type="button" class="btn btn-secondary" data-prev="1">⏮ 1文もどる</button></div>' +
+        '<div id="shNow" class="muted" style="text-align:center; font-size:0.85rem; min-height:1.3em;"></div>';
+      cur.s.forEach((x, i) => {
+        h += '<div class="ll-sent" id="s' + i + '"><div class="row"><div class="en">' + whoTag(x) + (shScript ? esc(plain(x[0])) : '<span style="color:#cbd5e1;">' + (i + 1) + '文め（英文を隠しています）</span>') + '</div><div class="acts"><button type="button" data-ssay="' + i + '" aria-label="読み上げ">🔊</button></div></div>' +
+          (shScript && showJa ? '<div class="ja">' + esc(x[1]) + '</div>' : '') + '</div>';
+      });
+      return h + '<div class="ll-bar" style="margin-top:0.8rem;"><button type="button" class="btn btn-secondary" data-ja="1">' + (showJa ? '🙈 訳を隠す' : '👀 訳も見る') + '</button><button type="button" class="btn" data-back="1">一覧へ</button></div>';
     }
 
     /* ---------- 再生 ---------- */
     function play(from) {
-      stop(); playing = true; keepAwake(true); pos = from; const tag = playTag; render();
+      stop(); playing = true; keepAwake(true); pos = from; shN = 0; const tag = playTag; render();
       const nextOne = () => {
         if (tag !== playTag || !cur) return;
         if (pos >= cur.s.length) {
           if (!listenedOnce) { listenedOnce = true; const r = getRec(), p = r.p[cur.id] || { n: 0 }; p.n++; p.d = EA.dateKey(); r.p[cur.id] = p; saveRec(r); mark(); }
           if (loop && step === 1) { pos = 0; setTimeout(nextOne, 1200); return; }
-          playing = false; keepAwake(false); pos = step === 1 ? cur.s.length : 0; render(); return;
+          playing = false; keepAwake(false); pos = step === 1 ? cur.s.length : 0; render(); if (step === 5) { const sn = $('shNow'); if (sn) sn.innerHTML = '👏 最後まで終わりました。次は英文を隠してやってみよう'; } return;
         }
         if (step === 1) { const pl = $('posLabel'); if (pl) pl.innerHTML = whoTag(cur.s[pos]) + (pos + 1) + ' / ' + cur.s.length + ' 文'; const bar = document.querySelector('.ll-prog div'); if (bar) bar.style.width = Math.round((pos + 1) / cur.s.length * 100) + '%'; }
-        if (step === 4) { document.querySelectorAll('.ll-sent.now').forEach(e => e.classList.remove('now')); const el = $('s' + pos); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+        if (step === 4 || step === 5) { document.querySelectorAll('.ll-sent.now').forEach(e => e.classList.remove('now')); const el = $('s' + pos); if (el) { el.classList.add('now'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+        if (step === 5) {
+          const sn = $('shNow'); if (sn) sn.textContent = '🔊 ' + (pos + 1) + '/' + cur.s.length + ' 聞いて…';
+          EA.speakThen(plain(cur.s[pos][0]), 'en-US', rate, () => {
+            if (tag !== playTag) return;
+            const sn2 = $('shNow'); if (sn2) sn2.innerHTML = '<b style="color:var(--primary);">🗣 まねして言おう</b>';
+            setTimeout(() => {
+              if (tag !== playTag) return;
+              shN++; if (shN >= shRep) { shN = 0; pos++; }
+              setTimeout(nextOne, 350);
+            }, shadowMs(cur.s[pos][0]));
+          }, cur.s[pos][2]);
+          return;
+        }
         EA.speakThen(plain(cur.s[pos][0]), 'en-US', rate, () => { if (tag !== playTag) return; pos++; setTimeout(nextOne, cur.s[pos] && cur.s[pos][2] && cur.s[pos][2] !== cur.s[pos - 1][2] ? 650 : 450); }, cur.s[pos][2]);
       };
       nextOne();
@@ -266,10 +300,13 @@
       const d = t.dataset;
       if (d.open) return openP(DATA.find(p => p.id === d.open));
       if (d.back) { history.replaceState(null, '', 'longlisten.html'); return renderList(); }
-      if (d.step != null) { stop(); step = Number(d.step); if (step === 1 && pos >= cur.s.length) pos = 0; render(); window.scrollTo(0, 0); return; }
+      if (d.step != null) { stop(); step = Number(d.step); if (step === 1 && pos >= cur.s.length) pos = 0; if (step === 5) pos = 0; render(); window.scrollTo(0, 0); return; }
       if (d.wsay) { stop(); EA.speak(d.wsay, 'en-US', 0.8); return; }
       if (d.wordsall) { playWords(targets(cur), false); return; }
-      if (d.play) { if (playing) { stop(); render(); } else play(step === 1 && pos < cur.s.length ? pos : 0); return; }
+      if (d.llfav) { const on = EA.toggleLlFav(d.llfav); EA.toast(on ? '☆ お気に入りにしました（一覧のいちばん上に出ます）' : 'お気に入りから外しました'); if (cur) render(); else renderList(); return; }
+      if (d.shscript) { shScript = !shScript; render(); return; }
+      if (d.shrep) { shRep = Number(d.shrep); document.querySelectorAll('[data-shrep]').forEach(b => b.classList.toggle('on', Number(b.dataset.shrep) === shRep)); return; }
+      if (d.play) { if (playing) { stop(); render(); } else play((step === 1 || step === 5) && pos < cur.s.length ? pos : 0); return; }
       if (d.prev) { const p = Math.max(0, pos - 1); play(p); return; }
       if (d.loop) { loop = !loop; t.classList.toggle('on', loop); return; }
       if (d.rate) { rate = Number(d.rate); document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('on', Number(b.dataset.rate) === rate)); return; }

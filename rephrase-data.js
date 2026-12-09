@@ -1,0 +1,76 @@
+/* 👂 聞いて言い直す（rephrase.html）のお題
+   相手が言いそうな文を「耳だけ」で聞いて、自分の簡単な英語で「つまり〜ってこと？」と確かめる練習。
+   1件 = [id, 場面, 相手の英語, 日本語訳, [言い直しの例], [[聞き取ってほしい語（どれか1つ言えればOK）]...], 💡ポイント]
+   ※ 文は作例です（実際のDMではありません） */
+window.REPHRASE = [
+  // 🍽 食事
+  ['f01', 'food', "I'm not super hungry, so maybe we could just share a couple of small plates?", 'そんなにお腹すいてないから、小さいお皿をいくつかシェアするのはどう？',
+    ["So you want to share some small dishes?", "You're not so hungry, right?"], [['share'], ['small', 'little'], ['hungry']], 'not super hungry ＝「そこまでお腹すいてない」。share ＋ small が聞こえれば意味はつかめる。'],
+  ['f02', 'food', "Honestly, anything is fine with me, but I'd rather not have something too heavy tonight.", '正直なんでもいいけど、今夜はあまり重いものは避けたいな。',
+    ["So you want something light?", "Not heavy food, right?"], [['light', 'heavy'], ['tonight', 'today']], "I'd rather not ＝「できれば〜したくない」。heavy の反対 light で言い直すと楽。"],
+  ['f03', 'food', "Do you mind if we wait a bit? The place I wanted to go opens at six.", '少し待ってもいい？行きたかったお店、6時に開くの。',
+    ["So we wait until six?", "The restaurant opens at six, right?"], [['six', '6'], ['wait', 'open', 'opens']], 'Do you mind if ～? ＝「～してもいい？」。数字（時間）を言い直すと確認しやすい。'],
+  ['f04', 'food', "This is way too spicy for me, I think I'm gonna need some water.", 'これ私には辛すぎる、お水がいるかも。',
+    ["Too spicy? Do you want water?", "Shall I get you some water?"], [['spicy', 'hot'], ['water']], 'way too ＝「ぜんぜん〜すぎる」。gonna need ＝ going to need。'],
+  ['f05', 'food', "I'm kinda craving something sweet. Want to get dessert somewhere else?", 'なんか甘いものが食べたい気分。別のところでデザートにしない？',
+    ["You want something sweet?", "So, dessert at another place?"], [['sweet', 'dessert'], ['another', 'other', 'else', 'different']], 'craving ＝「すごく食べたい」。somewhere else ＝「別の場所で」。'],
+  ['f06', 'food', "Let's split the bill this time, you paid last time.", '今回は割り勘にしよう、前回払ってくれたし。',
+    ["So we pay half and half?", "You want to split it, right?"], [['split', 'half', 'share'], ['pay', 'paid', 'bill']], 'split the bill ＝「割り勘」。last time ＝「前回」。'],
+  ['f07', 'food', "I've never tried raw fish before, so I'm a little nervous, to be honest.", '生魚は食べたことないから、正直ちょっと緊張してる。',
+    ["It's your first time eating raw fish?", "You're a bit worried about raw fish?"], [['raw', 'sushi', 'sashimi'], ['first', 'never', 'nervous', 'worried']], "I've never tried ～ ＝「～を試したことがない」→ first time で言い直せる。"],
+  ['f08', 'food', "Could we sit outside? It's such a nice evening.", '外の席に座れる？すごくいい夜だし。',
+    ["You want to sit outside?", "Outside seats, okay?"], [['outside']], 'such a nice ～ ＝「すごくいい～」。outside だけ拾えればOK。'],
+  ['f09', 'food', "I usually don't drink much, but I'd love to try some sake tonight.", 'ふだんあまり飲まないけど、今夜は日本酒を飲んでみたいな。',
+    ["You want to try sake?", "So, just a little sake tonight?"], [['sake'], ['try', 'drink']], "I'd love to ～ ＝「ぜひ～したい」。"],
+  ['f10', 'food', "Can we get the leftovers to go? It's too good to waste.", '残りを持ち帰りにできる？もったいないくらいおいしいから。',
+    ["You want to take it home?", "So, a to-go box?"], [['take', 'home', 'go', 'box'], ['leftover', 'leftovers', 'rest']], 'to go ＝「持ち帰り」。too good to waste ＝「おいしすぎて残すのはもったいない」。'],
+  // 🗺 観光
+  ['t01', 'trip', "If it's okay with you, I'd like to skip the museum and walk around the old streets instead.", 'もしよければ、美術館はやめて、代わりに古い街並みを歩きたいな。',
+    ["So no museum, just walking?", "You'd rather walk around the old town?"], [['museum'], ['walk', 'walking', 'streets', 'town']], 'skip ＝「飛ばす・やめる」。instead ＝「代わりに」。'],
+  ['t02', 'trip', "My feet are killing me. Can we take a break somewhere and grab a coffee?", '足がすごく痛い。どこかで休んでコーヒー飲まない？',
+    ["Your feet hurt? Let's rest.", "You want to take a coffee break?"], [['feet', 'foot', 'tired', 'hurt'], ['break', 'rest', 'coffee', 'cafe']], '～ is killing me ＝「～がすごく痛い／つらい」。grab a coffee ＝「サッとコーヒーを飲む」。'],
+  ['t03', 'trip', "The line is super long. Should we come back early tomorrow morning?", '列がすごく長い。明日の朝早くにまた来る？',
+    ["Come back tomorrow morning?", "The line is too long, right?"], [['tomorrow', 'morning'], ['line', 'long', 'back']], 'come back ＝「また来る」。tomorrow morning を拾えば十分。'],
+  ['t04', 'trip', "I didn't realize it'd be this crowded. I'm feeling a bit overwhelmed.", 'こんなに混んでるとは思わなかった。ちょっと疲れちゃった（圧倒されてる）。',
+    ["Too many people? Let's go somewhere quiet.", "Are you okay? It's really crowded."], [['crowded', 'people', 'busy'], ['okay', 'tired', 'quiet', 'overwhelmed']], 'overwhelmed ＝「（人や情報が多くて）しんどい」。気持ちを確かめる言い直しが自然。'],
+  ['t05', 'trip', "Wait, is this the right train? I thought we had to change at the next station.", '待って、この電車で合ってる？次の駅で乗り換えだと思ってた。',
+    ["We change trains at the next station?", "You think we need to change?"], [['change', 'transfer'], ['next', 'station']], 'change ＝ ここでは「乗り換える」。'],
+  ['t06', 'trip', "Would you mind taking a photo of me in front of the gate? The light is perfect right now.", '門の前で私の写真撮ってくれる？今ちょうど光がいい感じ。',
+    ["A photo of you here?", "In front of the gate, right?"], [['photo', 'picture'], ['gate', 'front']], 'Would you mind ～ing? ＝「～してもらえる？」（ていねい）。'],
+  ['t07', 'trip', "It's supposed to rain in the afternoon, so maybe we should do the outdoor stuff first.", '午後は雨の予報だから、外のことを先にやったほうがいいかも。',
+    ["Outside first, because of the rain?", "So, rain later, right?"], [['rain'], ['first', 'outside', 'outdoor', 'morning']], "It's supposed to ～ ＝「～の予定・予報」。"],
+  ['t08', 'trip', "I'm not really into shopping. Is there somewhere with a nice view instead?", '買い物はあまり好きじゃないの。代わりに景色のいい所ってある？',
+    ["You want a nice view, not shopping?", "So, no shopping?"], [['view', 'see'], ['shopping', 'shop']], "I'm not really into ～ ＝「～はあまり好きじゃない」。"],
+  ['t09', 'trip', "How far is it from here? If it's more than twenty minutes, let's just take a taxi.", 'ここからどのくらい？20分以上なら、もうタクシーにしよう。',
+    ["Taxi if it's far?", "More than twenty minutes? Then taxi."], [['taxi', 'cab'], ['twenty', '20', 'far', 'minutes']], 'How far ～? ＝「どのくらい遠い？」。数字と taxi を拾えれば十分。'],
+  ['t10', 'trip', "I'd love to buy something small for my mom, nothing fancy though.", 'お母さんにちょっとした物を買いたいな、高いものじゃなくて。',
+    ["A small gift for your mom?", "Something simple for your mom, right?"], [['mom', 'mother'], ['gift', 'present', 'small', 'buy', 'simple']], 'nothing fancy ＝「派手・高価なものじゃなく」。'],
+  // 🏠 家で
+  ['h01', 'home', "I'm pretty tired today. Would you mind if we just stayed in and watched a movie?", '今日はけっこう疲れてる。家で映画を見るだけでもいい？',
+    ["So you want to stay home?", "Movie at home tonight?"], [['stay', 'home'], ['movie', 'film', 'watch', 'tired']], 'stay in ＝「出かけずに家にいる」。'],
+  ['h02', 'home', "Can you turn the heater down a little? It's getting kinda stuffy in here.", '暖房ちょっと弱めてくれる？なんだか空気がこもってきた。',
+    ["Too hot? Shall I turn it down?", "Turn the heater down, okay."], [['heater', 'heat', 'hot', 'warm'], ['down', 'off', 'lower']], 'turn ～ down ＝「弱める」。stuffy ＝「むっとする・空気がこもる」。'],
+  ['h03', 'home', "I'll cook tonight if you can do the dishes afterwards.", 'あとでお皿洗ってくれるなら、今夜は私が作るよ。',
+    ["You cook, and I wash the dishes?", "So I do the dishes later?"], [['cook'], ['dishes', 'wash', 'clean']], 'do the dishes ＝「皿洗いをする」。if ～ ＝「～なら」の条件を確認。'],
+  ['h04', 'home', "I need about an hour to finish some work, then I'm all yours.", '仕事を終わらせるのに1時間くらい必要、そのあとはずっと一緒にいられるよ。',
+    ["One hour of work, then free?", "So, after an hour, we can hang out?"], [['hour', 'one'], ['work', 'finish']], "I'm all yours ＝「（そのあとは）あなたのための時間」。"],
+  ['h05', 'home', "Do we have everything for breakfast, or should we run to the store tonight?", '朝ごはんの材料そろってる？それとも今夜お店に行っとく？',
+    ["Go to the store tonight?", "You mean food for breakfast?"], [['breakfast'], ['store', 'shop', 'buy', 'supermarket']], 'run to the store ＝「サッと買い物に行く」。'],
+  ['h06', 'home', "Sorry, I was a bit grumpy earlier. I was just really hungry.", 'さっきはちょっと不機嫌でごめん。すごくお腹すいてただけなの。',
+    ["You were hungry, that's why?", "It's okay, you were just hungry."], [['hungry'], ['okay', 'sorry', 'fine', 'grumpy']], 'grumpy ＝「不機嫌」。相手の気持ちを受け止める言い直しで返せると◎。'],
+  ['h07', 'home', "Let's not make any plans for Sunday. I just want a slow, lazy day.", '日曜は予定を入れないでおこう。ゆっくりダラダラしたい。',
+    ["No plans on Sunday?", "So, just relax on Sunday?"], [['sunday'], ['plans', 'relax', 'lazy', 'slow', 'rest']], 'a lazy day ＝「のんびりした日」（悪い意味ではない）。'],
+  ['h08', 'home', "Could you show me how to use the washing machine? All the buttons are in Japanese.", '洗濯機の使い方教えてくれる？ボタンが全部日本語なの。',
+    ["You want me to show you the washing machine?", "The buttons are in Japanese, right?"], [['washing', 'machine', 'laundry'], ['show', 'how', 'japanese', 'buttons']], 'show me how to ～ ＝「～のやり方を見せて」。'],
+  ['h09', 'home', "I don't feel like going out, but I don't want to waste the whole day either.", '出かける気分じゃないけど、1日をむだにもしたくないな。',
+    ["So something easy near home?", "You don't want to go far, right?"], [['go', 'out', 'outside'], ['waste', 'day', 'feel']], "don't feel like ～ing ＝「～する気分じゃない」。either ＝「～もしたくない」。"],
+  ['h10', 'home', "Can you remind me to call my sister tomorrow? I keep forgetting.", '明日お姉ちゃん（妹）に電話するの、思い出させてくれる？いつも忘れちゃう。',
+    ["Remind you tomorrow, okay.", "You want to call your sister tomorrow?"], [['remind', 'remember'], ['sister', 'call', 'tomorrow']], 'remind ＝「思い出させる」。keep ～ing ＝「何度も～してしまう」。']
+];
+window.REPHRASE_SCENES = { food: '🍽 食事', trip: '🗺 観光', home: '🏠 家で' };
+window.REPHRASE_FORMS = [
+  ['So you mean ～?', 'つまり～ってこと？（いちばん万能）'],
+  ['You want to ～?', '～したいの？'],
+  ['So, ～, right?', '～ってことだよね？'],
+  ['Do you mean A or B?', 'Aのこと？Bのこと？（分からないとき）']
+];

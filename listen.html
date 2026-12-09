@@ -38,7 +38,7 @@
     <div class="card" id="setBox"></div>
     <div class="card" id="playBox" style="display:none;"></div>
   </div>
-  <script src="common.js?v=81"></script>
+  <script src="common.js?v=82"></script>
   <script src="roadmap-data.js?v=12"></script>
   <script src="reading-data.js?v=5"></script>
   <script>
@@ -48,10 +48,10 @@
     const KEY = 'english_app_listen';   // 前回の設定
     const today = EA.dateKey();
     const SRC = [
-      ['lunch', '🍱 昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
+      ['lfav', '🎧 聞き流しお気に入り'], ['lunch', '🍱 昼のカード'], ['week', '📅 今週のカード'], ['weak', '🎯 苦手な文'], ['fav', '⭐ お気に入り'],
       ['dm', '📩 DMの表現'], ['dmw', '💬 彼女の形容詞・副詞'], ['others', '📱 他アプリから'], ['all', '📚 ぜんぶ（ランダム）']
     ];
-    const MODES = [['en', '英語だけ'], ['enja', '英語 → 日本語'], ['quiz', '日本語 → 間 → 英語']];
+    const MODES = [['en', '英語だけ'], ['enja', '英語 → 日本語'], ['quiz', '日本語 → 間 → 英語'], ['shadow', '🗣 英語 → 間（シャドーイング）']];
     const RATES = [['0.8', 'ゆっくり'], ['1', 'ふつう']];
     const REPS = [['1', '1回'], ['2', '2回'], ['3', '3回']];
     let cfg = { src: 'lunch', day: 'today', mode: 'en', rate: '1', rep: '2', close: false, shuffle: true };
@@ -73,6 +73,9 @@
             else { const d = RM.lunchDeck(p, by, rd.start, rd.cardLog || {}, today); out = d.new.concat(d.review, d.carry).map(c => toItem(c.en, c.ja)); }
           }
         }
+      } else if (src === 'lfav') {
+        // 🎧 再生中に ☆ を付けた文（昼のカード・彼女の形容詞の例文なども入る）
+        out = EA.getListenFav().map(q => ({ en: q.en, ja: q.ja }));
       } else if (src === 'dmw') {
         // 💬 彼女がDMでよく使う形容詞・副詞・動詞（reading-data.js の LISTEN_WORDS で DM に出た語）を、短い例文で
         const W = window.LISTEN_WORDS || {}, EX = window.DM_WORD_EX || {};
@@ -124,7 +127,8 @@
         '<label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:0.4rem;"><input type="checkbox" id="shufChk"' + (cfg.shuffle ? ' checked' : '') + '> 順番をシャッフル</label>' +
         '<label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; margin-bottom:0.75rem;"><input type="checkbox" id="closeChk"' + (cfg.close ? ' checked' : '') + '> 🌙 親密な時間のフレーズも入れる</label>' +
         '<button class="btn" data-act="start"' + (n ? '' : ' disabled') + '>▶ 再生をはじめる</button>' +
-        (n ? '' : '<p class="muted" style="margin-top:0.5rem;">この中にはまだ文がありません。別のものを選んでください。</p>') +
+        (n ? '' : '<p class="muted" style="margin-top:0.5rem;">' + (cfg.src === 'lfav' ? 'まだありません。再生中の画面で ☆ を押すと、その文がここに入ります。' : 'この中にはまだ文がありません。別のものを選んでください。') + '</p>') +
+        (cfg.mode === 'shadow' ? '<div class="muted" style="font-size:0.8rem; margin-bottom:0.5rem;">🗣 シャドーイング：英語のあとに、同じくらいの長さの間が空きます。その間に、聞こえた音をそのまままねして言ってみよう（意味より音・リズム優先）。</div>' : '') +
         '<div class="notice" style="margin-top:0.75rem; font-size:0.8rem;">📱 スマホは<b>画面を開いたまま</b>にしてください（画面ロックや別のアプリに切り替えると読み上げが止まります）。再生中は画面が消えないようにしています。</div>';
     }
 
@@ -160,9 +164,9 @@
       const it = pl.list[pl.i], showEn = pl.step !== 'ja-wait' && pl.step !== 'ja';
       $('playBox').innerHTML =
         '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + esc((SRC.find(x => x[0] === cfg.src) || [, ''])[1]) + ' ・ ' + (pl.i + 1) + '/' + pl.list.length + (pl.loops ? ' ・ ' + (pl.loops + 1) + '周目' : '') + '</span>' +
-        '<button class="tiny-btn" data-act="stop">✕ 終わる</button></div>' +
+        '<span style="display:flex; gap:6px;"><button class="tiny-btn" data-act="lfav" aria-pressed="' + EA.isListenFav(it.en) + '" aria-label="聞き流しお気に入り" style="font-size:1.05rem; padding:2px 10px;' + (EA.isListenFav(it.en) ? ' color:var(--fav); border-color:var(--fav);' : '') + '">' + (EA.isListenFav(it.en) ? '★' : '☆') + '</button><button class="tiny-btn" data-act="stop">✕ 終わる</button></span></div>' +
         '<div class="ls-bar"><span style="width:' + Math.round((pl.i + 1) / pl.list.length * 100) + '%"></span></div>' +
-        '<div class="ls-now"><div class="st">' + esc(pl.playing ? (pl.step === 'ja-wait' ? '🤔 英語で言ってみよう…' : '🔊 再生中') : '⏸ 一時停止中') + '</div>' +
+        '<div class="ls-now"><div class="st">' + esc(pl.playing ? (pl.step === 'ja-wait' ? '🤔 英語で言ってみよう…' : pl.step === 'shadow' ? '🗣 まねして言ってみよう' : '🔊 再生中') : '⏸ 一時停止中') + '</div>' +
         '<div class="en">' + (showEn ? (window.FR ? FR.enHtml(it.en) : esc(it.en)) : '<span style="color:#cbd5e1;">？？？</span>') + '</div>' +
         '<div class="ja">' + esc(it.ja) + '</div></div>' +
         '<div class="ls-ctrl"><button data-act="prev" aria-label="前の文">⏮</button><button class="main" data-act="toggle" aria-label="再生・一時停止">' + (pl.playing ? '⏸' : '▶') + '</button><button data-act="next" aria-label="次の文">⏭</button></div>' +
@@ -173,7 +177,9 @@
       const tk = ++pl.token, it = pl.list[pl.i], rate = parseFloat(cfg.rate) || 1, reps = parseInt(cfg.rep, 10) || 1;
       const steps = [];
       if (cfg.mode === 'quiz') { steps.push(['ja', it.ja, 'ja-JP']); steps.push(['ja-wait', 3000]); }
-      for (let r = 0; r < reps; r++) { steps.push(['en', it.en, 'en-US']); if (r < reps - 1) steps.push(['gap', 900]); }
+      // 🗣 シャドーイング：英語のあとに、読み上げと同じくらいの間（単語数から目安）
+      const shadowMs = Math.round((900 + it.en.split(/\s+/).length * 380) / rate);
+      for (let r = 0; r < reps; r++) { steps.push(['en', it.en, 'en-US']); if (cfg.mode === 'shadow') steps.push(['shadow', shadowMs]); else if (r < reps - 1) steps.push(['gap', 900]); }
       if (cfg.mode === 'enja') { steps.push(['gap', 500]); steps.push(['jaafter', it.ja, 'ja-JP']); }
       steps.push(['gap', 1500]);
       let k = 0;
@@ -185,7 +191,7 @@
           runItem(); return;
         }
         const s = steps[k++]; pl.step = s[0]; renderPlay();
-        if (s[0] === 'gap' || s[0] === 'ja-wait') { pl.timer = setTimeout(next, s[1]); return; }
+        if (s[0] === 'gap' || s[0] === 'ja-wait' || s[0] === 'shadow') { pl.timer = setTimeout(next, s[1]); return; }
         EA.speakThen(s[1], s[2], s[2] === 'ja-JP' ? 1 : rate, next);
       };
       next();
@@ -205,6 +211,7 @@
       else if (a === 'toggle') { if (pl.playing) pause(); else play(); }
       else if (a === 'prev') go(-1);
       else if (a === 'next') go(1);
+      else if (a === 'lfav') { const it = pl.list[pl.i]; const on = EA.toggleListenFav(it); EA.toast(on ? '☆ 聞き流しお気に入りに入れました' : 'お気に入りから外しました'); renderPlay(); }
       else if (a === 'stop') { pause(); pl = null; $('playBox').style.display = 'none'; $('setBox').style.display = ''; renderSet(); }
     });
     window.addEventListener('pagehide', () => { try { window.speechSynthesis.cancel(); } catch (e) {} });

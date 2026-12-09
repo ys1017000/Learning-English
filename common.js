@@ -1071,7 +1071,7 @@
 
   /* ---------- 学習データ ---------- */
   function defaultStore() {
-    return { studied: [], quizStats: { correct: 0, total: 0 }, speakCount: 0, history: {}, weaknesses: {}, weakPhrases: {}, favorites: [], resting: [], srs: {}, jaEdits: {}, quotes: [] };
+    return { studied: [], quizStats: { correct: 0, total: 0 }, speakCount: 0, history: {}, weaknesses: {}, weakPhrases: {}, favorites: [], resting: [], srs: {}, jaEdits: {}, quotes: [], listenFav: [], llFav: [] };
   }
   function normalizeStore(s) {
     const d = defaultStore();
@@ -1091,6 +1091,12 @@
     if (Array.isArray(s.quotes)) s.quotes.slice(0, 500).forEach(q => {
       if (q && typeof q.en === 'string' && q.en.trim() && !d.quotes.some(x => x.en === q.en)) d.quotes.push({ en: q.en.slice(0, 500), ja: String(q.ja || '').slice(0, 500), who: String(q.who || '').slice(0, 100), d: String(q.d || '').slice(0, 10) });
     });
+    // 🎧 聞き流しのお気に入り [{ en, ja }] と、☆を付けた長文リスニングの話 [id]（2026-12-09 追加。無くても可）
+    d.listenFav = [];
+    if (Array.isArray(s.listenFav)) s.listenFav.slice(0, 1000).forEach(q => {
+      if (q && typeof q.en === 'string' && q.en.trim() && !d.listenFav.some(x => x.en === q.en)) d.listenFav.push({ en: q.en.slice(0, 500), ja: String(q.ja || '').slice(0, 500) });
+    });
+    d.llFav = Array.isArray(s.llFav) ? s.llFav.filter(x => typeof x === 'string' && x.length <= 50).slice(0, 300) : [];
     d.quizStats = { correct: Number(qs.correct) || 0, total: Number(qs.total) || 0 };
     d.speakCount = Number(s.speakCount) || 0;
     d.history = (s.history && typeof s.history === 'object') ? s.history : {};
@@ -1632,6 +1638,16 @@
     saveStore(s);
     return i < 0;
   }
+  // 🎧 聞き流しのお気に入り（文）と、長文リスニングの ☆（話の id）
+  function getListenFav() { return getStore().listenFav.slice(); }
+  function isListenFav(en) { return getStore().listenFav.some(q => q.en === en); }
+  function toggleListenFav(q) {
+    const s = getStore(), i = s.listenFav.findIndex(x => x.en === q.en);
+    if (i >= 0) s.listenFav.splice(i, 1); else s.listenFav.push({ en: q.en, ja: q.ja || '' });
+    saveStore(s); return i < 0;
+  }
+  function isLlFav(id) { return getStore().llFav.includes(id); }
+  function toggleLlFav(id) { const s = getStore(), i = s.llFav.indexOf(id); if (i >= 0) s.llFav.splice(i, 1); else s.llFav.push(id); saveStore(s); return i < 0; }
   function isFavorite(en) { return getStore().favorites.includes(en); }
   function toggleFavorite(en) {
     const s = getStore();
@@ -1903,10 +1919,34 @@
     loadVoices();
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }
+  // 🗣 声の選び方：端末にある声のうち「自然に聞こえる声」を優先する。
+  //   iPhone は先頭に機械っぽい声やおもしろ声（Albert, Bells…）が来ることがあるので、名前で点数をつけて選ぶ。
+  //   ⚙️ 設定で選んだ声（prefs.voiceEn / voiceEnB）があれば、それを使う
+  const ODD_VOICES = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|princess|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const GOOD_VOICES = /\b(samantha|ava|allison|zoe|evan|nathan|joelle|susan|tom|alex|noelle|nicky|aaron|serena|daniel|kate|karen|moira|tessa|kyoko|o-ren|otoya|hattori)\b/i;
+  function voiceScore(v, lang) {
+    const name = v.name || '', vl = String(v.lang || '').replace('_', '-');
+    let sc = 0;
+    if (vl === lang) sc += 30; else if (vl.split('-')[0] === lang.split('-')[0]) sc += 10; else return -999;
+    if (ODD_VOICES.test(name)) sc -= 200;
+    if (/premium|プレミアム/i.test(name)) sc += 60;
+    if (/enhanced|拡張|natural|neural|online|siri/i.test(name)) sc += 45;
+    if (/google/i.test(name)) sc += 25;
+    if (GOOD_VOICES.test(name)) sc += 20;
+    if (/compact|eloquence/i.test(name) || /eloquence|compact/i.test(v.voiceURI || '')) sc -= 40;
+    if (v.localService === false) sc += 5;   // ネットの声（Google・Microsoft Natural など）は自然なことが多い
+    return sc;
+  }
+  // その言語の声を「自然な順」に並べる（⚙️ 設定の一覧にも使う）
+  function rankedVoices(lang) {
+    if (!cachedVoices.length) loadVoices();
+    return cachedVoices.map(v => ({ v, sc: voiceScore(v, lang) })).filter(x => x.sc > -500).sort((a, b) => b.sc - a.sc).map(x => x.v);
+  }
+  function voiceByName(name, lang) { return name ? cachedVoices.find(v => v.name === name && String(v.lang).replace('_', '-').split('-')[0] === lang.split('-')[0]) : null; }
   function pickVoice(lang) {
-    const base = lang.split('-')[0];
-    return cachedVoices.find(v => v.lang === lang) ||
-      cachedVoices.find(v => v.lang.replace('_', '-').startsWith(base)) || null;
+    if (!cachedVoices.length) loadVoices();
+    if (/^en/.test(lang)) { const c = voiceByName(getPrefs().voiceEn, lang); if (c) return c; }
+    return rankedVoices(lang)[0] || null;
   }
   function speak(text, lang, rate, who) {
     if (!('speechSynthesis' in window) || !text) return;
@@ -1931,9 +1971,10 @@
   function voiceFor(lang, who) {
     const base = pickVoice(lang);
     if (who !== 'B') return base;
-    const b = lang.split('-')[0];
-    const alts = cachedVoices.filter(v => v.lang.replace('_', '-').startsWith(b) && (!base || v.name !== base.name));
-    return alts.find(v => v.lang.replace('_', '-') === lang) || alts[0] || base;
+    if (/^en/.test(lang)) { const c = voiceByName(getPrefs().voiceEnB, lang); if (c) return c; }
+    // B は A と違う声（自然な順で、A の次の声）。同じ地域の声を優先
+    const alts = rankedVoices(lang).filter(v => !base || v.name !== base.name);
+    return alts.find(v => String(v.lang).replace('_', '-') === lang && voiceScore(v, lang) > 0) || alts.find(v => voiceScore(v, lang) > 0) || alts[0] || base;
   }
   function speakThen(text, lang, rate, onEnd, who) {
     let called = false;
@@ -2221,7 +2262,9 @@
         weakPhrases: maxMerge(cur.weakPhrases, inc.weakPhrases),
         srs: mergeSrs(cur.srs, inc.srs),
         jaEdits: Object.assign({}, inc.jaEdits, cur.jaEdits),
-        quotes: cur.quotes.concat(inc.quotes.filter(q => !cur.quotes.some(x => x.en === q.en)))
+        quotes: cur.quotes.concat(inc.quotes.filter(q => !cur.quotes.some(x => x.en === q.en))),
+        listenFav: cur.listenFav.concat(inc.listenFav.filter(q => !cur.listenFav.some(x => x.en === q.en))),
+        llFav: Array.from(new Set(cur.llFav.concat(inc.llFav)))
       };
       const curCustom = getCustomPhrases();
       // 補足の書き換え用ファイル（updateCustom: true）は、同じ英文の日本語・タグを新しい内容で上書きする
@@ -3247,13 +3290,13 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v148';
+  const APP_VERSION = 'v149';
   window.EA = {
     speakThen,
     APP_VERSION,
     BASE_PHRASES, CUSTOM_CAT, recognitionSupported,
     esc, dateKey, getStore, saveStore, getCustomPhrases, saveCustomPhrases, getAllPhrases,
-    isFavorite, toggleFavorite, getSavedQuotes, isQuoteSaved, toggleQuote, touchToday, isResting, toggleResting, setResting, markStudied, recordResult, countSpeak, getWeakPhrases, calcStreak, updateStreakBadge,
+    isFavorite, toggleFavorite, getSavedQuotes, isQuoteSaved, toggleQuote, rankedVoices, voiceScore, getListenFav, isListenFav, toggleListenFav, isLlFav, toggleLlFav, touchToday, isResting, toggleResting, setResting, markStudied, recordResult, countSpeak, getWeakPhrases, calcStreak, updateStreakBadge,
     splitJa, usageFor, renderUsage, autoSpeak, setGenre, getPhrasesFor, populateGenreSelect, ensureNonEmpty,
     speak, createRecognizer, compareText, bestMatch,
     downloadBackup, importBackup,
@@ -3273,7 +3316,7 @@
   const MENU = [
     { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習'], ['search.html', '🔍 検索']] },
     { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['kudaki.html', '🔄 かみくだき英語'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
+    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['kudaki.html', '🔄 かみくだき英語'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング・シャドーイング'], ['rephrase.html', '👂 聞いて言い直す'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
     { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
     { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
     { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }

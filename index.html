@@ -88,6 +88,21 @@
       <p class="muted" style="margin-top:0.4rem; font-size:0.8rem;">オフにしても、🔊ボタンを押せばいつでも聞けます。会話ページの読み上げは、会話ページの ⚙️ で切り替えます。</p>
     </div>
 
+    <div class="card" id="voiceCard">
+      <h2>🗣 英語の声（この端末だけ）</h2>
+      <p class="muted" style="margin-bottom:0.5rem; font-size:0.85rem;">アプリ全体の英語の読み上げに使う声です。「自動」は、この端末にある声の中から自然に聞こえる声を選びます。</p>
+      <label style="display:block; font-size:0.88rem; margin-bottom:0.2rem;">ふだんの声（会話のAさんも）</label>
+      <div style="display:flex; gap:6px; margin-bottom:0.6rem;"><select id="optVoiceEn" style="flex:1; min-width:0; padding:0.4rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff;"></select><button type="button" class="tiny-btn" id="tryVoiceEn" style="white-space:nowrap;">▶ 試す</button></div>
+      <label style="display:block; font-size:0.88rem; margin-bottom:0.2rem;">会話のBさんの声（長文リスニングなど）</label>
+      <div style="display:flex; gap:6px; margin-bottom:0.6rem;"><select id="optVoiceEnB" style="flex:1; min-width:0; padding:0.4rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff;"></select><button type="button" class="tiny-btn" id="tryVoiceEnB" style="white-space:nowrap;">▶ 試す</button></div>
+      <details style="font-size:0.82rem;"><summary style="cursor:pointer; color:var(--primary);">📱 もっと自然な声にするには（無料）</summary>
+        <div style="margin-top:0.4rem; line-height:1.6;">
+          <b>iPhone</b>：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → 英語 → 英語（米国）→ <b>「Ava（拡張）」「Zoe（プレミアム）」</b>などをダウンロード（数百MB・Wi-Fi推奨）。ダウンロード後にこのアプリを開き直すと、上の一覧に出ます。<br>
+          <b>Android</b>：設定 → システム → 言語と入力 → テキスト読み上げの出力 →「Google の音声サービス」の ⚙️ → 音声データのインストール → 英語（米国）で好きな声を選ぶ。<br>
+          <span class="muted">※ ブラウザによっては、ダウンロードした声が一覧に出ないことがあります。</span>
+        </div></details>
+    </div>
+
     <div class="card" id="streakFixCard">
       <h2>🔥 連続記録を直す</h2>
       <p class="muted" style="margin-bottom:0.6rem;">勉強したのに記録し忘れた日を「学習した日」にできます（ここ7日のうち、記録がない日だけ）。</p>
@@ -168,7 +183,7 @@
 
   </div>
 
-  <script src="common.js?v=81"></script>
+  <script src="common.js?v=82"></script>
   <script src="roadmap-data.js?v=11"></script>
   <script>
     let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1); // 月初固定（31日からの月送りで飛ぶのを防ぐ）
@@ -322,6 +337,24 @@
         kn.addEventListener('change', () => { EA.setPref('kana', kn.checked); });
         const ds = document.getElementById('optDrillSecs'); ds.value = String(EA.drillSecs());
         ds.addEventListener('change', () => { EA.setPref('drillSecs', +ds.value); EA.toast('🗣 カードの秒数を' + ds.value + '秒にしました（カード暗唱・声に出すカード）'); }); }
+      // 🗣 英語の声を選ぶ（声の一覧は読み込みが遅れることがあるので、届いたら作り直す）
+      { const SAMPLE = "Hi! How was your day? Let's grab something to eat later.";
+        const SAMPLE_B = "Sounds great. I'm actually pretty hungry right now.";
+        const fill = () => {
+          const pr = EA.getPrefs(), vs = EA.rankedVoices('en-US');
+          [['optVoiceEn', 'voiceEn', '自動（いちばん自然な声）'], ['optVoiceEnB', 'voiceEnB', '自動（Aさんと違う声）']].forEach(([id, key, auto]) => {
+            const sel = document.getElementById(id);
+            sel.innerHTML = '<option value="">' + auto + '</option>' + vs.map((v, i) => '<option value="' + EA.esc(v.name) + '">' + EA.esc(v.name) + '（' + EA.esc(v.lang) + '）' + (i < 3 && EA.voiceScore(v, 'en-US') > 40 ? ' ⭐' : '') + '</option>').join('');
+            sel.value = vs.some(v => v.name === pr[key]) ? pr[key] : '';
+          });
+        };
+        fill();
+        if ('speechSynthesis' in window) window.speechSynthesis.addEventListener('voiceschanged', fill);
+        setTimeout(fill, 800);
+        document.getElementById('optVoiceEn').addEventListener('change', e => { EA.setPref('voiceEn', e.target.value); EA.speak(SAMPLE, 'en-US', 1); });
+        document.getElementById('optVoiceEnB').addEventListener('change', e => { EA.setPref('voiceEnB', e.target.value); EA.speak(SAMPLE_B, 'en-US', 1, 'B'); });
+        document.getElementById('tryVoiceEn').addEventListener('click', () => EA.speak(SAMPLE, 'en-US', 1));
+        document.getElementById('tryVoiceEnB').addEventListener('click', () => EA.speak(SAMPLE_B, 'en-US', 1, 'B')); }
       renderDashboard();
       document.getElementById('prevMonthBtn').addEventListener('click', () => { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1); renderCalendar(EA.getStore().history); });
       document.getElementById('nextMonthBtn').addEventListener('click', () => { viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1); renderCalendar(EA.getStore().history); });
