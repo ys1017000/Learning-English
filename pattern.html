@@ -96,7 +96,7 @@
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optStep"> 日本語を「前半 → ＋後半」の2段階で出す</label>
         <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optSpeak"> 答えの英語を読み上げる</label>
-        <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optRecMic"> 🎙️ 声で答えるとき、同時に録音する（答えのあと 👂 で聞ける）</label>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; margin:0.3rem 0;"><input type="checkbox" id="optRecMic"> 🔴 声で答える代わりに録音して、答えのあと 👂 で聞く（判定はしない）</label>
         <div class="pt-label">答え方</div>
         <div class="chip-row" id="modeChips" style="margin-bottom:0.6rem;">
           <button class="chip" data-mode="card">🃏 カード（日本語→英語で言う）</button>
@@ -123,7 +123,7 @@
       <div class="card" id="statsBox"></div>
     </section>
   </div>
-  <script src="common.js?v=80"></script>
+  <script src="common.js?v=81"></script>
   <script src="pattern-data.js?v=13"></script>
   <script>
   (function () {
@@ -178,7 +178,7 @@
       document.querySelectorAll('#secsChips .chip').forEach(b => b.classList.toggle('active', +b.dataset.secs === pr.secs));
       document.querySelectorAll('#countChips .chip').forEach(b => b.classList.toggle('active', +b.dataset.count === pr.count));
       $('optStep').checked = pr.step; $('optSpeak').checked = pr.speak;
-      $('optRecMic').checked = EA.recWithMic(); $('optRecMic').disabled = !EA.recordSupported;
+      $('optRecMic').checked = EA.recWithMic(); $('optRecMic').disabled = !EA.recordSupported || !EA.recognitionSupported;
       document.querySelectorAll('#modeChips .chip').forEach(b => b.classList.toggle('active', (b.dataset.mode === 'card') === pr.card));
       const wk = weakIds();
       $('pickWeak').textContent = '🔥 苦手な型から（' + wk.length + '）';
@@ -277,13 +277,14 @@
           '<div class="pt-en" id="ptEn"></div><div id="ptTip"></div></div>' +
           '<div class="pt-bar"><div id="ptBar"></div></div>' + dots() +
           '<div class="word-chips" id="ptChips"></div><div class="mini-score" id="ptScore" style="text-align:center;"></div>' +
-          '<div id="ptBtns" style="margin-top:0.5rem;">' + (EA.recognitionSupported ? EA.answerMicHtml().replace('margin-bottom:0.5rem;', 'margin-bottom:0.5rem; width:100%;') : '') +
+          '<div id="ptBtns" style="margin-top:0.5rem;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml().replace('margin-bottom:0.5rem;', 'margin-bottom:0.5rem; width:100%;') : '') +
           '<button class="btn btn-secondary" data-act="cardReveal">答えを見る</button></div>';
         const ans = $('ptBtns').querySelector('.vt-ans');
         EA.attachAnswerMic(ans, {
           getRef: () => PT.sentence(p, x[1]), bar: $('ptBar'),
           onStart: () => clearTimers(),   // 話している間は時間切れにしない
           onHeard: r => { revealBeat(); heard(r); },
+          onRecorded: () => revealBeat(),   // 👂 の案内は attachRecorder の onVoice が出す
           onError: m => { $('ptScore').textContent = m; }
         });
         return;
@@ -496,7 +497,7 @@
       if (a === 'toSlot') { const ids = t.dataset.ids.split(',').filter(Boolean); setTab('slot'); startSlot(ids); return; }
     });
     ['optStep', 'optSpeak'].forEach(id => $(id).addEventListener('change', () => EA.setPref(id === 'optStep' ? 'patStep' : 'patSpeak', $(id).checked)));
-    $('optRecMic').addEventListener('change', () => EA.setPref('recWithMic', $('optRecMic').checked));
+    $('optRecMic').addEventListener('change', () => EA.setPref('answerMic', $('optRecMic').checked ? 'record' : 'judge'));
     $('pickWeak').addEventListener('click', e => { e.stopPropagation(); const w = weakIds(); if (w.length) startSlot(w); });
     $('pickRandom').addEventListener('click', e => { e.stopPropagation(); startSlot(shuffle(inGroup().map(p => p.id)).slice(0, 3)); });
     // 画面を離れたらタイマーを止める

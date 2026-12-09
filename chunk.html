@@ -50,7 +50,7 @@
   <div class="container">
     <div class="card" id="box" aria-live="polite"></div>
   </div>
-  <script src="common.js?v=80"></script>
+  <script src="common.js?v=81"></script>
   <script src="chunk-data.js?v=2"></script>
   <script>
   (function () {
@@ -177,7 +177,7 @@
       if (run.part === 'build') {
         const mic = $('box').querySelector('.vt-ans');
         if (mic) EA.attachAnswerMic(mic, {
-          getRef: () => s.steps[run.step][0],
+          getRef: () => s.steps[run.step][0], judgeOnly: true,
           onHeard: r => { run.revealed = true; render(); EA.showHeard(null, $('ckHeard'), r); },
           onError: m => EA.toast(m)
         });

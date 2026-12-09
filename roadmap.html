@@ -29,7 +29,7 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=80"></script>
+  <script src="common.js?v=81"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=11"></script>
   <script src="pattern-data.js?v=13"></script>
@@ -436,7 +436,7 @@
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
-        '<div id="preArea" style="text-align:center;">' + (EA.recognitionSupported ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
+        '<div id="preArea" style="text-align:center;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
         '<button class="btn" data-act="reveal" id="revealBtn">答えを見る</button>';
       const f = $('timerFill');
       f.style.transition = 'none'; f.style.width = '100%'; void f.offsetWidth;
@@ -445,6 +445,7 @@
       EA.attachAnswerMic(box.querySelector('.vt-ans'), {
         getRef: () => c.en, bar: f,
         onHeard: r => { revealCard(); EA.showHeard($('chips'), $('micScore'), r); },
+        onRecorded: () => { revealCard(); $('micScore').innerHTML = '<span class="muted">👂 をタップすると、いま言った自分の声が聞けます</span>'; },
         onError: m => { $('preMsg').textContent = m; }
       });
     }

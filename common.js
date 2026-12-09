@@ -2926,17 +2926,19 @@
   // タイマーのバーをその場で止める
   function freezeBar(el) { if (!el) return; const w = getComputedStyle(el).width; el.style.transition = 'none'; el.style.width = w; }
   // 答える前の 🎙️：押したらタイマーを止め、聞き取れたら onHeard(result)。opts: { getRef, bar, onStart, onHeard, onError }
-  /* ---------- 🎙️ 声で答えるときに同時に録音 ----------
-     声で答えている間だけ録音して、答えのあとの 👂 でそのまま聞けるようにする（設定 prefs.recWithMic、初期は ON）。
-     録音は端末のメモリの中だけ。次のカードに進むと捨てる */
+  /* ---------- 🎙️ 声で答える：「聞き取って判定」か「録音して自分で聞く」 ----------
+     スマホでは聞き取り（音声認識）と録音が同時にマイクを使えないことが多いので、どちらか一方にする（prefs.answerMic：'judge'＝初期／'record'）。
+     録音は端末のメモリの中だけ。答えのあとの 👂 で聞ける。次のカードに進むと捨てる */
   let pendingVoice = null, voiceRec = null;
-  const recWithMic = () => recordSupported && getPrefs().recWithMic !== false;
+  const answerMicMode = () => (recordSupported && getPrefs().answerMic === 'record') || (!recognitionSupported && recordSupported) ? 'record' : 'judge';
+  const recWithMic = () => answerMicMode() === 'record';
   async function voiceStart() {
     voiceStop(true);
     let stream;
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { return e && e.name === 'NotAllowedError' ? 'マイクの使用が許可されていません。ブラウザの設定でマイクを許可してください。' : '録音を始められませんでした。'; }
     const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
-    let mr; try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) { stream.getTracks().forEach(t => t.stop()); return; }
+    let mr; try { mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined); } catch (e) { stream.getTracks().forEach(t => t.stop()); return '録音を始められませんでした。'; }
     const chunks = [];
     const cur = { mr, stream, done: null };
     cur.done = new Promise(res => {
@@ -2945,7 +2947,8 @@
     });
     voiceRec = cur;
     mr.start();
-    cur.timer = setTimeout(() => { if (voiceRec === cur) voiceStop(); }, 20000);   // 止め忘れ防止
+    cur.timer = setTimeout(() => { if (voiceRec === cur && cur.onAuto) cur.onAuto(); }, 20000);   // 止め忘れ防止（20秒）
+    return '';
   }
   // 録音を止めて、答えのあとの 👂 に渡す（discard なら捨てる）
   function voiceStop(discard) {
@@ -2955,19 +2958,73 @@
     try { if (cur.mr.state !== 'inactive') cur.mr.stop(); else cur.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
     if (!discard) pendingVoice = cur.done;
   }
+  // opts: { getRef, bar, onStart, onHeard(r), onRecorded(), onError(msg), judgeOnly }
   function attachAnswerMic(btn, opts) {
     if (!btn) return null;
     pendingVoice = null; voiceStop(true);   // 新しいカード：前の録音は使わない
-    return attachPronunciation(btn, opts.getRef, {
-      beforeStart: () => { freezeBar(opts.bar); opts.onStart && opts.onStart(); if (recWithMic()) voiceStart(); },
-      onResult: r => { voiceStop(); opts.onHeard(r); },
-      onError: m => {
-        voiceStop();
-        // 端末によっては、聞き取りと録音を同時にするとマイクを取り合う。そのときは同時録音を自動でやめる
-        if (/マイクが見つかりません/.test(m) && recWithMic()) { setPref('recWithMic', false); m += '（同時に録音するとマイクを取り合うようなので、同時録音を止めました。設定で戻せます）'; }
-        opts.onError && opts.onError(m);
+    const mode = () => opts.judgeOnly ? 'judge' : answerMicMode();   // judgeOnly：答えのあとに 👂 が無い画面
+    // 方法の切り替え（カードの下に小さく）
+    if (!opts.judgeOnly && recordSupported && recognitionSupported && !btn.nextElementSibling?.classList?.contains('am-mode')) {
+      const sw = document.createElement('div'); sw.className = 'am-mode';
+      sw.style.cssText = 'font-size:0.75rem; text-align:center; margin:-0.2rem 0 0.5rem;';
+      btn.insertAdjacentElement('afterend', sw);
+    }
+    const sw = btn.nextElementSibling && btn.nextElementSibling.classList.contains('am-mode') ? btn.nextElementSibling : null;
+    const drawSw = () => {
+      if (!sw) return;
+      const rec = mode() === 'record';
+      sw.innerHTML = '<span class="muted">' + (rec ? '🔴 録音して、答えのあと 👂 で聞く' : '🎙️ 聞き取って判定') + '</span>　<a href="#" style="color:var(--primary);">' + (rec ? '聞き取り判定にする' : '録音して自分で聞くにする') + '</a>';
+    };
+    const label = () => { btn.textContent = mode() === 'record' ? '🔴 声で答える（録音）' : '🎙️ 声で答える（英語を言うと判定）'; };
+    let recRec = null;   // 聞き取り（判定モード用）
+    if (recognitionSupported) {
+      recRec = createRecognizer({
+        lang: 'en-US',
+        onState: on => { if (mode() !== 'judge') return; btn.classList.toggle('recording', on); btn.textContent = on ? '⏹ 聞き取り中…（言い終わったらタップ）' : '🎙️ もう一回言う'; },
+        onFinal: alts => {
+          let best = null;
+          [].concat(opts.getRef()).forEach(ref => { const r = bestMatch(ref, alts); if (!best || r.score > best.score) best = Object.assign(r, { ref }); });
+          opts.onHeard(best);
+        },
+        onError: m => opts.onError && opts.onError(m)
+      });
+    }
+    // 録音モード：🔴 → 話す → ⏹ で止めると答えを出す
+    const finishRec = () => {
+      if (!voiceRec) return;
+      voiceStop(); btn.classList.remove('recording'); label();
+      if (opts.onRecorded) opts.onRecorded(); else opts.onError && opts.onError('');
+    };
+    btn.addEventListener('click', async () => {
+      if (mode() === 'record') {
+        if (voiceRec) { finishRec(); return; }
+        freezeBar(opts.bar); opts.onStart && opts.onStart();
+        stopRecorder();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (activeRec && activeRec.listening) activeRec.abort();
+        btn.classList.add('recording'); btn.textContent = '⏹ 録音中…（言い終わったらタップ）';
+        const err = await voiceStart();
+        if (err) { btn.classList.remove('recording'); label(); opts.onError && opts.onError(err); return; }
+        if (voiceRec) voiceRec.onAuto = finishRec;
+        return;
       }
-    }, { idle: '🎙️ もう一回言う', on: '⏹ 聞き取り中…（言い終わったらタップ）' });
+      if (!recRec) return;
+      if (recRec.listening) { recRec.stop(); return; }
+      freezeBar(opts.bar); opts.onStart && opts.onStart();
+      stopRecorder();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (activeRec && activeRec !== recRec && activeRec.listening) activeRec.abort();
+      activeRec = recRec;
+      recRec.start();
+    });
+    if (sw) sw.addEventListener('click', e => {
+      e.preventDefault();
+      if (voiceRec || (recRec && recRec.listening)) return;
+      setPref('answerMic', mode() === 'record' ? 'judge' : 'record');
+      label(); drawSw();
+    });
+    label(); drawSw();
+    return recRec;
   }
   function renderChips(container, words) {
     container.innerHTML = '';
@@ -3051,7 +3108,7 @@
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
-        '<div class="dr-pre" style="text-align:center;">' + (recognitionSupported ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
+        '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
       const f = box.querySelector('.rm-timer-fill');
       f.style.transition = 'none'; f.style.width = '100%'; void f.offsetWidth;
@@ -3060,6 +3117,7 @@
       attachAnswerMic(box.querySelector('.vt-ans'), {
         getRef: () => p[1], bar: f,
         onHeard: r => { reveal(); showHeard(box.querySelector('.dr-chips'), box.querySelector('.dr-score'), r); },
+        onRecorded: () => { reveal(); box.querySelector('.dr-score').innerHTML = '<span class="muted">👂 をタップすると、いま言った自分の声が聞けます</span>'; },
         onError: m => { box.querySelector('.dr-premsg').textContent = m; }
       });
     }
@@ -3189,7 +3247,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v147';
+  const APP_VERSION = 'v148';
   window.EA = {
     speakThen,
     APP_VERSION,
