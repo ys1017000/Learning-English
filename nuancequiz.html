@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - ニュアンスクイズ</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=25">
+  <style>
+    .nq-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
+    .nq-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.85rem; cursor: pointer; color: var(--text); }
+    .nq-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nq-tip { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.7rem; }
+    .nq-scene { font-size: 1.05rem; font-weight: bold; line-height: 1.6; margin: 0.6rem 0 0.8rem; }
+    .nq-opt { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 0.7rem 0.8rem; margin-bottom: 0.5rem; font-size: 1rem; cursor: pointer; color: var(--text); }
+    .nq-opt.ok { border-color: #16a34a; background: #f0fdf4; }
+    .nq-opt.ng { border-color: #be123c; background: #fff1f2; }
+    .nq-opt.ok, .nq-opt.ng { cursor: default; }
+    .nq-opt .nq-t { flex: 1; }
+    .nq-why { background: #f5f3ff; border-left: 3px solid #8b5cf6; border-radius: 6px; padding: 0.55rem 0.7rem; font-size: 0.9rem; line-height: 1.6; margin: 0.4rem 0 0.7rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=95"></script>
+  <script src="nuance-data.js?v=2"></script>
+  <script src="nuance-quiz-data.js?v=1"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.NUANCE_QUIZ || [];
+    // 記録（この端末だけ）{ id: { n: やった回数, ok: 最後に正解したか, d: 日付 } }
+    const KEY = 'english_app_nuanceq';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const saveRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    let count = 10, run = null;
+    function renderSetup() {
+      run = null;
+      const r = getRec(), done = DATA.filter(x => r[x[0]]).length, miss = DATA.filter(x => r[x[0]] && !r[x[0]].ok).length;
+      $('box').innerHTML = '<h2>🔍 ニュアンスクイズ</h2>' +
+        '<div class="nq-tip">似た英語の<b>「相手への響き」の違い</b>を見分ける練習です。場面を読んで、いちばん合う言い方を選んでください。<br>答えのあとに理由が出ます。🔊 で聞いて、声に出してまねしてみよう。</div>' +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">何問？</div>' +
+        '<div class="nq-chips">' + [[10, '10問'], [20, '20問'], [0, 'ぜんぶ（' + DATA.length + '問）']].map(o => '<button type="button" data-count="' + o[0] + '" class="' + (count === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
+        '<button class="btn" data-act="start" style="width:100%;">▶ はじめる</button>' +
+        '<p class="muted" style="font-size:0.8rem; margin-top:0.6rem;">やった：' + done + ' / ' + DATA.length + '問' + (miss ? '　・　まちがえた問題：' + miss + '問（先に出ます）' : '') + '</p>';
+    }
+    function start() {
+      const r = getRec();
+      const missed = shuffle(DATA.filter(x => r[x[0]] && !r[x[0]].ok)), fresh = shuffle(DATA.filter(x => !r[x[0]])), rest = shuffle(DATA.filter(x => r[x[0]] && r[x[0]].ok));
+      const list = missed.concat(fresh, rest).slice(0, count || DATA.length);
+      run = { list: list.map(x => ({ x, order: shuffle(x[2].map((_, i) => i)) })), i: 0, picked: null, res: [] };
+      renderQ();
+    }
+    function renderQ() {
+      const q = run.list[run.i], x = q.x, done = run.picked != null;
+      let h = '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + (run.i + 1) + ' / ' + run.list.length + '</span><button class="tiny-btn" data-act="quit">✕ やめる</button></div>' +
+        '<div class="nq-scene">🎬 ' + esc(x[1]) + '</div>';
+      q.order.forEach(ci => {
+        const cls = done ? (ci === x[3] ? ' ok' : (ci === run.picked ? ' ng' : '')) : '';
+        h += '<button class="nq-opt' + cls + '" data-pick="' + ci + '"><span class="nq-t">' + (done ? (ci === x[3] ? '⭕ ' : (ci === run.picked ? '❌ ' : '')) : '') + esc(x[2][ci]) + '</span>' + (done ? '<span class="tiny-btn" data-say="' + ci + '" role="button" aria-label="聞く">🔊</span>' : '') + '</button>';
+      });
+      if (done) {
+        const ok = run.picked === x[3];
+        h += '<div style="font-weight:bold; margin:0.3rem 0; color:' + (ok ? '#16a34a' : '#be123c') + ';">' + (ok ? '⭕ 正解！' : '❌ おしい！') + '</div>' +
+          '<div class="nq-why no-wt">💡 ' + esc(x[4]) + '</div>' +
+          (EA.nuanceFor(x[2][x[3]]) ? EA.nuanceHtml(x[2][x[3]]) : '') +
+          '<button class="btn" data-act="next" style="width:100%; margin-top:0.6rem;">' + (run.i + 1 < run.list.length ? '▶ 次へ' : '📋 結果を見る') + '</button>';
+      }
+      $('box').innerHTML = h;
+    }
+    function pick(ci) {
+      if (!run || run.picked != null) return;
+      const x = run.list[run.i].x, ok = ci === x[3];
+      run.picked = ci; run.res.push({ x, ok });
+      const r = getRec(), e = r[x[0]] || { n: 0 };
+      r[x[0]] = { n: e.n + 1, ok, d: EA.dateKey() }; saveRec(r);
+      { const st = EA.getStore(); st.history[EA.dateKey()] = true; EA.saveStore(st); EA.updateStreakBadge(); }
+      renderQ();
+      EA.speak(x[2][x[3]], 'en-US', 1);
+    }
+    function renderResult() {
+      const ok = run.res.filter(r => r.ok).length, miss = run.res.filter(r => !r.ok);
+      $('box').innerHTML = '<h2>📋 結果</h2><div class="stats-grid" style="grid-template-columns:repeat(2,1fr); margin-bottom:0.75rem;"><div><div class="stat-number">' + ok + '/' + run.res.length + '</div><div class="stat-label">正解</div></div><div><div class="stat-number" style="color:var(--bad);">' + miss.length + '</div><div class="stat-label">まちがえた</div></div></div>' +
+        (miss.length ? '<div class="muted" style="margin-bottom:0.4rem;">まちがえた問題（次回、先に出ます）</div>' + miss.map(r => '<div class="item-row"><div class="muted" style="font-size:0.85rem;">' + esc(r.x[1]) + '</div><div class="en-text">⭕ ' + esc(r.x[2][r.x[3]]) + '</div><div class="nq-why no-wt" style="margin-bottom:0;">💡 ' + esc(r.x[4]) + '</div></div>').join('') : '<p>全問正解！🎉</p>') +
+        '<button class="btn" data-act="start" style="width:100%; margin-top:0.7rem;">🔀 もう一回</button><button class="btn btn-secondary" data-act="setup" style="width:100%; margin-top:0.5rem;">もどる</button>';
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-act],[data-pick],[data-say],[data-count]');
+      if (!t) return;
+      if (t.dataset.say != null) { e.stopPropagation(); const x = run.list[run.i].x; EA.speak(x[2][+t.dataset.say], 'en-US', 1); return; }
+      if (t.dataset.count != null) { count = +t.dataset.count; renderSetup(); return; }
+      if (t.dataset.pick != null) { pick(+t.dataset.pick); return; }
+      const a = t.dataset.act;
+      if (a === 'start') { start(); window.scrollTo(0, 0); return; }
+      if (a === 'setup' || a === 'quit') { renderSetup(); return; }
+      if (a === 'next') { run.i += 1; run.picked = null; if (run.i >= run.list.length) renderResult(); else renderQ(); window.scrollTo(0, 0); return; }
+    });
+    renderSetup();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>

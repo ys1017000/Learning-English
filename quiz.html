@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
-  <link rel="stylesheet" href="common.css?v=24">
+  <link rel="stylesheet" href="common.css?v=25">
 </head>
 <body>
   <header>
@@ -59,7 +59,8 @@
     </div>
   </div>
 
-  <script src="common.js?v=94"></script>
+  <script src="common.js?v=95"></script>
+  <script src="nuance-data.js?v=2"></script>
   <script src="frame-data.js?v=2"></script>
   <script src="usage-data.js?v=39"></script>
   <script>
@@ -292,7 +293,7 @@
       fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
       fb.textContent = ok ? '⭕ 正解です！' : '❌ 残念！ 正解: ' + item[1];
       extra.forEach(t => { const s = document.createElement('span'); s.className = 'sub'; s.textContent = t; fb.appendChild(s); });
-      { const u = EA.usageFor(item[1]); if (u) { const s = document.createElement('span'); s.className = 'sub usage-line'; s.textContent = '🎬 場面：' + u; fb.appendChild(s); } }
+      { const u = EA.usageFor(item[1]); if (u) { const s = document.createElement('span'); s.className = 'sub usage-line'; s.textContent = '🎬 場面：' + u; fb.appendChild(s); } } { const nu = EA.nuanceHtml(item[1], 'span'); if (nu) fb.insertAdjacentHTML('beforeend', nu); }
       fb.style.display = 'block';
 
       const next = document.getElementById('nextBtn');

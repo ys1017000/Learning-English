@@ -2195,6 +2195,21 @@
     }
     return usageMap[usageKey(en)] || '';
   }
+  // 🔍 ニュアンスの違い（nuance-data.js の window.NUANCE）。照合のしかたは場面の補足と同じ
+  let nuanceMap = null;
+  function nuanceFor(en) {
+    if (!nuanceMap) {
+      const src = (typeof window !== 'undefined' && window.NUANCE) || null;
+      if (!src) return '';
+      nuanceMap = {};
+      Object.keys(src).forEach(k => { nuanceMap[usageKey(k)] = String(src[k]); });
+    }
+    return nuanceMap[usageKey(en)] || '';
+  }
+  function nuanceHtml(en, tag) {
+    const t = nuanceFor(en);
+    return t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '';
+  }
   // el に「🎬 場面：…」を出す（無ければ隠す）。el が無ければ、anchor の直後に作る
   function renderUsage(target, en) {
     let el = target;
@@ -3750,7 +3765,7 @@
     const items = (opts.items || []).filter(p => p && p[1]);
     let st = null;
     const ja = p => splitJa(p[2]);
-    const usageLine = en => { const u = usageFor(en); return u ? '<div class="usage-line">🎬 場面：' + esc(u) + '</div>' : ''; };
+    const usageLine = en => { const u = usageFor(en); return (u ? '<div class="usage-line">🎬 場面：' + esc(u) + '</div>' : '') + nuanceHtml(en); };
     // ⭐ お気に入り（4択クイズ・表現集と同じ favorites。バックアップにも入る）
     const favBtn = (en, i) => { const on = isFavorite(en); return '<button class="tiny-btn dr-fav" data-dr="fav"' + (i != null ? ' data-i="' + i + '"' : '') + ' aria-pressed="' + on + '" aria-label="' + (on ? 'お気に入りから外す' : 'お気に入りに追加') + '" style="white-space:nowrap; flex-shrink:0; font-size:1.1rem; padding:2px 10px;' + (on ? ' color:var(--fav); border-color:var(--fav);' : '') + '">' + (on ? '★' : '☆') + '</button>'; };
     const pinBtn = (en, i) => { const on = isPinned(en); return '<button class="tiny-btn dr-pin" data-dr="pin"' + (i != null ? ' data-i="' + i + '"' : '') + ' aria-pressed="' + on + '" aria-label="' + (on ? 'ピン留めを外す' : '会う日に使いたいフレーズとしてピン留め') + '" title="会うとき使う（ピン留め）" style="white-space:nowrap; flex-shrink:0; font-size:1rem; padding:2px 8px;' + (on ? ' border-color:var(--primary);' : ' opacity:.75;') + '">' + (on ? '📌' : '📍') + '</button>'; };
@@ -3941,7 +3956,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v161';
+  const APP_VERSION = 'v162';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -3953,7 +3968,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
@@ -3967,7 +3982,7 @@
   const MENU = [
     { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習'], ['search.html', '🔍 検索']] },
     { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['kudaki.html', '🔄 かみくだき英語'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング・シャドーイング'], ['rephrase.html', '👂 聞いて言い直す'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
+    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['kudaki.html', '🔄 かみくだき英語'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング・シャドーイング'], ['rephrase.html', '👂 聞いて言い直す'], ['nuancequiz.html', '🔍 ニュアンスクイズ'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
     { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
     { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
     { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }

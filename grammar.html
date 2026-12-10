@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
-  <link rel="stylesheet" href="common.css?v=24">
+  <link rel="stylesheet" href="common.css?v=25">
 </head>
 <body>
   <header>
@@ -33,7 +33,8 @@
     <div id="viewOrder" class="card" style="display:none;"></div>
     <div id="viewDrill" class="card" style="display:none;"></div>
   </div>
-  <script src="common.js?v=94"></script>
+  <script src="common.js?v=95"></script>
+  <script src="nuance-data.js?v=2"></script>
   <script src="frame-data.js?v=2"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="grammar-data.js?v=46"></script>
@@ -119,7 +120,7 @@
       EA.recordResult(itemFor(q.full), ok, 'grammar');
       const fb = $('grFeedback');
       fb.className = 'feedback ' + (ok ? 'correct' : 'wrong'); fb.style.display = 'block';
-      fb.innerHTML = (ok ? '⭕ 正解！' : '❌ 正解は ' + esc(q.answer)) + '<span class="sub">' + esc(q.why) + '</span><span class="sub"><b>' + esc(q.full) + '</b></span>' + (EA.usageFor(q.full) ? '<span class="sub usage-line">🎬 場面：' + esc(EA.usageFor(q.full)) + '</span>' : '') +
+      fb.innerHTML = (ok ? '⭕ 正解！' : '❌ 正解は ' + esc(q.answer)) + '<span class="sub">' + esc(q.why) + '</span><span class="sub"><b>' + esc(q.full) + '</b></span>' + (EA.usageFor(q.full) ? '<span class="sub usage-line">🎬 場面：' + esc(EA.usageFor(q.full)) + '</span>' : '') + EA.nuanceHtml(q.full, 'span') +
         '<div style="margin-top:0.4rem;">' + speakBtns(q.full) + '</div>';
       $('grNext').style.display = 'block';
       $('grNext').textContent = quiz.i + 1 >= quiz.qs.length ? '結果を見る' : '次の問題へ';
@@ -226,7 +227,7 @@
           '<div class="en-text">' + esc(q.en) + '</div>' +
           '<div style="display:flex; gap:6px; margin-top:0.5rem;"><button class="tiny-btn" data-speak="' + esc(q.en) + '">🔊 聞く</button><button class="tiny-btn" data-speak="' + esc(q.en) + '" data-slow="1">🐢 ゆっくり</button></div>' +
           ((q.pts && q.pts.length) ? '<div style="margin-top:0.6rem; padding-top:0.5rem; border-top:1px solid rgba(0,0,0,0.08); font-size:0.9rem;"><div style="font-weight:bold; margin-bottom:0.2rem;">💡 ポイント</div>' + q.pts.map(x => '<div style="margin-bottom:0.25rem;">・' + esc(x) + '</div>').join('') + '</div>' : '') +
-          (EA.usageFor(q.en) ? '<div class="usage-line" style="font-size:0.9rem; margin-top:0.3rem;">🎬 場面：' + esc(EA.usageFor(q.en)) + '</div>' : '') +
+          (EA.usageFor(q.en) ? '<div class="usage-line" style="font-size:0.9rem; margin-top:0.3rem;">🎬 場面：' + esc(EA.usageFor(q.en)) + '</div>' : '') + EA.nuanceHtml(q.en) +
           '<p class="muted" style="font-size:0.85rem; margin-top:0.4rem;">聞いたあと、声に出して1回まねしてみよう。</p></div>' +
           '<button class="btn" data-ord="next" style="margin-top:0.75rem; width:100%;">' + (ord.i + 1 < ord.list.length ? '次へ ▶' : '結果を見る') + '</button>';
       }

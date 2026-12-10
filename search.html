@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
-  <link rel="stylesheet" href="common.css?v=24">
+  <link rel="stylesheet" href="common.css?v=25">
   <style>
     .sr-top { position: sticky; top: 0; z-index: 5; background: var(--bg, #f8fafc); padding-top: 0.25rem; }
     .sr-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 0.4rem; }
@@ -43,7 +43,8 @@
     <div id="list"></div>
   </div>
 
-  <script src="common.js?v=94"></script>
+  <script src="common.js?v=95"></script>
+  <script src="nuance-data.js?v=2"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=19"></script>
   <script src="pattern-data.js?v=13"></script>
@@ -70,7 +71,7 @@
         const k = 'ph|' + norm(p[1]); if (seen.has(k)) return; seen.add(k);
         const tag = (/^〔(.+?)〕/.exec(String(p[3] || '')) || [])[1] || '';
         const u = EA.usageFor ? EA.usageFor(p[1]) : '';
-        out.push({ s: 'ph', en: p[1], ja: p[2], sub: p[0] + (tag ? '・' + tag : ''), note: (p[3] && !/^〔[^〕]+〕\s*$/.test(p[3]) ? '例文: ' + String(p[3]).replace(/^〔[^〕]+〕\s*/, '') : '') + (u ? (p[3] ? '\n' : '') + '🎬 ' + u : ''), p: p });
+        out.push({ s: 'ph', en: p[1], ja: p[2], sub: p[0] + (tag ? '・' + tag : ''), note: (p[3] && !/^〔[^〕]+〕\s*$/.test(p[3]) ? '例文: ' + String(p[3]).replace(/^〔[^〕]+〕\s*/, '') : '') + (u ? (p[3] ? '\n' : '') + '🎬 ' + u : '') + (EA.nuanceFor && EA.nuanceFor(p[1]) ? '\n🔍 ' + EA.nuanceFor(p[1]) : ''), p: p });
       });
       // 第1週のカード（アプリに内蔵）
       if (window.RM && RM.WEEK1_CARDS) RM.WEEK1_CARDS.forEach(c => {

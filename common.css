@@ -281,3 +281,4 @@ body.menu-open { overflow: hidden; }
 
 /* 🎙️ 声で答えたときの録音が 👂 で聞けるとき */
 .vt-play.has-voice { background: #dcfce7; border-color: #22c55e; box-shadow: 0 0 0 2px #bbf7d0; }
+.nuance-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #3b0764; background: #f5f3ff; border-left: 3px solid #8b5cf6; border-radius: 6px; padding: 0.4rem 0.65rem; margin-top: 0.45rem; word-break: break-word; font-weight: normal; }

@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="英語表現">
-  <link rel="stylesheet" href="common.css?v=24">
+  <link rel="stylesheet" href="common.css?v=25">
 </head>
 <body>
   <header>
@@ -29,12 +29,12 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=94"></script>
+  <script src="common.js?v=95"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=19"></script>
   <script src="pattern-data.js?v=13"></script>
   <script src="frame-data.js?v=2"></script>
-  <script src="nuance-data.js?v=1"></script>
+  <script src="nuance-data.js?v=2"></script>
   <script>
     const RM = window.RM;
     const $ = id => document.getElementById(id);
@@ -468,11 +468,7 @@
       const n = EA.soundNotes(en).filter(x => x[1]);
       return n.length ? '<div class="muted no-wt" style="text-align:center; font-size:0.82rem; margin-top:0.15rem;">🔗 ' + n.map(x => esc(x[0]) + ' → ' + esc(x[1]) + '（' + esc(x[2]) + '）').join('　') + '</div>' : '';
     }
-    // 🔍 ニュアンスの違い（似た言い方との比べ）
-    function nuanceHtml(en) {
-      const t = window.NUANCE && window.NUANCE[en];
-      return t ? '<div class="no-wt" style="background:#f5f3ff; border-left:3px solid #8b5cf6; border-radius:6px; padding:0.45rem 0.6rem; margin:0.4rem 0; font-size:0.85rem; text-align:left;">🔍 <b>ニュアンス</b>：' + esc(t) + '</div>' : '';
-    }
+    const nuanceHtml = en => EA.nuanceHtml(en);
     function usageHtml(en) { const u = EA.usageFor(en); return u ? '<div class="usage-line">🎬 場面：' + esc(u) + '</div>' : ''; }
     function revealCard() {
       if (!run || run.phase !== 'card' || run.i >= run.queue.length) return;
