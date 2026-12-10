@@ -1595,6 +1595,27 @@
     ["We could just be friends for now.", "今は友だちでもいいと思う。", "日曜の話し合い・これからの話"],
     ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "日曜の話し合い・これからの話"]
    ] },
+   { id: 'sunday-talk2-20261210', items: [
+    ["I think there's been a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった）", "日曜の話し合い・誤解を解く"],
+    ["That came out wrong.", "言い方がまずかった。（思ったのと違う伝わり方になったとき）", "日曜の話し合い・誤解を解く"],
+    ["I didn't mean it that way.", "そういう意味で言ったんじゃないんだ。", "日曜の話し合い・誤解を解く"],
+    ["Let me put it another way.", "別の言い方をさせて。（put：言い表す）", "日曜の話し合い・誤解を解く"],
+    ["What I'm trying to say is, I was just curious.", "僕が言いたいのは、ただ気になっただけってこと。（What I'm trying to say is ～：言いたいのは～）", "日曜の話し合い・誤解を解く"],
+    ["I wasn't trying to criticize anyone.", "誰かを批判するつもりはなかった。（wasn't trying to ～：～するつもりじゃなかった）", "日曜の話し合い・誤解を解く"],
+    ["I get why you were upset.", "君が嫌な気持ちになった理由はわかるよ。（upset：動揺した・嫌な気持ちの）", "日曜の話し合い・誤解を解く"],
+    ["Can I explain my side?", "僕の側の話を説明してもいい？（my side：自分の言い分）", "日曜の話し合い・誤解を解く"],
+    ["I'm not saying you're wrong.", "君が間違ってるって言いたいんじゃないよ。", "日曜の話し合い・誤解を解く"],
+    ["Here's what I mean.", "つまり、こういうことなんだ。（説明を始める合図）", "日曜の話し合い・考えを説明する"],
+    ["The reason I asked is that I wanted to understand.", "聞いたのは、理解したかったからなんだ。（The reason ～ is that …：～の理由は…）", "日曜の話し合い・考えを説明する"],
+    ["I see your point, but I feel a bit differently.", "言いたいことはわかるけど、僕は少し違うふうに感じるんだ。（I see your point：言い分はわかる）", "日曜の話し合い・自分の意見を言う"],
+    ["I agree with you on that part.", "その部分は君に賛成だよ。（agree with 人 on こと）", "日曜の話し合い・自分の意見を言う"],
+    ["I'm not sure I agree with that.", "それには賛成できるか、ちょっとわからないな。（やわらかく反対する）", "日曜の話し合い・自分の意見を言う"],
+    ["In my opinion, it's more complicated than that.", "僕の考えでは、それはもっと複雑なことだと思う。", "日曜の話し合い・自分の意見を言う"],
+    ["It's not black and white for me.", "僕にとっては、白黒はっきりした話じゃないんだ。", "日曜の話し合い・自分の意見を言う"],
+    ["For me, the most important thing is respect.", "僕にとって一番大事なのは、お互いを尊重することなんだ。", "日曜の話し合い・自分の意見を言う"],
+    ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "日曜の話し合い・自分の意見を言う"],
+    ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "日曜の話し合い・自分の意見を言う"]
+   ] },
    { id: 'gemini-20261207', items: [
     ["I suppose I might actually be quite serious.", "どうやら私って、意外と真面目なタイプなのかも（I suppose：〜なのかな。少し考えて控えめに納得する感じ）", "〔Gemini〕 Maybe I'm actually quite serious. でもOK（よりシンプルでカジュアル）"],
     ["Maybe I'm actually quite serious.", "もしかしたら私って結構真面目なのかも（Maybe：シンプルに可能性を言う）", "〔Gemini〕 I suppose ～ のほうが「考えてみたらそうかも」という気づきが出る"],
@@ -3395,7 +3416,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v151';
+  const APP_VERSION = 'v152';
   window.EA = {
     speakThen,
     APP_VERSION,

@@ -156,7 +156,27 @@
       ["We don't have to agree on everything.", "全部の意見が同じじゃなくてもいいと思う。", "これからの話"],
       ["Do you feel you need to decide now?", "今決めなきゃって感じてる？", "これからの話"],
       ["We could just be friends for now.", "今は友だちでもいいと思う。", "これからの話"],
-      ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "これからの話"]
+      ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "これからの話"],
+      // ↓ 12/10 追加（4つめ＝出す日。0：木／1：金）
+      ["I think there's been a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった）", "誤解を解く", 0],
+      ["That came out wrong.", "言い方がまずかった。（思ったのと違う伝わり方になったとき）", "誤解を解く", 0],
+      ["I didn't mean it that way.", "そういう意味で言ったんじゃないんだ。", "誤解を解く", 0],
+      ["Let me put it another way.", "別の言い方をさせて。（put：言い表す）", "誤解を解く", 0],
+      ["What I'm trying to say is, I was just curious.", "僕が言いたいのは、ただ気になっただけってこと。（What I'm trying to say is ～：言いたいのは～）", "誤解を解く", 0],
+      ["I wasn't trying to criticize anyone.", "誰かを批判するつもりはなかった。（wasn't trying to ～：～するつもりじゃなかった）", "誤解を解く", 0],
+      ["I get why you were upset.", "君が嫌な気持ちになった理由はわかるよ。（upset：動揺した・嫌な気持ちの）", "誤解を解く", 0],
+      ["Can I explain my side?", "僕の側の話を説明してもいい？（my side：自分の言い分）", "誤解を解く", 0],
+      ["I'm not saying you're wrong.", "君が間違ってるって言いたいんじゃないよ。", "誤解を解く", 0],
+      ["Here's what I mean.", "つまり、こういうことなんだ。（説明を始める合図）", "考えを説明する", 1],
+      ["The reason I asked is that I wanted to understand.", "聞いたのは、理解したかったからなんだ。（The reason ～ is that …：～の理由は…）", "考えを説明する", 1],
+      ["I see your point, but I feel a bit differently.", "言いたいことはわかるけど、僕は少し違うふうに感じるんだ。（I see your point：言い分はわかる）", "自分の意見を言う", 1],
+      ["I agree with you on that part.", "その部分は君に賛成だよ。（agree with 人 on こと）", "自分の意見を言う", 1],
+      ["I'm not sure I agree with that.", "それには賛成できるか、ちょっとわからないな。（やわらかく反対する）", "自分の意見を言う", 1],
+      ["In my opinion, it's more complicated than that.", "僕の考えでは、それはもっと複雑なことだと思う。", "自分の意見を言う", 1],
+      ["It's not black and white for me.", "僕にとっては、白黒はっきりした話じゃないんだ。", "自分の意見を言う", 1],
+      ["For me, the most important thing is respect.", "僕にとって一番大事なのは、お互いを尊重することなんだ。", "自分の意見を言う", 1],
+      ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "自分の意見を言う", 1],
+      ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "自分の意見を言う", 1]
       ] }
   ];
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
@@ -165,9 +185,9 @@
   function specialCards(k) {
     var sp = specialFor(k); if (!sp) return null;
     var days = specialDays(sp), idx = days.indexOf(k);
-    var cards = sp.cards.map(function (c, i) { return { en: c[0], ja: c[1], tag: c[2] || '', w: 0, num: i + 1, sp: sp.id }; });
+    var cards = sp.cards.map(function (c, i) { return { en: c[0], ja: c[1], tag: c[2] || '', day: c[3], w: 0, num: i + 1, sp: sp.id }; });
     if (sp.finalAll && idx === days.length - 1) return cards;
-    if (sp.dayTags) return cards.filter(function (c) { return (sp.dayTags[idx] || []).indexOf(c.tag) >= 0; });
+    if (sp.dayTags) return cards.filter(function (c) { return c.day != null ? c.day === idx : (sp.dayTags[idx] || []).indexOf(c.tag) >= 0; });
     return splitEven(cards, days.length - (sp.finalAll ? 1 : 0))[idx] || [];
   }
   // 期間の初日〜その日までの差し替えカード（同じ文は1枚に）。金曜夜の「今週のカードを通しで」に使う
