@@ -29,7 +29,7 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=96"></script>
+  <script src="common.js?v=97"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=19"></script>
   <script src="pattern-data.js?v=13"></script>
@@ -87,7 +87,15 @@
         return '<button class="rm-day' + (k === today ? ' today' : '') + (viewDay && k === viewDay ? ' viewing' : '') + ' st-' + st + '" data-act="viewDay" data-day="' + k + '" aria-label="' + esc(fmt(k)) + 'のメニューを見る"><span>' + RM.DOW_JA[i] + '</span><b>' + sym + '</b></button>';
       }).join('') + '</div><div class="muted" style="font-size:0.72rem; margin-top:0.35rem;">◎ 全部できた　〇 最低ライン（朝＋昼）　✕ 捨てた　・ できなかった　<b>曜日をタップでその日のメニューを見返せます</b></div>';
     }
+    // ✏️ 補足で直した日本語（マイ単語に保存）を優先する。日曜の話し合いなど、アプリに内蔵のカードにも効くように
+    function withMine(c) {
+      const m = EA.getCustomPhrases().find(x => x[1].toLowerCase() === String(c.en).toLowerCase());
+      return m && m[2] && m[2] !== c.ja ? Object.assign({}, c, { ja: m[2] }) : c;
+    }
     function deckFor(kind, p) {
+      return deckForRaw(kind, p).map(x => Object.assign({}, x, { c: withMine(x.c) }));
+    }
+    function deckForRaw(kind, p) {
       const b = cardsMap();
       if (kind === 'lunch') {
         const d = RM.lunchDeck(p, b, rd.start, rd.cardLog, today);
@@ -327,7 +335,7 @@
     function dayCardsOf(k) {
       const p = RM.position(rd.start, k);
       if (p.state !== 'active') return [];
-      return RM.dayCards(cardsMap(), rd.start, p.week, p.dow);
+      return RM.dayCards(cardsMap(), rd.start, p.week, p.dow).map(withMine);
     }
     function startFreeDay(k) {
       const cards = dayCardsOf(k);
