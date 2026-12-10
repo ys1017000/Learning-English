@@ -723,7 +723,7 @@
       ["構文暗唱・高校基礎", "She is kind enough to help everyone.", "彼女はみんなを助けるほど親切だ。（～ enough to ...）"],
       ["構文暗唱・高校基礎", "I was so tired that I fell asleep.", "疲れすぎて寝てしまった。（so ～ that ...）"],
       ["構文暗唱・高校基礎", "The more you practice, the better you get.", "練習すればするほど上手くなる。（the 比較級, the 比較級）"],
-      ["構文暗唱・高校基礎", "This bag is twice as big as mine.", "このかばんは私のの2倍の大きさ。（twice as ～ as）"],
+      ["構文暗唱・高校基礎", "This bag is twice as big as mine.", "このかばんは私のかばんの2倍の大きさ。（twice as ～ as）"],
       ["構文暗唱・高校基礎", "She speaks not only English but also German.", "彼女は英語だけでなくドイツ語も話す。（not only A but also B）"],
       ["構文暗唱・高校基礎", "It was this cafe that we went to first.", "最初に行ったのはこのカフェだった。（強調構文 It is ～ that）"],
       ["構文暗唱・高校基礎", "I have been waiting for an hour.", "1時間ずっと待ってる。（現在完了進行形）"],
@@ -3941,7 +3941,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v159';
+  const APP_VERSION = 'v160';
   window.EA = {
     speakThen,
     APP_VERSION,
