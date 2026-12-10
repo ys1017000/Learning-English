@@ -158,7 +158,7 @@
       ["We could just be friends for now.", "今は友だちでもいいと思う。", "これからの話"],
       ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "これからの話"],
       // ↓ 12/10 追加（4つめ＝出す日。0：木／1：金）
-      ["I think there's been a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった）", "誤解を解く", 0],
+      ["I think there's been a bit of a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった／a bit of a ～：ちょっとした～）", "誤解を解く", 0],
       ["That came out wrong.", "言い方がまずかった。（思ったのと違う伝わり方になったとき）", "誤解を解く", 0],
       ["I didn't mean it that way.", "そういう意味で言ったんじゃないんだ。", "誤解を解く", 0],
       ["Let me put it another way.", "別の言い方をさせて。（put：言い表す）", "誤解を解く", 0],

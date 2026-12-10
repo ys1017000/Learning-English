@@ -1402,7 +1402,7 @@
     ["I'll try to be more direct.", "もっとはっきり言うようにするね（ポイント：be direct with 人＝人にはっきり言う。動詞を修飾するときは directly：talk directly）", "〔DMの形容詞〕 マルちゃん：we tend to communicate directly（11/30）"],
     ["Let's be open and honest with each other.", "お互い素直に正直でいようね（ポイント：honest with 人。to ではなく with）", "〔DMの形容詞〕 マルちゃん：talk honestly and openly / more open and honest（11/30）"],
     ["We've gotten really close.", "すごく仲良くなったね（ポイント：close to 人＝〜と親しい。発音は「クロウス」、閉める close は「クロウズ」）", "〔DMの形容詞〕 マルちゃん：people we are close to（11/30）"],
-    ["There are some cultural differences.", "ちょっとした文化の違いがあるね（ポイント：cultural は形容詞、culture は名詞：a different culture）", "〔DMの形容詞〕 マルちゃん：a deeply rooted cultural and religious celebration（11/30）"],
+    ["There are some small cultural differences.", "ちょっとした文化の違いがあるね（small：ちょっとした／ポイント：cultural は形容詞、culture は名詞：a different culture）", "〔DMの形容詞〕 マルちゃん：a deeply rooted cultural and religious celebration（11/30）"],
     ["I'm incredibly grateful.", "ものすごく感謝してる（ポイント：incredibly は very より強い。grateful for ～：I'm grateful for your help.）", "〔DMの形容詞〕 マルちゃん：incredibly disrespectful / genuinely grateful（11/30）"],
     ["I seriously thought about it.", "本気で考えた（ポイント：seriously＝本気で。文だけで Seriously? と言うと「マジで？」）", "〔DMの形容詞〕 マルちゃん：I seriously considered going back（11/30）"]
    ] },
@@ -1464,7 +1464,7 @@
     ["I said I understood, but I actually wasn't sure.", "「分かった」って言ったけど、実は自信がなかった", "〔DMの返信〕 DM 12月上旬の返信"],
     ["I'll tell you honestly when I don't understand.", "分からないときは正直に言うね", "〔DMの返信〕 DM 12月上旬の返信"],
     ["Thank you for explaining it again.", "もう一度説明してくれてありがとう", "〔DMの返信〕 DM 12月上旬の返信"],
-    ["Let me think about it, and I'll reply properly.", "少し考えさせて。ちゃんと返事するね", "〔DMの返信〕 DM 12月上旬の返信"],
+    ["Let me think about it for a bit, and I'll reply properly.", "少し考えさせて。ちゃんと返事するね（for a bit：少しの間）", "〔DMの返信〕 DM 12月上旬の返信"],
     ["For me, it depends on the topic, too.", "僕も話題によると思う", "〔DMの返信〕 DM 12月上旬の返信"],
     ["compatible", "相性がいい（コンパティブル）", "〔DMの表現〕 We have to find out if we're compatible.（相性がいいか確かめないと）"],
     ["on the same wavelength", "波長が合う（ウェイヴレングス）", "〔DMの表現〕 We're on the same wavelength.（波長が合うね）"],
@@ -1600,7 +1600,7 @@
     ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "日曜の話し合い・これからの話"]
    ] },
    { id: 'sunday-talk2-20261210', items: [
-    ["I think there's been a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった）", "日曜の話し合い・誤解を解く"],
+    ["I think there's been a bit of a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった／a bit of a ～：ちょっとした～）", "日曜の話し合い・誤解を解く"],
     ["That came out wrong.", "言い方がまずかった。（思ったのと違う伝わり方になったとき）", "日曜の話し合い・誤解を解く"],
     ["I didn't mean it that way.", "そういう意味で言ったんじゃないんだ。", "日曜の話し合い・誤解を解く"],
     ["Let me put it another way.", "別の言い方をさせて。（put：言い表す）", "日曜の話し合い・誤解を解く"],
@@ -2043,7 +2043,7 @@
     ["I'll try to be more direct.", "もっとはっきり言うようにするね（ポイント：be direct with 人＝人にはっきり言う。動詞を修飾するときは directly：talk directly）"],
     ["Let's be open and honest with each other.", "お互い素直に正直でいようね（ポイント：honest with 人。to ではなく with）"],
     ["We've gotten really close.", "すごく仲良くなったね（ポイント：close to 人＝〜と親しい。発音は「クロウス」、閉める close は「クロウズ」）"],
-    ["There are some cultural differences.", "ちょっとした文化の違いがあるね（ポイント：cultural は形容詞、culture は名詞：a different culture）"],
+    ["There are some small cultural differences.", "ちょっとした文化の違いがあるね（small：ちょっとした／ポイント：cultural は形容詞、culture は名詞：a different culture）"],
     ["I'm incredibly grateful.", "ものすごく感謝してる（ポイント：incredibly は very より強い。grateful for ～：I'm grateful for your help.）"],
     ["I seriously thought about it.", "本気で考えた（ポイント：seriously＝本気で。文だけで Seriously? と言うと「マジで？」）"]
    ] }
@@ -3275,6 +3275,36 @@
   }
   function getRoadmap() { return sanitizeRoadmap(loadJSON(KEY_ROAD, null)); }
   function saveRoadmap(v) { return safeSet(KEY_ROAD, JSON.stringify(sanitizeRoadmap(v))); }
+
+  // 英文そのものの直し（1度だけ）。[元の英文, 新しい英文, 新しい日本語]：マイ単語の同じ英文を置き換え、
+  // ロードマップの記録（cardLog）・復習の記録（srs・苦手）も新しい英文へ移す。自分で直した文（英文が違う）はそのまま
+  const EN_FIXES = [
+   { id: 'nuance-fix-20261211', items: [
+    ["I think there's been a misunderstanding.", "I think there's been a bit of a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった／a bit of a ～：ちょっとした～）"],
+    ["There are some cultural differences.", "There are some small cultural differences.", "ちょっとした文化の違いがあるね（small：ちょっとした／ポイント：cultural は形容詞、culture は名詞：a different culture）"],
+    ["Let me think about it, and I'll reply properly.", "Let me think about it for a bit, and I'll reply properly.", "少し考えさせて。ちゃんと返事するね（for a bit：少しの間）"]
+   ] }
+  ];
+  function applyEnFixes() {
+    try {
+      let done = [];
+      try { const v = JSON.parse(safeGet(KEY_BUNDLED)); if (Array.isArray(v)) done = v; } catch (e) {}
+      const todo = EN_FIXES.filter(pk => done.indexOf(pk.id) < 0);
+      if (!todo.length) return;
+      const cur = getCustomPhrases(), st = getStore(), rd = getRoadmap();
+      const move = (o, a, b) => { if (o && o[a] != null && o[b] == null) { o[b] = o[a]; delete o[a]; } };
+      todo.forEach(pk => {
+        pk.items.forEach(it => {
+          const has = cur.some(x => x[1].toLowerCase() === it[1].toLowerCase());
+          cur.forEach(x => { if (x[1] === it[0] && !has) { x[1] = it[1]; if (it[2]) x[2] = it[2]; } });
+          move(rd.cardLog, it[0], it[1]); move(st.srs, it[0], it[1]); move(st.weakPhrases, it[0], it[1]);
+        });
+        done.push(pk.id);
+      });
+      if (saveCustomPhrases(cur) !== false) { saveStore(st); saveRoadmap(rd); safeSet(KEY_BUNDLED, JSON.stringify(done)); }
+    } catch (e) {}
+  }
+  applyEnFixes();
   function mergeRoadmap(a, b) {
     const out = sanitizeRoadmap(a);
     if (!out.start) out.start = b.start;
@@ -3865,7 +3895,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v157';
+  const APP_VERSION = 'v158';
   window.EA = {
     speakThen,
     APP_VERSION,
