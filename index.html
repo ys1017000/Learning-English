@@ -79,6 +79,7 @@
       <div class="radio-row" style="flex-direction:column; align-items:flex-start; gap:0.5rem;">
         <label><input type="checkbox" id="optAutoSpeak"> 🔊 答えを自動で読み上げる（クイズ・英作文・発音・ロールプレイ）</label>
         <label><input type="checkbox" id="optKanaHome"> 英文にカタカナ読みを付ける（発音の目安）</label>
+        <label><input type="checkbox" id="optWordTapAll"> 英文の単語をタップして意味を出す（どの画面でも）</label>
         <label>🗣 声に出すカードの秒数
           <select id="optDrillSecs" style="margin-left:0.4rem; padding:0.3rem 0.5rem; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; background:#fff;">
             <option value="3">3秒</option><option value="4">4秒</option><option value="5">5秒</option>
@@ -183,7 +184,7 @@
 
   </div>
 
-  <script src="common.js?v=87"></script>
+  <script src="common.js?v=88"></script>
   <script src="roadmap-data.js?v=16"></script>
   <script>
     let viewDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1); // 月初固定（31日からの月送りで飛ぶのを防ぐ）
@@ -335,6 +336,8 @@
         as.checked = pr.autoSpeak !== false; kn.checked = pr.kana !== false;
         as.addEventListener('change', () => { EA.setPref('autoSpeak', as.checked); EA.toast(as.checked ? '🔊 自動の読み上げをオンにしました' : '🔇 自動の読み上げをオフにしました'); });
         kn.addEventListener('change', () => { EA.setPref('kana', kn.checked); EA.kanaScan(); });
+        const wta = document.getElementById('optWordTapAll'); wta.checked = pr.wordTapAll !== false;
+        wta.addEventListener('change', () => { EA.setPref('wordTapAll', wta.checked); EA.toast(wta.checked ? '👆 単語タップをオンにしました' : '単語タップをオフにしました（開き直すと反映）'); });
         const ds = document.getElementById('optDrillSecs'); ds.value = String(EA.drillSecs());
         ds.addEventListener('change', () => { EA.setPref('drillSecs', +ds.value); EA.toast('🗣 カードの秒数を' + ds.value + '秒にしました（カード暗唱・声に出すカード）'); }); }
       // 🗣 英語の声を選ぶ（声の一覧は読み込みが遅れることがあるので、届いたら作り直す）

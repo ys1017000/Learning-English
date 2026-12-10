@@ -951,7 +951,7 @@
   }
   function wtWrap(el) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
-    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt,.no-wt,.kana-auto,.kana-line') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
+    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt,.no-wt,.kana-auto,.kana-line,.ll-who') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
     nodes.forEach(n => {
       const frag = document.createDocumentFragment();
       n.nodeValue.split(/([A-Za-z][A-Za-z'’]*)/).forEach((part, i) => {
@@ -1137,6 +1137,9 @@
   function wordTap(root) {
     if (!root) return;
     root.querySelectorAll('.wt-en').forEach(el => { if (!el.dataset.wt) { el.dataset.wt = '1'; wtWrap(el); } });
+    wtListen();
+  }
+  function wtListen() {
     if (!document.body.dataset.wtOn) {
       document.body.dataset.wtOn = '1';
       document.addEventListener('click', e => {
@@ -1147,6 +1150,7 @@
         if (sp) { e.stopPropagation(); wtShow(sp); return; }
         if (!e.target.closest('#wtPop')) wtClose();
       }, true);
+      wtCss();
     }
   }
 
@@ -2565,7 +2569,7 @@
      ・単語ごとのカタカナ ＋ 弱く読む語（to / and / of など）＋ 音のつながり（子音で終わる語 ＋ 母音で始まる語）
      ・辞書にない語は英語のまま。あくまで「目安」 */
   const KANA_WEAK = { a: 'ア', an: 'アン', the: 'ザ', to: 'トゥ', of: 'アヴ', and: 'アン', or: 'オア', for: 'フォー', your: 'ユア', you: 'ユー', at: 'アット', can: 'キャン', are: 'アー', was: 'ワズ', is: 'イズ', i: 'アイ', am: 'アム', as: 'アズ', but: 'バット', from: 'フラム', them: 'ゼム', her: 'ハー', him: 'ヒム', some: 'サム', just: 'ジャスト' };
-  const KANA_EXTRA = { ramen: 'ラーメン', onsen: 'オンセン', sushi: 'スーシ', kawaii: 'カワイイ', natto: 'ナットウ', osechi: 'オセチ', hakone: 'ハコネ', shibuya: 'シブヤ', osaka: 'オーサカ', tokyo: 'トウキョウ', kyoto: 'キョウト', ghibli: 'ジブリ', emoji: 'イモウジ', beanie: 'ビーニー', overthink: 'オウヴァースィンク', overthinking: 'オウヴァースィンキング', stomachache: 'スタマケイク', dont: 'ドウント', didnt: 'ディドゥント', thats: 'ザッツ', youre: 'ユア', ive: 'アイヴ', im: 'アイム', cant: 'キャント', wasnt: 'ワズント', isnt: 'イズント', heyy: 'ヘイ', aww: 'アウ', okay: 'オウケイ', ok: 'オウケイ', btw: 'ビーティーダブリュー' };
+  const KANA_EXTRA = { ramen: 'ラーメン', onsen: 'オンセン', sushi: 'スーシ', kawaii: 'カワイイ', natto: 'ナットウ', osechi: 'オセチ', hakone: 'ハコネ', shibuya: 'シブヤ', osaka: 'オーサカ', tokyo: 'トウキョウ', kyoto: 'キョウト', ghibli: 'ジブリ', emoji: 'イモウジ', beanie: 'ビーニー', overthink: 'オウヴァースィンク', overthinking: 'オウヴァースィンキング', stomachache: 'スタマケイク', dont: 'ドウント', didnt: 'ディドゥント', thats: 'ザッツ', youre: 'ユア', ive: 'アイヴ', im: 'アイム', cant: 'キャント', wasnt: 'ワズント', isnt: 'イズント', heyy: 'ヘイ', aww: 'アウ', okay: 'オウケイ', ok: 'オウケイ', btw: 'ビーティーダブリュー', february: 'フェブルエリー', news: 'ヌーズ' };
   const KANA_ROW = { ク: 'k', グ: 'g', ス: 's', ズ: 'z', ト: 't', ド: 'd', プ: 'p', ブ: 'b', フ: 'f', ヴ: 'v', ム: 'm', ル: 'l', ン: 'n' };
   const KANA_GRID = { k: 'カキクケコ', g: 'ガギグゲゴ', s: ['サ', 'スィ', 'ス', 'セ', 'ソ'], z: ['ザ', 'ズィ', 'ズ', 'ゼ', 'ゾ'], t: ['タ', 'ティ', 'トゥ', 'テ', 'ト'], d: ['ダ', 'ディ', 'ドゥ', 'デ', 'ド'], r: 'ラリルレロ', p: 'パピプペポ', b: 'バビブベボ', f: ['ファ', 'フィ', 'フ', 'フェ', 'フォ'], v: ['ヴァ', 'ヴィ', 'ヴ', 'ヴェ', 'ヴォ'], m: 'マミムメモ', l: 'ラリルレロ', n: 'ナニヌネノ' };
   function kanaWord(w) {
@@ -2574,7 +2578,7 @@
     return KANA_WEAK[k] || KANA[k] || KANA_EXTRA[k] || dict[k] || (k.endsWith("'s") && (dict[k.slice(0, -2)] || KANA[k.slice(0, -2)]) ? (dict[k.slice(0, -2)] || KANA[k.slice(0, -2)]) + 'ズ' : null);
   }
   function kanaOf(text) {
-    const toks = String(text || '').replace(/[\p{Extended_Pictographic}️‍]/gu, ' ').split(/(\s+|[,.!?;:…"“”()（）]+)/);
+    const toks = String(text || '').replace(/[\p{Extended_Pictographic}️‍]/gu, ' ').replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1 ').split(/(\s+|[,.!?;:…"“”()（）]+)/);
     const out = []; let prev = null;   // prev = { kana, en } 直前の単語（つなげるため）
     let known = 0, total = 0;
     toks.forEach(t => {
@@ -2619,43 +2623,62 @@
     container.style.display = 'block';
     container.textContent = '🔤 ' + k;
   }
-  // 画面の英文に、自動でカタカナ読みを付ける（英語だけの文・2語以上。ボタンや入力欄の中は付けない）
-  const KANA_TAGS = 'div,p,span,li,h1,h2,h3,h4,b,strong,em,td,label';
-  const KANA_INLINE = /^(B|STRONG|EM|I|SPAN|MARK|U|SMALL|SUB|SUP|BR|RUBY|RT|Q|S)$/;
-  function kanaPlainText(el) {
+  // 画面の英文に、自動でカタカナ読みを付ける ＋ 単語タップで意味を出す
+  //   対象：中が「文字と b / span などだけ」のいちばん内側のかたまり（div・p・li、横並びの中の span など）。
+  //   ボタン（🔊 など）の中身は読まない。日本語がまざるもの・1語だけのものには付けない
+  const KANA_TAGS = 'div,p,span,li,h1,h2,h3,h4,b,strong,em,td,label,blockquote';
+  const KANA_INLINE = /^(B|STRONG|EM|I|SPAN|MARK|U|SMALL|SUB|SUP|BR|RUBY|RT|Q|S|BUTTON|IMG|SVG|WBR)$/;
+  const KANA_SKIP = 'button,.kana-auto,.kana-line,.no-wt,.ll-who,svg';
+  // 英語の行のすぐ下に置かれた「日本語だけのブロック」（訳など）は、読む対象からはずす（カタカナはその前に入れる）
+  const kanaJaBlock = c => !KANA_INLINE.test(c.tagName) && /^(DIV|P|SMALL)$/.test(c.tagName) && !/[A-Za-z]/.test(c.textContent) && !c.querySelector('input,select,textarea');
+  function kanaText(el, top) {
     let t = '';
-    el.childNodes.forEach(n => { if (n.nodeType === 3) t += n.nodeValue; else if (n.nodeType === 1 && !n.classList.contains('kana-auto')) t += kanaPlainText(n); });
+    el.childNodes.forEach(n => { if (n.nodeType === 3) t += n.nodeValue; else if (n.nodeType === 1 && !n.matches(KANA_SKIP) && !(top && kanaJaBlock(n))) t += kanaText(n); });
     return t;
   }
+  function kanaInlineOnly(el, top) {
+    for (const c of el.children) {
+      if (c.matches(KANA_SKIP) || (top && kanaJaBlock(c))) continue;
+      if (!KANA_INLINE.test(c.tagName) || !kanaInlineOnly(c)) return false;
+    }
+    return true;
+  }
   function kanaOk(el) {
-    if (el.closest('button,a,input,select,textarea,header,nav,.menu,.side-menu,.no-kana,[contenteditable],#wtPop,.kana-line,.kana-auto,#toast')) return null;
-    let kids = 0, wt = false;
-    for (const c of el.children) { if (c.classList.contains('kana-auto')) continue; kids++; if (c.classList.contains('wt')) wt = true; if (!KANA_INLINE.test(c.tagName) || c.querySelector('input,button,select,textarea')) return null; }
-    // 単語チップの並び（文字が全部子要素の中）は付けない（単語タップの文は除く）
-    if (kids >= 3 && !wt && !Array.from(el.childNodes).some(n => n.nodeType === 3 && /[A-Za-z]/.test(n.nodeValue))) return null;
-    const t = kanaPlainText(el).replace(/\s+/g, ' ').trim();
+    if (el.closest('a,input,select,textarea,header,nav,.menu,.side-menu,.no-kana,[contenteditable],#wtPop,#toast,' + KANA_SKIP)) return null;
+    if (el.querySelector('input,select,textarea') || !kanaInlineOnly(el, true)) return null;
+    const t = kanaText(el, true).replace(/\s+/g, ' ').trim();
     if (t.length < 4 || t.length > 700 || /\bv\d/.test(t) || /[぀-ヿ㐀-鿿！-～＿]/.test(t) || /_{2,}/.test(t)) return null;
-    if ((t.match(/[A-Za-z]+/g) || []).length < 2 || !/^[\p{Extended_Pictographic}️‍\s"“'‘(]*[A-Za-z]/u.test(t)) return null;
+    if ((t.match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g) || []).length < 2 || !/^[\p{Extended_Pictographic}️‍\s"“'‘(]*[A-Za-z]/u.test(t)) return null;
     return t;
   }
   let kanaTimer = 0, kanaObs = null;
   function kanaScan() {
-    const on = getPrefs().kana !== false && !document.body.classList.contains('no-kana');
-    if (!on) { document.querySelectorAll('.kana-auto').forEach(e => e.remove()); return; }
-    if (!window.KANA_DICT) return;
+    const pr = getPrefs(), noPage = document.body.classList.contains('no-kana');
+    const kanaOn = pr.kana !== false && !noPage, tapOn = pr.wordTapAll !== false && !noPage;
+    if (!kanaOn) document.querySelectorAll('.kana-auto').forEach(e => e.remove());
+    if (!window.KANA_DICT || (!kanaOn && !tapOn)) return;
     const root = document.querySelector('.container') || document.body;
+    const okCache = new Map(), ok = el => { if (!okCache.has(el)) okCache.set(el, kanaOk(el)); return okCache.get(el); };
     root.querySelectorAll(KANA_TAGS).forEach(el => {
-      if (el.classList.contains('kana-auto')) return;
-      const t = kanaOk(el); const old = Array.from(el.children).find(c => c.classList.contains('kana-auto'));
-      if (!t || (el.parentElement && el.parentElement !== root && kanaOk(el.parentElement))) { if (old) old.remove(); return; }
-      // すでに手作りのカタカナ行がある所（マイ単語など）は付けない
-      if (el.parentElement && el.parentElement.querySelector(':scope > .kana-line')) return;
-      if (old && old.dataset.src === t) return;
-      const k = kanaOf(t);
-      if (!k) { if (old) old.remove(); return; }
-      const sp = old || document.createElement('span');
-      sp.className = 'kana-auto'; sp.dataset.src = t; sp.textContent = k;
-      if (!old) el.appendChild(sp);
+      if (el._kanaSig === el.textContent) return;   // 前と同じ中身なら何もしない
+      const old = Array.from(el.children).find(c => c.classList.contains('kana-auto'));
+      const t = ok(el);
+      const disp = t ? getComputedStyle(el).display : '';
+      // 横に流れる span など（inline）は、その外側のかたまりで付ける。外側も条件を満たすなら外側に任せる
+      const pass = t && disp !== 'inline' && disp !== 'none' && !(el.parentElement && el.parentElement !== root && ok(el.parentElement) && getComputedStyle(el.parentElement).display !== 'inline');
+      if (!pass) { if (old) old.remove(); el._kanaSig = el.textContent; return; }
+      // 単語タップ（意味の吹き出し）
+      if (tapOn && !el.closest('label,[data-open],[data-act],[onclick],.wt-en') && !el.querySelector('.wt')) { el.classList.add('wt-en'); wtWrap(el); wtListen(); }
+      if (kanaOn && !(el.parentElement && el.parentElement.querySelector(':scope > .kana-line'))) {
+        const k = kanaOf(t);
+        if (k && !(old && old.dataset.src === t)) {
+          const sp = old || document.createElement('span');
+          sp.className = 'kana-auto no-wt'; sp.dataset.src = t; sp.textContent = k;
+          if (/flex|grid/.test(disp)) { sp.style.flexBasis = '100%'; sp.style.order = '99'; if (disp.includes('flex')) el.style.flexWrap = 'wrap'; }
+          if (!old) { const jb = Array.from(el.children).find(c => c !== sp && kanaJaBlock(c)); if (jb) el.insertBefore(sp, jb); else el.appendChild(sp); }
+        } else if (!k && old) old.remove();
+      }
+      el._kanaSig = el.textContent;
     });
   }
   function kanaWatch() {
@@ -3528,7 +3551,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v154';
+  const APP_VERSION = 'v155';
   window.EA = {
     speakThen,
     APP_VERSION,
