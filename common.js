@@ -1616,6 +1616,12 @@
     ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "日曜の話し合い・自分の意見を言う"],
     ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "日曜の話し合い・自分の意見を言う"]
    ] },
+   { id: 'sunday-talk3-20261210', items: [
+    ["What made you feel that way?", "どうしてそう感じたの？（What made you ～：何があなたを～させた）", "日曜の話し合い・相手の考えを聞く"],
+    ["Did I get that right?", "僕の理解、合ってる？（相手の話を言い直したあとに）", "日曜の話し合い・相手の考えを聞く"],
+    ["Let's keep talking about this.", "このことは、これからも話していこうよ。", "日曜の話し合い・これからの話"],
+    ["I'm glad we could talk about this.", "このことを話せてよかった。", "日曜の話し合い・これからの話"]
+   ] },
    { id: 'gemini-20261207', items: [
     ["I suppose I might actually be quite serious.", "どうやら私って、意外と真面目なタイプなのかも（I suppose：〜なのかな。少し考えて控えめに納得する感じ）", "〔Gemini〕 Maybe I'm actually quite serious. でもOK（よりシンプルでカジュアル）"],
     ["Maybe I'm actually quite serious.", "もしかしたら私って結構真面目なのかも（Maybe：シンプルに可能性を言う）", "〔Gemini〕 I suppose ～ のほうが「考えてみたらそうかも」という気づきが出る"],
@@ -3416,7 +3422,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v152';
+  const APP_VERSION = 'v153';
   window.EA = {
     speakThen,
     APP_VERSION,

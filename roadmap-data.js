@@ -176,7 +176,12 @@
       ["It's not black and white for me.", "僕にとっては、白黒はっきりした話じゃないんだ。", "自分の意見を言う", 1],
       ["For me, the most important thing is respect.", "僕にとって一番大事なのは、お互いを尊重することなんだ。", "自分の意見を言う", 1],
       ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "自分の意見を言う", 1],
-      ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "自分の意見を言う", 1]
+      ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "自分の意見を言う", 1],
+      // ↓ 土曜（2）の分
+      ["What made you feel that way?", "どうしてそう感じたの？（What made you ～：何があなたを～させた）", "相手の考えを聞く", 2],
+      ["Did I get that right?", "僕の理解、合ってる？（相手の話を言い直したあとに）", "相手の考えを聞く", 2],
+      ["Let's keep talking about this.", "このことは、これからも話していこうよ。", "これからの話", 2],
+      ["I'm glad we could talk about this.", "このことを話せてよかった。", "これからの話", 2]
       ] }
   ];
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
