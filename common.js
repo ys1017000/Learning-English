@@ -1053,6 +1053,87 @@
       place();
     }
   }
+  /* ---------- ✂️ チャンク（意味のかたまり）に区切る・音の変化のヒント ----------
+     前置詞・接続詞・関係詞（what / who など）の前、カンマのあとで区切る。1語だけのかたまりは隣とくっつける。
+     自動なので、たまに不自然な区切りもある */
+  const CH_BREAK = new Set(['about', 'at', 'by', 'for', 'from', 'in', 'into', 'on', 'to', 'with', 'without', 'after', 'before', 'during', 'since', 'until', 'than', 'instead', 'because', 'though', 'although', 'if', 'when', 'while', 'unless', 'whether', 'and', 'but', 'or', 'so', 'who', 'which', 'where', 'what', 'why', 'how', 'that']);
+  // この語のあとの to / that / like などでは区切らない（want to go, so that, feel like など）
+  const CH_GLUE = { to: /^(want|wants|wanted|need|needs|needed|have|has|had|going|got|used|able|try|tried|trying|like|love|'d|would|ought|due|supposed|wanna|plan|hope|seem|seems|started|start|decided|forward|back|next|close|up|go|went|come|came|talk|talked|talking|listen|listening|according|thanks|due)$/i,
+    that: /^(so|is|was|think|thought|know|knew|said|say|sure|guess|mean|hope|feel|felt|realized|realize|believe|glad|sorry|like)$/i,
+    like: /^(feel|felt|feels|looks|look|looked|sounds|sound|seems|seem|would|'d|just|really|i|you|we|they|don't|didn't)$/i,
+    so: /^(not|is|was|i|me|it's|think|hope|and|but|or|really|just)$/i, about: /^(how|what|talk|talked|talking|think|thinking|care|worried|sorry|know)$/i,
+    for: /^(thanks|thank|looking|wait|waiting|ready|sorry|good)$/i, of: null, on: /^(depends|depend|focus|count|based|go|going|come|on|set|put|turn|turned|later|early|hold|keep|kept)$/i,
+    with: /^(deal|dealing|agree|together|okay|fine|comfortable|wrong|up)$/i, in: /^(interested|believe|live|lived|living|come|get|got)$/i, at: /^(good|bad|look|looked|looking|arrive|arrived)$/i,
+    from: /^(different|far|come|comes|came|hear|heard)$/i, what: /^(know|see|mean|understand|get|is|that's|exactly|about|of)$/i, how: /^(know|see|about|understand)$/i, when: /^(like|even|just|especially)$/i };
+  function chunkSplit(text) {
+    const words = String(text || '').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim().split(/\s+/).filter(Boolean);
+    const out = []; let cur = [];
+    const bare = w => w.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+    words.forEach((w, i) => {
+      const b = bare(w), prev = i ? bare(words[i - 1]) : '';
+      const glue = CH_GLUE[b];
+      if (cur.length >= 2 && CH_BREAK.has(b) && !(glue && glue.test(prev)) && !/[,;:.!?]$/.test(words[i - 1] || '')) { out.push(cur); cur = []; }
+      cur.push(w);
+      if (/[,;:—.!?]$/.test(w) && cur.length >= 1 && i < words.length - 1 && !/^(mr|mrs|ms|dr|st)\.$/i.test(w)) { out.push(cur); cur = []; }
+    });
+    if (cur.length) out.push(cur);
+    // 1語だけのかたまりはくっつける（文頭は後ろへ、それ以外は前へ）
+    for (let i = 0; i < out.length; i++) {
+      if (out[i].length === 1 && out.length > 1) {
+        if (i === 0) { out[1] = out[0].concat(out[1]); out.splice(0, 1); i--; }
+        else { out[i - 1] = out[i - 1].concat(out[i]); out.splice(i, 1); i--; }
+      }
+    }
+    // 長すぎるかたまり（6語以上）は、助動詞・be動詞や主語の前（なければ the / a などの前）で、まん中に近いところで分ける
+    const AUX = /^(was|were|is|are|am|would|will|can|could|should|might|must|has|had)$/i, SUBJ = /^(i|you|we|they|he|she)$/i, DET = /^(the|a|an|my|your|his|her|our|their|this|these|those)$/i;
+    const PREP = /^(to|of|in|on|at|by|for|with|from|about|into|like)$/i;
+    const cut = c => {
+      if (c.length < 7) return [c];
+      const mid = c.length / 2; let best = -1, bd = 99;
+      [AUX, SUBJ, DET].some(re => {
+        for (let i = 2; i <= c.length - 2; i++) {
+          const b = bare(c[i]), prev = bare(c[i - 1]);
+          if (!re.test(b) || /[,;:]$/.test(c[i - 1])) continue;
+          if (re === DET && PREP.test(prev)) continue;
+          if (re === SUBJ && /^(and|or|but|that|if|when|because)$/i.test(prev)) continue;
+          if (re === AUX && /^(i|you|we|they|he|she|it|that|this|there|what)$/i.test(prev) && !PREP.test(bare(c[0]))) continue;
+          if (Math.abs(i - mid) < bd) { bd = Math.abs(i - mid); best = i; }
+        }
+        return best > 0;
+      });
+      return best > 0 ? cut(c.slice(0, best)).concat(cut(c.slice(best))) : [c];
+    };
+    return [].concat(...out.map(cut)).map(c => c.join(' '));
+  }
+  // 音の変化のヒント（あるものだけ。最大3つ）[かたまりの中の部分, カタカナの目安, 説明]
+  const SOUND_PAT = [
+    [/\bgoing to\b/i, 'ゴナ', 'going to は gonna（ゴナ）に縮まりやすい'], [/\bwant to\b/i, 'ワナ', 'want to は wanna（ワナ）に'], [/\bgot to\b/i, 'ガラ', 'got to は gotta（ガラ）に'],
+    [/\bhave to\b/i, 'ハフタ', 'have to の v が f の音に'], [/\bhas to\b/i, 'ハスタ', 'has to の s がにごらない'], [/\blet me\b/i, 'レミ', 'let me の t が消えて「レミ」'], [/\bgive me\b/i, 'ギミ', 'give me は gimme（ギミ）に'],
+    [/\bkind of\b/i, 'カインダ', 'kind of は kinda（カインダ）に'], [/\bsort of\b/i, 'ソーダ', 'sort of は「ソーダ」っぽく'], [/\ba lot of\b/i, 'アラロヴ', 'a lot of がつながって「アラロヴ」'], [/\bout of\b/i, 'アウラ', 'out of は「アウラ（ヴ）」'],
+    [/\bdid you\b/i, 'ディジュ', 'd ＋ you で「ジュ」'], [/\bwould you\b/i, 'ウッジュ', 'd ＋ you で「ジュ」'], [/\bcould you\b/i, 'クッジュ', 'd ＋ you で「ジュ」'], [/\bdon't you\b/i, 'ドンチュ', 't ＋ you で「チュ」'],
+    [/\b(meet|get|got|what|that|let) you\b/i, '〜チュ', 't ＋ you で「チュ」になる'], [/\bwhat do you\b/i, 'ワダヤ', 'what do you は「ワダヤ」くらいに縮む'], [/\bwhat are you\b/i, 'ワラユ', 'what are you は「ワラユ」'],
+    [/\b(them)\b/i, 'エム', 'them は弱く「(ゼ)ム」、\'em と言うことも'], [/\w (him|her|his)\b/i, 'イム／アー', '文の途中の him / her / his は h が消えやすい'], [/\w and \w/i, 'ン', '文の途中の and は弱く「ン」くらい'],
+    [/\b(can't|don't|didn't|won't|isn't|wasn't|doesn't)(?= \w)/i, '〜ン(ト)', 'n\'t の t はほとんど聞こえない。否定は「ン」の後の間で聞き分ける'],
+    [/\b(to) (the|a|my|your|be|do|go|see)\b/i, 'タ', '文の途中の to は弱く「タ」']
+  ];
+  function soundNotes(chunk) {
+    const out = [], c = String(chunk || '');
+    SOUND_PAT.forEach(p => { const m = p[0].exec(c); if (m && out.length < 3) out.push([m[0], p[1], p[2]]); });
+    if (out.length < 3) {
+      const ws = c.split(/\s+/);
+      for (let i = 0; i < ws.length - 1 && out.length < 3; i++) {
+        const a = ws[i].replace(/[^A-Za-z']/g, ''), b = ws[i + 1].replace(/[^A-Za-z']/g, '');
+        if (!a || !b || /[,.!?]$/.test(ws[i])) continue;
+        const pair = a + ' ' + b;
+        if (out.some(o => o[0].toLowerCase().includes(pair.toLowerCase()))) continue;
+        if (/[td]$/i.test(a) && /^[aeiou]/i.test(b) && !/^(I|a)$/.test(a)) out.push([pair, '', a.slice(-1) + ' ＋ 母音で、' + a.slice(-1) + ' が「ラ行」っぽく、1語のようにつながる']);
+        else if (/[bcdfgklmnprstvxz]$/i.test(a) && /^[aeiou]/i.test(b) && b.toLowerCase() !== 'i') out.push([pair, '', '子音で終わる語 ＋ 母音で始まる語は、つながって1語のように聞こえる']);
+        else if (/t$/i.test(a) && /^[bcdfgklmnpstvwy]/i.test(b) && a.length > 1) out.push([pair, '', '語の終わりの t は、次が子音だと飲み込まれてほぼ聞こえない']);
+      }
+    }
+    return out;
+  }
+
   function wordTap(root) {
     if (!root) return;
     root.querySelectorAll('.wt-en').forEach(el => { if (!el.dataset.wt) { el.dataset.wt = '1'; wtWrap(el); } });
@@ -3314,7 +3395,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v150';
+  const APP_VERSION = 'v151';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -3326,7 +3407,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, decodeEntities, normJa,
+    getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
