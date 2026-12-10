@@ -29,11 +29,12 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=92"></script>
+  <script src="common.js?v=93"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=19"></script>
   <script src="pattern-data.js?v=13"></script>
   <script src="frame-data.js?v=2"></script>
+  <script src="nuance-data.js?v=1"></script>
   <script>
     const RM = window.RM;
     const $ = id => document.getElementById(id);
@@ -444,7 +445,7 @@
         ' <span class="rm-badge">' + esc(cur.t) + '</span></span><button class="tiny-btn" data-act="closeRun">✕ やめる</button></div>' +
         '<div class="rm-ja">' + esc(EA.splitJa(c.ja).main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill" id="timerFill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + EA.drillSecs() + '秒以内に声に出して言ってみよう</p>' +
-        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + linkNoteHtml(c.en) + '<div class="muted" id="noteLine" style="text-align:center; margin-top:0.2rem; white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') +
+        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + linkNoteHtml(c.en) + nuanceHtml(c.en) + '<div class="muted" id="noteLine" style="text-align:center; margin-top:0.2rem; white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') +
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
@@ -466,6 +467,11 @@
       if (!EA.soundNotes) return '';
       const n = EA.soundNotes(en).filter(x => x[1]);
       return n.length ? '<div class="muted no-wt" style="text-align:center; font-size:0.82rem; margin-top:0.15rem;">🔗 ' + n.map(x => esc(x[0]) + ' → ' + esc(x[1]) + '（' + esc(x[2]) + '）').join('　') + '</div>' : '';
+    }
+    // 🔍 ニュアンスの違い（似た言い方との比べ）
+    function nuanceHtml(en) {
+      const t = window.NUANCE && window.NUANCE[en];
+      return t ? '<div class="no-wt" style="background:#f5f3ff; border-left:3px solid #8b5cf6; border-radius:6px; padding:0.45rem 0.6rem; margin:0.4rem 0; font-size:0.85rem; text-align:left;">🔍 <b>ニュアンス</b>：' + esc(t) + '</div>' : '';
     }
     function usageHtml(en) { const u = EA.usageFor(en); return u ? '<div class="usage-line">🎬 場面：' + esc(u) + '</div>' : ''; }
     function revealCard() {
