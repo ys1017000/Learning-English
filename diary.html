@@ -86,8 +86,8 @@
     <div id="entries"></div>
   </div>
 
-  <script src="common.js?v=82"></script>
-  <script src="roadmap-data.js?v=11"></script>
+  <script src="common.js?v=83"></script>
+  <script src="roadmap-data.js?v=14"></script>
   <script>
     // お題: [日本語, 英語の書き出し, 思い出用か]
     const PROMPTS = [
@@ -121,7 +121,7 @@
       if (p.buffer) RM.monthWeeks(p.month).forEach(w => { cards = cards.concat(by[w] || []); });
       else {
         // 平日は「今日のカード」を先頭に（一言日記で使う）
-        const todays = p.dow <= 5 ? RM.dayCards(by, rd.start, p.week, p.dow) : [];
+        const todays = RM.dayCards(by, rd.start, p.week, p.dow);   // 土日は通常0枚（期間限定の差し替え中は出る）
         const rest = (by[p.week] || []).filter(c => !todays.includes(c));
         cards = todays.concat(rest);
         cards.todayN = todays.length;

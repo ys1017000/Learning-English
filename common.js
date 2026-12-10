@@ -1490,6 +1490,30 @@
     ["I don't want to put pressure on you.", "プレッシャーをかけたくない（put pressure on 人）", "第6週カード23（ペースを尊重）"],
     ["I don't want to rush you.", "急かしたくないんだ（rush：急かす）", "第6週カード24（ペースを尊重）"]
    ] },
+   { id: 'sunday-talk-20261210', items: [
+    ["It wasn't about their skin color at all.", "肌の色のことでは全くなかったんだ。", "日曜の話し合い・誤解を解く"],
+    ["I was asking about the flags and the hat.", "旗と帽子のことを聞いてたんだ。", "日曜の話し合い・誤解を解く"],
+    ["That's not what I meant.", "そういう意味じゃなかったんだ。", "日曜の話し合い・誤解を解く"],
+    ["I can see why it sounded that way.", "そう聞こえたのはわかるよ。", "日曜の話し合い・誤解を解く"],
+    ["I didn't explain it well.", "うまく説明できてなかった。", "日曜の話し合い・誤解を解く"],
+    ["I should have explained it right then.", "その場で説明すればよかった。", "日曜の話し合い・誤解を解く"],
+    ["Let me explain what I was thinking.", "何を考えてたか説明させて。", "日曜の話し合い・考えを説明する"],
+    ["I don't judge people by their race or looks.", "人種や見た目で人を判断しないよ。", "日曜の話し合い・考えを説明する"],
+    ["I work with people from many countries.", "いろんな国の人と一緒に働いてるよ。", "日曜の話し合い・考えを説明する"],
+    ["I just wondered why they stay if they don't like the country.", "その国が嫌なら、なぜそこにいるんだろうと思っただけなんだ。", "日曜の話し合い・考えを説明する"],
+    ["Honestly, I still see it a little differently.", "正直、まだ少し違う見方をしてる。", "日曜の話し合い・考えを説明する"],
+    ["How do you see it?", "マルちゃんはどう見てる？", "日曜の話し合い・相手の考えを聞く"],
+    ["Can you tell me more about that?", "それについてもう少し教えて。", "日曜の話し合い・相手の考えを聞く"],
+    ["Which part bothered you?", "どの部分が引っかかった？", "日曜の話し合い・相手の考えを聞く"],
+    ["So you mean they're German too, right?", "つまり、彼らもドイツ人だってことだよね？", "日曜の話し合い・相手の考えを聞く"],
+    ["Sorry, I didn't understand. Can you say it another way?", "ごめん、わからなかった。別の言い方で言ってくれる？", "日曜の話し合い・相手の考えを聞く"],
+    ["Next time, could you ask me right away?", "次は、その場ですぐ聞いてくれる？", "日曜の話し合い・これからの話"],
+    ["We haven't talked much face to face.", "直接はあまり話せてないよね。", "日曜の話し合い・これからの話"],
+    ["We don't have to agree on everything.", "全部の意見が同じじゃなくてもいいと思う。", "日曜の話し合い・これからの話"],
+    ["Do you feel you need to decide now?", "今決めなきゃって感じてる？", "日曜の話し合い・これからの話"],
+    ["We could just be friends for now.", "今は友だちでもいいと思う。", "日曜の話し合い・これからの話"],
+    ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "日曜の話し合い・これからの話"]
+   ] },
    { id: 'gemini-20261207', items: [
     ["I suppose I might actually be quite serious.", "どうやら私って、意外と真面目なタイプなのかも（I suppose：〜なのかな。少し考えて控えめに納得する感じ）", "〔Gemini〕 Maybe I'm actually quite serious. でもOK（よりシンプルでカジュアル）"],
     ["Maybe I'm actually quite serious.", "もしかしたら私って結構真面目なのかも（Maybe：シンプルに可能性を言う）", "〔Gemini〕 I suppose ～ のほうが「考えてみたらそうかも」という気づきが出る"],
@@ -3290,7 +3314,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v149';
+  const APP_VERSION = 'v150';
   window.EA = {
     speakThen,
     APP_VERSION,

@@ -29,9 +29,9 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=82"></script>
+  <script src="common.js?v=83"></script>
   <script src="usage-data.js?v=39"></script>
-  <script src="roadmap-data.js?v=11"></script>
+  <script src="roadmap-data.js?v=14"></script>
   <script src="pattern-data.js?v=13"></script>
   <script src="frame-data.js?v=2"></script>
   <script>
@@ -92,7 +92,7 @@
         const d = RM.lunchDeck(p, b, rd.start, rd.cardLog, today);
         return d.new.map(c => ({ c, t: '新しい' })).concat(d.review.map(c => ({ c, t: p.buffer ? '復習' : '前日の復習' })), d.carry.map(c => ({ c, t: '言えるまで再登場' })));
       }
-      if (kind === 'week') return RM.weekDeck(b, p.week).map(c => ({ c, t: '通し' }));
+      if (kind === 'week') return (RM.specialUpTo(today) || RM.weekDeck(b, p.week)).map(c => ({ c, t: '通し' }));   // 差し替え期間中は、そのカードを通しで
       if (kind === 'weak') return RM.weakDeck(b, rd.cardLog, p.week).map(c => ({ c, t: '印つき' }));
       if (kind === 'check') return RM.checkDeck(b, p.month, today).map(c => ({ c, t: 'チェック' }));
       if (kind === 'close') return closeDeck().map(c => ({ c, t: c.t }));

@@ -126,8 +126,62 @@
     var s = parseKey(startKey);
     return Math.min(5, dowOf(s));
   }
+  /* ---------- 期間限定の差し替え（その期間だけ、昼の型カードを別のカードにする） ----------
+     期間を日数で分けて1日ずつ出す。finalAll なら最終日は全部を通しで（言えなかったものから）。
+     ロードマップの週・日の進み方や、それまでの記録（cardLog・done）はそのまま */
+  var SPECIAL = [
+    { id: 'sunday-talk', from: '2026-12-10', to: '2026-12-13', finalAll: true,
+      // 日ごとに出す種類（木：誤解を解く／金：考えを説明する／土：相手の考えを聞く＋これからの話／日：全部）
+      dayTags: [['誤解を解く'], ['考えを説明する'], ['相手の考えを聞く', 'これからの話']],
+      title: '🗣 日曜の話し合いカード', detail: '日本語を見て3秒以内に英語で言う → 音読×3。この期間は、いつもの型カードの代わりにこのカードが出ます。',
+      cards: [
+      ["It wasn't about their skin color at all.", "肌の色のことでは全くなかったんだ。", "誤解を解く"],
+      ["I was asking about the flags and the hat.", "旗と帽子のことを聞いてたんだ。", "誤解を解く"],
+      ["That's not what I meant.", "そういう意味じゃなかったんだ。", "誤解を解く"],
+      ["I can see why it sounded that way.", "そう聞こえたのはわかるよ。", "誤解を解く"],
+      ["I didn't explain it well.", "うまく説明できてなかった。", "誤解を解く"],
+      ["I should have explained it right then.", "その場で説明すればよかった。", "誤解を解く"],
+      ["Let me explain what I was thinking.", "何を考えてたか説明させて。", "考えを説明する"],
+      ["I don't judge people by their race or looks.", "人種や見た目で人を判断しないよ。", "考えを説明する"],
+      ["I work with people from many countries.", "いろんな国の人と一緒に働いてるよ。", "考えを説明する"],
+      ["I just wondered why they stay if they don't like the country.", "その国が嫌なら、なぜそこにいるんだろうと思っただけなんだ。", "考えを説明する"],
+      ["Honestly, I still see it a little differently.", "正直、まだ少し違う見方をしてる。", "考えを説明する"],
+      ["How do you see it?", "マルちゃんはどう見てる？", "相手の考えを聞く"],
+      ["Can you tell me more about that?", "それについてもう少し教えて。", "相手の考えを聞く"],
+      ["Which part bothered you?", "どの部分が引っかかった？", "相手の考えを聞く"],
+      ["So you mean they're German too, right?", "つまり、彼らもドイツ人だってことだよね？", "相手の考えを聞く"],
+      ["Sorry, I didn't understand. Can you say it another way?", "ごめん、わからなかった。別の言い方で言ってくれる？", "相手の考えを聞く"],
+      ["Next time, could you ask me right away?", "次は、その場ですぐ聞いてくれる？", "これからの話"],
+      ["We haven't talked much face to face.", "直接はあまり話せてないよね。", "これからの話"],
+      ["We don't have to agree on everything.", "全部の意見が同じじゃなくてもいいと思う。", "これからの話"],
+      ["Do you feel you need to decide now?", "今決めなきゃって感じてる？", "これからの話"],
+      ["We could just be friends for now.", "今は友だちでもいいと思う。", "これからの話"],
+      ["Thanks for being honest with me.", "正直に言ってくれてありがとう。", "これからの話"]
+      ] }
+  ];
+  function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
+  function specialDays(sp) { var out = [], k = sp.from; while (k <= sp.to && out.length < 60) { out.push(k); k = addDaysKey(k, 1); } return out; }
+  // その日の差し替えカード（期間外は null）
+  function specialCards(k) {
+    var sp = specialFor(k); if (!sp) return null;
+    var days = specialDays(sp), idx = days.indexOf(k);
+    var cards = sp.cards.map(function (c, i) { return { en: c[0], ja: c[1], tag: c[2] || '', w: 0, num: i + 1, sp: sp.id }; });
+    if (sp.finalAll && idx === days.length - 1) return cards;
+    if (sp.dayTags) return cards.filter(function (c) { return (sp.dayTags[idx] || []).indexOf(c.tag) >= 0; });
+    return splitEven(cards, days.length - (sp.finalAll ? 1 : 0))[idx] || [];
+  }
+  // 期間の初日〜その日までの差し替えカード（同じ文は1枚に）。金曜夜の「今週のカードを通しで」に使う
+  function specialUpTo(k) {
+    var sp = specialFor(k); if (!sp) return null;
+    var out = [], seen = {};
+    specialDays(sp).forEach(function (d) { if (d <= k) specialCards(d).forEach(function (c) { if (!seen[c.en]) { seen[c.en] = 1; out.push(c); } }); });
+    return out;
+  }
+  function dateOf(startKey, week, dow) { return weekDates(startKey, week)[dow - 1]; }
   function dayCards(by, startKey, week, dow) {
     var cards = by[week] || [];
+    var sc = startKey ? specialCards(dateOf(startKey, week, dow)) : null;
+    if (sc) return sc;
     if (dow > 5) return [];
     var f = firstDow(startKey, week);
     if (dow < f) return [];
@@ -141,6 +195,20 @@
   function lunchDeck(pos, by, startKey, log, todayKey) {
     var week = pos.week, dow = pos.dow, out = { new: [], review: [], carry: [], title: '' };
     log = log || {};
+    // 期間限定の差し替え：その日の分＋前日の分（スッと言えたものは外す）。最終日の「全部」は言えなかったものから
+    var spk = dateOf(startKey, week, dow), sc = specialCards(spk);
+    if (sc) {
+      var sp = specialFor(spk), days = specialDays(sp), di = days.indexOf(spk);
+      if (sp.finalAll && di === days.length - 1) {
+        out.new = sc.slice().sort(function (a, b) { var ra = shaky(log[a.en]) ? 0 : (log[a.en] ? 2 : 1), rb = shaky(log[b.en]) ? 0 : (log[b.en] ? 2 : 1); return ra - rb || a.num - b.num; });
+        out.title = sp.title + '（全部を通しで）';
+      } else {
+        out.new = sc;
+        if (di > 0) out.review = specialCards(days[di - 1]).filter(function (c) { var e = log[c.en]; return !(e && e.f === true); });
+        out.title = sp.title;
+      }
+      return out;
+    }
     if (WEEKS[week - 1].buffer) {
       var all = [];
       monthWeeks(pos.month).forEach(function (w) { all = all.concat(by[w] || []); });
@@ -225,6 +293,12 @@
     var week = pos.week, dow = pos.dow, W = WEEKS[week - 1], buffer = !!W.buffer, slots = [];
     var am = { id: 'am', when: '朝', min: true, title: '単語35個の復習＋単語アプリ5分', detail: '今まで通り。', links: [] };
     slots.push(am);
+    var spk = dateOf(startKey, week, dow), sp = specialFor(spk), sc = sp ? specialCards(spk) : null;
+    // 土日も、期間中は「日曜の話し合いカード」の枠を出す（1日の達成判定には入れない）
+    if (sp && dow > 5) {
+      var dd = specialDays(sp), last = sp.finalAll && dd.indexOf(spk) === dd.length - 1;
+      slots.push({ id: 'noon', when: '昼', extra: true, title: sp.title + sc.length + '枚' + (last ? '（全部を通しで）' : ''), detail: sp.detail + (last ? '今日は全部を、言えなかったものから。' : ''), links: [], deck: 'lunch' });
+    }
     if (dow <= 5) {
       var cnt = buffer ? 12 : dayCards(by, startKey, week, dow).length;
       slots.push({
@@ -233,6 +307,7 @@
         detail: buffer ? '言えなかったものから優先して、日本語を見て3秒以内に英語で言う → 音読×3。' : '日本語を見て3秒以内に英語で言う → 音読×3。言えなかった分だけ、最大3回まで繰り返す。' + (dow > firstDow(startKey, week) ? '前日の分も軽く復習。' : ''),
         links: [], deck: 'lunch'
       });
+      if (sp) { slots[slots.length - 1].title = sp.title + sc.length + '枚'; slots[slots.length - 1].detail = sp.detail + (dow > 1 && specialDays(sp).indexOf(spk) > 0 ? '前日の分も軽く復習。' : ''); }
       // カードで一言日記（毎日5分）。木曜は夜のライティングがあるので出さない
       if (dow !== 4) slots.push({
         id: 'diary1', when: '夜（5分）', title: '✍ カードで一言日記',
@@ -248,6 +323,7 @@
       }
       if (!buffer && dow === 4) detail = '今週のテーマ「' + W.theme + '」で3〜5文。型カードの表現を使う。';
       if (buffer && dow === 5) detail = 'カードからランダムに10枚。日本語を見て3秒以内に言えるか確かめる。' + (pos.month === 3 ? '（総まとめ）' : '');
+      if (sp && ev.deck === 'week') detail = '今週は「日曜の話し合いカード」（ここまでの分）を通しで言い、3秒以内に出なかったものに印をつける。';
       slots.push({ id: 'night', when: '夜', title: ev.title, detail: detail, links: links, deck: ev.deck || null });
     } else if (dow === 6) {
       if (buffer) {
@@ -297,7 +373,7 @@
     parseKey: parseKey, keyOf: keyOf, dowOf: dowOf, mondayOf: mondayOf, nextMondayKey: nextMondayKey, addDaysKey: addDaysKey,
     position: position, weekDates: weekDates, monthWeeks: monthWeeks,
     cardsByWeek: cardsByWeek, dayCards: dayCards, lunchDeck: lunchDeck, weekDeck: weekDeck, weakDeck: weakDeck, checkDeck: checkDeck, weekScore: weekScore,
-    planFor: planFor, dayStatus: dayStatus, firstDow: firstDow
+    planFor: planFor, dayStatus: dayStatus, firstDow: firstDow, specialCards: specialCards, specialFor: specialFor, specialUpTo: specialUpTo
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = RM; else root.RM = RM;
 })(typeof window !== 'undefined' ? window : this);
