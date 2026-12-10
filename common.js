@@ -8,7 +8,7 @@
       ["恋人・パートナーへの思いやり", "How was your day? I'm here if you want to talk.", "今日はどんな一日だった？ 話したいことがあったらいつでも聞くよ。"],
       ["恋人・パートナーへの思いやり", "You don't have to carry it all by yourself.", "一人で全部抱え込まなくていいんだよ。"],
       ["恋人・パートナーへの思いやり", "You did your best today. Get some good rest.", "今日も一日本当によくがんばったね。ゆっくり休んでね。"],
-      ["愛情・絆を深める表現", "I'm so grateful to have you in my life.", "あなたと一緒にいられて、心から幸せだよ。"],
+      ["愛情・絆を深める表現", "I'm so grateful to have you in my life.", "あなたがいてくれて、心から感謝してるよ。"],
       ["愛情・絆を深める表現", "I feel safest when I'm with you.", "あなたと一緒にいる時が一番安心できるよ。"],
       ["愛情・絆を深める表現", "You make every ordinary day feel special.", "あなたといると、何気ない毎日が特別な日になるよ。"],
       ["愛情・絆を深める表現", "I love how we can just be ourselves together.", "お互い素のままでいられる関係がすごく愛おしいよ。"],
@@ -221,8 +221,8 @@
       ["文法・表現パターン", "It's been a while! How have you been?", "久しぶり！元気にしてた？（It's been a while：久しぶり）"],
       ["文法・表現パターン", "I haven't done this in a while.", "これやるの久しぶりなんだよね。（haven't ＋ 過去分詞 ＋ in a while）"],
       ["文法・表現パターン", "I went back to my hometown for the first time in three years.", "3年ぶりに地元に帰った。（for the first time in ＋ 期間）"],
-      ["文法・表現パターン", "It's been five years since I came here.", "ここに来るのは5年ぶり。（It's been ＋ 期間 ＋ since ＋ 過去形）"],
-      ["文法・表現パターン", "It's been a while since I had sushi.", "お寿司は久しぶりに食べるよ。（It's been a while since ＋ 過去形）"],
+      ["文法・表現パターン", "It's been five years since I came here.", "ここに来て5年になる。（It's been ＋ 期間 ＋ since ＋ 過去形）"],
+      ["文法・表現パターン", "It's been a while since I had sushi.", "お寿司、しばらく食べてないな。（It's been a while since ＋ 過去形）"],
       ["文法・表現パターン", "I had ramen for the first time in a while.", "久しぶりにラーメンを食べた。（for the first time in a while）"],
       ["文法・表現パターン", "How long has it been since we last met?", "最後に会ってからどのくらいぶりだっけ？（How long has it been since ～?）"],
       ["文法・表現パターン", "It's so good to see you again after so long.", "久しぶりに会えて本当にうれしい。（after so long：こんなに長くたって）"],
@@ -411,7 +411,7 @@
       ["文法・表現パターン", "I would say it's about 30 minutes.", "私としては、30分くらいかな。（I would say ～：私としては〜かな＝意見をやわらげる）"],
       ["文法・表現パターン", "I'd say it's fine.", "私としては大丈夫だと思う。（I'd say ～：言い切りをやわらげる）"],
       ["文法・表現パターン", "If I were you, I would rest at home.", "私なら家で休むかな。（would＝私なら〜する）"],
-      ["文法・表現パターン", "We could call it an early night.", "疲れてるなら、今日は早めに切り上げるのもアリだよ。（could＝〜するのもアリ）"],
+      ["文法・表現パターン", "We could call it an early night.", "今日は早めに切り上げる（寝る）のもアリだね。（could＝〜するのもアリ）"],
       ["文法・表現パターン", "You should try the ramen here.", "ここのラーメン、食べてみた方がいいよ。（should＝〜した方がいい）"],
       ["文法・表現パターン", "I might be a little late.", "もしかしたら少し遅れるかも。（might＝もしかしたら）"],
       ["文法・表現パターン", "You must be tired.", "きっと疲れてるよね。（must＝きっと〜だ）"],
@@ -650,7 +650,7 @@
       ["差別・人権・文化を話す", "Now I understand why it matters to you.", "今なら、なぜそれがあなたにとって大切なのか分かるよ。（why it matters to you：なぜあなたにとって大切なのか）"],
       ["差別・人権・文化を話す", "I want to understand your background better.", "あなたの背景をもっと理解したい。（understand someone's background：相手の育った環境や背景を理解する）"],
       ["謝る・誤解をとく", "I didn't mean to hurt you, but I'm sorry if I did.", "傷つけるつもりはなかったけど、そう感じさせてしまったならごめんね。（I didn't mean to ...：〜するつもりはなかった。意図と相手への影響を分けて伝える表現）"],
-      ["謝る・誤解をとく", "If I come across the wrong way, please tell me.", "もし違う受け取り方をしたら、教えてほしい。（come across the wrong way：意図と違う印象を与える）"],
+      ["謝る・誤解をとく", "If I come across the wrong way, please tell me.", "もし私の言い方が違う意味に聞こえたら、教えてほしい。（come across the wrong way：意図と違う印象を与える）"],
       ["話し合い・意見の違い", "I'd like to hear more about your point of view.", "あなたの考えをもっと聞きたい。（point of view：視点・考え方。I'd like to は自然でやわらかい希望）"],
       ["話し合い・意見の違い", "Let's take our time and talk it through.", "急いで結論を出さずに、ゆっくり話し合おう。（take our time：焦らず時間をかける／talk it through：話し合って整理する）"],
       ["不安・悩みを受け止める", "Thank you for telling me how you feel.", "あなたの気持ちを聞かせてくれてありがとう。（tell me how you feel：どんな気持ちかを話してくれる）"],
@@ -903,7 +903,7 @@
       ["メッセージの一言（旧・手紙）", "Good luck today! You can do it!", "今日の本番、頑張って！"],
       ["メッセージの一言（旧・手紙）", "Let me know how it went.", "終わったら教えてね。"],
       ["メッセージの一言（旧・手紙）", "You'll be fine. I'm cheering for you all the way.", "あなたなら大丈夫。ずっと応援してるよ。"],
-      ["メッセージの一言（旧・手紙）", "Don't push yourself. Just show your usual strength.", "無理せず、いつもの力を出してね。"],
+      ["メッセージの一言（旧・手紙）", "Don't push yourself. Just do what you always do.", "無理せず、いつも通りでいいからね。"],
       ["メッセージの一言（旧・手紙）", "Sorry for the late reply!", "返信が遅くなってごめんね！"],
       ["メッセージの一言（旧・手紙）", "I was so swamped.", "バタバタしてたんだ。"],
       ["メッセージの一言（旧・手紙）", "I'm sorry for taking so long to reply.", "返事が遅くなってごめんなさい。"],
@@ -1217,7 +1217,7 @@
     ["I prefer the one by the window.", "窓ぎわの方がいいな（the one＝〜の方。席・お店選びで）", "〔他アプリ・選ぶ〕"],
     ["Both are good, but this one is amazing!", "どっちもいいけど、こっちは最高！", "〔他アプリ・選ぶ〕"],
     ["I think I'll go with the pasta.", "パスタにしようかな（go with＝〜に決める）", "〔他アプリ・選ぶ〕"],
-    ["I'd rather not go out tonight.", "今夜は出かけない方がいいな（I'd rather not＝やんわり断る）", "〔他アプリ・選ぶ〕"],
+    ["I'd rather not go out tonight.", "今夜はできれば出かけたくないな（I'd rather not＝やんわり断る）", "〔他アプリ・選ぶ〕"],
     ["Would you rather stay in or go out?", "家にいる？それとも出かける？（stay in＝家で過ごす）", "〔他アプリ・選ぶ〕"],
     ["Let's compromise.", "間をとろうよ（コンプロマイズ）", "〔他アプリ・選ぶ〕"],
     ["I'm choosing the restaurant this time!", "今回は私がお店を選ぶね！", "〔他アプリ・選ぶ〕"],
@@ -1254,18 +1254,18 @@
     ["We think differently, and that's okay.", "考え方は違うけど、それでいいよね", "〔他アプリ・ひとこと〕"],
     ["How'd you learn so much about Japan?", "どうやって日本のことをそんなに知ったの？（How'd＝How did）", "〔他アプリ・ひとこと〕"],
     ["I'm thinking about learning German.", "ドイツ語を習おうかなと思ってる（thinking about＋ing）", "〔他アプリ・ひとこと〕"],
-    ["I'm thinking we can try that place.", "あのお店を試せるかなと思ってる", "〔他アプリ・ひとこと〕"],
+    ["I'm thinking we could try that place.", "あのお店に行ってみるのはどうかなと思ってる", "〔他アプリ・ひとこと〕"],
     ["I had some of the best experiences of my life there.", "そこで人生最高の経験をいくつもした", "〔他アプリ・ひとこと〕"],
     ["Don't be jealous!", "やきもち焼かないで！（ジェラス）", "〔他アプリ・ひとこと〕"],
     ["I usually spend my weekends at home.", "週末はたいてい家で過ごす（spend＋時間＋場所/ing）", "〔他アプリ・ひとこと〕"],
     ["Can we take a rain check?", "また今度にしてもいい？（rain check＝延期の約束）", "〔他アプリ・ひとこと〕"],
     ["I was gonna go, but I changed my mind.", "行くつもりだったけど、気が変わった（gonna＝going to）", "〔他アプリ・ひとこと〕"],
     ["Do you have any suggestions?", "何かおすすめある？", "〔他アプリ・ひとこと〕"],
-    ["My dad is the best cook ever.", "父は最高の料理人なんだ（ever＝今までで）", "〔他アプリ・ひとこと〕"],
+    ["My dad is the best cook ever.", "父は世界一の料理上手なんだ（ever＝今までで）", "〔他アプリ・ひとこと〕"],
     ["I have a really bad cough.", "すごくひどい咳が出てる（have＋症状）", "〔他アプリ・ひとこと〕"],
     ["I've been on a diet for a month.", "1か月ダイエットしてる（on a diet）", "〔他アプリ・ひとこと〕"],
     ["Could you take this away, please?", "これを下げてもらえますか？（take away＝下げる）", "〔他アプリ・食事・観光〕"],
-    ["I think we should talk somewhere more private.", "もっと静かなところで話した方がいいと思う（private＝人目のない）", "〔他アプリ・食事・観光〕"],
+    ["I think we should talk somewhere more private.", "二人きりになれるところで話した方がいいと思う（private＝人目のない）", "〔他アプリ・食事・観光〕"],
     ["Let's check if the hotel has rooms before we book.", "予約の前にホテルの空きを確認しよう", "〔他アプリ・食事・観光〕"],
     ["Go straight ahead.", "まっすぐ進んで（ahead＝前へ）", "〔他アプリ・食事・観光〕"],
     ["It was incredibly beautiful.", "信じられないくらいきれいだった", "〔他アプリ・食事・観光〕"],
@@ -1438,13 +1438,13 @@
     ["I didn't quite understand what you just said.", "今言ったこと、よく分からなかった（not quite：あまり〜ない）", "〔DMの表現〕 DM 12月上旬"],
     ["You don't need to read between the lines.", "行間を読まなくていいよ（言葉の裏を考えなくていい）", "〔DMの表現〕 DM 12月上旬"],
     ["I genuinely mean what I say.", "本当に思ったことをそのまま言ってるよ（mean：本気で言う）", "〔DMの表現〕 DM 12月上旬"],
-    ["I'd much rather explain it again.", "何度でも説明し直したい（I'd much rather：〜のほうがずっといい）", "〔DMの表現〕 DM 12月上旬"],
+    ["I'd much rather explain it again.", "（誤解されたままより）もう一度説明するほうがずっといい（I'd much rather：〜のほうがずっといい）", "〔DMの表現〕 DM 12月上旬"],
     ["I'd really appreciate it if you told me honestly.", "正直に言ってくれたら本当にうれしい（I'd appreciate it if ～：〜してくれるとありがたい）", "〔DMの表現〕 DM 12月上旬"],
     ["Just a small clarification:", "ちょっと補足だけど（clarification：はっきりさせること）", "〔DMの表現〕 DM 12月上旬"],
     ["It depends on the topic.", "話題によるよ（depend on：〜による）", "〔DMの表現〕 DM 12月上旬"],
     ["What do you mean exactly?", "具体的にどういう意味？（exactly：正確には）", "〔DMの表現〕 DM 12月上旬"],
     ["One more thing I wonder about is this.", "もう一つ気になっているのはこれ（wonder：〜かなと思う）", "〔DMの表現〕 DM 12月上旬"],
-    ["What exactly do you like about me?", "私のどんなところが好きなの？", "〔DMの表現〕 DM 12月上旬"],
+    ["What exactly do you like about me?", "具体的に、私のどんなところが好きなの？（exactly＝具体的に）", "〔DMの表現〕 DM 12月上旬"],
     ["It wasn't clear to me at all.", "私には全然分からなかった（not ～ at all：全然〜ない）", "〔DMの表現〕 DM 12月上旬"],
     ["That's very unfamiliar to me.", "それは私にはすごくなじみがない", "〔DMの表現〕 DM 12月上旬"],
     ["Not everyone communicates in the same way.", "みんなが同じ話し方をするわけじゃない（not everyone：全員が〜というわけではない）", "〔DMの表現〕 DM 12月上旬"],
@@ -1502,7 +1502,7 @@
     ["You should really go get some rest.", "本当に少し休んだ方がいいよ", "〔他アプリ・気づかう〕"],
     ["Don't lose faith in yourself.", "自分を信じて（faith in＝〜への信頼）", "〔他アプリ・励ます〕 I can't do this! — Don't give up."],
     ["Relationships can be really confusing sometimes.", "人間関係って、ときどき本当にややこしい", "〔他アプリ・気持ち〕"],
-    ["I finally got around to fixing that broken chair.", "やっとあの壊れた椅子を直す時間ができた", "〔他アプリ・会話〕 get around to＋-ing＝やっと〜に手をつける"],
+    ["I finally got around to fixing that broken chair.", "やっとあの壊れた椅子を直した（ずっと後回しにしてた）", "〔他アプリ・会話〕 get around to＋-ing＝やっと〜に手をつける"],
     ["I was gonna do the laundry, but something came up.", "洗濯するつもりだったけど、用事ができちゃった", "〔他アプリ・会話〕 something came up＝急用ができた"],
     ["Oh, sorry. I must have left that part out.", "あ、ごめん。その部分を言い忘れてたね", "〔他アプリ・会話〕 You didn't tell me that! への返事"],
     ["I don't really want to go. Besides, I've got work in the morning.", "あまり行きたくないんだ。それに朝から仕事もあるし", "〔他アプリ・会話〕 Besides＝それに（理由を足す）"],
@@ -1672,7 +1672,7 @@
     ["The fashion wasn't as good as I expected.", "ファッションは思ってたほどよくなかった", "〔他アプリ・感想〕 not as ～ as I expected＝思ったほど～じゃない"],
     ["Would you act differently in the same situation?", "同じ状況だったら、違うふうにする？", "〔他アプリ・もしも〕"],
     ["I've thought about what you said.", "言ってくれたこと、考えてみたよ", "〔他アプリ・会話〕 話し合いの切り出しにも使える"],
-    ["I thought using this app would be super intimidating.", "このアプリを使うのはすごく怖そうだと思ってた", "〔他アプリ・感想〕 intimidating＝気後れする・ハードルが高い"],
+    ["I thought using this app would be super intimidating.", "このアプリを使うのはすごくハードルが高そうだと思ってた", "〔他アプリ・感想〕 intimidating＝気後れする・ハードルが高い"],
     ["I took up journaling, and I find it to be stress-relieving.", "日記を書き始めたんだけど、ストレス解消になってる", "〔他アプリ・会話〕 take up ～＝（趣味などを）始める"],
     ["Let's not forget the tickets.", "チケットを忘れないようにしよう", "〔他アプリ・会話〕 Let's not ～＝～しないようにしよう"],
     ["Have you tried skiing?", "スキーってしたことある？", "〔他アプリ・会話〕 Have you tried ～ing?＝～してみたことある？"],
@@ -1708,7 +1708,7 @@
     ["I didn't expect things to turn out like this.", "こんなことになるとは思わなかった（いちばん自然）", "〔Gemini〕 turn out＝（結果的に）～になる"],
     ["I didn't expect this to happen.", "こんなことが起きるとは思わなかった", "〔Gemini〕 目の前の出来事そのものを指すシンプルな言い方"],
     ["I didn't expect it to go this way.", "こんな展開になるとは思わなかった", "〔Gemini〕 カジュアルに言いたいとき"],
-    ["I expect to finish it today.", "今日それを終わらせるつもり", "〔Gemini〕 expect to ～＝（自分が）～する予定・つもり。expect 人 to ～ は「人が～すると思う」"],
+    ["I expect to finish it today.", "今日中には終わると思う（終わる見込み）", "〔Gemini〕 expect to ～＝（自分が）～する予定・つもり。expect 人 to ～ は「人が～すると思う」"],
     ["Let's not argue today.", "今日はけんかするのはやめよう", "〔他アプリ・会話〕 argue＝言い争う"],
     ["No, but on second thought, I think I'll do that.", "ううん、でも考え直して、やっぱりそうしようと思う", "〔他アプリ・会話〕 on second thought＝考え直して・やっぱり"],
     ["Why did I wear this outfit?", "なんでこの服を着てきちゃったんだろう", "〔他アプリ・会話〕 outfit＝（上下そろえた）服装"],
@@ -1730,7 +1730,7 @@
  ,
     ["That sounds good, but I'm saving my money, so I can't afford a vacation.", "いいね、でもお金を貯めてるから旅行する余裕はないんだ", "〔他アプリ・会話〕 can't afford ～＝～する（お金・時間の）余裕がない。誘いをやわらかく断るときに"],
     ["It must be nice to travel the world.", "世界を旅できるなんて、いいだろうね", "〔他アプリ・会話〕 It must be nice to ～（少しうらやましい気持ち）"],
-    ["If you had been in the same situation, what would you do?", "もし同じ状況にいたら、どうする？", "〔他アプリ・もしも〕 過去の場面を想像して「今ならどうする？」と聞く形"],
+    ["If you were in the same situation, what would you do?", "もし同じ状況だったら、どうする？", "〔他アプリ・もしも〕 今と違う状況を想像して聞く形：If you were ～, what would you do?"],
     ["I wish my in-laws weren't coming to visit next weekend.", "来週末、義理の両親が来なければいいのに", "〔Gemini〕 「〜しなかったらいいのに」と現実と違うことを願うときは、未来の予定でも過去形（weren't coming）。in-laws＝義理の家族"],
     ["I wish I could speak English fluently.", "英語をペラペラ話せたらいいのに", "〔Gemini〕 「〜できたらいいのに」は could。現実には話せないけど、という願望"],
     ["I wish my in-laws could come to visit next weekend.", "来週末、義理の両親が遊びに来られたらいいのに", "〔Gemini〕 「来られたらいいのに」＝could come"],
@@ -1884,7 +1884,7 @@
     ["I have a craving for chocolate.", "チョコがすごく食べたい", "〔他アプリ・会話〕 craving＝（無性に）欲しい気持ち"],
     ["I don't know whether to break up with her or not.", "彼女と別れるべきかどうかわからない", "〔他アプリ・迷い〕 whether to ～ or not＝～すべきかどうか"],
     ["I'd do that if you were here.", "あなたがここにいたら、そうするのに", "〔他アプリ・もしも〕 今ありえない想像は過去形（were）＋would"],
-    ["My mom is the best cook ever.", "母は今までで最高の料理上手だよ", "〔他アプリ・会話〕 the best ～ ever＝史上最高の～"],
+    ["My mom is the best cook ever.", "母は世界一の料理上手だよ", "〔他アプリ・会話〕 the best ～ ever＝史上最高の～"],
     ["We're in agreement now.", "今はもう意見が一致してるよ", "〔他アプリ・会話〕 in agreement＝合意している"],
     ["He came back home late.", "彼は遅くに帰ってきた", "〔他アプリ・会話〕"],
     ["I spent most of my time just watching the sea.", "ほとんどの時間、ただ海を眺めて過ごした", "〔他アプリ・会話〕 spend 時間 ～ing＝～して過ごす"],
@@ -2891,8 +2891,15 @@
     const dict = window.KANA_DICT || {};
     return KANA_WEAK[k] || KANA[k] || KANA_EXTRA[k] || dict[k] || (k.endsWith("'s") && (dict[k.slice(0, -2)] || KANA[k.slice(0, -2)]) ? (dict[k.slice(0, -2)] || KANA[k.slice(0, -2)]) + 'ズ' : null);
   }
+  // 🔗 つながって縮む音（カタカナ読みに反映）。決まった言い方は1語として読む
+  const KANA_REDUCED = { wanna: 'ワナ', gonna: 'ガナ', lemme: 'レミ', gimme: 'ギミ', whaddaya: 'ワダヤ', dunno: 'ダノウ', kinda: 'カインダ', sorta: 'ソータ', outta: 'アウラ', gotcha: 'ガッチャ' };
+  function kanaReduce(t) {
+    return t.replace(/\bwant to\b/gi, 'wanna').replace(/\bwhat do you\b/gi, 'whaddaya').replace(/\blet me\b/gi, 'lemme').replace(/\bgive me\b/gi, 'gimme')
+      .replace(/\bkind of\b/gi, 'kinda').replace(/\bsort of\b/gi, 'sorta').replace(/\bout of\b/gi, 'outta')
+      .replace(/(\b(?:be|am|is|are|was|were|not)|\b[a-z]+['’](?:m|re|s))\s+going to\s+(?!(?:the|a|an|my|your|his|her|our|their|this|that|school|work|bed|church|class|town)\b)(?=[a-z])/gi, (m, b1) => b1 + ' gonna ');
+  }
   function kanaOf(text) {
-    const toks = String(text || '').replace(/[\p{Extended_Pictographic}️‍]/gu, ' ').replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1 ').split(/(\s+|[,.!?;:…"“”()（）]+)/);
+    const toks = kanaReduce(String(text || '')).replace(/[\p{Extended_Pictographic}️‍]/gu, ' ').replace(/([A-Za-z])-(?=[A-Za-z])/g, '$1 ').split(/(\s+|[,.!?;:…"“”()（）]+)/);
     const out = []; let prev = null;   // prev = { kana, en } 直前の単語（つなげるため）
     let known = 0, total = 0;
     toks.forEach(t => {
@@ -2900,10 +2907,26 @@
       if (/^\s+$/.test(t)) { if (out.length && out[out.length - 1] !== ' ') out.push(' '); return; }
       if (!/[A-Za-z]/.test(t)) { if (/[,;:]/.test(t)) { out.push('、'); prev = null; } else if (/[.!?…]/.test(t)) { out.push(/[?]/.test(t) ? '？' : ''); prev = null; } return; }
       const w = t.replace(/^[^A-Za-z]+|[^A-Za-z'’]+$/g, ''); total++;
-      let kn = kanaWord(w);
+      const lw = w.toLowerCase();
+      let kn = KANA_REDUCED[lw] || kanaWord(w);
       if (!kn) { out.push(w); prev = null; return; }
       known++;
-      const lw = w.toLowerCase();
+      // d ＋ you → ジュ（did you ディジュ）、t ＋ you → チュ（meet you ミーチュ）
+      //   k ＋ you → キュ（thank you サンキュ）、n ＋ you → ニュ（can you キャニュ）
+      if (prev && !prev.linked && /^(you|your)$/.test(lw) && /(ド|ト|ク|ン)$/.test(prev.kana) && !/(ング)$/.test(prev.kana)) {
+        const pk = prev.kana, small = /ッ[ドト]$/.test(pk) || /^(would|could|should|what|get|got|let|that|bet|but|set|put)$/.test(prev.en);
+        const base = pk.replace(/ッ?[ドトク]$/, ''), js = { 'ド': 'ジュ', 'ト': 'チュ', 'ク': 'キュ', 'ン': 'ニュ' }[pk.slice(-1)];
+        while (out.length && out[out.length - 1] === ' ') out.pop();
+        out[out.length - 1] = (pk.slice(-1) === 'ン' ? pk.slice(0, -1) : base + (small ? 'ッ' : '')) + js + (lw === 'your' ? 'ア' : '');
+        prev = { kana: out[out.length - 1], en: lw, linked: true };
+        return;
+      }
+      // 語の終わりの t は、次が子音（y 以外）だと飲み込まれる：get my → ゲッ マイ、don't know → ドウン ノウ
+      if (prev && !prev.linked && /^[b-df-hj-np-tv-xz]/i.test(w) && !/^(the|this|that|they|there|then|these|those)$/i.test(lw)) {
+        const j = out.lastIndexOf(prev.kana);
+        if (j >= 0 && /ット$/.test(prev.kana)) out[j] = prev.kana.replace(/ト$/, '');
+        else if (j >= 0 && /n'?t$/i.test(prev.en) && /ント$/.test(prev.kana)) out[j] = prev.kana.replace(/ト$/, '');
+      }
       // the ＋ 母音 → ズィ
       if (prev && prev.en === 'the' && 'アイウエオ'.indexOf(kn[0]) >= 0 && /^[aeiou]/i.test(w)) { const j = out.lastIndexOf(prev.kana); if (j >= 0) out[j] = 'ズィ'; }
       // 音のつながり：子音で終わる語 ＋ 母音（a e i o u）で始まる語
@@ -3283,6 +3306,29 @@
     ["I think there's been a misunderstanding.", "I think there's been a bit of a misunderstanding.", "ちょっと誤解があったと思う。（there's been：〜があった／a bit of a ～：ちょっとした～）"],
     ["There are some cultural differences.", "There are some small cultural differences.", "ちょっとした文化の違いがあるね（small：ちょっとした／ポイント：cultural は形容詞、culture は名詞：a different culture）"],
     ["Let me think about it, and I'll reply properly.", "Let me think about it for a bit, and I'll reply properly.", "少し考えさせて。ちゃんと返事するね（for a bit：少しの間）"]
+   ] },
+   // 2回目：英語と日本語の意味・ニュアンスのずれを直す（日本語だけの直しは英文がそのまま）
+   { id: 'nuance-fix-20261211b', items: [
+    ["I'm so grateful to have you in my life.", "I'm so grateful to have you in my life.", "あなたがいてくれて、心から感謝してるよ。"],
+    ["It's been five years since I came here.", "It's been five years since I came here.", "ここに来て5年になる。（It's been ＋ 期間 ＋ since ＋ 過去形）"],
+    ["It's been a while since I had sushi.", "It's been a while since I had sushi.", "お寿司、しばらく食べてないな。（It's been a while since ＋ 過去形）"],
+    ["We could call it an early night.", "We could call it an early night.", "今日は早めに切り上げる（寝る）のもアリだね。（could＝〜するのもアリ）"],
+    ["If I come across the wrong way, please tell me.", "If I come across the wrong way, please tell me.", "もし私の言い方が違う意味に聞こえたら、教えてほしい。（come across the wrong way：意図と違う印象を与える）"],
+    ["Don't push yourself. Just show your usual strength.", "Don't push yourself. Just do what you always do.", "無理せず、いつも通りでいいからね。"],
+    ["I'd rather not go out tonight.", "I'd rather not go out tonight.", "今夜はできれば出かけたくないな（I'd rather not＝やんわり断る）"],
+    ["I'm thinking we can try that place.", "I'm thinking we could try that place.", "あのお店に行ってみるのはどうかなと思ってる"],
+    ["My dad is the best cook ever.", "My dad is the best cook ever.", "父は世界一の料理上手なんだ（ever＝今までで）"],
+    ["I think we should talk somewhere more private.", "I think we should talk somewhere more private.", "二人きりになれるところで話した方がいいと思う（private＝人目のない）"],
+    ["I'd much rather explain it again.", "I'd much rather explain it again.", "（誤解されたままより）もう一度説明するほうがずっといい（I'd much rather：〜のほうがずっといい）"],
+    ["What exactly do you like about me?", "What exactly do you like about me?", "具体的に、私のどんなところが好きなの？（exactly＝具体的に）"],
+    ["I finally got around to fixing that broken chair.", "I finally got around to fixing that broken chair.", "やっとあの壊れた椅子を直した（ずっと後回しにしてた）"],
+    ["I thought using this app would be super intimidating.", "I thought using this app would be super intimidating.", "このアプリを使うのはすごくハードルが高そうだと思ってた"],
+    ["I expect to finish it today.", "I expect to finish it today.", "今日中には終わると思う（終わる見込み）"],
+    ["If you had been in the same situation, what would you do?", "If you were in the same situation, what would you do?", "もし同じ状況だったら、どうする？", "〔他アプリ・もしも〕 今と違う状況を想像して聞く形：If you were ～, what would you do?"],
+    ["My mom is the best cook ever.", "My mom is the best cook ever.", "母は世界一の料理上手だよ"],
+    ["Could you speak a little slower?", "Could you speak a little slower?", "もう少しゆっくり話してもらえる？"],
+    ["I'm sorry if I made you feel that way.", "I'm sorry if I made you feel that way.", "そう思わせてしまったならごめん。"],
+    ["Your feelings matter to me.", "Your feelings matter to me.", "あなたの気持ちは、私にとって大事だよ。"]
    ] }
   ];
   function applyEnFixes() {
@@ -3295,9 +3341,9 @@
       const move = (o, a, b) => { if (o && o[a] != null && o[b] == null) { o[b] = o[a]; delete o[a]; } };
       todo.forEach(pk => {
         pk.items.forEach(it => {
-          const has = cur.some(x => x[1].toLowerCase() === it[1].toLowerCase());
-          cur.forEach(x => { if (x[1] === it[0] && !has) { x[1] = it[1]; if (it[2]) x[2] = it[2]; } });
-          move(rd.cardLog, it[0], it[1]); move(st.srs, it[0], it[1]); move(st.weakPhrases, it[0], it[1]);
+          const same = it[0] === it[1], has = !same && cur.some(x => x[1].toLowerCase() === it[1].toLowerCase());
+          cur.forEach(x => { if (x[1] === it[0] && !has) { x[1] = it[1]; if (it[2]) x[2] = it[2]; if (it[3]) x[3] = it[3]; } });
+          if (!same) { move(rd.cardLog, it[0], it[1]); move(st.srs, it[0], it[1]); move(st.weakPhrases, it[0], it[1]); }
         });
         done.push(pk.id);
       });
@@ -3895,7 +3941,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v158';
+  const APP_VERSION = 'v159';
   window.EA = {
     speakThen,
     APP_VERSION,
