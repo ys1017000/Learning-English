@@ -29,9 +29,9 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=89"></script>
+  <script src="common.js?v=90"></script>
   <script src="usage-data.js?v=39"></script>
-  <script src="roadmap-data.js?v=16"></script>
+  <script src="roadmap-data.js?v=17"></script>
   <script src="pattern-data.js?v=13"></script>
   <script src="frame-data.js?v=2"></script>
   <script>
@@ -96,9 +96,19 @@
       if (kind === 'weak') return RM.weakDeck(b, rd.cardLog, p.week).map(c => ({ c, t: '印つき' }));
       if (kind === 'check') return RM.checkDeck(b, p.month, today).map(c => ({ c, t: 'チェック' }));
       if (kind === 'close') return closeDeck().map(c => ({ c, t: c.t }));
+      if (kind === 'daily') return RM.dailyPick(EA.getCustomPhrases(), EA.getStore(), today).map(c => ({ c, t: c.t || '今朝の5枚' }));
+      if (kind === 'nightrev') {
+        const seen = new Set(), out = [];
+        RM.dailyPick(EA.getCustomPhrases(), EA.getStore(), today).forEach(c => { seen.add(c.en); out.push({ c, t: '今朝の日常会話' }); });
+        const noon = p.state === 'active' ? RM.dayCards(cardsMap(), rd.start, p.week, p.dow) : [];
+        const log = rd.cardLog || {};
+        noon.filter(c => !seen.has(c.en)).sort((a, b) => ((log[a.en] && log[a.en].d === today && log[a.en].f) ? 1 : 0) - ((log[b.en] && log[b.en].d === today && log[b.en].f) ? 1 : 0))
+          .slice(0, 5).forEach(c => out.push({ c, t: '今日の昼' }));
+        return out;
+      }
       return [];
     }
-    const DECK_LABEL = { lunch: 'カード暗唱を始める', week: '今週のカードを通しで言う', weak: '言えなかったカードだけ言う', check: '月末チェックを始める', close: '親密な時間のフレーズを言う' };
+    const DECK_LABEL = { lunch: 'カード暗唱を始める', week: '今週のカードを通しで言う', weak: '言えなかったカードだけ言う', check: '月末チェックを始める', close: '親密な時間のフレーズを言う', daily: '日常会話カードを始める', nightrev: '今日のカードを復習する' };
     // 🌙 親密な時間：マイ単語の〔親密な時間・…〕から5つ。復習の時期が来た文・苦手な文 → まだやっていない文 → 時期が近い文の順。お休み中は除く
     const CLOSE_RE = /^〔親密な時間/;
     function closeDeck() {
@@ -366,7 +376,7 @@
     /* ---------- カード暗唱（3秒チャレンジ・最大3ラウンド） ---------- */
     const MAX_ROUND = 3;
     const CIRCLE = ['', '①', '②', '③'];
-    const RUN_TITLE = { lunch: '昼のカード暗唱', week: '今週のカードを通しで', weak: '言えなかったカードだけ', check: '月末チェック', close: '🌙 親密な時間のフレーズ' };
+    const RUN_TITLE = { lunch: '昼のカード暗唱', week: '今週のカードを通しで', weak: '言えなかったカードだけ', check: '月末チェック', close: '🌙 親密な時間のフレーズ', daily: '🌱 日常会話カード', nightrev: '🔁 今日のカードの復習' };
         function startRun(kind, slotId, cards) {
       const p = pos();
       if (p.state !== 'active') return;
@@ -405,6 +415,8 @@
           '<button class="btn" data-act="freeAgain">🔀 もう一度（シャッフル）</button><button class="btn btn-secondary" data-act="closeRun" style="margin-top:0.5rem;">閉じる</button>';
         return html;
       }
+      if (run.kind === 'daily') return html + '<p class="muted" style="margin:0.6rem 0;">言えなかった文は、明日の朝に優先して出ます。言えた文は、間をあけてまた出ます。夜の「🔁 今日のカードを軽く復習」でもう一度出ます。</p><button class="btn" data-act="closeRun">閉じる</button>';
+      if (run.kind === 'nightrev') return html + '<p class="muted" style="margin:0.6rem 0;">おつかれさま！ 寝る前にもう一度思い出せると、もっと定着します。</p><button class="btn" data-act="closeRun">閉じる</button>';
       if (run.kind === 'close') return html + '<p class="muted" style="margin:0.6rem 0;">言えなかった文は、明日の「🌙 親密な時間」に優先して出ます。言えた文は、間をあけてまた出ます。</p><button class="btn" data-act="closeRun">閉じる</button>';
       html += '<p class="muted" style="margin:0.6rem 0;">' + (stillN ? '「まだ」のカードは、明日の昼にもう一度出ます。1回目で言えるようになるまで、毎日1回ずつ出ます。' : '全部言えました！ 1回目で言えなかったカードも、明日の昼にもう一度出て、定着を確かめます。') + '</p>' +
         (run.kind === 'lunch' && window.PT ? '<a class="btn" href="pattern.html?from=noon&auto=1&ids=' + noonPats(run.all).map(x => x.id).join(',') + '" style="display:block; text-align:center; margin-bottom:0.5rem;">▶ 続けて型×3（連続で言う・1分）</a>' : '') +
@@ -471,7 +483,7 @@
       run.res.push({ c, ok });
       if (ok && !run.said[c.en]) run.said[c.en] = round;
       // 🌙 親密な時間はロードマップのカード記録には入れない（間隔反復・苦手の記録だけ）
-      if (!run.free && run.kind !== 'close') update(r => {
+      if (!run.free && !['close', 'daily', 'nightrev'].includes(run.kind)) update(r => {
         const prev = r.cardLog[c.en];
         // f = 1回目（初回）に言えたか。ラウンド2以降は「最終的に言えたか」だけ更新する
         r.cardLog[c.en] = round === 1 ? { ok, f: ok, d: today, w: c.w } : { ok, f: prev && typeof prev.f === 'boolean' ? prev.f : false, d: today, w: c.w };

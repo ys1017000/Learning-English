@@ -314,10 +314,42 @@
     5: { title: '月末チェック', detail: 'カードからランダムに10枚。日本語を見て3秒以内に言えるか確かめる。', links: [], deck: 'check' }
   };
 
+
+  // 🌱 日常会話カード：マイ単語の〔他アプリ・…〕〔Gemini〕から毎朝5枚。
+  // 復習の時期が来た文・苦手な文 → まだやっていない文 → 時期が近い文の順。お休み中は除く。
+  // その日の5枚は保存して、夜の復習・日記でも同じものを使う（english_app_daily：{ d, ens }）
+  var DAILY_RE = /^〔(他アプリ|Gemini)/, DAILY_KEY = 'english_app_daily', DAILY_N = 5;
+  function dailyPool(custom, st) {
+    var rest = {}; (st.resting || []).forEach(function (e) { rest[e] = 1; });
+    return (custom || []).filter(function (p) { return DAILY_RE.test(String(p[3] || '')) && !rest[p[1]]; });
+  }
+  function dailyPick(custom, st, today) {
+    var pool = dailyPool(custom, st), byEn = {};
+    pool.forEach(function (p) { byEn[p[1]] = p; });
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null'); } catch (e) {}
+    if (saved && saved.d === today && Array.isArray(saved.ens)) {
+      var got = saved.ens.map(function (e) { return byEn[e]; }).filter(Boolean);
+      if (got.length) return got.map(function (p) { return { en: p[1], ja: p[2], tag: String(p[3] || '').replace(/^〔([^〕]*)〕.*$/, '$1') }; });
+    }
+    var srs = st.srs || {}, weak = st.weakPhrases || {};
+    var seed = Math.floor(Date.parse(today + 'T00:00:00') / 86400000);
+    function rank(p) { var e = srs[p[1]]; if (weak[p[1]] || (e && e.due <= today)) return 0; if (!e) return 1; return 2; }
+    var list = pool.map(function (p, i) { var r = rank(p); return { p: p, r: r, k: r === 2 ? srs[p[1]].due : String((i * 7919 + seed * 31) % 10007 + 100000) }; });
+    list.sort(function (a, b) { return a.r - b.r || (a.r === 0 ? (weak[b.p[1]] || 0) - (weak[a.p[1]] || 0) : 0) || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0); });
+    var out = list.slice(0, DAILY_N);
+    try { if (out.length) localStorage.setItem(DAILY_KEY, JSON.stringify({ d: today, ens: out.map(function (x) { return x.p[1]; }) })); } catch (e) {}
+    return out.map(function (x) { return { en: x.p[1], ja: x.p[2], tag: String(x.p[3] || '').replace(/^〔([^〕]*)〕.*$/, '$1'), t: x.r === 0 ? '復習' : (x.r === 1 ? 'はじめて' : 'もう一度') }; });
+  }
+
   function planFor(pos, by, startKey) {
     var week = pos.week, dow = pos.dow, W = WEEKS[week - 1], buffer = !!W.buffer, slots = [];
     var am = { id: 'am', when: '朝', min: true, title: '単語35個の復習＋単語アプリ5分', detail: '今まで通り。', links: [] };
     slots.push(am);
+    // 🌱 日常会話カード（毎日・おまけ枠。1日の達成判定には入れない）
+    slots.push({ id: 'daily', when: '朝（2〜3分）', extra: true, title: '🌱 日常会話カード（5枚）',
+      detail: '他のアプリやGeminiで覚えた表現から5枚。日本語を見て3秒以内に英語で言う → 音読×1。言えなかった文は次の日の朝にまた出ます。',
+      links: [], deck: 'daily' });
     var spk = dateOf(startKey, week, dow), sp = specialFor(spk), sc = sp ? specialCards(spk) : null;
     // 土日も、期間中は「日曜の話し合いカード」の枠を出す（1日の達成判定には入れない）
     if (sp && dow > 5) {
@@ -369,6 +401,10 @@
         slots.push({ id: 'p2', when: '②', title: '彼女宛ての短いメッセージを書く', detail: '実際に送らなくてよい。英語日記に書く（「メッセージの一言」のカードも参考に）。', links: ['diary'] });
       }
     }
+    // 🔁 夜：今朝の日常会話カード＋今日の昼のカード（言えなかったもの優先）を軽く復習（おまけ枠）
+    slots.push({ id: 'nightrev', when: '夜（2分）', extra: true, title: '🔁 今日のカードを軽く復習',
+      detail: '今朝の日常会話カードと、今日の昼のカードから。1回ずつ言うだけでOK（ロードマップの記録には入りません）。',
+      links: [], deck: 'nightrev' });
     // 🧩 長い文の練習（毎日・別メニュー）：主語のかたまり＋is/will/would/could を聞き分け、短い文から足して言う
     slots.push({ id: 'chunk', when: '夜（3分）', extra: true, title: '🧩 長い文の練習（3文）',
       detail: '動詞（is / will / would / could）を見つけて区切る → 短い文から足して長い文を言う。言えなかった文は次の日にまた出ます。',
@@ -397,7 +433,7 @@
     WEEKS: WEEKS, MONTHS: MONTHS, PASS_RATE: PASS_RATE, LINKS: LINKS, DEEP: DEEP, WEEK1_CARDS: WEEK1_CARDS, DOW_JA: DOW_JA, TAG_RE: TAG_RE,
     parseKey: parseKey, keyOf: keyOf, dowOf: dowOf, mondayOf: mondayOf, nextMondayKey: nextMondayKey, addDaysKey: addDaysKey,
     position: position, weekDates: weekDates, monthWeeks: monthWeeks,
-    cardsByWeek: cardsByWeek, dayCards: dayCards, lunchDeck: lunchDeck, weekDeck: weekDeck, weakDeck: weakDeck, checkDeck: checkDeck, weekScore: weekScore,
+    cardsByWeek: cardsByWeek, dailyPick: dailyPick, dailyPool: dailyPool, dayCards: dayCards, lunchDeck: lunchDeck, weekDeck: weekDeck, weakDeck: weakDeck, checkDeck: checkDeck, weekScore: weekScore,
     planFor: planFor, dayStatus: dayStatus, firstDow: firstDow, specialCards: specialCards, specialFor: specialFor, specialUpTo: specialUpTo
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = RM; else root.RM = RM;
