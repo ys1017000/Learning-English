@@ -945,7 +945,7 @@
     const st = document.createElement('style'); st.id = 'wtStyle';
     st.textContent = '.wt{cursor:pointer;border-radius:3px;}.wt:active,.wt.on{background:#fde68a;}' +
       '#wtPop{position:absolute;z-index:9999;max-width:min(320px,92vw);background:#1e293b;color:#fff;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,0.25);}' +
-      '#wtPop b{color:#fde68a;}#wtPop .id{border-top:1px solid #475569;margin-top:0.35rem;padding-top:0.35rem;}#wtPop .id b{color:#a5f3fc;}' +
+      '#wtPop b{color:#fde68a;}#wtPop .id{border-bottom:1px solid #475569;margin-bottom:0.35rem;padding-bottom:0.35rem;}#wtPop .id b{color:#a5f3fc;}#wtPop .id1{font-size:0.95rem;}#wtPop .wd{opacity:0.85;font-size:0.8rem;}' +
       '#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}';
     document.head.appendChild(st);
   }
@@ -1021,15 +1021,25 @@
     return null;
   }
   function wtClose() { const p = document.getElementById('wtPop'); if (p) p.remove(); document.querySelectorAll('.wt.on').forEach(e => e.classList.remove('on')); }
+  // 辞書（word-data.js）を読んでいないページでは、最初のタップで読みこむ
+  let wtLoading = null;
+  function wtLoad() {
+    if (window.WT_DICT && window.WT_IDIOMS) return Promise.resolve();
+    if (!wtLoading) wtLoading = new Promise(res => { const sc = document.createElement('script'); sc.src = 'word-data.js?v=3'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
+    return wtLoading;
+  }
   async function wtShow(span) {
     wtClose(); wtCss(); span.classList.add('on');
+    await wtLoad();
+    if (!span.classList.contains('on')) return;
     const word = span.textContent, host = span.closest('.wt-en');
     const words = Array.from(host.querySelectorAll('.wt')), wi = words.indexOf(span);
     const sentence = words.map(e => e.textContent).join(' ');
     const loc = wtLocal(word), ids = wtIdioms(sentence, wi);
     const pop = document.createElement('div'); pop.id = 'wtPop';
-    const body = mean => '<div><b>' + esc(word) + '</b>' + (loc && loc.pos ? ' <span style="opacity:0.7;font-size:0.75rem;">' + loc.pos + '</span>' : '') + '　' + mean + '</div>' +
-      ids.map(x => '<div class="id">💡 <b>' + esc(x[0]) + '</b>　' + esc(x[1]) + '</div>').join('') +
+    // 熟語に入っている語なら、熟語の意味を先に大きく出す（単語の意味はその下に）
+    const idHtml = ids.map((x, i) => '<div class="id' + (i === 0 ? ' id1' : '') + '">💡 <b>' + esc(x[0]) + '</b>　' + esc(x[1]) + '</div>').join('');
+    const body = mean => (ids.length ? idHtml : '') + '<div' + (ids.length ? ' class="wd"' : '') + '><b>' + esc(word) + '</b>' + (loc && loc.pos ? ' <span style="opacity:0.7;font-size:0.75rem;">' + loc.pos + '</span>' : '') + '　' + mean + '</div>' +
       '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
     let mean = loc ? esc(loc.ja) : '<span style="opacity:0.7;">調べています…</span>';
     pop.innerHTML = body(mean);
@@ -3956,7 +3966,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v162';
+  const APP_VERSION = 'v163';
   window.EA = {
     speakThen,
     APP_VERSION,
