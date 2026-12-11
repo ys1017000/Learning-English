@@ -1630,6 +1630,17 @@
     ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "日曜の話し合い・自分の意見を言う"],
     ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "日曜の話し合い・自分の意見を言う"]
    ] },
+   { id: 'sunday-talk4-20261211', items: [
+    ["I think maybe it's because we haven't learned enough about each other's culture yet.", "たぶん、まだお互いの文化を十分知れていないからだと思う。（I think it's because ～：～だからだと思う。because の前に it's が必要）", "〔Gemini〕 日曜の話し合い・考えを説明する"],
+    ["I'm not trying to force anything on you.", "何かを押しつけようとしてるわけじゃないよ。（force ～ on 人：人に～を押しつける）", "〔Gemini〕 日曜の話し合い・誤解を解く"],
+    ["I didn't mean to sound like I was judging you.", "ジャッジしてるみたいに聞こえたなら、そういうつもりじゃなかったんだ。（didn't mean to ～：～するつもりはなかった）", "〔Gemini〕 日曜の話し合い・誤解を解く"],
+    ["Why don't you just ask me directly?", "直接聞いてくれたらいいのに。（Why don't you ～?：～したら？ 強く言うと責めて聞こえるので、やさしく）", "〔Gemini〕 日曜の話し合い・これからの話"],
+    ["Why don't you tell me what you're actually thinking?", "本当に思ってること、教えてくれない？（what you're thinking：平叙文の語順）", "〔Gemini〕 日曜の話し合い・相手の考えを聞く"],
+    ["Instead of assuming, just ask me.", "決めつける代わりに、聞いてくれたらいいよ。（instead of ～ing：～する代わりに）", "〔Gemini〕 日曜の話し合い・これからの話"],
+    ["Instead of overthinking it, let's talk it through.", "考えすぎる代わりに、ちゃんと話そう。（talk ～ through：じっくり話し合う）", "〔Gemini〕 日曜の話し合い・これからの話"],
+    ["I'm not sure what you meant by that.", "その言葉でどういう意味だったのか、ちょっとよくわからなくて。（what you meant：平叙文の語順）", "〔Gemini〕 日曜の話し合い・相手の考えを聞く"],
+    ["I don't know if we're on the same page.", "同じ認識で話せてるのか、ちょっとわからないな。（on the same page：認識が合っている）", "〔Gemini〕 日曜の話し合い・相手の考えを聞く"]
+   ] },
    { id: 'sunday-talk3-20261210', items: [
     ["What made you feel that way?", "どうしてそう感じたの？（What made you ～：何があなたを～させた）", "日曜の話し合い・相手の考えを聞く"],
     ["Did I get that right?", "僕の理解、合ってる？（相手の話を言い直したあとに）", "日曜の話し合い・相手の考えを聞く"],
@@ -3059,7 +3070,7 @@
       document.head.appendChild(st);
     }
     if (window.KANA_DICT) return kanaWatch();
-    const s = document.createElement('script'); s.src = 'kana-data.js?v=8'; s.onload = kanaWatch; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'kana-data.js?v=9'; s.onload = kanaWatch; document.head.appendChild(s);
   }
 
   /* ---------- 汎用の保存ヘルパー・日付 ---------- */
@@ -3966,7 +3977,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v164';
+  const APP_VERSION = 'v165';
   window.EA = {
     speakThen,
     APP_VERSION,

@@ -181,7 +181,17 @@
       ["What made you feel that way?", "どうしてそう感じたの？（What made you ～：何があなたを～させた）", "相手の考えを聞く", 2],
       ["Did I get that right?", "僕の理解、合ってる？（相手の話を言い直したあとに）", "相手の考えを聞く", 2],
       ["Let's keep talking about this.", "このことは、これからも話していこうよ。", "これからの話", 2],
-      ["I'm glad we could talk about this.", "このことを話せてよかった。", "これからの話", 2]
+      ["I'm glad we could talk about this.", "このことを話せてよかった。", "これからの話", 2],
+      // ↓ 土曜（2）：Gemini の解説から（12/11）
+      ["I think maybe it's because we haven't learned enough about each other's culture yet.", "たぶん、まだお互いの文化を十分知れていないからだと思う。（I think it's because ～：～だからだと思う。because の前に it's が必要）", "考えを説明する", 2],
+      ["I'm not trying to force anything on you.", "何かを押しつけようとしてるわけじゃないよ。（force ～ on 人：人に～を押しつける）", "誤解を解く", 2],
+      ["I didn't mean to sound like I was judging you.", "ジャッジしてるみたいに聞こえたなら、そういうつもりじゃなかったんだ。（didn't mean to ～：～するつもりはなかった）", "誤解を解く", 2],
+      ["Why don't you just ask me directly?", "直接聞いてくれたらいいのに。（Why don't you ～?：～したら？ 強く言うと責めて聞こえるので、やさしく）", "これからの話", 2],
+      ["Why don't you tell me what you're actually thinking?", "本当に思ってること、教えてくれない？（what you're thinking：平叙文の語順）", "相手の考えを聞く", 2],
+      ["Instead of assuming, just ask me.", "決めつける代わりに、聞いてくれたらいいよ。（instead of ～ing：～する代わりに）", "これからの話", 2],
+      ["Instead of overthinking it, let's talk it through.", "考えすぎる代わりに、ちゃんと話そう。（talk ～ through：じっくり話し合う）", "これからの話", 2],
+      ["I'm not sure what you meant by that.", "その言葉でどういう意味だったのか、ちょっとよくわからなくて。（what you meant：平叙文の語順）", "相手の考えを聞く", 2],
+      ["I don't know if we're on the same page.", "同じ認識で話せてるのか、ちょっとわからないな。（on the same page：認識が合っている）", "相手の考えを聞く", 2]
       ] }
   ];
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }

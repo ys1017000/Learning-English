@@ -360,5 +360,16 @@ window.NUANCE = {
   "Thank you for inviting me.": "誘ってくれたお礼。Thanks for having me. は招かれた場所（家など）でのお礼。",
   "You're the first person I want to tell good news to.": "the first person I want to ～ で「最初に～したい人」。特別さを遠回しに伝える。",
   "I smile every time I see your message.": "every time ～ で「～するたびに」。Your messages make me smile. も同じ気持ち。",
-  "I really enjoy our talks.": "our talks で「僕たちのおしゃべり」。I like talking with you. とほぼ同じ。"
+  "I really enjoy our talks.": "our talks で「僕たちのおしゃべり」。I like talking with you. とほぼ同じ。",
+
+  /* ---------- 日曜の話し合い・土曜追加（Gemini） ---------- */
+  "I think maybe it's because we haven't learned enough about each other's culture yet.": "I think のあとは「主語＋動詞」が必要なので、because の前に it's（それは）を入れる。I think because ～ は文が欠けている。maybe でさらにやわらかく推測にしている。",
+  "I'm not trying to force anything on you.": "not trying to ～ は「今そうしようとしているわけじゃない」と今の意図を否定。force ～ on 人 は put pressure on 人 と同じく on 人 で「人に向けて」。force のほうが「無理やり」感が強い。",
+  "I didn't mean to sound like I was judging you.": "didn't mean to ～ は「（過去に）そういう意図で言ったわけじゃない」。sound like ～ で「～のように聞こえる」と、相手の受け取り方を認めている。",
+  "Why don't you just ask me directly?": "Why don't you ～? は本来「～したら？」という提案。ただ just や語気が強いと「なんで聞かないの？」と責めて聞こえる。やわらかくしたいなら You can always ask me directly.（いつでも直接聞いてね）。",
+  "Why don't you tell me what you're actually thinking?": "提案の形だが、強く言うと詰問に聞こえる。やわらかくするなら Can you tell me what you're actually thinking? や I'd love to know what you're thinking.",
+  "Instead of assuming, just ask me.": "instead of のあとは ～ing か名詞。just ask me は命令形なので、笑顔ややさしい声で。Feel free to ask me instead. はもっとやわらかい。",
+  "Instead of overthinking it, let's talk it through.": "Let's で「一緒に」と誘うので、相手だけに求める感じにならない。talk it through は「最後までじっくり話す」。",
+  "I'm not sure what you meant by that.": "文の途中の疑問詞のあとは平叙文の語順（what you meant）。What did you mean? と直接聞くより、I'm not sure で自分の理解の問題としてやわらかい。",
+  "I don't know if we're on the same page.": "if は「～かどうか」。on the same page は「同じ認識で・話が合っている」。We're not on the same page. と言い切るより、確かめる感じでやさしい。"
 };

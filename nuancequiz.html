@@ -34,9 +34,9 @@
   <div class="container">
     <div class="card" id="box" aria-live="polite"></div>
   </div>
-  <script src="common.js?v=97"></script>
-  <script src="nuance-data.js?v=2"></script>
-  <script src="nuance-quiz-data.js?v=1"></script>
+  <script src="common.js?v=98"></script>
+  <script src="nuance-data.js?v=3"></script>
+  <script src="nuance-quiz-data.js?v=2"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -52,7 +52,7 @@
       run = null;
       const r = getRec(), done = DATA.filter(x => r[x[0]]).length, miss = DATA.filter(x => r[x[0]] && !r[x[0]].ok).length;
       $('box').innerHTML = '<h2>🔍 ニュアンスクイズ</h2>' +
-        '<div class="nq-tip">似た英語の<b>「相手への響き」の違い</b>を見分ける練習です。場面を読んで、いちばん合う言い方を選んでください。<br>答えのあとに理由が出ます。🔊 で聞いて、声に出してまねしてみよう。</div>' +
+        '<div class="nq-tip"><b>同じような意味の言い方</b>を比べて、<b>どれがどんなニュアンスか</b>を見分ける練習です。問いに合う方を選んでください。<br>答えのあとに理由が出ます。🔊 で聞いて、声に出してまねしてみよう。</div>' +
         '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">何問？</div>' +
         '<div class="nq-chips">' + [[10, '10問'], [20, '20問'], [0, 'ぜんぶ（' + DATA.length + '問）']].map(o => '<button type="button" data-count="' + o[0] + '" class="' + (count === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>' +
         '<button class="btn" data-act="start" style="width:100%;">▶ はじめる</button>' +
@@ -68,7 +68,7 @@
     function renderQ() {
       const q = run.list[run.i], x = q.x, done = run.picked != null;
       let h = '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + (run.i + 1) + ' / ' + run.list.length + '</span><button class="tiny-btn" data-act="quit">✕ やめる</button></div>' +
-        '<div class="nq-scene">🎬 ' + esc(x[1]) + '</div>';
+        '<div class="nq-scene">❓ ' + esc(x[1]) + '</div>';
       q.order.forEach(ci => {
         const cls = done ? (ci === x[3] ? ' ok' : (ci === run.picked ? ' ng' : '')) : '';
         h += '<button class="nq-opt' + cls + '" data-pick="' + ci + '"><span class="nq-t">' + (done ? (ci === x[3] ? '⭕ ' : (ci === run.picked ? '❌ ' : '')) : '') + esc(x[2][ci]) + '</span>' + (done ? '<span class="tiny-btn" data-say="' + ci + '" role="button" aria-label="聞く">🔊</span>' : '') + '</button>';

@@ -1,49 +1,62 @@
-/* 🔍 ニュアンスクイズ：場面に合うのはどっち？
-   [id, 場面（日本語）, [選択肢…], 正解の番号(0はじまり), 解説]
-   足すときは id を重ならないように（n01〜）。 */
+/* 🔍 ニュアンスクイズ：同じような意味の2つ（3つ）を比べて、ニュアンスの違いを見分ける
+   [id, 問い（どんなニュアンスの方を選ぶか）, [選択肢…], 正解の番号(0はじまり), 解説]
+   選択肢はどれも「だいたい同じ意味」の言い方にする（意味がまったく違うものは並べない）。
+   足すときは id を重ならないように（q01〜）。 */
 window.NUANCE_QUIZ = [
-  ['n01', '相手が怒っている。慎重に「僕の側の話、説明してもいい？」と切り出したい', ["Can I explain my side?", "Let me explain my side."], 0, '疑問文は「もしよかったら聞いてくれる？」というクッションが入る。Let me ～ は「とにかく聞いて」と前のめりで、怒っている相手には押しつけに聞こえやすい。'],
-  ['n02', '誤解が膨らむ前に「ちょっと待って、説明させて！」と割って入りたい', ["Can I explain my side?", "Let me explain my side."], 1, 'Let me ～ は自分から話を進める形で、切迫感が伝わる。親しい間柄なら「ちゃんと話したい！」という真剣さとして自然。'],
-  ['n03', '自分の言葉が思った意味で伝わらなかった。「言い方がまずかった」と言いたい', ["That came out wrong.", "That's not what I meant."], 0, 'That came out wrong. は「口から出た言い方がまずかった」と自分の伝え方を認める。That\'s not what I meant. は「そういう意味じゃない」と内容の訂正。'],
-  ['n04', '相手の受け取り方を否定せずに「そう聞こえたのもわかる」と認めたい', ["I can see why it sounded that way.", "You misunderstood me."], 0, 'You misunderstood me. は「あなたが誤解した」と相手のせいにする響き。まず受け止めるほうが話し合いがうまくいく。'],
-  ['n05', '相手の気持ちを受け止めて謝りたい（相手は傷ついた様子）', ["I'm sorry if I made you feel that way.", "I'm sorry you feel that way."], 0, 'I\'m sorry you feel that way. は「あなたがそう感じるのは残念」と、自分は悪くないように聞こえて冷たい。'],
-  ['n06', 'やんわり反対したい（角を立てたくない）', ["I'm not sure I agree with that.", "I don't agree with that."], 0, 'I\'m not sure ～ で「賛成かどうか自信がない」とやわらかく反対できる。I don\'t agree. ははっきりした反対。'],
-  ['n07', '相手の意見をまず受け止めてから、自分は少し違うと伝えたい', ["I see your point, but I feel a bit differently.", "You're wrong."], 0, 'I see your point で受け止め、a bit differently で違いをやわらかく。You\'re wrong. は相手を否定する強い言い方。'],
-  ['n08', '「どうしてそう感じたの？」と、責めずに理由を聞きたい', ["What made you feel that way?", "Why do you feel that way?"], 0, 'Why ～? は言い方によって「なんでそんなふうに感じるの？」と責めて聞こえる。What made you ～? は原因を一緒に探す聞き方。'],
-  ['n09', '自分の説明が伝わっているか確かめたい', ["Am I making sense?", "Do you understand?"], 0, 'Do you understand? は相手の理解力を問うように聞こえることがある。Am I making sense? は自分の説明を問題にするので失礼にならない。'],
-  ['n10', '相手の話を言い直したあと「僕の理解、合ってる？」と聞きたい', ["Did I get that right?", "Is that right?"], 0, 'Did I get that right? は「自分の理解」に焦点があって謙虚。Is that right? は「それって正しい？」と内容を疑うようにも聞こえる。'],
+  /* ---------- 切り出す・説明する ---------- */
+  ['q01', '「僕の側の話を説明したい」。相手が怒っているので、許可を求めて控えめに言うなら？', ["Can I explain my side?", "Let me explain my side."], 0, 'Can I ～? は疑問文なので「もしよかったら聞いてくれる？」というクッションが入る。Let me ～ は「説明させて」と自分から進める形で、前のめり・必死な響き。'],
+  ['q02', '「説明させて」。誤解が膨らむ前に、割って入ってでも話したい熱量を出すなら？', ["Can I explain my side?", "Let me explain my side."], 1, 'Let me ～ は「とにかく聞いてほしい」という切迫感が伝わる。親しい間柄なら「ちゃんと話したい！」という真剣さとして自然。'],
+  ['q03', '「そういう意味じゃなかった」。言葉の内容（意味）を訂正したいのは？', ["That's not what I meant.", "That came out wrong."], 0, 'That\'s not what I meant. は「意味が違う」と内容の訂正。That came out wrong. は「口から出た言い方がまずかった」と自分の伝え方を認める。'],
+  ['q04', '「言い方がまずかった」。自分の伝え方のせいだと認めるなら？', ["That's not what I meant.", "That came out wrong."], 1, 'came out wrong は「言葉が変な形で出てしまった」。相手の受け取り方を責めず、自分の言い方を引き受ける。'],
+  ['q05', '「そういうつもりじゃなかった」。過去に言ったことの「意図」を否定するのは？', ["I'm not trying to judge you.", "I didn't mean to judge you."], 1, 'didn\'t mean to ～ は「（あのとき）そういう意図じゃなかった」と過去の言動について。not trying to ～ は「今そうしようとしているわけじゃない」と今の話。'],
+  ['q06', '「ジャッジするつもりはないよ」。今話している最中に、先回りして伝えるなら？', ["I'm not trying to judge you.", "I didn't mean to judge you."], 0, 'not trying to ～ は今の行動について「～しようとしているわけじゃない」。話の途中で誤解されそうなときのクッション。'],
+  ['q07', '「別の言い方をさせて」。ネイティブがより自然によく使うのは？', ["Let me put it another way.", "Let me say it another way."], 0, 'どちらも通じるが、put（言葉にする）のほうが定番。say it another way は少し直訳っぽい。'],
+  ['q08', '「ちょっと誤解があったと思う」。いちばんやわらかく、責めずに切り出せるのは？', ["There's been a misunderstanding.", "I think there's been a bit of a misunderstanding."], 1, 'I think と a bit of a で二重にやわらげている。There\'s been a misunderstanding. は事務的で、少しかたく聞こえる。'],
 
-  ['n11', 'もう行けないと分かっているイベントに「行けたらいいのに」', ["I wish I could go.", "I hope I can go."], 0, 'wish は実現しない・難しい願い（行けない）。hope は実現しそうな願い（行けるかも）。'],
-  ['n12', 'まだ分からないけど、相手が来られそう。「来られるといいね」', ["I wish you could come.", "I hope you can come."], 1, '来られる可能性があるなら hope。wish にすると「来られないのは分かってるけど…」という意味になる。'],
-  ['n13', 'メニューを見て迷いながら「パスタにしようかな」', ["I think I'll go with the pasta.", "I'm leaning toward the pasta."], 0, 'go with ～ は「～に決める」。I\'m leaning toward ～ は「～に気持ちが傾いてる」で、まだ決め切っていないとき。'],
-  ['n14', 'まだ決めていないけど、パスタのほうに気持ちが傾いている', ["I think I'll go with the pasta.", "I'm leaning toward the pasta."], 1, 'lean toward は「傾く」。決定前の迷いを伝えるのにぴったり。'],
-  ['n15', '今夜の誘いを、やんわり断りたい', ["I'd rather not go out tonight.", "I don't want to go out tonight."], 0, 'I\'d rather not ～ は「できれば～したくない」とやわらかい。I don\'t want to ～ ははっきりしていて強く聞こえる。'],
-  ['n16', '誘いを断るけど、次の機会があることも伝えたい', ["Can we take a rain check?", "No, thanks."], 0, 'take a rain check は「また今度にしてもいい？」と延期の気持ち。No, thanks. は断りだけで終わる。'],
-  ['n17', '待ち合わせに少し遅れそう。先に連絡したい', ["I'm running late.", "I'm late."], 0, 'I\'m running late. は「遅れそう」。I\'m late. は「（もう）遅れてる」。'],
-  ['n18', '辛いものが苦手なことを、やわらかく伝えたい', ["I'm not a big fan of spicy food.", "I hate spicy food."], 0, 'not a big fan of ～ は「あまり好きじゃない」のやんわり版。hate は「大嫌い」でかなり強い。'],
-  ['n19', '寒さが「本当に耐えられない」くらい嫌いだと強く言いたい', ["I can't stand the cold.", "I'm not good with the cold."], 0, 'can\'t stand は「耐えられない・大嫌い」と強い。I\'m not good with ～ は「苦手」とやわらかい。'],
-  ['n20', '相手の「辛いの苦手なんだ（I don\'t like spicy food.）」に「私も」', ["Me too.", "Me neither."], 1, '否定文への「私も（～じゃない）」は Me neither.。肯定文なら Me too.。'],
+  /* ---------- 意見・反対 ---------- */
+  ['q09', '「それには賛成できない」。角を立てず、いちばんやわらかく反対するなら？', ["I don't agree with that.", "I'm not sure I agree with that.", "I disagree."], 1, 'I\'m not sure ～ は「賛成かどうか自信がない」という形のやんわり反対。I don\'t agree. / I disagree. ははっきりした反対。'],
+  ['q10', '「僕は少し違うふうに感じる」。まず相手の言い分を受け止めてから言うのは？', ["I see your point, but I feel a bit differently.", "I feel a bit differently."], 0, 'I see your point（言い分はわかる）を先に置くと、否定ではなく「違いを話したい」という姿勢になる。'],
+  ['q11', '「それが僕の見方ってだけ」。押しつけない言い方はどっち？', ["That's just how I see it.", "That's how it is."], 0, 'That\'s just how I see it. は「あくまで自分の見方」。That\'s how it is. は「そういうものだ」と事実として言い切るので押しつけに聞こえる。'],
+  ['q12', '「理解したかったから聞いたんだ」。落ち着いて、ていねいに理由を説明するなら？', ["The reason I asked is that I wanted to understand.", "Because I wanted to understand."], 0, 'The reason ～ is that … は理由を整理して伝える形。Because ～ だけだと短く、言い訳っぽく聞こえることもある。'],
 
-  ['n21', 'プレゼンを頑張った相手を、対等な立場からたたえたい', ["You should be proud of yourself.", "I'm proud of you."], 0, 'I\'m proud of you. は親しい間柄なら温かいが、少し上からに聞こえることもある。You should be proud of yourself. は対等にたたえる。'],
-  ['n22', '相手のうれしい知らせを聞いて「それを聞いてうれしい」', ["I'm glad to hear that.", "That's interesting."], 0, 'That\'s interesting. は言い方によって「ふーん」と興味がなさそうに聞こえる。いい知らせには I\'m glad to hear that.'],
-  ['n23', '相手の優しさに感謝。「本当に感謝してる」と深く伝えたい', ["I'm truly grateful.", "Thanks."], 0, 'grateful は Thank you より深い感謝。Thanks. は軽い「ありがと」。'],
-  ['n24', '手伝ってもらった軽いお礼。「借りができたね」', ["I owe you one.", "I'm truly grateful."], 0, 'I owe you one. はくだけた軽いお礼で、次にお返しする気持ちが入る。grateful は改まった深い感謝。'],
-  ['n25', '相手の性格を「そういうところが好き」とほめたい', ["I like that about you.", "I like you."], 0, 'I like that about you. は具体的なところをほめる。I like you. は好意の告白にも聞こえる。'],
+  /* ---------- 聞く・確かめる ---------- */
+  ['q13', '「どうしてそう感じたの？」。責めずに、原因を一緒に探す聞き方は？', ["Why do you feel that way?", "What made you feel that way?"], 1, 'Why ～? は言い方によって「なんでそんなふうに感じるの？」と責めて聞こえる。What made you ～? は「何があってそう感じたの？」とやわらかい。'],
+  ['q14', '「伝わってる？」。相手の理解力を問わずに、自分の説明を確かめるなら？', ["Do you understand?", "Am I making sense?"], 1, 'Do you understand? は相手の理解力を問うように聞こえることがある。Am I making sense? は自分の説明を問題にするので失礼にならない。'],
+  ['q15', '相手の話を言い直したあと「合ってる？」。自分の理解に焦点を当てて謙虚に聞くのは？', ["Is that right?", "Did I get that right?"], 1, 'Did I get that right? は「僕の理解、合ってる？」。Is that right? は「それって正しい？」と内容を疑うようにも聞こえる。'],
+  ['q16', '「その言葉、どういう意味だったの？」。やわらかく、自分の理解の問題として聞くなら？', ["What did you mean by that?", "I'm not sure what you meant by that."], 1, 'I\'m not sure ～ で「よくわからなくて」とやわらかくなる。What did you mean by that? は言い方によって問い詰めているように聞こえる。'],
+  ['q17', '「本当に思ってること、教えて」。詰問に聞こえにくいのは？', ["Why don't you tell me what you're actually thinking?", "I'd love to know what you're actually thinking."], 1, 'Why don\'t you ～? は本来「～したら？」だが、強く言うと「なんで言わないの？」と責めて聞こえる。I\'d love to know ～ は気持ちとして伝えるのでやさしい。'],
+  ['q18', '「直接聞いてくれたらいいのに」。やさしく伝えるなら？', ["Why don't you just ask me directly?", "You can always ask me directly."], 1, 'You can always ～ は「いつでも～していいよ」と安心させる言い方。Why don\'t you just ～? は just があると不満がにじみやすい。'],
+  ['q19', '「もう少し聞かせて」。いちばん温かく、ていねいに聞くなら？', ["Tell me more.", "I'd love to hear more."], 1, 'I\'d love to ～ は「ぜひ～したい」と気持ちがこもる。Tell me more. は短く気軽。'],
 
-  ['n26', '相手が話したそうにしている。押しつけずに「話したくなったら聞くよ」', ["If you want to talk, I'm here to listen.", "Talk to me."], 0, 'Talk to me. は「話して」と少し踏み込む。If you want to ～ で相手に任せると安心させられる。'],
-  ['n27', '相手を急かさず「ゆっくりでいいよ」', ["Take your time.", "Hurry up."], 0, 'Take your time. は相手のペースを尊重する。No rush. も同じ意味で短い。'],
-  ['n28', '相手を気づかって「無理しないでね」', ["Don't push yourself.", "Push yourself!"], 0, 'push oneself は「無理をする・自分を追い込む」。Push yourself! は「もっと頑張れ！」と逆の意味になる。Take it easy. も「気楽にね」と近い気持ち。'],
-  ['n29', '自分の気持ちを伝えたけど、返事はいらない。「ただ知っておいてほしかった」', ["I just wanted you to know how I feel.", "Please answer me."], 0, 'just で「ただ～だけ」。返事を求めていないことが伝わり、相手にプレッシャーをかけない。'],
-  ['n30', '何かあったか気になる。責めずに聞きたい（返事が遅かった）', ["Did something come up?", "Why didn't you reply?"], 0, 'Why ～? は責めて聞こえやすい。Did something come up?（何か急用でもあった？）は相手を気づかう聞き方。'],
+  /* ---------- 謝る ---------- */
+  ['q20', '相手が傷ついている。「そう思わせてしまったならごめん」と、相手の気持ちを受け止めて謝るのは？', ["I'm sorry if I made you feel that way.", "I'm sorry you feel that way."], 0, 'I\'m sorry you feel that way. は「あなたがそう感じるのは残念」と、自分は悪くないように聞こえて冷たい。'],
+  ['q21', '「気を悪くさせてごめん」。言い訳っぽさがなく、はっきり認めて謝るのは？', ["I'm sorry if I upset you.", "I'm sorry I upset you."], 1, 'if がないと「気を悪くさせた」とはっきり認める謝り方。if 付きは「もしそうなら」とやわらかいが、場合によって言い訳っぽく聞こえる。'],
+  ['q22', '「もっと早く言えばよかった」。自分の後悔の気持ちを言うのは？', ["I should have told you sooner.", "Sorry I didn't tell you sooner."], 0, 'should have は「すればよかった」と自分の反省。Sorry ～ は相手への謝罪に重点がある。どちらも使えるが、伝わる気持ちの重点が違う。'],
 
-  ['n31', '久しぶり（2週間ぶり）に会ったときの第一声', ["It's so good to see you!", "Long time no see!"], 0, 'Long time no see! は何か月〜何年ぶりに使うので、2週間だと大げさ。'],
-  ['n32', '「最近ずっと忙しかった」と言いたい', ["I've been busy lately.", "I'm busy recently."], 0, 'lately は「ここ最近ずっと」で have been と一緒に。recently は「最近～した（1回）」で過去形と使う。I\'m busy recently は不自然。'],
-  ['n33', '相手の話がつまらなさそうに聞こえないように「面白い考えだね」', ["That's an interesting idea!", "That's interesting..."], 0, '平らな声の That\'s interesting... は遠回しな否定に聞こえることがある。明るく、idea まで言うと本当に興味がある感じになる。'],
-  ['n34', '自分が誘いを断ったら、相手が「大丈夫だよ」と言ってくれた。「分かってくれてありがとう」', ["Thank you for understanding.", "Thank you for telling me."], 0, 'Thank you for understanding. はこちらの事情を分かってくれたお礼。Thank you for telling me. は打ち明けてくれたお礼。'],
-  ['n35', '相手がサプライズでプレゼントをくれた。嬉しい驚きで「そこまでしなくてよかったのに！」', ["You didn't have to do that!", "You shouldn't have done that."], 0, 'You didn\'t have to do that! は嬉しい驚き。You shouldn\'t have done that. は言い方によって「するべきじゃなかった」と責めて聞こえる。'],
-  ['n36', '「ちょっと誤解があったと思う」と責めずに切り出したい', ["I think there's been a bit of a misunderstanding.", "You misunderstood."], 0, 'I think と a bit of a で二重にやわらげている。You misunderstood. は相手のせいにする響き。'],
-  ['n37', '相手の言い分を認めて「それもそうだね」と引き下がる', ["Fair enough.", "Whatever."], 0, 'Fair enough. は納得して認める。Whatever. は「どうでもいい」と投げやりに聞こえるので避ける。'],
-  ['n38', '「気持ちを整理中」で、今は答えられない', ["I'm still sorting out my feelings.", "I've made up my mind."], 0, 'sort out は「整理する」で、今は答えが出ていないことを正直に伝えられる。I\'ve made up my mind. は「もう決めた」と逆の意味。'],
-  ['n39', '相手の考えの背景まで分かると伝えたい（共感）', ["I get where you're coming from.", "I see."], 0, 'I see. は「なるほど」と受け取るだけ。I get where you\'re coming from. は相手の立場や背景まで理解している感じ。'],
-  ['n40', '友達同士で軽く「ご飯行かない？」', ["Do you want to grab dinner?", "Would you like to have dinner with me?"], 0, 'grab dinner は気軽な誘い。Would you like to have dinner with me? はていねいで、デートの誘いのように聞こえる。']
+  /* ---------- 誘う・断る ---------- */
+  ['q23', '「今夜は出かけたくない」。やんわり断るなら？', ["I don't want to go out tonight.", "I'd rather not go out tonight."], 1, 'I\'d rather not ～ は「できれば～したくない」とやわらかい。I don\'t want to ～ ははっきりしていて強く聞こえる。'],
+  ['q24', '「また今度ね」。断るだけでなく、次の機会があることを伝えるのは？', ["Can we take a rain check?", "Maybe next time."], 0, 'take a rain check は「今回はパスだけど、また誘って」と延期の気持ちがはっきり。Maybe next time. は軽い断りで、社交辞令のことも。'],
+  ['q25', '「ご飯行かない？」。友達同士の気軽な誘いは？', ["Do you want to grab dinner?", "Would you like to have dinner with me?"], 0, 'grab dinner は「軽くご飯でも」と気軽。Would you like to have dinner with me? はていねいで、デートの誘いのように聞こえる。'],
+  ['q26', '「行けない」。予定に都合がつかないことを、角を立てずに言うなら？', ["I can't go.", "I can't make it."], 1, 'I can\'t make it. は「都合がつかない・間に合わない」で角が立たない。I can\'t go. は「行けない」とそっけなく聞こえることがある。'],
+  ['q27', '「急かしたくない」。時間の面（早く決めてと言わない）に寄った言い方は？', ["I don't want to rush you.", "I don't want to put pressure on you."], 0, 'rush は「急かす」で時間の面。put pressure on は「プレッシャーをかける」で気持ちの面の圧。'],
+  ['q28', '「急がなくていいよ」。もっと短く、気軽に言うなら？', ["Take your time.", "No rush."], 1, 'どちらも「急がなくていい」。No rush. はより短くくだけた言い方、Take your time. は相手のペースを尊重する気持ちがやや強い。'],
+
+  /* ---------- 好き嫌い・気持ち ---------- */
+  ['q29', '「辛いものが苦手」。いちばんやわらかく言うなら？', ["I'm not a big fan of spicy food.", "I don't like spicy food.", "I can't stand spicy food."], 0, 'not a big fan of ～ は「あまり好きじゃない」のやんわり版。don\'t like は普通の「好きじゃない」、can\'t stand は「耐えられない・大嫌い」と強い。'],
+  ['q30', '「ホラー映画は好きじゃない」。「本当に嫌い」と強く言うのは？', ["I don't really like horror movies.", "I really don't like horror movies."], 1, 'really の位置で意味が変わる。don\'t really like＝あまり好きじゃない（弱い）、really don\'t like＝本当に好きじゃない（強い）。'],
+  ['q31', '「楽しみ！」。気持ちが高ぶっていて、待ちきれない感じを出すなら？', ["I'm looking forward to it.", "I can't wait!"], 1, 'I can\'t wait! は「待ちきれない」と感情的。I\'m looking forward to it. は落ち着いた「楽しみにしてる」。'],
+  ['q32', '「すごく楽しかった」。いちばん強く気持ちを伝えるのは？', ["It was fun.", "It was so much fun!", "I had a nice time."], 1, 'so much fun が最も強い。It was fun. はシンプル、I had a nice time. は落ち着いたていねいな言い方。'],
+  ['q33', '「心配」。いちばん軽い心配は？', ["I'm a bit worried.", "I'm really worried.", "I'm worried sick."], 0, 'a bit worried＜really worried＜worried sick（心配でたまらない）の順に強くなる。'],
+  ['q34', '「大変だった」。いちばん強いのは？', ["It was pretty hard.", "It was really hard.", "It was way too hard."], 2, 'a little ＜ pretty（けっこう）＜ really（すごく）＜ way too（大変すぎ）の順。way が too を強める。'],
+  ['q35', '「誇りに思う」。目上の人にも使える、対等にたたえる言い方は？', ["I'm proud of you.", "You should be proud of yourself."], 1, 'I\'m proud of you. は親しい間柄なら温かいが、少し上からに聞こえることもある。You should be proud of yourself. は対等。'],
+  ['q36', '「ありがとう」。いちばん深く、改まった感謝は？', ["Thanks.", "I owe you one.", "I'm truly grateful."], 2, 'grateful は Thank you より深い感謝。I owe you one. は「借りができたね」と軽いお礼。Thanks. は軽い「ありがと」。'],
+  ['q37', '「わかるよ」。相手の立場や背景まで理解していると伝えるのは？', ["I see.", "I get where you're coming from."], 1, 'I see. は「なるほど」と受け取るだけ。I get where you\'re coming from. は「あなたがそう考える背景がわかる」。'],
+  ['q38', '「それもそうだね」。全面的な賛成ではなく、納得して引き下がる感じは？', ["I agree.", "Fair enough."], 1, 'Fair enough. は「まあ、それもそうだね」と納得して認める。I agree. は「賛成」とはっきり同意する。'],
+
+  /* ---------- 迷う・決める・願う ---------- */
+  ['q39', '「パスタにしようかな」。まだ決め切っていない（気持ちが傾いている）のは？', ["I think I'll go with the pasta.", "I'm leaning toward the pasta."], 1, 'lean toward は「～に気持ちが傾いてる」で決定前。go with は「～に決める」で、ほぼ決めたとき。'],
+  ['q40', '「行けたらいいのに」。実際には行けないと分かっているのは？', ["I wish I could go.", "I hope I can go."], 0, 'wish は実現しない・難しい願い。hope は実現しそうな願い（行けるかも）。'],
+  ['q41', '「最近ずっと忙しい」。自然なのは？', ["I've been busy lately.", "I'm busy recently."], 0, 'lately は「ここ最近ずっと」で have been と一緒に。recently は「最近～した（1回）」で過去形と使う。I\'m busy recently は不自然。'],
+  ['q42', '「久しぶり！」。2週間ぶりの相手に自然なのは？', ["It's so good to see you!", "Long time no see!"], 0, 'Long time no see! は何か月〜何年ぶりに使うので、2週間だと大げさ。'],
+  ['q43', '「ちょっと考えさせて」。「ほんの一瞬だけ」と軽く言うのは？', ["Let me think for a second.", "I need some time to think."], 0, 'for a second は「ちょっとだけ」。I need some time to think. は「考える時間がほしい」と、もっと長く・重い。']
 ];
