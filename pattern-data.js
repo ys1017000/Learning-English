@@ -478,7 +478,11 @@
     { id: "not-sure-how-much", chunk: "I'm not sure how much ～", group: "気持ちを言う", pre: "I'm not sure how much", post: ".", head: "のか、よくわからないんだ", note: "I'm not sure how much ＋主語＋動詞＝どのくらい〜なのかわからない。how much のあとは普通の文の語順（疑問文にしない）。",
       slots: [["気持ちをどこまで話していい", "I should share my feelings"], ["日本の文化をどこまで知ってる", "you know about Japanese culture"], ["どこまで説明すればいい", "I need to explain"], ["どのくらい時間がある", "time you have"], ["どこまで聞いていい", "I can ask"]] },
     { id: "i-realized", chunk: "I realized ～", group: "気持ちを言う", pre: "I realized", post: ".", head: "", note: "I realized ＋ how / why / that ～＝〜に気づいた・わかった。話を聞いて理解したことを伝える。how / why のあとは普通の文の語順。",
-      slots: [["気持ちを伝えるのがどれだけ大事か気づいたよ", "how important it is to share my feelings"], ["君がたくさん話してくれる理由がわかったよ", "why you tell me so many things"], ["どれだけ会いたかったか気づいたよ", "how much I missed you"], ["英語をもっと練習しなきゃって気づいたよ", "I need to practice English more"], ["文化がこんなに違うんだって気づいたよ", "how different our cultures are"]] }
+      slots: [["気持ちを伝えるのがどれだけ大事か気づいたよ", "how important it is to share my feelings"], ["君がたくさん話してくれる理由がわかったよ", "why you tell me so many things"], ["どれだけ会いたかったか気づいたよ", "how much I missed you"], ["英語をもっと練習しなきゃって気づいたよ", "I need to practice English more"], ["文化がこんなに違うんだって気づいたよ", "how different our cultures are"]] },
+    { id: "can-sound", chunk: "That can sound ～", group: "気持ちを言う", pre: "That can sound", post: ".", head: "それは", headFirst: true, tailJa: "に聞こえることもある", note: "can sound ～＝「〜に聞こえることもある」。can は「できる」ではなく「〜なこともある（可能性）」。主語を変えて Polite words can sound fake. のようにも使える。might sound なら「〜に聞こえるかも」。",
+      slots: [["失礼", "rude"], ["冷たい感じ", "cold"], ["うそっぽい感じ", "fake"], ["きつい感じ", "a little harsh"], ["子どもっぽい感じ", "childish"]] },
+    { id: "can-look", chunk: "I can look ～ sometimes", group: "気持ちを言う", pre: "I can look", post: " sometimes.", head: "僕はときどき", headFirst: true, tailJa: "に見えることがある", note: "can look ～＝「〜に見えることもある」。見た目・表情の話。sound は聞こえ方、look は見え方、seem は全体の様子。It can look easy.（簡単そうに見えることもある）のように物にも使える。",
+      slots: [["冷たそう", "cold"], ["怒ってるよう", "angry"], ["不機嫌そう", "grumpy"], ["真面目すぎるよう", "too serious"], ["疲れてるよう", "tired"]] },
   ];
 
   var PREPS = {
@@ -616,7 +620,9 @@
     "due-to": /\bdue to\b|\bbecause of\b/i,
     "kept-ing": /\b(kept|keep|keeps) \w+ing\b/i,
     "appreciate": /\bappreciate\b/i,
-    "can-we-get": /\bget (any )?(closer|cheaper|earlier|better|quieter)\b/i
+    "can-we-get": /\bget (any )?(closer|cheaper|earlier|better|quieter)\b/i,
+    "can-sound": /\b(can|could|might|may) sound\b/i,
+    "can-look": /\b(can|could|might|may) look\b/i
   };
   function escRe(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function matcher(p) {
@@ -638,6 +644,8 @@
 
   // 各スロットの「場面」と「補足（言い換え・ポイント）」 [場面, 補足]（slotsと同じ順番）
   var NOTES = {
+    "can-sound": [["誤解を解くとき", "I know it can sound rude, but ～（失礼に聞こえるかもしれないけど）と前置きにも使える"], ["英語の言い方の話で", "In English, that can sound a little harsh.（英語だとちょっときつく聞こえる）"], ["日本語を教えるとき", "In Japanese, it can sound too formal.（日本語だと堅すぎる感じ）"]],
+    "can-look": [["誤解されたくないとき", "I can look cold sometimes, but I'm just nervous.（緊張してるだけ）"], ["表情の話で", "I can look serious when I'm thinking.（考えてるときは真面目そうに見える）"], ["物について", "It can look easy, but it's hard.（簡単そうに見えるけど難しい）"]],
     "i-realized": [["相手の話を聞いたあと", "I realized ～ のあとに So I'll try ～.（だから〜してみる）と続けると前向き"], ["相手の気持ちがわかったとき", "I understood why ～ とも言える"], ["久しぶりに会ったとき", "how much ～＝どれだけ〜か"], ["自分の課題に気づいたとき", "that を省略して I realized ＋文 でもOK"], ["文化の違いの話", "how different ～ are＝どれだけ違うか"]],
     "not-sure-how-much": [["正直な気持ちを話すとき", "Honestly, ～ を前につけるとやわらかい本音になる"], ["文化の違いを話すとき", "yet を最後につけると「まだ」のニュアンス"], ["説明する前に", "I don't know what I need to explain. とも"], ["忙しい相手に", "I'm not sure how much time you have, so I'll keep it short.（手短にするね）"], ["踏み込んだ話の前に", "Is it okay if I ask ～?（〜って聞いてもいい？）とも"]],
     "even-if-just": [["相手が忙しくて会えないとき", "even if it's only for a few minutes とも言える"], ["夜遅いとき", "a little while＝ちょっとの間"], ["ごはんの時間がないとき", "for an hour＝1時間だけ"], ["相手が疲れているとき", "No pressure though! を足すと押しつけにならない"], ["仕事の合間に", "grab a quick coffee＝さっとコーヒーを飲む"]],

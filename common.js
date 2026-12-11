@@ -4134,7 +4134,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v169';
+  const APP_VERSION = 'v170';
   window.EA = {
     speakThen,
     APP_VERSION,
