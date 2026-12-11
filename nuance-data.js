@@ -371,5 +371,26 @@ window.NUANCE = {
   "Instead of assuming, just ask me.": "instead of のあとは ～ing か名詞。just ask me は命令形なので、笑顔ややさしい声で。Feel free to ask me instead. はもっとやわらかい。",
   "Instead of overthinking it, let's talk it through.": "Let's で「一緒に」と誘うので、相手だけに求める感じにならない。talk it through は「最後までじっくり話す」。",
   "I'm not sure what you meant by that.": "文の途中の疑問詞のあとは平叙文の語順（what you meant）。What did you mean? と直接聞くより、I'm not sure で自分の理解の問題としてやわらかい。",
-  "I don't know if we're on the same page.": "if は「～かどうか」。on the same page は「同じ認識で・話が合っている」。We're not on the same page. と言い切るより、確かめる感じでやさしい。"
+  "I don't know if we're on the same page.": "if は「～かどうか」。on the same page は「同じ認識で・話が合っている」。We're not on the same page. と言い切るより、確かめる感じでやさしい。",
+
+  /* ---------- 日曜の話し合い・彼女のDMの言葉 ---------- */
+  "Our cultures are completely different.": "completely で「まったく」と強める。totally different も同じくらい強い口語。very different は「すごく違う」で少し弱い。",
+  "I feel completely comfortable with you.": "comfortable with 人 は「人といて気を張らなくていい」。relaxed は体や気分がゆるんだ状態、comfortable は安心感に重点。",
+  "I didn't want to sound insincere.": "insincere は「本心じゃない・口先だけ」。fake はもっとくだけた「うそっぽい」。",
+  "You're more spontaneous than me.": "spontaneous は「その場の思いつきで動く」。良い意味（自然体・ノリがいい）にも、計画性がない意味にも使える。",
+  "I like that you're direct.": "direct は「遠回しにしない」。honest は「うそをつかない」、direct は「言い方がはっきり」に重点。",
+  "Maybe I was a little narrow-minded.": "narrow-minded は「考えが狭い・偏っている」とけっこう強い言葉。自分に使うと反省、相手に使うと批判になるので注意。",
+  "Being polite and being close are not mutually exclusive.": "mutually exclusive は「片方が成り立つともう片方が成り立たない」。not ～ で「両立できる」。かための言い方。",
+  "Distance can make a relationship challenging.": "challenging は difficult より前向きで「大変だけど乗り越えがいがある」響き。",
+  "I'm still unsure about some things.": "unsure は not sure とほぼ同じ。uncertain は少しかたく、状況が不確かなときにも使う。",
+  "I'm trying to consciously adapt to your style.": "consciously は「意識して・わざと気をつけて」。naturally（自然に）の反対の感じ。",
+  "I'd rather talk openly than guess.": "rather than は「～よりむしろ」。instead of は「～の代わりに」で、選ばなかった方を置き換える感じ。",
+  "I was getting increasingly unsure.": "increasingly は「だんだん・ますます」。more and more unsure と同じ意味で、少し書き言葉寄り。",
+  "I don't want it to come across the wrong way.": "come across は「（相手に）～という印象で伝わる」。sound は「～に聞こえる」で、音・言い方に寄る。",
+  "I don't mean to sound rude.": "don't mean to ～ は今言うことについて「～するつもりはない」と前置き。didn't mean to ～ は過去の言動の言い訳。",
+  "I'm not used to talking about politics.": "be used to のあとは ～ing か名詞（to talk ではない）。used to talk（昔は話していた）と混同しやすい。",
+  "I find it hard to relate to that idea.": "relate to は「自分のことのように共感できる」。understand（理解する）より気持ちの面。",
+  "I think we'll be fine in the long run.": "in the long run は「長い目で見れば」。eventually は「最終的には・いずれ」で、時間がかかった結果に重点。",
+  "That's not necessarily a problem.": "not necessarily は「必ずしも～ではない」と部分否定。not a problem だと「全然問題ない」と言い切る。",
+  "I was wondering how you felt about it.": "I was wondering は I wonder より控えめで、相手に答えを促すていねいな聞き方になる。"
 };

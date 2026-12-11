@@ -1630,6 +1630,64 @@
     ["That's just how I see it.", "それが僕の見方ってだけだよ。（押しつけない言い方）", "日曜の話し合い・自分の意見を言う"],
     ["I'd like to hear your opinion too.", "君の意見も聞きたいな。", "日曜の話し合い・自分の意見を言う"]
    ] },
+   { id: 'sunday-talk5-20261211', items: [
+    ["I think we have similar values.", "僕たちは似た価値観を持ってると思う。（similar：似た）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Our cultures are completely different.", "僕たちの文化はまったく違う。（completely different：まったく違う）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["In Japan, people try to be polite all the time.", "日本では、みんないつも礼儀正しくしようとする。（polite：礼儀正しい）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I feel completely comfortable with you.", "君といると、すごく気楽でいられる。（comfortable with ～：～に気楽でいられる）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I didn't want to sound insincere.", "不誠実に聞こえたくなかったんだ。（insincere：不誠実な／sincere：誠実な）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Sometimes polite words can sound fake.", "ていねいな言葉が、うそっぽく聞こえることもあるよね。（sound fake：うそっぽく聞こえる）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I want to be more relaxed with you.", "君の前では、もっとリラックスしていたい。（relaxed：くつろいだ）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["You're more spontaneous than me.", "君は僕より思いつきで動くタイプだね。（spontaneous：思いつきで動く・自然体の）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I like that you're direct.", "君がはっきり言ってくれるところが好き。（direct：率直な）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I'm quite conscious of how I behave.", "自分の振る舞いをけっこう意識してるんだ。（conscious of ～：～を意識している）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I want you to feel free to be yourself.", "君には、ありのままでいてほしい。（free to be yourself：自由に自分らしくいられる）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Maybe I was a little narrow-minded.", "僕がちょっと視野が狭かったのかも。（narrow-minded：視野が狭い）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Was that question uncomfortable for you?", "あの質問、居心地悪かった？（uncomfortable：居心地が悪い・気まずい）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I felt uncertain about your views.", "君の考えがよくわからなくて、不安になってた。（uncertain about ～：～がはっきりせず不安）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["That's completely normal.", "それはまったく普通のことだよ。（normal：普通の）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Being polite and being close are not mutually exclusive.", "礼儀正しいことと親しいことは、両立できる。（not mutually exclusive：両立する）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Distance can make a relationship challenging.", "距離があると、関係は大変になることもある。（challenging：大変だけどやりがいのある）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["It takes a considerable amount of effort.", "かなりの努力が必要だよね。（a considerable amount of ～：かなりの量の～）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I'm still unsure about some things.", "まだいくつかのことに確信が持てない。（unsure：確信がない）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["I want us to be compatible in the long run.", "長い目で見て、相性がいい二人でいたい。（compatible：相性がいい）", "日曜の話し合い・彼女のDMの言葉・形容詞"],
+    ["Sometimes I'm not sure what you mean.", "ときどき、君の言いたいことがわからないことがある。（sometimes：ときどき）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I'm trying to consciously adapt to your style.", "君のスタイルに、意識して合わせようとしてる。（consciously：意識的に）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["In Japan, we naturally try to be polite.", "日本では、自然とていねいにしようとするんだ。（naturally：自然に・本来）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["However, I want to be more open with you.", "でも、君にはもっと心を開きたい。（however：でも・とはいえ）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I'd rather talk openly than guess.", "推測するより、率直に話したい。（rather than ～：～よりむしろ）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["To be honest, I was a little confused.", "正直に言うと、ちょっと混乱してた。（to be honest：正直に言うと）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I always took it for granted.", "ずっとそれを当たり前だと思ってた。（always：いつも・ずっと）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I only feel that way when I'm tired.", "そう感じるのは、疲れてるときだけだよ。（only：～だけ）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["Your reaction was perfectly normal.", "君の反応はまったく普通だったよ。（perfectly：完全に・まったく）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I was getting increasingly unsure.", "だんだん自信がなくなってきてた。（increasingly：ますます・だんだん）", "日曜の話し合い・彼女のDMの言葉・副詞"],
+    ["I agree with you on some things.", "いくつかの点では君に賛成だよ。（agree with 人 on ～：～の点で人に賛成）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I wasn't sure if you were upset.", "君が怒ってるのかどうか、わからなかった。（not sure if ～：～かどうかわからない）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I don't want it to come across the wrong way.", "間違った意味で伝わってほしくない。（come across the wrong way：誤解される伝わり方をする）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I'm still getting to know you.", "まだ君のことを知っていく途中なんだ。（get to know：知っていく・仲良くなる）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I take good care of my things.", "自分の持ち物を大事にしてる。（take care of ～：～を大切にする）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I don't mean to sound rude.", "失礼に聞こえたらごめん、そういうつもりじゃないんだ。（don't mean to ～：～するつもりはない）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I'm not used to talking about politics.", "政治の話をするのに慣れてないんだ。（be used to ～ing：～に慣れている）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["This is something I've always taken for granted.", "これは、ずっと当たり前だと思ってたことなんだ。（take ～ for granted：～を当たり前だと思う）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I want to be in a relationship with someone I can trust.", "信頼できる人と付き合いたい。（be in a relationship with ～：～と付き合っている）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I find it hard to relate to that idea.", "その考えには、ちょっと共感しにくいな。（relate to ～：～に共感する）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["Long distance can make things hard.", "遠距離だと、いろいろ大変になることもある。（make ～ 形容詞：～を…にする）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I'm not saying you're wrong, but I see it differently.", "君が間違ってるって言ってるわけじゃないけど、僕は違う見方をしてる。（I'm not saying ～, but …）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I think we'll be fine in the long run.", "長い目で見れば、僕たちは大丈夫だと思う。（in the long run：長い目で見ると）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["I'd like to talk about this in person.", "このことは、直接会って話したい。（in person：直接・対面で）", "日曜の話し合い・彼女のDMの言葉・熟語"],
+    ["Can you be more explicit?", "もう少しはっきり言ってくれる？（explicit：はっきりした・明確な）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["You didn't say it explicitly, so I wasn't sure.", "はっきりとは言ってなかったから、わからなかった。（explicitly：はっきりと）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["Let's keep it casual.", "気楽な感じでいこう。（casual：気楽な・くだけた）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["Everything was unfamiliar to me at first.", "最初は何もかも慣れないことばかりだった。（unfamiliar：なじみのない）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["Your message was a little confusing.", "君のメッセージ、ちょっとわかりにくかった。（confusing：わかりにくい・混乱させる）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I want us to talk openly and directly.", "率直に、はっきり話し合いたい。（openly：隠さずに／directly：直接・はっきりと）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["That's not necessarily a problem.", "それは必ずしも問題じゃないよ。（not necessarily：必ずしも～ではない）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I think we'll understand each other eventually.", "いずれはお互いをわかり合えると思う。（eventually：いずれ・最終的に）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I hurt you unintentionally.", "わざとじゃないけど、傷つけてしまった。（unintentionally：意図せずに）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I noticed you seemed a bit quiet.", "君がちょっと静かだったのに気づいたよ。（notice：気づく）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I was wondering how you felt about it.", "君がそれをどう感じたのかなって思ってた。（I was wondering ～：～かなと思っていた）", "日曜の話し合い・彼女のDMの言葉・ほか"],
+    ["I struggle to express my feelings in English.", "英語で気持ちを伝えるのに苦労してる。（struggle to ～：～するのに苦労する）", "日曜の話し合い・彼女のDMの言葉・ほか"]
+   ] },
    { id: 'sunday-talk4-20261211', items: [
     ["I think maybe it's because we haven't learned enough about each other's culture yet.", "たぶん、まだお互いの文化を十分知れていないからだと思う。（I think it's because ～：～だからだと思う。because の前に it's が必要）", "〔Gemini〕 日曜の話し合い・考えを説明する"],
     ["I'm not trying to force anything on you.", "何かを押しつけようとしてるわけじゃないよ。（force ～ on 人：人に～を押しつける）", "〔Gemini〕 日曜の話し合い・誤解を解く"],
@@ -3070,7 +3128,7 @@
       document.head.appendChild(st);
     }
     if (window.KANA_DICT) return kanaWatch();
-    const s = document.createElement('script'); s.src = 'kana-data.js?v=9'; s.onload = kanaWatch; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'kana-data.js?v=10'; s.onload = kanaWatch; document.head.appendChild(s);
   }
 
   /* ---------- 汎用の保存ヘルパー・日付 ---------- */
@@ -3977,7 +4035,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v165';
+  const APP_VERSION = 'v166';
   window.EA = {
     speakThen,
     APP_VERSION,
