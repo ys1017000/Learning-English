@@ -2031,6 +2031,93 @@
     ["I didn't recognize you with glasses.", "メガネをかけてたから、君だと分からなかった（recognize：見て・聞いて誰か分かる）", "〔Gemini〕 recognize のあとは人・もの（名詞）。記憶と照らし合わせて見分ける"],
     ["I recognized her voice immediately.", "すぐに彼女の声だと分かった（recognize ＋人・もの）", "〔Gemini〕 realize（頭で気づく）と recognize（見分ける）の違い"],
     ["Did you walk all the way home?", "家までずっと歩いて帰ったの？（all the way：道のりをずっと・わざわざ）", "〔Gemini〕 Thanks for coming all the way here.（わざわざ来てくれてありがとう）は「会う直前・会ったとき」に入っています"]
+   ] },
+   { id: 'dm-20261210', items: [
+    ["I agree with you on some of the things.", "いくつかの点では賛成だよ（agree with 人 on ～）", "〔DMの表現〕 DM 12月中旬"],
+    ["That's one point I worried about.", "それが心配してた点のひとつなんだ", "〔DMの表現〕 DM 12月中旬"],
+    ["That shouldn't matter.", "それは関係ないはず・問題にならないはず（matter：重要である）", "〔DMの表現〕 DM 12月中旬"],
+    ["I don't know how to explain this without it coming across the wrong way.", "誤解されずにどう説明したらいいか分からない（come across：伝わる）", "〔DMの表現〕 DM 12月中旬"],
+    ["It doesn't necessarily reflect who I really am.", "それが本当の自分を表してるとは限らない（reflect：映す・表す）", "〔DMの表現〕 DM 12月中旬"],
+    ["I hope this doesn't make me sound fake.", "これでうそっぽく聞こえないといいんだけど（sound fake）", "〔DMの表現〕 DM 12月中旬"],
+    ["The closer I get to someone, the more relaxed I become.", "人と親しくなるほど、リラックスできるようになる（the 比較級, the 比較級：〜するほど…）", "〔DMの表現〕 DM 12月中旬"],
+    ["I haven't quite reached that level of comfort yet.", "まだそこまで気を許せるところまでいってない（not quite：完全には〜ない）", "〔DMの表現〕 DM 12月中旬"],
+    ["I don't want to overthink it.", "考えすぎたくない（overthink：考えすぎる）", "〔DMの表現〕 DM 12月中旬"],
+    ["I'm not sure how it's going to develop.", "これからどうなるか分からない（体調・状況など）", "〔DMの表現〕 DM 12月中旬"],
+    ["I just want to let you know in advance.", "前もって伝えておきたくて（in advance：前もって）", "〔DMの表現〕 DM 12月中旬"],
+    ["I don't want to infect you.", "うつしたくない（infect：感染させる）", "〔DMの表現〕 DM 12月中旬"],
+    ["Please don't think I'm saying that because I don't want to meet you.", "会いたくないから言ってるって思わないでね", "〔DMの表現〕 DM 12月中旬"],
+    ["I think it's best if I rest tonight.", "今夜は休んだほうがいいと思う（it's best if ～：〜するのが一番いい）", "〔DMの表現〕 DM 12月中旬"],
+    ["I just didn't have the time yet.", "まだ時間がなかっただけ（DMでは didn't had。had → have が正しい）", "〔DMの表現〕 DM 12月中旬"],
+    ["It's important to me that we share similar values.", "似た価値観を持っていることが私には大事（It's important to me that ～）", "〔DMの表現〕 DM 12月中旬"],
+    ["Just because you're kind doesn't mean everyone is.", "あなたが優しいからって、みんながそうとは限らない（Just because ～ doesn't mean …）", "〔DMの表現〕 DM 12月中旬"],
+    ["It doesn't make them any less Japanese.", "だからといって日本人じゃなくなるわけじゃない（not any less ～：少しも〜でなくなることはない）", "〔DMの表現〕 DM 12月中旬"],
+    ["regardless of where they're from", "どこの出身かに関係なく（regardless of ～：〜に関係なく）", "〔DMの表現〕 DM 12月中旬"],
+    ["It's normal to acknowledge the negative sides, too.", "悪い面を認めるのも普通のこと（acknowledge：認める／アクナリッジ）", "〔DMの表現〕 DM 12月中旬"],
+    ["I'm very used to it.", "すごく慣れてる（be used to ～：〜に慣れている）", "〔DMの表現〕 DM 12月中旬"],
+    ["Thank you for trying to meet me halfway.", "歩み寄ってくれてありがとう（meet 人 halfway：歩み寄る）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I got that wrong in my last message.", "前のメッセージでは勘違いしてた（get ～ wrong：〜を取り違える）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'll ask you properly instead of just nodding along.", "分かったふりをしないで、ちゃんと聞くね（nod along：うなずいて合わせる）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["It's not that I thought there was a hidden meaning.", "裏の意味があると思ってたわけじゃないよ（It's not that ～：〜というわけじゃない）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I sometimes interpreted things in my own way.", "ときどき自分なりに解釈してた（interpret：解釈する）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'll ask you directly instead of making assumptions.", "決めつけずに、直接聞くね（make assumptions：思い込む）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'd like to add a little more context.", "もう少し補足させて（context：背景・前後関係）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I had mistakenly thought that.", "そう勘違いしてたんだ（mistakenly：誤って）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I hadn't clearly put my feelings into words.", "気持ちをはっきり言葉にしてこなかった（put into words）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I want to give your message a proper answer.", "メッセージにちゃんと答えたい（proper：ちゃんとした）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'll reply to that separately.", "それには別で返信するね（separately：別々に）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I suddenly realized something.", "急にひとつ気づいたことがあって", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I held back from messaging you.", "連絡するのを控えてた（hold back from ～ing）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Do you enjoy chatting through DMs?", "DMでやりとりするのは好き？", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["That little message made me really happy.", "あの何気ないメッセージがすごくうれしかった", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'd be happy if we could share more little everyday things.", "日常のちょっとしたことをもっと共有できたらうれしい", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'm still a little insecure about expressing myself in English.", "英語で自分を表現するのはまだ少し不安（insecure：自信がない）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Relying on AI makes it harder to show my humor.", "AIに頼ると自分らしいユーモアが出しにくい（rely on ～：〜に頼る）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["You don't need to answer right away.", "すぐに答えなくていいよ", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I was afraid to ask you directly.", "直接聞くのが怖かった", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I couldn't bring myself to ask.", "どうしても聞けなかった（can't bring oneself to ～：どうしても〜できない）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Looking back now, I think that was my own weakness.", "今思えば、それは自分の弱さだったと思う（looking back：振り返ると）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I tried to adjust, but I ended up getting more confused.", "合わせようとしたけど、かえって混乱しちゃった（end up ～ing：結局〜になる）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I don't want to control how you spend your time.", "君の時間の使い方をコントロールしたいわけじゃない", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I want to respect your choices.", "君の選択を尊重したい（respect：尊重する）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I've become more conscious of how you see me.", "君にどう思われてるか、前より気にするようになった（conscious of ～）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I feel frustrated when I can't express my feelings.", "気持ちをうまく伝えられないともどかしい（frustrated：もどかしい）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I want to make you laugh more.", "もっと笑わせたい", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["We need to overcome the language barrier.", "言葉の壁を乗り越えないと（overcome：乗り越える）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I don't have any expectations based on gender.", "性別で「こうあるべき」とは思ってない（based on ～：〜に基づいて）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I never intended to put pressure on you.", "プレッシャーをかけるつもりはなかった（intend to ～：〜するつもり）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Is it something about the atmosphere I create?", "僕の雰囲気がそうさせてるのかな？", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Neither of us knows what will happen.", "これからどうなるかはお互い分からない（neither of us：二人とも〜ない）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["There's no guarantee that everything will work out.", "全部うまくいく保証はない（work out：うまくいく）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I want to cherish you.", "君を大切にしたい（cherish：大切にする／チェリッシュ）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'm not expecting anything in return.", "見返りを求めてるわけじゃない（in return：お返しに）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["If you ever want a little more distance, please tell me honestly.", "少し距離を置きたくなったら、正直に教えてね", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["The rehearsal went well!", "リハーサルはうまくいったよ！（go well：うまくいく）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I ended up playing songs that weren't originally planned.", "予定になかった曲も弾くことになった（originally：もともと）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["It's really sincere of you to talk to me so openly.", "こんなに率直に話してくれるのはすごく誠実だと思う（It's ～ of you to …）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["You don't have to be so polite with me.", "僕にはそんなに丁寧にしなくていいよ", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I haven't really had the chance to show that side of myself.", "その一面を見せる機会がまだなかっただけ（have the chance to ～）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I don't think we need to rush that.", "そこは急がなくていいと思う", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I'm far from perfect.", "僕は全然完璧じゃない（far from ～：〜にはほど遠い）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["What matters is the intention.", "大事なのは気持ち（意図）だよ（what matters：大事なこと）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["That might sound nice in theory.", "きれいごとに聞こえるかもしれない（in theory：理屈の上では）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Thanks for letting me know in advance!", "前もって教えてくれてありがとう！", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Please don't push yourself.", "無理しないでね（push oneself：無理をする）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["You don't have to reply to this message.", "このメッセージには返信しなくて大丈夫だよ", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["If you need any medicine or food, I can bring it to you.", "薬や食べ物が必要なら届けられるよ", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["Thank you for replying even though you're not feeling well.", "体調が悪いのに返信してくれてありがとう", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["The image you have of me is quite different from who I am.", "君が持ってる僕のイメージは、本当の僕とはかなり違う", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["That's largely due to my lack of communication.", "それは僕のコミュニケーション不足が大きいと思う（due to ～：〜のせい）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["There's one thing I want to tell you beforehand.", "その前にひとつ伝えておきたいことがある（beforehand：前もって）", "〔DMの返信〕 DM 12月中旬（自分の文）"],
+    ["I haven't communicated my thoughts clearly enough.", "自分の考えを十分に伝えられてなかった", "〔DMの返信〕 DM 12月中旬（自分の文）"]
+   ] },
+   { id: 'sunday-talk6-20261211', items: [
+    ["Looking back, that was my own weakness.", "振り返ると、それは自分の弱さだった。（looking back：振り返ると）", "日曜の話し合い・自分のDMの言葉"],
+    ["I had mistakenly thought we were already together.", "もう付き合ってると勘違いしてたんだ。（mistakenly：誤って）", "日曜の話し合い・自分のDMの言葉"],
+    ["The image you have of me is a little different from who I am.", "君が持ってる僕のイメージは、本当の僕と少し違うんだ。", "日曜の話し合い・自分のDMの言葉"],
+    ["I feel frustrated when I can't express myself.", "うまく伝えられないと、もどかしいんだ。（frustrated：もどかしい）", "日曜の話し合い・自分のDMの言葉"],
+    ["I don't think we need to rush.", "急がなくていいと思う。", "日曜の話し合い・自分のDMの言葉"],
+    ["If you want more distance, please tell me honestly.", "距離を置きたくなったら、正直に教えてね。", "日曜の話し合い・自分のDMの言葉"],
+    ["It's really sincere of you to tell me that.", "そう話してくれるのは、すごく誠実だと思う。（It's ～ of you to …）", "日曜の話し合い・自分のDMの言葉"]
    ] }
   ];
   function applyBundledPacks() {
@@ -2503,12 +2590,24 @@
       const v = who ? voiceFor(u.lang, who) : pickVoice(u.lang);
       if (v) u.voice = v;
       if (who === 'A') u.pitch = 0.9; else if (who === 'B') u.pitch = 1.2;
+      // 選んだ声（ネット経由の Google の声など）が鳴らない端末があるので、
+      // 1.5秒たっても始まらない・エラーになったときは、端末の標準の声で読み直す
+      let started = false, retried = false;
+      const retry = () => {
+        if (started || retried) return; retried = true;
+        try { synth.cancel(); } catch (e) {}
+        setTimeout(() => { const u2 = new SpeechSynthesisUtterance(text); u2.lang = u.lang; u2.rate = u.rate; u2.pitch = u.pitch; try { synth.resume(); } catch (e) {} synth.speak(u2); }, 120);
+      };
+      u.onstart = () => { started = true; };
+      u.onerror = e => { if (!e || !/interrupted|canceled/.test(e.error || '')) retry(); };
       try { synth.resume(); } catch (e) {}
       synth.speak(u);
+      setTimeout(retry, 1500);
     };
     // 再生中に cancel → すぐ speak すると、Chrome / Safari で新しい音声が捨てられることがあるので少し待つ
-    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 120); }
-    else go();
+    // （以前は待ってから読んでいたが、タップから時間がたつと Android で鳴らないことがあるので、すぐ読む。捨てられたら上の読み直しが働く）
+    if (synth.speaking || synth.pending) { try { synth.cancel(); } catch (e) {} }
+    go();
   }
   // 読み終わったら onEnd を呼ぶ読み上げ（🎧 聞き流し用）。読み上げが使えないときは時間で次へ進める
   // 💬 会話の読み上げ：B は別の声（無ければ声の高さ）で読む。A は少し低め
@@ -3128,7 +3227,7 @@
       document.head.appendChild(st);
     }
     if (window.KANA_DICT) return kanaWatch();
-    const s = document.createElement('script'); s.src = 'kana-data.js?v=10'; s.onload = kanaWatch; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'kana-data.js?v=11'; s.onload = kanaWatch; document.head.appendChild(s);
   }
 
   /* ---------- 汎用の保存ヘルパー・日付 ---------- */
@@ -4035,7 +4134,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v166';
+  const APP_VERSION = 'v168';
   window.EA = {
     speakThen,
     APP_VERSION,

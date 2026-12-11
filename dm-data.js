@@ -280,7 +280,42 @@
     { id: 'no_backshift', k: 'de', re: "\\bi thought we are\\b",
       en: 'I thought we are just friends.', ja: 'ただの友達だと思ってた（自然な英語は I thought we were ～）', note: 'ドイツ語では時制をそろえないことがある。英語では thought のあとは were にそろえる。' },
     { id: 'adj_as_adverb', k: 'de', re: "\\bstarted a little bit confusing\\b",
-      en: 'This whole thing started a little bit confusing.', ja: '始まり方がちょっと曖昧だった（自然な英語は started in a confusing way / was a bit confusing from the start）', note: 'ドイツ語は形容詞と副詞が同じ形。quick（＝quickly）と同じパターン。' }
+      en: 'This whole thing started a little bit confusing.', ja: '始まり方がちょっと曖昧だった（自然な英語は started in a confusing way / was a bit confusing from the start）', note: 'ドイツ語は形容詞と副詞が同じ形。quick（＝quickly）と同じパターン。' },
+    { id: 'in_advance', k: 'form', scene: 'sick', re: "\\bin advance\\b",
+      en: 'I just wanna let you know in advance ～', ja: '前もって伝えておきたくて', note: 'in advance＝前もって。予定が変わりそうなときの書き出し。wanna は want to のくだけた形。',
+      say: ['I just want to let you know in advance.', '前もって伝えておきたくて。'] },
+    { id: 'dont_think_because', k: 'form', scene: 'sick', re: "\\bdon'?t think i'?m saying (that|this) because\\b",
+      en: "Please don't think I'm saying that because I don't wanna meet you!", ja: '会いたくないから言ってるって思わないでね！', note: '誤解されないように先に言っておく型。Please don\'t think ～ because …',
+      say: ["Please don't think I'm saying that because I don't want to.", '嫌だから言ってるって思わないでね。'] },
+    { id: 'its_best_if', k: 'form', scene: 'cancel', re: "\\bit'?s best if\\b",
+      en: "I'm sorry, I think it's best if I rest tomorrow night!", ja: 'ごめんね、明日の夜は休んだほうがいいと思う', note: "it's best if ～＝〜するのが一番いい。やわらかく断るときに使える。",
+      say: ["I think it's best if I rest tonight.", '今夜は休んだほうがいいと思う。'] },
+    { id: 'reply_to_previous', k: 'form', scene: 'serious', re: "\\b(a )?reply to your (previous|last) message\\b",
+      en: 'A reply to your previous message:', ja: '前のメッセージへの返事だよ', note: '話題を切り替えて、前の長文に答えるときの書き出し。',
+      say: ['This is a reply to your last message.', '前のメッセージへの返事だよ。'] },
+    { id: 'dont_mean_rude', k: 'form', scene: 'serious', re: "\\bi don'?t mean to (sound|be) rude\\b",
+      en: "I don't mean to sound rude, but ～", ja: '失礼なことを言いたいわけじゃないんだけど、〜', note: '言いにくいことの前に置くクッション。',
+      say: ["I don't mean to sound rude, but I see it differently.", '失礼なつもりはないけど、僕は違う見方をしてる。'] },
+    { id: 'just_because', k: 'form', scene: 'serious', re: "\\bjust because\\b",
+      en: "Just because you are kind doesn't necessarily mean that everyone is.", ja: 'あなたが優しいからって、みんながそうとは限らない', note: 'Just because ～ doesn\'t mean …＝〜だからといって…とは限らない。',
+      say: ["Just because it's hard doesn't mean it's impossible.", '難しいからって、無理とは限らない。'] },
+    { id: 'any_less', k: 'form', scene: 'serious', re: "\\bany less\\b",
+      en: "It doesn't make them any less German or Japanese.", ja: 'だからといって、ドイツ人や日本人じゃなくなるわけじゃない', note: 'not any less ～＝少しも〜でなくなることはない。',
+      say: ["That doesn't make it any less important.", 'だからといって大事さは変わらない。'] },
+    { id: 'mutually_exclusive', k: 'word', scene: 'serious', re: "\\bmutually exclusive\\b",
+      en: 'They are not mutually exclusive.', ja: 'それは両立する（どちらか一方ではない）', note: 'mutually exclusive＝両立しない。not をつけて「両立できる」。',
+      say: ["They're not mutually exclusive.", '両立できるよ。'] },
+    { id: 'in_the_long_run', k: 'form', scene: 'serious', re: "\\bin the long run\\b",
+      en: 'whether we are truly compatible in the long run', ja: '長い目で見て本当に相性がいいのか', note: 'in the long run＝長い目で見ると。',
+      say: ["I think we'll be fine in the long run.", '長い目で見れば大丈夫だと思う。'] },
+    { id: 'come_across', k: 'form', scene: 'serious', re: "\\bcom(e|ing) across\\b",
+      en: "I don't really know how to explain this without it coming across the wrong way.", ja: '誤解されずにどう説明したらいいか分からない', note: 'come across＝（相手に）伝わる・受け取られる。',
+      say: ["I don't want it to come across the wrong way.", '間違った意味で伝わってほしくない。'] },
+    { id: 'the_closer', k: 'form', scene: 'serious', re: "\\bthe closer\\b",
+      en: 'The closer I become to someone, the less I feel the need to ～', ja: '親しくなるほど、〜する必要を感じなくなる', note: 'the 比較級 ～, the 比較級 …＝〜するほど…。',
+      say: ['The closer we get, the more relaxed I feel.', '仲良くなるほど、リラックスできる。'] },
+    { id: 'didnt_had', k: 'de', re: "\\bdidn'?t had\\b",
+      en: "I just didn't had the time yet!", ja: 'まだ時間がなかっただけ（自然な英語は I just haven\'t had the time yet.）', note: "didn't のあとは原形 have。ドイツ語の過去形 hatte の感覚で had にしてしまう打ち間違い。" }
   ];
 
   var SCENES = [
@@ -356,10 +391,38 @@
       ["I said I understood, but I actually wasn't sure.", '「分かった」って言ったけど、実は自信がなかった。'],
       ["I'll tell you honestly when I don't understand.", '分からないときは正直に言うね。'],
       ['Thank you for explaining it again.', 'もう一度説明してくれてありがとう。'],
-      ['For me, it depends on the topic, too.', '僕も話題によると思う。'] ] }
+      ['For me, it depends on the topic, too.', '僕も話題によると思う。'] ] },
+    { id: 'sick', emoji: '🤒', label: '体調が悪いと言われたとき', replies: [
+      ['Oh no! I hope it\'s nothing too bad.', 'えー！ひどくないといいけど。'],
+      ['Thanks for letting me know in advance!', '前もって教えてくれてありがとう！'],
+      ["Please don't push yourself.", '無理しないでね。'],
+      ['If you need any medicine or food, I can bring it to you.', '薬や食べ物が必要なら届けるよ。'],
+      ["You don't have to reply to this message.", 'このメッセージには返信しなくて大丈夫だよ。'],
+      ['I hope you feel better soon!', '早く良くなりますように！'] ] }
   ];
 
   var NOTES = [
+    { d: '2026-12-10', title: '「明日は休むね」と、前のメッセージへの返事（価値観の話）', points: [
+      '体調が戻りきらず、予定を断る連絡：I\'m sorry, I think it\'s best if I rest ～! But we will see each other ～! と、断る → 代わりの日、の順。',
+      '続けて A reply to your previous message: と書き出して、前の長文に答える。',
+      '型：I don\'t mean to sound rude, but ～ / regardless of ～ / doesn\'t make them any less ～ / Just because ～ doesn\'t necessarily mean ～ / are not mutually exclusive / a considerable amount of effort / becoming increasingly unsure / in the long run / talk about all of this in person',
+      '「失礼なつもりはないけど」「必ずしもそうとは限らない」のように、はっきり言いつつクッションを入れる書き方。'
+    ] },
+    { d: '2026-12-08', title: '体調不良の連絡（木曜は会えないかも）', points: [
+      '流れ：体調が悪い → どうなるか分からない → 前もって伝えたい（うつしたくない）→ 良くなったら連絡する → 会いたくないからじゃないよ → 前のメッセージにもちゃんと返事するね。',
+      '型：I\'m not sure how it\'s going to develop / I just wanna let you know in advance / I don\'t wanna infect you / Please don\'t think I\'m saying that because ～',
+      'ドイツ語っぽい・打ち間違い：I just didn\'t had the time yet（＝haven\'t had）。',
+      'アプリでは返信の場面「体調が悪いと言われたとき」を新設。'
+    ] },
+    { d: '2026-12-06', title: '価値観は話題による・礼儀正しさの話', points: [
+      '流れ：違いについては一部賛成 → 社会への価値観は似ていてほしい → 食べ物や好みは違っていい → 礼儀正しさは、意識して相手に合わせている部分もある → 親しくなるほど自然体になる → まだそこまで気を許せていないかも。',
+      '型：I agree with you on some of the things / That shouldn\'t matter / without it coming across the wrong way / doesn\'t necessarily reflect / consciously adapt to / I hope this doesn\'t make me sound fake or insincere / The closer ～, the less ～ / I haven\'t quite reached that level of comfort / without overthinking',
+      '自分の返事（12/7ごろ）：It\'s really sincere of you to ～ / Just so you know, you don\'t have to be so polite with me / It\'s not that I\'m hiding them / I don\'t think we need to rush that / I\'m far from perfect / sound nice in theory'
+    ] },
+    { d: '2026-12-05', title: '自分からの返事（12月上旬の長文と追いDMへ）', points: [
+      '自分で書いた長文。マイ単語に〔DMの返信〕 DM 12月中旬（自分の文）として入れた。',
+      '型：Thank you for trying to meet me halfway / I got that wrong / instead of just nodding along / It\'s not that ～ / instead of making assumptions / I\'d like to add a little more context / I had mistakenly thought ～ / I couldn\'t bring myself to ask / Looking back, ～ / I ended up ～ing / Neither of us knows ～ / There\'s no guarantee ～ / in return'
+    ] },
     { d: '2026-12-04', title: '「分からなかったら正直に言ってね」と、追いDMの質問', points: [
       '流れ：同じことを何度か伝えている気がする → 分からないときは「分かった」で終わらせず正直に言ってほしい（何度でも説明したい）→ 言葉の裏を読まなくていい、思ったことをそのまま言っている → ドイツでは気持ちや関係をはっきり言葉にする文化 → でも人それぞれ。',
       '追いDM（朝）：どんなことなら考えが違っても大丈夫？（話題による）／私のどんなところが好き？ と、具体的な答えを聞きたがる。',

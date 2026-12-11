@@ -248,7 +248,32 @@
       ["I hurt you unintentionally.", "わざとじゃないけど、傷つけてしまった。（unintentionally：意図せずに）", "彼女のDMの言葉・ほか", 2],
       ["I noticed you seemed a bit quiet.", "君がちょっと静かだったのに気づいたよ。（notice：気づく）", "彼女のDMの言葉・ほか", 2],
       ["I was wondering how you felt about it.", "君がそれをどう感じたのかなって思ってた。（I was wondering ～：～かなと思っていた）", "彼女のDMの言葉・ほか", 2],
-      ["I struggle to express my feelings in English.", "英語で気持ちを伝えるのに苦労してる。（struggle to ～：～するのに苦労する）", "彼女のDMの言葉・ほか", 2]
+      ["I struggle to express my feelings in English.", "英語で気持ちを伝えるのに苦労してる。（struggle to ～：～するのに苦労する）", "彼女のDMの言葉・ほか", 2],
+      // ↓ 12/11 追加：自分が送ったDMの言葉（土）
+      ["Thank you for trying to meet me halfway.", "歩み寄ってくれてありがとう。（meet 人 halfway：歩み寄る）", "自分のDMの言葉", 2],
+      ["I was afraid to ask you directly.", "直接聞くのが怖かったんだ。", "自分のDMの言葉", 2],
+      ["I couldn't bring myself to ask.", "どうしても聞けなかった。（can't bring oneself to ～：どうしても～できない）", "自分のDMの言葉", 2],
+      ["Looking back, that was my own weakness.", "振り返ると、それは自分の弱さだった。（looking back：振り返ると）", "自分のDMの言葉", 2],
+      ["I had mistakenly thought we were already together.", "もう付き合ってると勘違いしてたんだ。（mistakenly：誤って）", "自分のDMの言葉", 2],
+      ["I'd like to add a little more context.", "もう少し補足させて。（context：背景）", "自分のDMの言葉", 2],
+      ["I'll ask you directly instead of making assumptions.", "決めつけずに、直接聞くようにするね。（make assumptions：思い込む）", "自分のDMの言葉", 2],
+      ["I sometimes interpreted things in my own way.", "ときどき自分なりに解釈しちゃってた。（interpret：解釈する）", "自分のDMの言葉", 2],
+      ["The image you have of me is a little different from who I am.", "君が持ってる僕のイメージは、本当の僕と少し違うんだ。", "自分のDMの言葉", 2],
+      ["That's largely due to my lack of communication.", "それは僕のコミュニケーション不足が大きいと思う。（due to ～：～のせい）", "自分のDMの言葉", 2],
+      ["I haven't communicated my thoughts clearly enough.", "自分の考えを十分に伝えられてなかった。", "自分のDMの言葉", 2],
+      ["I don't want to control how you spend your time.", "君の時間の使い方をコントロールしたいわけじゃない。", "自分のDMの言葉", 2],
+      ["I want to respect your choices.", "君の選択を尊重したい。（respect：尊重する）", "自分のDMの言葉", 2],
+      ["I never intended to put pressure on you.", "プレッシャーをかけるつもりはなかった。（intend to ～：～するつもり）", "自分のDMの言葉", 2],
+      ["I've become more conscious of how you see me.", "君にどう思われてるか、前より気にするようになった。（conscious of ～）", "自分のDMの言葉", 2],
+      ["I feel frustrated when I can't express myself.", "うまく伝えられないと、もどかしいんだ。（frustrated：もどかしい）", "自分のDMの言葉", 2],
+      ["Is it something about the atmosphere I create?", "僕の雰囲気がそうさせてるのかな？", "自分のDMの言葉", 2],
+      ["You don't have to be so polite with me.", "僕にはそんなに丁寧にしなくていいよ。", "自分のDMの言葉", 2],
+      ["I'm far from perfect.", "僕は全然完璧じゃないよ。（far from ～：～にはほど遠い）", "自分のDMの言葉", 2],
+      ["I don't think we need to rush.", "急がなくていいと思う。", "自分のDMの言葉", 2],
+      ["Neither of us knows what will happen.", "これからどうなるかは、お互い分からない。（neither of us：二人とも～ない）", "自分のDMの言葉", 2],
+      ["I'm not expecting anything in return.", "見返りを求めてるわけじゃないよ。（in return：お返しに）", "自分のDMの言葉", 2],
+      ["If you want more distance, please tell me honestly.", "距離を置きたくなったら、正直に教えてね。", "自分のDMの言葉", 2],
+      ["It's really sincere of you to tell me that.", "そう話してくれるのは、すごく誠実だと思う。（It's ～ of you to …）", "自分のDMの言葉", 2]
       ] }
   ];
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
