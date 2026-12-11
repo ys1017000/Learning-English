@@ -123,7 +123,7 @@
       <div class="card" id="statsBox"></div>
     </section>
   </div>
-  <script src="common.js?v=101"></script>
+  <script src="common.js?v=102"></script>
   <script src="pattern-data.js?v=13"></script>
   <script>
   (function () {
@@ -508,9 +508,9 @@
     const fromIds = (q.get('ids') || '').split(',').map(x => PT.byId(x)).filter(Boolean);
     const fromKey = ['am', 'noon'].includes(q.get('from')) ? q.get('from') : 'night';
     const FROM_HEAD = {
-      am: '<h2>🌅 今日の型 3つ</h2><p class="muted">苦手な型と日替わりの型です。後ろの言葉を入れ替えて、続けて言ってみましょう（1分くらい）。</p>',
-      noon: '<h2>☀️ カードの続き：型×3</h2><p class="muted">さっきのカードに出てきた型です。後ろの言葉を入れ替えて、続けて言ってみましょう。</p>',
-      night: '<h2>🌙 昼のカードの型で応用</h2><p class="muted">今日の昼に練習したカードに出てきた型です。後ろの言葉を入れ替えて、続けて言ってみましょう。</p>'
+      am: '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.5rem;"><h2 style="margin:0;">🌅 今日の型 3つ</h2><button class="tiny-btn" data-act="stop" style="flex-shrink:0;">✕ 閉じる</button></div><p class="muted">苦手な型と日替わりの型です。後ろの言葉を入れ替えて、続けて言ってみましょう（1分くらい）。</p>',
+      noon: '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.5rem;"><h2 style="margin:0;">☀️ カードの続き：型×3</h2><button class="tiny-btn" data-act="stop" style="flex-shrink:0;">✕ 閉じる</button></div><p class="muted">さっきのカードに出てきた型です。後ろの言葉を入れ替えて、続けて言ってみましょう。</p>',
+      night: '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:0.5rem;"><h2 style="margin:0;">🌙 昼のカードの型で応用</h2><button class="tiny-btn" data-act="stop" style="flex-shrink:0;">✕ 閉じる</button></div><p class="muted">今日の昼に練習したカードに出てきた型です。後ろの言葉を入れ替えて、続けて言ってみましょう。</p>'
     };
     setTab(['slot', 'quiz', 'stats'].includes(q.get('tab')) ? q.get('tab') : 'slot');
     // ☀️ 昼のカードのあとは、そのまま始める（タップを減らす）
