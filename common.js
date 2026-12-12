@@ -2551,9 +2551,24 @@
     }
     return nuanceMap[usageKey(en)] || '';
   }
+  // 📖 文法のミニ解説（grammar-tips-data.js の型に当てはまるものを最大2つ）
+  let grammarRe = null;
+  function grammarFor(en) {
+    const src = (typeof window !== 'undefined' && window.GRAMMAR_RULES) || null;
+    if (!src || !en) return [];
+    if (!grammarRe) grammarRe = src.map(r => { try { return [new RegExp(r[0], 'i'), r[1], r[2]]; } catch (e) { return null; } }).filter(Boolean);
+    const s = ' ' + String(en).replace(/[’‘]/g, "'").toLowerCase() + ' ', out = [];
+    for (const r of grammarRe) { if (r[0].test(s)) { out.push([r[1], r[2]]); if (out.length >= 2) break; } }
+    return out;
+  }
+  function grammarHtml(en, tag) {
+    const g = grammarFor(en); if (!g.length) return '';
+    const t = tag === 'span' ? 'span' : 'div';
+    return '<' + t + ' class="grammar-line no-wt">' + g.map(x => '<details><summary>📖 <b>文法</b>：' + esc(x[0]) + '</summary><div class="grammar-body">' + esc(x[1]) + '</div></details>').join('') + '</' + t + '>';
+  }
   function nuanceHtml(en, tag) {
     const t = nuanceFor(en);
-    return t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '';
+    return (t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '') + grammarHtml(en, tag);
   }
   // el に「🎬 場面：…」を出す（無ければ隠す）。el が無ければ、anchor の直後に作る
   function renderUsage(target, en) {
@@ -4315,7 +4330,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v173';
+  const APP_VERSION = 'v174';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4327,7 +4342,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
