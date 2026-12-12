@@ -946,7 +946,7 @@
     st.textContent = '.wt{cursor:pointer;border-radius:3px;}.wt:active,.wt.on{background:#fde68a;}' +
       '#wtPop{position:absolute;z-index:9999;max-width:min(320px,92vw);background:#1e293b;color:#fff;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,0.25);}' +
       '#wtPop b{color:#fde68a;}#wtPop .id{border-bottom:1px solid #475569;margin-bottom:0.35rem;padding-bottom:0.35rem;}#wtPop .id b{color:#a5f3fc;}#wtPop .id1{font-size:0.95rem;}#wtPop .wd{opacity:0.85;font-size:0.8rem;}' +
-      '#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}';
+      '#wtPop .ps{display:inline-block;font-size:0.68rem;line-height:1.3;padding:0 0.35rem;margin-left:0.3rem;border-radius:4px;background:#475569;color:#e2e8f0;vertical-align:1px;font-weight:normal;}#wtPop .ps.id{background:#0e7490;border:none;margin-bottom:0;padding-bottom:0;}#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}';
     document.head.appendChild(st);
   }
   function wtWrap(el) {
@@ -1012,20 +1012,53 @@
     } catch (e) {}
     return out.sort((a, b) => b[0].split(' ').length - a[0].split(' ').length).slice(0, 3);
   }
+  // 品詞の名前（WT_POS の記号・辞書APIの英語名 → 日本語）
+  const WT_POS_JA = { n: '名詞', noun: '名詞', v: '動詞', verb: '動詞', adj: '形容詞', adjective: '形容詞', adv: '副詞', adverb: '副詞',
+    prep: '前置詞', preposition: '前置詞', conj: '接続詞', conjunction: '接続詞', pron: '代名詞', pronoun: '代名詞', aux: '助動詞',
+    art: '冠詞', article: '冠詞', determiner: '限定詞', int: '間投詞', interjection: '間投詞', num: '数', numeral: '数' };
+  function wtPosJa(codes) {
+    const out = [];
+    String(codes || '').split(/[・,\/]/).forEach(c => { const j = WT_POS_JA[c.trim().toLowerCase()]; if (j && !out.includes(j)) out.push(j); });
+    return out.slice(0, 3).join('・');
+  }
   function wtLocal(w) {
-    const L = window.LISTEN_WORDS || {}, D = window.WT_DICT || {};
+    const L = window.LISTEN_WORDS || {}, D = window.WT_DICT || {}, P = window.WT_POS || {};
     for (const k of wtLemmas(w)) {
-      if (L[k]) return { k, ja: L[k][1] + (L[k][2] ? '（' + L[k][2] + '）' : ''), pos: { adj: '形容詞', adv: '副詞', verb: '動詞' }[L[k][0]] || '' };
-      if (D[k]) return { k, ja: D[k] };
+      if (L[k]) return { k, ja: L[k][1] + (L[k][2] ? '（' + L[k][2] + '）' : ''), pos: { adj: '形容詞', adv: '副詞', verb: '動詞' }[L[k][0]] || wtPosJa(P[k]) };
+      if (D[k]) return { k, ja: D[k], pos: wtPosJa(P[k]) };
     }
     return null;
+  }
+  // 辞書にない単語の品詞は、無料の英英辞書（dictionaryapi.dev）から調べて端末に覚えておく
+  const WT_POSCACHE = 'english_app_wtpos';
+  async function wtFetchPos(w) {
+    const key = String(w || '').toLowerCase().replace(/[^a-z'-]/g, '');
+    if (!key) return '';
+    let c = {}; try { c = JSON.parse(localStorage.getItem(WT_POSCACHE) || '{}'); } catch (e) {}
+    if (c[key] !== undefined) return c[key];
+    let pos = '';
+    for (const k of [key].concat(wtLemmas(key).filter(x => x !== key)).slice(0, 3)) {
+      try {
+        const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tm = ctl ? setTimeout(() => ctl.abort(), 5000) : 0;
+        const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), ctl ? { signal: ctl.signal } : {});
+        if (tm) clearTimeout(tm);
+        if (!r.ok) continue;
+        const j = await r.json(), list = [];
+        (Array.isArray(j) ? j : []).forEach(e => (e.meanings || []).forEach(m => { if (m.partOfSpeech && !list.includes(m.partOfSpeech)) list.push(m.partOfSpeech); }));
+        pos = wtPosJa(list.join('・'));
+        if (pos) break;
+      } catch (e) { return ''; }
+    }
+    c[key] = pos; try { localStorage.setItem(WT_POSCACHE, JSON.stringify(c)); } catch (e) {}
+    return pos;
   }
   function wtClose() { const p = document.getElementById('wtPop'); if (p) p.remove(); document.querySelectorAll('.wt.on').forEach(e => e.classList.remove('on')); }
   // 辞書（word-data.js）を読んでいないページでは、最初のタップで読みこむ
   let wtLoading = null;
   function wtLoad() {
     if (window.WT_DICT && window.WT_IDIOMS) return Promise.resolve();
-    if (!wtLoading) wtLoading = new Promise(res => { const sc = document.createElement('script'); sc.src = 'word-data.js?v=3'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
+    if (!wtLoading) wtLoading = new Promise(res => { const sc = document.createElement('script'); sc.src = 'word-data.js?v=4'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
     return wtLoading;
   }
   async function wtShow(span) {
@@ -1038,8 +1071,9 @@
     const loc = wtLocal(word), ids = wtIdioms(sentence, wi);
     const pop = document.createElement('div'); pop.id = 'wtPop';
     // 熟語に入っている語なら、熟語の意味を先に大きく出す（単語の意味はその下に）
-    const idHtml = ids.map((x, i) => '<div class="id' + (i === 0 ? ' id1' : '') + '">💡 <b>' + esc(x[0]) + '</b>　' + esc(x[1]) + '</div>').join('');
-    const body = mean => (ids.length ? idHtml : '') + '<div' + (ids.length ? ' class="wd"' : '') + '><b>' + esc(word) + '</b>' + (loc && loc.pos ? ' <span style="opacity:0.7;font-size:0.75rem;">' + loc.pos + '</span>' : '') + '　' + mean + '</div>' +
+    const idHtml = ids.map((x, i) => '<div class="id' + (i === 0 ? ' id1' : '') + '">💡 <b>' + esc(x[0]) + '</b><span class="ps id">熟語</span>　' + esc(x[1]) + '</div>').join('');
+    let pos = loc && loc.pos ? loc.pos : '';
+    const body = mean => (ids.length ? idHtml : '') + '<div' + (ids.length ? ' class="wd"' : '') + '><b>' + esc(word) + '</b>' + (pos ? '<span class="ps">' + esc(pos) + '</span>' : '') + '　' + mean + '</div>' +
       '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
     let mean = loc ? esc(loc.ja) : '<span style="opacity:0.7;">調べています…</span>';
     pop.innerHTML = body(mean);
@@ -1053,6 +1087,12 @@
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
     };
     place();
+    // 品詞が分からない単語は辞書APIで調べる（分かったら出し直す）
+    if (!pos) wtFetchPos(word).then(p => {
+      if (!p || document.getElementById('wtPop') !== pop) return;
+      pos = p; const m = pop.querySelector('.wd, :scope > div:not(.id):not(.bt)');
+      if (m && !m.querySelector('.ps:not(.id)')) { const b = m.querySelector('b'); if (b) b.insertAdjacentHTML('afterend', '<span class="ps">' + esc(p) + '</span>'); place(); }
+    });
     if (!loc) {
       const key = word.toLowerCase();
       let c = {}; try { c = JSON.parse(localStorage.getItem(WT_CACHE) || '{}'); } catch (e) {}
@@ -2118,6 +2158,145 @@
     ["I don't think we need to rush.", "急がなくていいと思う。", "日曜の話し合い・自分のDMの言葉"],
     ["If you want more distance, please tell me honestly.", "距離を置きたくなったら、正直に教えてね。", "日曜の話し合い・自分のDMの言葉"],
     ["It's really sincere of you to tell me that.", "そう話してくれるのは、すごく誠実だと思う。（It's ～ of you to …）", "日曜の話し合い・自分のDMの言葉"]
+   ] },
+   { id: 'others-20261212', items: [
+    ["Did you get your hair cut at the barbershop?", "床屋で髪を切ってもらったの？（get ＋もの＋過去分詞＝人に〜してもらう）", "〔他アプリ・会話〕"],
+    ["Where does she get her hair done?", "彼女はどこで髪を整えてもらってるの？（get one's hair done）", "〔他アプリ・会話〕"],
+    ["It rained, yet we ran.", "雨が降ったけど、それでも走った（yet＝それでも・けれども）", "〔他アプリ・ひとこと〕"],
+    ["We ran despite the rain.", "雨にもかかわらず走った（despite ＋名詞＝〜にもかかわらず）", "〔他アプリ・ひとこと〕"],
+    ["Absolutely not. It's not going to happen.", "絶対ダメ。そうはならないよ", "〔他アプリ・ひとこと〕"],
+    ["Not now, not ever.", "今もこれからも、絶対ない", "〔他アプリ・ひとこと〕"],
+    ["They're handing out coupons for free drinks!", "ただで飲み物がもらえるクーポンを配ってるよ！（hand out＝配る）", "〔他アプリ・食事・観光〕"],
+    ["I got a good deal on these sunglasses.", "このサングラス、お得に買えたんだ（good deal＝お買い得）", "〔他アプリ・食事・観光〕"],
+    ["How much did you spend?", "いくら使ったの？", "〔他アプリ・会話〕"],
+    ["I want a small piece of that chocolate cake.", "あのチョコケーキを少しだけ欲しいな", "〔他アプリ・食事・観光〕"],
+    ["I want to drink some hot green tea.", "温かい緑茶が少し飲みたいな", "〔他アプリ・食事・観光〕"],
+    ["I want to take a short walk in the park.", "公園を少し散歩したいな（take a walk）", "〔他アプリ・食事・観光〕"],
+    ["I want to stay healthy for a long time.", "いつまでも健康でいたいな", "〔他アプリ・ひとこと〕"],
+    ["I want to try that famous bakery today.", "今日はあの有名なパン屋さんに行ってみたいな", "〔他アプリ・食事・観光〕"],
+    ["I want to buy new comfortable walking shoes.", "新しくて履きやすいウォーキングシューズが買いたいな", "〔他アプリ・食事・観光〕"],
+    ["Have you heard what happened to his YouTube channel?", "彼のYouTubeチャンネルに何があったか聞いた？（Have you heard ～?）", "〔他アプリ・会話〕"],
+    ["I'm curious about investing.", "投資に興味があるんだ（curious about ～＝〜が気になる）", "〔他アプリ・ひとこと〕"],
+    ["It must be nice to be your own boss.", "自分がボスなのはいいだろうね（must be＝きっと〜だろう）", "〔他アプリ・会話〕"],
+    ["Try whatever makes you happy.", "自分が幸せになれることなら何でもやってみて（whatever＝〜なら何でも）", "〔他アプリ・気づかう〕"],
+    ["They hope to start a family next year.", "二人は来年、子どもを持ちたいと思ってる（start a family）", "〔他アプリ・会話〕"],
+    ["It was my dream to move to Chicago.", "シカゴに引っ越すのが夢だった", "〔他アプリ・会話〕"],
+    ["I can't reach you now.", "今は連絡がつかない（reach＝連絡が届く）", "〔他アプリ・ひとこと〕"],
+    ["We should've thought more carefully.", "もっとよく考えるべきだった（should've＝シュドゥヴ）", "〔他アプリ・後悔〕"],
+    ["I wish he'd just leave me alone.", "ほっといてくれたらいいのに（leave 人 alone）", "〔他アプリ・気持ち〕"],
+    ["I thought it would be intimidating, but it ended up being easier than I thought.", "気後れすると思ったけど、思ったより簡単だった（intimidating＝気後れする・怖そうな）", "〔他アプリ・感想〕"],
+    ["Invest in education for the future.", "未来のために教育に投資しよう（invest in ～）", "〔他アプリ・ひとこと〕"],
+    ["It has gentle movements.", "穏やかな動きをしている（gentle＝やさしい・穏やかな）", "〔他アプリ・ひとこと〕"],
+    ["We had an argument, but we're good now.", "口論になったけど、今は大丈夫（we're good＝もう平気・仲直りした）", "〔他アプリ・気持ち〕"],
+    ["Mostly jazz songs.", "主にジャズの曲（mostly＝主に・たいてい）", "〔他アプリ・会話〕"],
+    ["A penny for your thoughts.", "何考えてるの？（直訳：君の考えに1ペニー払うよ）", "〔他アプリ・会話〕"],
+    ["I think that sounds doable.", "それならできそうだね（doable＝実行できる／ドゥーアブル）", "〔他アプリ・ひとこと〕"],
+    ["I shouldn't have taken her for granted.", "彼女がいてくれるのを当たり前と思うべきじゃなかった（take ～ for granted）", "〔他アプリ・後悔〕"],
+    ["Would you rather eat in or go out to eat?", "家で食べるのと外食、どっちがいい？（Would you rather A or B?）", "〔他アプリ・選ぶ〕"],
+    ["Do you ever regret not buying that car?", "あの車を買わなかったこと、後悔することある？（regret not ～ing）", "〔他アプリ・後悔〕"],
+    ["What movies did you watch?", "どんな映画を見たの？", "〔他アプリ・会話〕"],
+    ["Online dating just wasn't my thing.", "マッチングアプリは自分には合わなかった（not my thing＝性に合わない）", "〔他アプリ・ひとこと〕"],
+    ["I was planning to cook every morning.", "毎朝料理するつもりだった（was planning to＝〜するつもりだった）", "〔他アプリ・後悔〕"],
+    ["It's not supposed to rain. I hope not, anyway.", "雨は降らないはず。少なくとも降らないといいな（anyway＝言い直し「まあ少なくとも」）", "〔他アプリ・ひとこと〕"],
+    ["limited", "限られた（リミティッド）", "〔他アプリ・単語〕 例：We have limited time.（時間が限られてる）"],
+    ["appliance", "家電（アプライアンス）", "〔他アプリ・単語〕 例：We need new kitchen appliances.（新しい台所家電が要る）"]
+   ] },
+   { id: 'others-20261212b', items: [
+    ["They kept up their attacks throughout the winter.", "冬の間ずっと攻撃を続けた（keep up＝続ける）", "〔他アプリ・ひとこと〕 例：Keep up the good work!（その調子で！）"],
+    ["By the look on your face, I'm guessing you did well on your test!", "その顔からすると、テストうまくいったみたいだね！（By the look on your face＝表情からすると）", "〔他アプリ・会話〕"],
+    ["Let the soup simmer for an hour.", "スープを1時間ことこと煮込んで（simmer＝弱火で煮る）", "〔他アプリ・食事・観光〕"],
+    ["We're better than ever!", "今までで一番仲良しだよ！（better than ever）", "〔他アプリ・気持ち〕"],
+    ["The United Nations was formed in 1945.", "国際連合は1945年に設立された（be formed＝作られる）", "〔他アプリ・ひとこと〕"],
+    ["I'd adopt a dog.", "（もしできたら）犬を引き取るかな（adopt＝引き取る・養子にする）", "〔他アプリ・もしも〕"],
+    ["I wasn't gonna buy anything.", "何も買うつもりじゃなかったんだ（wasn't gonna＝〜するつもりじゃなかった）", "〔他アプリ・ひとこと〕"],
+    ["Yes, I freelance on the side.", "うん、副業でフリーランスをしてる（on the side＝副業で）", "〔他アプリ・会話〕"],
+    ["It must have been hard.", "大変だったに違いないね（must have been＝〜だったに違いない。過去の強い推測）", "〔他アプリ・気づかう〕"],
+    ["Taking notes will help you understand better.", "メモを取ると理解が深まるよ（help 人 動詞）", "〔他アプリ・ひとこと〕"],
+    ["Yoga just wasn't my thing, but meditation was right up my alley.", "ヨガは合わなかったけど、瞑想はぴったりだった（right up my alley＝まさに好み）", "〔他アプリ・会話〕"],
+    ["Really? Why didn't they stay longer?", "本当？なんでもっと長くいなかったの？", "〔他アプリ・会話〕"],
+    ["My friend is the smartest person I know.", "友達は自分が知ってる中で一番頭がいい人だ（the 最上級 ＋ person I know）", "〔他アプリ・ひとこと〕"],
+    ["I learned English, which was not easy, by the way.", "英語を勉強したんだ、ちなみに簡単じゃなかったよ（, which ～＝前の内容に説明を足す）", "〔他アプリ・会話〕"],
+    ["We're not supposed to make a mess.", "散らかしちゃいけないことになってる（be not supposed to＝〜しちゃだめ）", "〔他アプリ・ひとこと〕"],
+    ["I was sitting at a café when I first met my girlfriend.", "彼女に初めて会ったとき、カフェに座ってたんだ（was ～ing when ...）", "〔他アプリ・会話〕"],
+    ["I had to respond to her message.", "彼女のメッセージに返信しなきゃいけなかった（respond to＝返信する・応える）", "〔他アプリ・ひとこと〕"],
+    ["They got into a heated argument.", "激しい言い合いになった（heated＝白熱した）", "〔他アプリ・気持ち〕"],
+    ["He went the whole nine yards to impress the clients.", "クライアントに好印象を与えようと全力を尽くした（go the whole nine yards＝とことんやる）", "〔他アプリ・ひとこと〕"],
+    ["On second thought, I think I'll go with the swimming class.", "考え直して、やっぱり水泳教室にする（On second thought＝やっぱり／go with＝〜に決める）", "〔他アプリ・選ぶ〕"],
+    ["I was gonna wash the dishes, but I was too tired.", "お皿を洗うつもりだったけど、疲れすぎてた", "〔他アプリ・後悔〕"],
+    ["What effect will I see if I drink more water?", "水をもっと飲むとどんな効果がある？（effect＝効果）", "〔他アプリ・会話〕"],
+    ["The wedding banquet was a lavish affair.", "結婚式の披露宴は豪華だった（lavish＝豪華な／banquet＝宴会）", "〔他アプリ・ひとこと〕"],
+    ["It's a good thing I brought my umbrella.", "傘を持ってきてよかった（It's a good thing ～＝〜でよかった）", "〔他アプリ・ひとこと〕"],
+    ["I brought dried fruit for a snack.", "おやつにドライフルーツ持ってきた（dehydrated fruit とも言う）", "〔他アプリ・食事・観光〕"],
+    ["She made a boozy dessert for the party.", "パーティーにお酒入りのデザートを作った（boozy＝お酒が入った・くだけた言い方）", "〔他アプリ・食事・観光〕"],
+    ["Can I ask for your number?", "電話番号、聞いてもいい？（ask 人 for ～＝人に〜を求める）", "〔他アプリ・会話〕"],
+    ["She diced the onions for the salad.", "サラダ用に玉ねぎを角切りにした（dice＝さいの目に切る）", "〔他アプリ・食事・観光〕"],
+    ["What should we have done differently?", "何を違うふうにすればよかったんだろう？（should have done）", "〔他アプリ・後悔〕"],
+    ["I wasn't trying to offend anyone.", "誰かを嫌な気持ちにさせるつもりはなかった（offend＝気分を害する）", "〔他アプリ・気持ち〕"],
+    ["I didn't mean to offend her with my words.", "言葉で彼女を傷つけるつもりはなかった", "〔他アプリ・気持ち〕"],
+    ["How have I offended you?", "何か気に障ることしちゃった？", "〔他アプリ・気持ち〕"],
+    ["I discovered that he was a liar.", "彼が嘘つきだとわかった（liar＝ライアー）", "〔他アプリ・ひとこと〕"],
+    ["I trust you with my life.", "心から信頼してる（trust 人 with ～＝人を信じて〜を預ける）", "〔他アプリ・気持ち〕"],
+    ["Can I trust you with this secret?", "この秘密、話しても大丈夫？（trust 人 with ～）", "〔他アプリ・会話〕"],
+    ["I should have been more careful!", "もっと気をつけるべきだった！", "〔他アプリ・後悔〕"],
+    ["Could we have changed the situation?", "状況を変えられただろうか？", "〔他アプリ・後悔〕"],
+    ["storage", "収納・保管（ストーリッジ）", "〔他アプリ・単語〕 例：We need more storage space.（収納がもっと要る）"],
+    ["simmer", "弱火でことこと煮る（シマー）", "〔他アプリ・単語〕 例：Let it simmer for ten minutes."],
+    ["lavish", "豪華な・ぜいたくな（ラヴィッシュ）", "〔他アプリ・単語〕 例：It was a lavish dinner."]
+   ] },
+   { id: 'others-20261212c', items: [
+    ["muscle", "筋肉（マッスル。c は読まない）", "〔他アプリ・単語〕 例：My muscles are sore.（筋肉痛だ）"],
+    ["I guess I have good taste.", "私ってセンスいいのかもね（good taste＝いいセンス）", "〔他アプリ・ひとこと〕"],
+    ["Not anymore.", "もう違うよ／もうしない", "〔他アプリ・ひとこと〕"],
+    ["This is actually good.", "これ、意外といいね（actually＝実は・意外と）", "〔他アプリ・感想〕"],
+    ["She looks very excited.", "彼女、すごくワクワクしてるみたい", "〔他アプリ・ひとこと〕"],
+    ["I loved the show. It was pure magic!", "ショー最高だった。まさに魔法みたいだった！（pure＝まったくの）", "〔他アプリ・感想〕"],
+    ["Let's have a moment of silence.", "黙祷しましょう（a moment of silence）", "〔他アプリ・ひとこと〕"],
+    ["Knowledge is power.", "知識は力なり", "〔他アプリ・ひとこと〕"],
+    ["Let's see if there's a match.", "一致するものがあるか見てみよう（match＝一致するもの）", "〔他アプリ・ひとこと〕"],
+    ["We will be announcing the winners at 5 o'clock.", "5時に当選者を発表します（will be ～ing＝予定）", "〔他アプリ・ひとこと〕"],
+    ["Let's say it takes one hour to get there.", "仮にそこまで1時間かかるとしよう（Let's say ～＝仮に〜としよう）", "〔他アプリ・会話〕"],
+    ["He's not a total stranger, but we're not close either.", "まったく知らない人じゃないけど、親しくもない（total＝トウトル）", "〔他アプリ・会話〕"],
+    ["Scientists can't explain their bizarre behavior.", "科学者たちもその奇妙な行動を説明できない（bizarre＝ビザール・奇妙な）", "〔他アプリ・ひとこと〕"],
+    ["Come over here for a second. I have something to show you.", "ちょっとこっち来て。見せたいものがあるの", "〔他アプリ・会話〕"],
+    ["Have you seen that creepy house behind the school?", "学校の裏の不気味な家、見た？（creepy＝不気味な）", "〔他アプリ・会話〕"],
+    ["He's basically a complete stranger!", "ほぼ赤の他人じゃん！（complete stranger）", "〔他アプリ・会話〕"],
+    ["You're not even sorry, are you?", "反省すらしてないでしょ？", "〔他アプリ・気持ち〕"],
+    ["Someone busted my window.", "誰かが窓を壊した（bust＝壊す・くだけた言い方）", "〔他アプリ・ひとこと〕"],
+    ["She's going to be huge someday. I just know it.", "彼女はいつか大物になるよ。わかるんだ（huge＝大成功する）", "〔他アプリ・会話〕"],
+    ["That's a very inappropriate question to ask someone you've just met.", "会ったばかりの人に聞くには不適切な質問だよ（inappropriate）", "〔他アプリ・会話〕"],
+    ["I had the pleasure of meeting him once.", "一度お会いする機会があった（have the pleasure of ～ing）", "〔他アプリ・会話〕"],
+    ["Hold it right there!", "ちょっと待って！そこで止まって！", "〔他アプリ・ひとこと〕"],
+    ["They put me in charge of the entire department.", "部署全体を任された（in charge of＝〜の担当で）", "〔他アプリ・会話〕"],
+    ["This isn't happening!", "うそでしょ！こんなはずじゃ！", "〔他アプリ・ひとこと〕"],
+    ["I don't want guys to flirt with my daughter.", "男たちに娘を口説いてほしくない（flirt with＝言い寄る・いちゃつく）", "〔他アプリ・会話〕"],
+    ["I'm just going to go get dressed.", "ちょっと着替えてくるね（get dressed）", "〔他アプリ・ひとこと〕"],
+    ["The police are investigating the incident.", "警察が事件を捜査中だ（investigate）", "〔他アプリ・ひとこと〕"],
+    ["You shouldn't trust everything you read online.", "ネットで読んだことを全部信じちゃだめ", "〔他アプリ・ひとこと〕"],
+    ["My cat knocked it off the table.", "猫がテーブルから落としちゃって（knock ～ off）", "〔他アプリ・会話〕"],
+    ["You guys are going to have to work this out later.", "後で話し合って解決しなさい（work out＝解決する）", "〔他アプリ・会話〕"],
+    ["narrow-minded", "視野が狭い・偏狭な（ナロウマインディッド）", "〔Gemini〕 DMの言葉 例：I don't want to be narrow-minded.（視野の狭い人にはなりたくない）"],
+    ["insincere", "不誠実な・心がこもっていない（インシンシア）", "〔Gemini〕 DMの言葉 例：I didn't mean to sound insincere.（不誠実に聞こえるつもりはなかった）"],
+    ["uncertain", "はっきりしない・自信がない（アンサートゥン）", "〔Gemini〕 DMの言葉 例：I'm still uncertain about it.（まだはっきりしない）"],
+    ["uncomfortable", "居心地が悪い・気まずい", "〔Gemini〕 DMの言葉 例：Did I make you uncomfortable?（嫌な思いさせちゃった？）"],
+    ["challenging", "大変な・やりがいのある", "〔Gemini〕 DMの言葉 例：It's challenging, but I want to try.（大変だけどやってみたい）"],
+    ["considerable", "かなりの（コンシダラブル）", "〔Gemini〕 DMの言葉 例：It takes a considerable amount of effort.（かなりの努力が要る）"],
+    ["I find it difficult to relate to that.", "それにはなかなか共感できない（relate to＝共感する）", "〔Gemini〕 DMの言葉"],
+    ["I'm not saying that you're wrong, but I see it differently.", "君が間違ってると言ってるわけじゃないけど、僕は違う見方なんだ（I'm not saying ～, but）", "〔Gemini〕 DMの言葉"],
+    ["I want to be completely free to be myself.", "完全にありのままでいたい（free to be myself）", "〔Gemini〕 DMの言葉"]
+   ] },
+   { id: 'others-20261212d', items: [
+    ["You need to listen to the calls for change.", "変化を求める声に耳を傾けるべきだ（call for＝〜を求める声）", "〔他アプリ・ひとこと〕"],
+    ["I've got a problem.", "ひとつ問題があるんだ（have got＝have と同じ意味）", "〔他アプリ・ひとこと〕"],
+    ["Aren't you scared they'll beat you up?", "ボコボコにされるのが怖くないの？（beat up）", "〔他アプリ・会話〕"],
+    ["Nice going.", "よくやったね（皮肉で「やっちゃったね」にもなる）", "〔他アプリ・ひとこと〕"],
+    ["You have to do it all over again.", "最初からもう一度やらなきゃ（all over again）", "〔他アプリ・ひとこと〕"],
+    ["I was named after my mother.", "母の名前にちなんで名付けられた（name after）", "〔他アプリ・会話〕"],
+    ["As of today, we have a new boss.", "今日から新しい上司になる（as of＝〜から・〜時点で）", "〔他アプリ・ひとこと〕"],
+    ["It's sold out, meaning we can't go.", "売り切れだって、つまり行けないってこと（, meaning ～＝つまり）", "〔他アプリ・会話〕"],
+    ["I didn't mean to hurt you.", "傷つけるつもりじゃなかった", "〔Gemini〕 日曜の話し合い・言い方"],
+    ["I think it's because we haven't learned enough about each other's culture yet.", "まだお互いの文化を十分知らないからだと思う（I think it's because ～）", "〔Gemini〕 日曜の話し合い・言い方"],
+    ["I think we're talking past each other.", "話がかみ合ってない気がする（talk past each other）", "〔Gemini〕 日曜の話し合い・言い方"],
+    ["If you ever need help, just let me know.", "もし万が一助けが必要になったら、いつでも言ってね（if ＋ ever）", "〔Gemini〕 日曜の話し合い・言い方"]
    ] }
   ];
   function applyBundledPacks() {
@@ -4134,7 +4313,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v170';
+  const APP_VERSION = 'v172';
   window.EA = {
     speakThen,
     APP_VERSION,

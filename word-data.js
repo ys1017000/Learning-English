@@ -3,7 +3,7 @@
    WT_IDIOMS: [ 型, 意味 ]。型は小文字の単語を空白で区切る。「a|b」はどちらか、「*」は 0〜3 語のすき間 */
 (function () {
   window.WT_DICT = {
-    'a': '1つの・ある', 'about': '〜について', 'advance': '前進（in advance＝前もって）', 'again': 'もう一度・また', 'ahead': '前に・先に',
+    'a': '1つの・ある', 'about': '〜について', 'behave': '振る舞う・行動する', 'advance': '前進（in advance＝前もって）', 'again': 'もう一度・また', 'ahead': '前に・先に',
     'all': '全部の', 'always': 'いつも', 'and': 'そして・〜と', 'any': '何か・どれでも', 'anything': '何でも', 'are': '〜です（be の形）',
     'assignment': '課題・宿題', 'at': '〜で・〜に（時刻・場所）', 'audition': 'オーディション', 'be': '〜である', 'because': '〜だから', 'bed': 'ベッド',
     'before': '〜の前に', 'better': 'もっとよい（good の比較級）', 'between': '〜の間', 'big': '大きい・大事な', 'bit': '少し（a bit）', 'both': '両方',
@@ -42,6 +42,39 @@
     'he': '彼', 'she': '彼女', 'her': '彼女の・彼女を', 'his': '彼の', 'him': '彼を', 'so': 'とても・だから', 'really': '本当に'
   };
 
+  // 品詞（タップのポップアップに出す）。n 名詞 / v 動詞 / adj 形容詞 / adv 副詞 / prep 前置詞 / conj 接続詞 / pron 代名詞 / aux 助動詞 / art 冠詞 / int 間投詞 / num 数。「・」で複数
+  window.WT_POS = {
+    "a": 'art', "about": 'prep', "advance": 'n', "again": 'adv', "ahead": 'adv', "all": 'adj', "always": 'adv', "and": 'conj', "any": 'adj', "anything": 'pron', "are": 'v', "assignment": 'n',
+    "at": 'prep', "audition": 'n', "be": 'v', "because": 'conj', "bed": 'n', "before": 'prep', "better": 'adj', "between": 'prep', "big": 'adj', "bit": 'n', "both": 'pron', "but": 'conj',
+    "call": 'v', "can": 'aux', "can't": 'aux', "choose": 'v', "christmas": 'n', "cold": 'adj', "come": 'v', "consider": 'v', "cooking": 'n', "cry": 'v', "culture": 'n', "cup": 'n',
+    "day": 'n', "decide": 'v', "didn't": 'aux', "different": 'adj', "do": 'v', "doesn't": 'aux', "don't": 'aux', "each": 'pron', "eve": 'n', "even": 'adv', "every": 'adj', "everything": 'pron',
+    "everywhere": 'adv', "family": 'n', "families": 'n', "feel": 'v', "feeling": 'n', "felt": 'v', "figure": 'v', "find": 'v', "finish": 'v', "first": 'adv', "flight": 'n', "food": 'n',
+    "for": 'prep', "forget": 'v', "forward": 'adv', "friend": 'n', "from": 'prep', "get": 'v', "go": 'v', "goal": 'n', "had": 'v', "hand": 'n', "have": 'v', "hey": 'int',
+    "hokkaido": 'n', "home": 'n', "hope": 'v', "how": 'adv', "hundred": 'num', "i": 'pron', "i'll": 'pron', "i'm": 'pron', "if": 'conj', "improve": 'v', "in": 'prep', "is": 'v',
+    "it": 'pron', "it's": 'pron', "japan": 'n', "japanese": 'n・adj', "just": 'adv', "know": 'v', "last": 'adj', "laugh": 'v', "learn": 'v', "let's": 'v', "light": 'n', "like": 'v・prep',
+    "line": 'n', "little": 'adj', "look": 'v', "lot": 'n', "make": 'v', "market": 'n', "me": 'pron', "mean": 'v', "met": 'v', "midnight": 'n', "mom's": 'n', "more": 'adv',
+    "morning": 'n', "mulled": 'adj', "my": 'pron', "myself": 'pron', "next": 'adj', "night": 'n', "not": 'adv', "now": 'adv', "of": 'prep', "often": 'adv', "okay": 'adj', "on": 'prep',
+    "one": 'num', "other": 'adj', "our": 'pron', "out": 'adv', "outside": 'adv・prep', "people": 'n', "person": 'n', "plan": 'n・v', "please": 'adv', "prefer": 'v', "problem": 'n', "reading": 'n',
+    "realize": 'v', "relax": 'v', "remind": 'v', "rush": 'v', "said": 'v', "sausage": 'n', "say": 'v', "second": 'adv・n', "shake": 'v', "six": 'num', "small": 'adj', "some": 'adj',
+    "somehow": 'adv', "someone": 'pron', "sometimes": 'adv', "somewhere": 'adv', "style": 'n', "surprise": 'n', "talk": 'v', "tea": 'n', "tell": 'v', "tend": 'v', "that": 'pron・conj', "the": 'art',
+    "their": 'pron', "them": 'pron', "there": 'adv', "they": 'pron', "thing": 'n', "think": 'v', "this": 'pron', "three": 'num', "time": 'n', "to": 'prep', "tokyo": 'n', "tonight": 'adv',
+    "too": 'adv', "travel": 'v', "trip": 'n', "understand": 'v', "us": 'pron', "very": 'adv', "want": 'v', "warm": 'adj', "was": 'v', "way": 'n', "we": 'pron', "we're": 'pron',
+    "week": 'n', "weekend": 'n', "went": 'v', "were": 'v', "what": 'pron', "when": 'conj・adv', "which": 'pron', "wine": 'n', "winter": 'n', "with": 'prep', "won't": 'aux', "work": 'v',
+    "year": 'n', "yen": 'n', "yet": 'adv', "you": 'pron', "your": 'pron', "apartment": 'n', "cried": 'v', "planning": 'n', "remember": 'v', "getting": 'v', "needed": 'v', "accept": 'v',
+    "against": 'prep', "age": 'n', "agree": 'v', "also": 'adv', "an": 'art', "around": 'prep', "ask": 'v', "bad": 'adj', "become": 'v', "been": 'v', "best": 'adv・adj', "bother": 'v',
+    "calm": 'adj', "care": 'v', "city": 'n', "condition": 'n', "cost": 'n', "country": 'n', "countries": 'n', "course": 'n', "dating": 'n', "deal": 'n', "did": 'v', "difference": 'n',
+    "dinner": 'n', "down": 'adv', "economy": 'n', "election": 'n', "europe": 'n', "ever": 'adv', "excuse": 'n', "explain": 'v', "february": 'n', "few": 'adj', "fine": 'adj', "fire": 'n',
+    "follow": 'v', "foreigner": 'n', "france": 'n', "fun": 'adj・n', "hall": 'n', "happen": 'v', "happy": 'adj', "height": 'n', "here": 'adv', "high": 'adj', "historic": 'adj', "i'd": 'pron',
+    "immigration": 'n', "into": 'prep', "joke": 'n', "kind": 'adj・n', "life": 'n', "listen": 'v', "living": 'n', "love": 'v・n', "made": 'v', "mainly": 'adv', "many": 'adj', "matter": 'v',
+    "maybe": 'adv', "message": 'n', "mistake": 'n', "most": 'adj', "need": 'v', "new": 'adj', "news": 'n', "no": 'adv', "october": 'n', "oh": 'int', "old": 'adj', "opposite": 'n',
+    "or": 'conj', "part": 'n', "party": 'n', "price": 'n', "protester": 'n', "protest": 'n', "right": 'adj', "riot": 'n', "rising": 'adj', "rule": 'n', "saw": 'v', "school": 'n',
+    "seat": 'n', "see": 'v', "seem": 'v', "set": 'v', "should": 'aux', "show": 'v', "similar": 'adj', "slogan": 'n', "something": 'pron', "soon": 'adv', "sorry": 'adj', "space": 'n',
+    "stand": 'v', "stare": 'v', "start": 'v', "student": 'n', "supporter": 'n', "sure": 'adj', "sweet": 'adj', "thank": 'v', "thanks": 'n', "then": 'adv', "they're": 'pron', "though": 'adv',
+    "thought": 'v', "tired": 'adj', "together": 'adv', "train": 'n', "treat": 'v', "try": 'v', "turn": 'v', "up": 'adv', "violence": 'n', "wall": 'n', "wasn't": 'v', "welcome": 'adj',
+    "where": 'adv', "why": 'adv', "will": 'aux', "won": 'v', "worst": 'adj', "would": 'aux', "wrong": 'adj', "yes": 'adv', "yesterday": 'adv', "you're": 'pron', "yourself": 'pron', "stricter": 'adj',
+    "germany": 'n', "german": 'adj・n', "kyoto": 'n', "osaka": 'n', "english": 'n', "he": 'pron', "she": 'pron', "her": 'pron', "his": 'pron', "him": 'pron', "so": 'adv・conj', "really": 'adv',
+    "behave": 'v'
+  };
   window.WT_IDIOMS = [
     // 会話でよく使う熟語・句動詞（2026-12-11 追加）
     ["right then", "その場で・そのとき（すぐに）"],
