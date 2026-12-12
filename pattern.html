@@ -123,7 +123,7 @@
       <div class="card" id="statsBox"></div>
     </section>
   </div>
-  <script src="common.js?v=105"></script>
+  <script src="common.js?v=106"></script>
   <script src="pattern-data.js?v=14"></script>
   <script>
   (function () {
@@ -337,7 +337,7 @@
         $('ptBtns').innerHTML = '<div class="pt-tools"><button class="icon-btn" data-act="sayAgain" aria-label="お手本をもう一回聞く">🔊</button><button class="icon-btn" data-act="saySlow" aria-label="ゆっくり聞く">🐢</button>' +
           (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '</div>' +
           '<div class="muted" id="ptVoiceNote" style="font-size:0.75rem; text-align:center; margin-bottom:0.4rem;">🎙️ 発音チェック ・ 🔴 録音 → 👂 自分の声で聞き比べ</div>' +
-          '<div class="pt-row"><button class="btn" data-act="cardOk" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="cardNg" style="background:#be123c;">❌ 出なかった</button></div>';
+          '<div class="pt-row"><button class="btn" data-act="cardOk" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="cardNg" style="background:#be123c;">❌ 出なかった</button></div>' + '<button class="btn btn-secondary" data-act="retry" style="margin-top:0.5rem;">🔁 この文をもう一回チャレンジ（記録しない）</button>';
         if ($('ptMic')) EA.attachPronunciation($('ptMic'), () => en, { onResult: r => heard(r), onError: m => { $('ptScore').textContent = m; } });
         EA.attachRecorder($('ptBtns').querySelector('.vt-rec'), $('ptBtns').querySelector('.vt-play'), { onError: m => { $('ptScore').textContent = m; }, onVoice: () => { const n = $('ptVoiceNote'); if (n) n.innerHTML = '<b style="color:#15803d;">👂 をタップすると、さっき声で答えた自分の声が聞けます</b>'; } });
         return;
@@ -470,6 +470,7 @@
       }
       if (a === 'cardReveal') { revealBeat(); return; }
       if (a === 'cardOk' || a === 'cardNg') { cardAnswer(a === 'cardOk'); return; }
+      if (a === 'retry') { EA.stopRecorder(); if ('speechSynthesis' in window) speechSynthesis.cancel(); clearTimers(); nextBeat(); return; }
       if (a === 'sayAgain') { const p = slot.queue[slot.qi]; EA.speak(PT.sentence(p, slot.cur.x[1]), 'en-US', 1); return; }
       if (a === 'saySlow') { const p = slot.queue[slot.qi]; EA.speak(PT.sentence(p, slot.cur.x[1]), 'en-US', 0.7); return; }
       if (a === 'cardDone') {

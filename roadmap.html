@@ -29,7 +29,7 @@
     <div id="viewToday"></div>
     <div id="viewWeeks" style="display:none;"></div>
   </div>
-  <script src="common.js?v=105"></script>
+  <script src="common.js?v=106"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="roadmap-data.js?v=22"></script>
   <script src="pattern-data.js?v=14"></script>
@@ -456,7 +456,8 @@
         '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + linkNoteHtml(c.en) + nuanceHtml(c.en) + '<div class="muted" id="noteLine" style="text-align:center; margin-top:0.2rem; white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') +
         '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
-        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
+        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div>' +
+        '<button class="btn btn-secondary" data-act="retry" style="margin-top:0.5rem;">🔁 この文をもう一回チャレンジ（記録しない）</button></div>' +
         '<div id="preArea" style="text-align:center;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
         '<button class="btn" data-act="reveal" id="revealBtn">答えを見る</button>';
       const f = $('timerFill');
@@ -565,6 +566,7 @@
       if (a === 'skip') { update(r => { if (r.skipped[today]) delete r.skipped[today]; else r.skipped[today] = true; }); renderToday(); EA.toast(rd.skipped[today] ? '今日の残りは捨てました。明日また！' : '取り消しました'); return; }
       if (a === 'deck') { startRun(t.dataset.deck, t.dataset.slot); return; }
       if (a === 'reveal') { revealCard(); return; }
+      if (a === 'retry') { EA.stopRecorder(); if ('speechSynthesis' in window) speechSynthesis.cancel(); renderRun(); EA.scrollToCard($('runBox'), false); return; }
       if (a === 'free') { startFree(t.dataset.w === 'all' ? 'all' : +t.dataset.w, t.dataset.cat || '', t.dataset.mode || ''); return; }
       if (a === 'freeAgain') { const f = run && run.free; if (f && f.day) startFreeDay(f.day); else if (f) startFree(f.w, f.cat, f.mode); EA.scrollToCard($('runBox'), true); return; }
       if (a === 'freeDay') { startFreeDay(t.dataset.day); return; }
