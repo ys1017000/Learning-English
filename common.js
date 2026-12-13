@@ -4258,10 +4258,9 @@
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
         '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
         '<div class="muted dr-note" style="text-align:center; white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : '') +
-        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
+        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button><button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
-        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div>' +
-        '<button class="btn btn-secondary" data-dr="retry" style="margin-top:0.5rem;">🔁 この文をもう一回チャレンジ（記録しない）</button></div>' +
+        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
       const f = box.querySelector('.rm-timer-fill');
@@ -4402,7 +4401,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v176';
+  const APP_VERSION = 'v177';
   window.EA = {
     speakThen,
     APP_VERSION,
