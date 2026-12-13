@@ -946,7 +946,9 @@
     st.textContent = '.wt{cursor:pointer;border-radius:3px;}.wt:active,.wt.on{background:#fde68a;}' +
       '#wtPop{position:absolute;z-index:9999;max-width:min(320px,92vw);background:#1e293b;color:#fff;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,0.25);}' +
       '#wtPop b{color:#fde68a;}#wtPop .id{border-bottom:1px solid #475569;margin-bottom:0.35rem;padding-bottom:0.35rem;}#wtPop .id b{color:#a5f3fc;}#wtPop .id1{font-size:0.95rem;}#wtPop .wd{opacity:0.85;font-size:0.8rem;}' +
-      '#wtPop .ps{display:inline-block;font-size:0.68rem;line-height:1.3;padding:0 0.35rem;margin-left:0.3rem;border-radius:4px;background:#475569;color:#e2e8f0;vertical-align:1px;font-weight:normal;}#wtPop .ps.id{background:#0e7490;border:none;margin-bottom:0;padding-bottom:0;}#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}';
+      '#wtPop .ps{display:inline-block;font-size:0.68rem;line-height:1.3;padding:0 0.35rem;margin-left:0.3rem;border-radius:4px;background:#475569;color:#e2e8f0;vertical-align:1px;font-weight:normal;}#wtPop .ps.id{background:#0e7490;border:none;margin-bottom:0;padding-bottom:0;}#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}' +
+      '#wtPop .fm,#wtPop .fx{border-top:1px solid #475569;margin-top:0.4rem;padding-top:0.35rem;}#wtPop .fmh{font-size:0.72rem;color:#94a3b8;font-weight:700;}#wtPop .fmi{font-size:0.82rem;padding:1px 0;}#wtPop .fmi b{color:#e2e8f0;}#wtPop .fmi.me b{color:#fde68a;}#wtPop .fmi .ps{margin-left:0;min-width:3.2em;text-align:center;}' +
+      '#wtPop .fxe{font-size:0.88rem;color:#fff;}#wtPop .fxj{font-size:0.78rem;color:#cbd5e1;}#wtPop .fxs{padding:0 0.35rem;font-size:0.78rem;}#wtPop{max-height:70vh;overflow-y:auto;}';
     document.head.appendChild(st);
   }
   function wtWrap(el) {
@@ -1061,20 +1063,72 @@
     if (!wtLoading) wtLoading = new Promise(res => { const sc = document.createElement('script'); sc.src = 'word-data.js?v=4'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
     return wtLoading;
   }
+  // 🔤 仲間の言葉（wordfam-data.js の WT_FAM）も最初のタップで読みこむ
+  let famLoading = null, famIndex = null;
+  function famLoad() {
+    if (window.WT_FAM) return Promise.resolve();
+    if (!famLoading) famLoading = new Promise(res => { const sc = document.createElement('script'); sc.src = 'wordfam-data.js?v=1'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
+    return famLoading;
+  }
+  const FAM_POS = { n: '名詞', v: '動詞', adj: '形容詞', adv: '副詞' };
+  function famFor(word) {
+    const src = window.WT_FAM; if (!src) return null;
+    if (!famIndex) {
+      famIndex = {};
+      src.forEach((line, fi) => line.split('|').forEach(x => { const m = /^(\w+):([^=]+)/.exec(x); if (m) { const k = m[2].toLowerCase(); if (!(k in famIndex)) famIndex[k] = fi; } }));
+    }
+    for (const k of wtLemmas(word)) {
+      if (k in famIndex) {
+        const items = src[famIndex[k]].split('|').map(x => { const m = /^(\w+):([^=]+)=?([^=]*)=?([^=]*)=?([^=]*)$/.exec(x); return m ? { pos: FAM_POS[m[1]] || m[1], w: m[2], ja: m[3], ex: m[4], exJa: m[5] } : null; }).filter(Boolean);
+        return { k, items };
+      }
+    }
+    return null;
+  }
+  // アプリの中の例文（タップした文以外で、その単語が入っている短い文）
+  function famAppExample(word, sentence) {
+    try {
+      const w = String(word).toLowerCase().replace(/[’]/g, "'"), re = new RegExp("(^|[^a-z'])" + w.replace(/[^a-z']/g, '') + "(?![a-z'])", 'i');
+      const cur = String(sentence || '').toLowerCase().replace(/[^a-z' ]/g, '');
+      let best = null;
+      getAllPhrases().forEach(p => {
+        const en = String(p[1] || ''); if (!en || en.length > 70 || !re.test(en.replace(/[’]/g, "'"))) return;
+        if (en.toLowerCase().replace(/[^a-z' ]/g, '') === cur) return;
+        if (!best || en.length < best[1].length) best = p;
+      });
+      return best ? { ex: best[1], exJa: splitJa(best[2]).main } : null;
+    } catch (e) { return null; }
+  }
+  function famHtml(word, sentence) {
+    const f = famFor(word), lw = String(word).toLowerCase();
+    let h = '';
+    if (f && f.items.length > 1) {
+      h += '<div class="fm">🔤 <span class="fmh">仲間の言葉</span>' + f.items.map(it => '<div class="fmi' + (it.w.toLowerCase() === lw || it.w.toLowerCase() === f.k ? ' me' : '') + '"><span class="ps">' + esc(it.pos) + '</span> <b>' + esc(it.w) + '</b>　' + esc(it.ja) + '</div>').join('') + '</div>';
+    }
+    // 例文：タップした形 → 同じ家族の別の形 → アプリの中の文
+    let ex = null;
+    if (f) { const me = f.items.find(it => it.ex && (it.w.toLowerCase() === lw || it.w.toLowerCase() === f.k)); if (me) ex = me; }
+    if (!ex) ex = famAppExample(word, sentence);
+    if (!ex && f) ex = f.items.find(it => it.ex) || null;
+    if (ex && ex.ex) h += '<div class="fx">📝 <span class="fmh">例文</span><div class="fxe">' + esc(ex.ex) + ' <button type="button" class="fxs" data-wtsay="' + esc(ex.ex) + '">🔊</button></div>' + (ex.exJa ? '<div class="fxj">' + esc(ex.exJa) + '</div>' : '') + '</div>';
+    return h;
+  }
   async function wtShow(span) {
     wtClose(); wtCss(); span.classList.add('on');
-    await wtLoad();
+    await Promise.all([wtLoad(), famLoad()]);
     if (!span.classList.contains('on')) return;
     const word = span.textContent, host = span.closest('.wt-en');
     const words = Array.from(host.querySelectorAll('.wt')), wi = words.indexOf(span);
     const sentence = words.map(e => e.textContent).join(' ');
-    const loc = wtLocal(word), ids = wtIdioms(sentence, wi);
+    let loc = wtLocal(word); const ids = wtIdioms(sentence, wi);
+    // 辞書にない単語でも、仲間の言葉のデータにあればその意味を使う（自動翻訳より正確）
+    if (!loc) { const f = famFor(word); const it = f && f.items.find(x => x.w.toLowerCase() === f.k && x.ja); if (it) loc = { k: f.k, ja: it.ja, pos: it.pos }; }
     const pop = document.createElement('div'); pop.id = 'wtPop';
     // 熟語に入っている語なら、熟語の意味を先に大きく出す（単語の意味はその下に）
     const idHtml = ids.map((x, i) => '<div class="id' + (i === 0 ? ' id1' : '') + '">💡 <b>' + esc(x[0]) + '</b><span class="ps id">熟語</span>　' + esc(x[1]) + '</div>').join('');
     let pos = loc && loc.pos ? loc.pos : '';
     const body = mean => (ids.length ? idHtml : '') + '<div' + (ids.length ? ' class="wd"' : '') + '><b>' + esc(word) + '</b>' + (pos ? '<span class="ps">' + esc(pos) + '</span>' : '') + '　' + mean + '</div>' +
-      '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
+      famHtml(word, sentence) + '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
     let mean = loc ? esc(loc.ja) : '<span style="opacity:0.7;">調べています…</span>';
     pop.innerHTML = body(mean);
     document.body.appendChild(pop);
@@ -2638,9 +2692,75 @@
     const t = tag === 'span' ? 'span' : 'div';
     return '<' + t + ' class="grammar-line no-wt">' + g.map(x => '<details><summary>📖 <b>文法</b>：' + esc(x[0]) + '</summary><div class="grammar-body">' + esc(x[1]) + '</div></details>').join('') + '</' + t + '>';
   }
+  // 🔄 言いかえ・反対（swap-data.js の window.SWAP）。英文の中の言葉を自動で探す（最大3つ、文の順）
+  const SWAP_GUARD = {
+    'very': { after: /^\s+much\b/i },
+    'kind of': { before: /\b(what|this|that|any|some|the|a|every|all|which|my|your|our|his|her|their)\s+$/i },
+    'sort of': { before: /\b(what|this|that|any|some|the|a|every|all|which|my|your|our|his|her|their)\s+$/i },
+    'a little': { after: /^\s+(bit|while|more|less|longer|\w+er)\b/i },
+    'a bit': { after: /^\s+(of|more|less|longer|\w+er)\b/i },
+    'a lot': { after: /^\s+of\b/i },
+    'easy': { before: /take it\s+$/i },
+    'new': { after: /^\s+year/i },
+    'big': { after: /^\s+(fan|deal)\b/i },
+    'want': { before: /\b(do|does|did|don't|didn't|doesn't)\s+(you|i|we|they|he|she)?\s*$/i },
+    'honest': { before: /to be\s+$/i },
+    'early': { after: /^\s+night/i },
+    'safe': { before: /home\s+$/i },
+    'often': { before: /more\s+$/i },
+    'cold': { before: /the\s+$/i }
+  };
+  let swapKeys = null;
+  function swapParse(str) { return String(str || '').split('|').filter(Boolean).map(x => { const i = x.indexOf('='); return i < 0 ? [x, ''] : [x.slice(0, i), x.slice(i + 1)]; }); }
+  function swapFor(en) {
+    const src = (typeof window !== 'undefined' && window.SWAP) || null;
+    if (!src || !en) return [];
+    if (!swapKeys) swapKeys = Object.keys(src).sort((a, b) => b.length - a.length).map(k => [k, new RegExp('(^|[^a-z\'])(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![a-z\'])', 'ig')]);
+    const t = String(en).replace(/[’‘]/g, "'");
+    if (swapKeys.some(([k]) => k === t.toLowerCase().replace(/[\s.!?,]+$/, '').trim())) return [];
+    const hits = [], used = [];
+    swapKeys.forEach(([k, re]) => {
+      re.lastIndex = 0; let m;
+      while ((m = re.exec(t))) {
+        const st = m.index + m[1].length, ed = st + m[2].length, g = SWAP_GUARD[k];
+        if (g && ((g.after && g.after.test(t.slice(ed))) || (g.before && g.before.test(t.slice(0, st))))) continue;
+        if (used.some(u => st < u[1] && ed > u[0])) continue;
+        used.push([st, ed]); hits.push({ k, st, ed, word: m[2], v: src[k] });
+        break;
+      }
+    });
+    return hits.sort((a, b) => a.st - b.st).slice(0, 3).map(h => {
+      const repl = w => {
+        let r = w, head = t.slice(0, h.st);
+        if (/^[A-Z]/.test(h.word) && h.st === 0) r = r.charAt(0).toUpperCase() + r.slice(1);
+        // a / an を入れ替えた言葉に合わせる（a great → an amazing）
+        head = head.replace(/\b([Aa])(n?)(\s+)$/, (m0, a, n, sp) => a + (/^[aeiou]/i.test(r) ? 'n' : '') + sp);
+        return head + r + t.slice(h.ed);
+      };
+      return { word: h.word, alt: swapParse(h.v[0]).map(a => [a[0], a[1], repl(a[0])]), opp: swapParse(h.v[1]), tip: h.v[2] || '' };
+    }).filter(h => h.alt.length || h.opp.length);
+  }
+  function swapHtml(en, tag) {
+    const hs = swapFor(en); if (!hs.length) return '';
+    const t = tag === 'span' ? 'span' : 'div';
+    return '<' + t + ' class="swap-line no-wt">🔄 <b>言いかえ・反対</b>' + hs.map(h =>
+      '<span class="swap-row"><span class="swap-key">' + esc(h.word) + '</span>' +
+      (h.alt.length ? '<span class="swap-alts">≒ ' + h.alt.map(a => '<button type="button" class="swap-chip" data-swap="' + esc(a[2]) + '">' + esc(a[0]) + (a[1] ? '<small>' + esc(a[1]) + '</small>' : '') + '</button>').join('') + '</span>' : '') +
+      (h.opp.length ? '<span class="swap-opp">↔ 反対：' + h.opp.map(o => '<b>' + esc(o[0]) + '</b>' + (o[1] ? '（' + esc(o[1]) + '）' : '')).join('・') + '</span>' : '') +
+      (h.tip ? '<span class="swap-tip">💡 ' + esc(h.tip) + '</span>' : '') + '</span>').join('') +
+      '<span class="swap-out" hidden></span></' + t + '>';
+  }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.swap-chip'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const box = b.closest('.swap-line'), out = box && box.querySelector('.swap-out'), sen = b.getAttribute('data-swap');
+    box.querySelectorAll('.swap-chip.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+    if (out) { out.hidden = false; out.textContent = '🔊 ' + sen; }
+    try { speak(sen, 'en-US'); } catch (er) {}
+  }, true);
   function nuanceHtml(en, tag) {
     const t = nuanceFor(en);
-    return (t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '') + grammarHtml(en, tag);
+    return (t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '') + swapHtml(en, tag) + grammarHtml(en, tag);
   }
   // el に「🎬 場面：…」を出す（無ければ隠す）。el が無ければ、anchor の直後に作る
   function renderUsage(target, en) {
@@ -4401,7 +4521,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v177';
+  const APP_VERSION = 'v178';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4413,7 +4533,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

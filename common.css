@@ -298,6 +298,17 @@ body.menu-open { overflow: hidden; }
 
 /* 🎙️ 声で答えたときの録音が 👂 で聞けるとき */
 .vt-play.has-voice { background: #dcfce7; border-color: #22c55e; box-shadow: 0 0 0 2px #bbf7d0; }
+.swap-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #134e4a; background: #f0fdfa; border-left: 3px solid #14b8a6; border-radius: 6px; padding: 0.4rem 0.65rem; margin-top: 0.45rem; word-break: break-word; font-weight: normal; }
+.swap-row { display: block; padding: 0.3rem 0; border-top: 1px dashed #99f6e4; }
+.swap-row:first-of-type { border-top: none; }
+.swap-key { display: inline-block; font-weight: 800; background: #fef3c7; border-radius: 4px; padding: 0 4px; margin-right: 4px; }
+.swap-alts { display: inline; }
+.swap-chip { display: inline-flex; align-items: baseline; gap: 3px; margin: 2px 3px 2px 0; padding: 2px 8px; border: 1px solid #5eead4; background: #fff; color: #0f766e; border-radius: 999px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+.swap-chip small { font-weight: normal; color: #64748b; font-size: 0.72rem; }
+.swap-chip.on { background: #ccfbf1; }
+.swap-opp { display: block; color: #9f1239; margin-top: 2px; }
+.swap-tip { display: block; color: #475569; font-size: 0.8rem; margin-top: 2px; }
+.swap-out { display: block; margin-top: 0.35rem; padding: 0.3rem 0.5rem; background: #fff; border-radius: 6px; font-weight: 700; color: #0f766e; }
 .nuance-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #3b0764; background: #f5f3ff; border-left: 3px solid #8b5cf6; border-radius: 6px; padding: 0.4rem 0.65rem; margin-top: 0.45rem; word-break: break-word; font-weight: normal; }
 .grammar-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #14532d; background: #f0fdf4; border-left: 3px solid #22c55e; border-radius: 6px; padding: 0.35rem 0.65rem; margin-top: 0.4rem; word-break: break-word; font-weight: normal; }
 .grammar-line details + details { margin-top: 0.3rem; border-top: 1px dashed #bbf7d0; padding-top: 0.3rem; }
