@@ -2297,6 +2297,78 @@
     ["I think it's because we haven't learned enough about each other's culture yet.", "まだお互いの文化を十分知らないからだと思う（I think it's because ～）", "〔Gemini〕 日曜の話し合い・言い方"],
     ["I think we're talking past each other.", "話がかみ合ってない気がする（talk past each other）", "〔Gemini〕 日曜の話し合い・言い方"],
     ["If you ever need help, just let me know.", "もし万が一助けが必要になったら、いつでも言ってね（if ＋ ever）", "〔Gemini〕 日曜の話し合い・言い方"]
+   ] },
+   { id: 'others-20261213', items: [
+    ["How long are you going to stay angry at me?", "いつまで私に怒ってるつもり？（stay ＋形容詞＝〜のままでいる）", "〔他アプリ・会話〕"],
+    ["I'm often awake after midnight.", "よく夜中の12時過ぎまで起きてる（頻度の副詞は be 動詞の後ろ）", "〔他アプリ・ひとこと〕"],
+    ["He always gets the highest grades.", "彼はいつも一番いい成績を取る（highest＝最上級）", "〔他アプリ・ひとこと〕"],
+    ["Let's not have pizza.", "ピザはやめておこう（Let's not ～）", "〔他アプリ・ひとこと〕"],
+    ["How many hours did you watch TV for?", "何時間テレビを見たの？", "〔他アプリ・会話〕"],
+    ["How long did you study for?", "どのくらい勉強したの？", "〔他アプリ・会話〕"],
+    ["He promised not to send an email to Alex.", "彼はアレックスにメールを送らないと約束した（not to ～）", "〔他アプリ・ひとこと〕"],
+    ["Whose umbrella did you take?", "誰の傘を持っていったの？（whose ＋名詞）", "〔他アプリ・会話〕"],
+    ["Where are the napkins? They're over there.", "ナプキンはどこ？あちらです", "〔他アプリ・会話〕"],
+    ["You can't just walk away. We need to talk about this!", "ただ立ち去るなんてだめ。このことを話し合わないと！（walk away）", "〔他アプリ・会話〕"],
+    ["I love all my children equally.", "子どもたちみんなを平等に愛してる（equally＝平等に）", "〔他アプリ・副詞〕"],
+    ["I'll get the next round.", "次（の一杯）は私がおごるね（get the next round）", "〔他アプリ・会話〕"],
+    ["Here, lie on your back.", "はい、仰向けに寝て（lie on your back）", "〔他アプリ・ひとこと〕"],
+    ["Can you untie my shoes for me?", "靴ひもをほどいてくれる？（untie＝ほどく）", "〔他アプリ・ひとこと〕"],
+    ["You look different in a good way.", "いい意味で、雰囲気変わったね（in a good way）", "〔他アプリ・会話〕"],
+    ["Do you trust him to back you?", "彼が後ろ盾になってくれると信じてる？（back＝支持する）", "〔他アプリ・ひとこと〕"],
+    ["So, are you involved with anyone right now?", "それで、今付き合ってる人はいるの？（be involved with）", "〔他アプリ・会話〕"],
+    ["Turn around. Let me see what's on your shirt.", "後ろ向いて。シャツに何が付いてるか見せて（turn around）", "〔他アプリ・会話〕"],
+    ["They brought you an exclusive interview.", "独占インタビューをお届けしました（exclusive＝独占の）", "〔他アプリ・ひとこと〕"],
+    ["Here comes the bus!", "バスが来た！（Here comes ～）", "〔他アプリ・ひとこと〕"],
+    ["We like to call ourselves the Fantastic Five.", "自分たちのことをファンタスティック・ファイブって呼んでるんだ（ourselves）", "〔他アプリ・会話〕"],
+    ["We need to break this story tonight.", "今夜このニュースを報道しないと（break a story＝報道する）", "〔他アプリ・ひとこと〕"],
+    ["She thought the dress was ugly, but made no comment.", "ドレスがダサいと思ったけど、何も言わなかった（make no comment）", "〔他アプリ・ひとこと〕"],
+    ["Sorry! I'm a bit late, aren't I?", "ごめん！ちょっと遅れたよね？（aren't I?）", "〔他アプリ・会話〕"],
+    ["I tried to convince my parents to get back together.", "両親を復縁させようと説得した（convince 人 to ～／get back together＝よりを戻す）", "〔他アプリ・会話〕"],
+    ["Let's get some popcorn in the meantime.", "それまでにポップコーンを買おう（in the meantime）", "〔他アプリ・会話〕"],
+    ["He's super kind and funny.", "彼はすごく優しくて面白いよ（super＝すごく・くだけた副詞）", "〔他アプリ・副詞〕"],
+    ["I'm five foot two, or 157 cm.", "5フィート2インチ、つまり157センチ（or＝つまり）", "〔他アプリ・ひとこと〕"],
+    ["Our main focus should be on our customers.", "一番の焦点はお客さんであるべきだ（focus on）", "〔他アプリ・ひとこと〕"],
+    ["Some people stay married just for the sake of their children.", "子どものためだけに結婚生活を続ける人もいる（for the sake of）", "〔他アプリ・会話〕"],
+    ["I figured you'd be hungry since you didn't eat lunch.", "昼ご飯食べてないから、お腹すいてると思ったんだ（figure＝〜だと思う）", "〔他アプリ・会話〕"],
+    ["Our library has a variety of books to choose from.", "うちの図書館にはいろいろな本がある（a variety of）", "〔他アプリ・ひとこと〕"],
+    ["Why do you keep yelling at me? I can't take it anymore!", "なんで怒鳴り続けるの？もう耐えられない！（keep ～ing／can't take it）", "〔他アプリ・会話〕"],
+    ["That's a pretty old-fashioned way of thinking, don't you think?", "それってかなり古い考え方だよね？（don't you think?）", "〔他アプリ・会話〕"],
+    ["He's watching TV in the den, I think.", "書斎でテレビ見てると思うよ（den＝家族がくつろぐ小部屋）", "〔他アプリ・会話〕"],
+    ["It's not polite to mock people's accents.", "人のアクセントをからかうのは失礼だよ（mock＝からかう）", "〔他アプリ・会話〕"],
+    ["It's just that I don't like pizza. Sorry.", "ただピザが好きじゃないだけなんだ、ごめんね（It's just that ～）", "〔他アプリ・会話〕"],
+    ["I think you did a really good job.", "本当によくやったと思うよ（do a good job）", "〔他アプリ・会話〕"],
+    ["It'll take another hour or so.", "あと1時間くらいかかるかな（or so＝〜くらい）", "〔他アプリ・ひとこと〕"],
+    ["She won twice in a row.", "彼女は2回連続で勝った（in a row）", "〔他アプリ・ひとこと〕"],
+    ["I've never skied before, but here goes! Wish me luck!", "スキーは初めてだけど、それっ！幸運を祈ってて！（Here goes!）", "〔他アプリ・会話〕"],
+    ["The food was decent, but the service was terrible.", "料理はまずまずだったけど、サービスは最悪だった（decent＝まあまあの）", "〔他アプリ・会話〕"],
+    ["Construction work is physically exhausting.", "建設作業は体力的にきつい（physically＝肉体的に）", "〔他アプリ・ひとこと〕"],
+    ["It'll take longer than five minutes.", "5分よりもっとかかるよ（take longer than）", "〔他アプリ・ひとこと〕"],
+    ["I wanted to go, but the ticket prices were insane!", "行きたかったけど、チケット代がとんでもなかった！（insane）", "〔他アプリ・会話〕"],
+    ["Everything will work out. I promise.", "全部うまくいくよ。約束する（work out）", "〔他アプリ・会話〕"],
+    ["I neither know nor care.", "知らないし、興味もない（neither A nor B）", "〔他アプリ・ひとこと〕"],
+    ["decent", "まあまあの・ちゃんとした（ディーセント）", "〔他アプリ・形容詞〕 例：It's a decent place.（まあまあいいお店だよ）"],
+    ["insane", "とんでもない・ばかげた（インセイン）", "〔他アプリ・形容詞〕 例：The line was insane.（行列がすごかった）"],
+    ["exclusive", "独占の・限定の（イクスクルーシヴ）", "〔他アプリ・形容詞〕 例：It's an exclusive offer.（限定の特典だよ）"],
+    ["old-fashioned", "古風な・考えが古い", "〔他アプリ・形容詞〕 例：I'm a little old-fashioned.（ちょっと考えが古いかも）"],
+    ["physically", "肉体的に・体力的に", "〔他アプリ・副詞〕 例：I'm physically tired, but happy.（体は疲れてるけど幸せ）"],
+    ["equally", "平等に・同じくらい", "〔他アプリ・副詞〕 例：Let's split it equally.（割り勘にしよう）"],
+    ["super", "すごく（くだけた言い方）", "〔他アプリ・副詞〕 例：That was super fun!（すごく楽しかった！）"],
+    ["in the meantime", "その間に・それまでに", "〔他アプリ・熟語〕 例：I'll wait here in the meantime.（その間ここで待ってる）"],
+    ["for the sake of", "〜のために", "〔他アプリ・熟語〕 例：for the sake of my health（健康のために）"],
+    ["a variety of", "さまざまな", "〔他アプリ・熟語〕 例：They have a variety of drinks.（いろんな飲み物がある）"],
+    ["in a row", "続けて・連続で", "〔他アプリ・熟語〕 例：three days in a row（3日連続で）"],
+    ["or so", "〜くらい", "〔他アプリ・熟語〕 例：in ten minutes or so（10分くらいで）"],
+    ["here goes", "よし、いくぞ", "〔他アプリ・熟語〕 例：Okay, here goes!（よし、いくぞ！）"],
+    ["get back together", "よりを戻す", "〔他アプリ・熟語〕 例：Did they get back together?（あの二人、よりを戻したの？）"],
+    ["walk away", "立ち去る・関わるのをやめる", "〔他アプリ・熟語〕 例：Don't just walk away.（黙って行かないで）"],
+    ["can't take it anymore", "もう耐えられない", "〔他アプリ・熟語〕 例：I can't take this heat anymore.（この暑さ、もう無理）"],
+    ["in a good way", "いい意味で", "〔他アプリ・熟語〕 例：You're weird in a good way.（いい意味で変わってるね）"],
+    ["be involved with", "〜と関わっている・付き合っている", "〔他アプリ・熟語〕 例：I don't want to get involved.（関わりたくない）"],
+    ["figure", "（状況から）〜だと思う", "〔他アプリ・単語〕 例：I figured you'd say that.（そう言うと思った）"],
+    ["mock", "からかう・ばかにする（モック）", "〔他アプリ・単語〕 例：Don't mock me!（からかわないで！）"],
+    ["convince", "説得する・納得させる（コンヴィンス）", "〔他アプリ・単語〕 例：You convinced me.（納得したよ）"],
+    ["untie", "ほどく（アンタイ）", "〔他アプリ・単語〕 例：Can you untie this knot?（この結び目ほどける？）"],
+    ["den", "家族がくつろぐ小部屋・書斎", "〔他アプリ・単語〕"]
    ] }
   ];
   function applyBundledPacks() {
@@ -3421,7 +3493,7 @@
       document.head.appendChild(st);
     }
     if (window.KANA_DICT) return kanaWatch();
-    const s = document.createElement('script'); s.src = 'kana-data.js?v=11'; s.onload = kanaWatch; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'kana-data.js?v=12'; s.onload = kanaWatch; document.head.appendChild(s);
   }
 
   /* ---------- 汎用の保存ヘルパー・日付 ---------- */
@@ -4330,7 +4402,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v174';
+  const APP_VERSION = 'v175';
   window.EA = {
     speakThen,
     APP_VERSION,
