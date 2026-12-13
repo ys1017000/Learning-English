@@ -4402,7 +4402,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v175';
+  const APP_VERSION = 'v176';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4424,15 +4424,20 @@
     getDmNotes, saveDmNotes, getTalks, saveTalks
   };
 
-  /* ---------- ☰ メニュー（全ページ共通。画面下のナビとページ内のリンク列の代わり） ---------- */
-  const MENU = [
-    { items: [['index.html', '🏠 ホーム'], ['roadmap.html', '🔥 今日の練習'], ['sukima.html', '⏰ すきま復習'], ['search.html', '🔍 検索']] },
-    { title: '📖 まなぶ', items: [['grammar.html', '📖 文法ノート']] },
-    { title: '✏️ れんしゅう', items: [['pattern.html', '🔁 型練習'], ['quiz.html', '❓ クイズ・声に出すカード'], ['chunk.html', '🧩 長い文の練習'], ['kudaki.html', '🔄 かみくだき英語'], ['reading.html', '📰 長文を読む'], ['listen.html', '🎧 聞き流し'], ['longlisten.html', '🎧 長文リスニング・シャドーイング'], ['rephrase.html', '👂 聞いて言い直す'], ['nuancequiz.html', '🔍 ニュアンスクイズ'], ['quiz.html?format=drill&genre=PREMEET', '📅 会う前のカード'], ['writing.html', '✍️ 英作文'], ['answer.html', '💬 質問への答え方']] },
-    { title: '💬 会うとき', items: [['translator.html', '💬 会話（翻訳）'], ['topics.html', '🎲 話題カード'], ['nihongo.html', '🇯🇵 日本語を教える']] },
-    { title: '📝 ふり返り', items: [['recap.html', '📝 会話ふり返り'], ['diary.html', '📔 英語日記'], ['dmnote.html', '📩 DMノート'], ['report.html', '🏆 成果レポート']] },
-    { sep: true, items: [['index.html#settings', '⚙️ 設定・バックアップ']] }
+  /* ---------- ☰ メニュー（全ページ共通。画面下のナビとページ内のリンク列の代わり） ----------
+     v176：日本語アプリと同じ「カテゴリ → 練習」の2タップ。カテゴリは折りたたみ（1つ開くとほかは閉じる）、
+     今いるページのカテゴリは最初から開く。ホームの「練習をえらぶ」も同じ分け方（EA.menuCatsHtml）。
+     [リンク, アイコン, ラベル] */
+  const MENU_TOP = [['index.html', '🏠', 'ホーム'], ['roadmap.html', '🔥', '今日の練習']];
+  const MENU_CATS = [
+    { id: 'speak', icon: '🗣️', title: '話す', items: [['pattern.html', '🔁', '型練習'], ['chunk.html', '🧩', '長い文の練習'], ['kudaki.html', '🔄', 'かみくだき英語'], ['answer.html', '💬', '質問への答え方'], ['writing.html', '✍️', '英作文']] },
+    { id: 'card', icon: '🃏', title: 'カード・クイズ', items: [['quiz.html', '❓', 'クイズ・声に出すカード'], ['sukima.html', '⏰', 'すきま復習'], ['quiz.html?format=drill&genre=PREMEET', '📅', '会う前のカード'], ['nuancequiz.html', '🔍', 'ニュアンスクイズ']] },
+    { id: 'listen', icon: '🎧', title: '聞く・読む', items: [['listen.html', '🎧', '聞き流し'], ['longlisten.html', '🎙️', '長文リスニング・シャドーイング'], ['rephrase.html', '👂', '聞いて言い直す'], ['reading.html', '📰', '長文を読む']] },
+    { id: 'learn', icon: '📚', title: '学ぶ・調べる', items: [['grammar.html', '📖', '文法ノート'], ['search.html', '🔍', '検索']] },
+    { id: 'meet', icon: '💞', title: '会うとき', items: [['translator.html', '💬', '会話（翻訳）'], ['topics.html', '🎲', '話題カード'], ['nihongo.html', '🇯🇵', '日本語を教える']] },
+    { id: 'recap', icon: '📝', title: 'ふり返り', items: [['recap.html', '📝', '会話ふり返り'], ['diary.html', '📔', '英語日記'], ['dmnote.html', '📩', 'DMノート'], ['report.html', '🏆', '成果レポート']] }
   ];
+  const MENU_BOTTOM = [['index.html#settings', '⚙️', '設定・バックアップ']];
   // 今いるページ（quiz.html は「会う前」かどうかで分ける）
   function menuActive(href) {
     const page = (location.pathname.split('/').pop() || 'index.html');
@@ -4445,6 +4450,29 @@
     if (hp === 'quiz.html') return hq ? premeet : !premeet;
     return true;
   }
+  function menuLink(m, withActive) {
+    const on = withActive !== false && menuActive(m[0]);
+    return '<a href="' + m[0].replace(/&/g, '&amp;') + '" class="menu-link' + (on ? ' active' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' +
+      '<span class="mi">' + m[1] + '</span><span class="ml">' + m[2] + '</span></a>';
+  }
+  // カテゴリの折りたたみ（☰ とホームで共通）。withActive=false ならホーム用（色付き・最初から開くをしない）
+  function menuCatsHtml(withActive) {
+    return MENU_CATS.map(c => {
+      const open = withActive !== false && c.items.some(m => menuActive(m[0]));
+      return '<details class="nav-cat" data-cat="' + c.id + '"' + (open ? ' open' : '') + '>' +
+        '<summary><span class="mi">' + c.icon + '</span><span class="ml">' + c.title + '</span><span class="nav-n">' + c.items.length + '</span></summary>' +
+        '<div class="nav-items">' + c.items.map(m => menuLink(m, withActive)).join('') + '</div></details>';
+    }).join('');
+  }
+  // 1つ開いたらほかは閉じる（目的の練習だけ見える）
+  function menuOneOpen(root) {
+    if (!root) return;
+    root.addEventListener('toggle', e => {
+      const d = e.target; if (!d.matches || !d.matches('details.nav-cat') || !d.open) return;
+      root.querySelectorAll('details.nav-cat[open]').forEach(x => { if (x !== d) x.open = false; });
+    }, true);
+  }
+  EA.menuCatsHtml = menuCatsHtml; EA.menuOneOpen = menuOneOpen;
   function buildMenu() {
     const header = document.querySelector('header');
     if (!header || document.getElementById('menuDrawer')) return;
@@ -4459,17 +4487,10 @@
     const overlay = document.createElement('div'); overlay.className = 'menu-overlay';
     const drawer = document.createElement('div'); drawer.className = 'menu-drawer'; drawer.id = 'menuDrawer';
     drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-label', 'メニュー'); drawer.setAttribute('aria-hidden', 'true');
-    let html = '<div class="menu-head"><b>心をつなぐ英語表現</b><button class="menu-close" type="button" aria-label="メニューを閉じる">✕</button></div>';
-    MENU.forEach(sec => {
-      if (sec.sep) html += '<hr class="menu-sep">';
-      if (sec.title) html += '<div class="menu-sec">' + sec.title + '</div>';
-      sec.items.forEach(([href, label]) => {
-        const on = menuActive(href);
-        html += '<a href="' + href.replace(/&/g, '&amp;') + '"' + (on ? ' class="active" aria-current="page"' : '') + '>' + label + '</a>';
-      });
-    });
-    drawer.innerHTML = html;
+    drawer.innerHTML = '<div class="menu-head"><b>💬 心をつなぐ英語表現</b><button class="menu-close" type="button" aria-label="メニューを閉じる">✕</button></div>' +
+      MENU_TOP.map(m => menuLink(m)).join('') + '<hr class="menu-sep">' + menuCatsHtml() + '<hr class="menu-sep">' + MENU_BOTTOM.map(m => menuLink(m)).join('');
     document.body.appendChild(overlay); document.body.appendChild(drawer);
+    menuOneOpen(drawer);
     const open = () => { drawer.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('menu-open'); btn.setAttribute('aria-expanded', 'true'); drawer.setAttribute('aria-hidden', 'false'); };
     const close = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); drawer.setAttribute('aria-hidden', 'true'); };
     btn.addEventListener('click', open);

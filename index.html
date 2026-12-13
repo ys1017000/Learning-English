@@ -60,6 +60,10 @@
       <h2>🗺 今日の学習メニュー</h2>
       <div id="roadBody"></div>
     </div>
+    <div class="card home-nav" id="homeNav">
+      <h2>🧭 練習をえらぶ</h2>
+      <div id="homeCats"></div>
+    </div>
     <div class="card">
       <h2>🔁 復習</h2>
       <p class="muted" id="dueSummary" style="margin-bottom:0.75rem;"></p>
@@ -485,6 +489,7 @@
       render();
     })();
   </script>
+  <script>try { var hc = document.getElementById('homeCats'); hc.innerHTML = EA.menuCatsHtml(false); EA.menuOneOpen(hc); } catch (e) {}</script>
   <script>try { document.getElementById('appVersion').textContent = 'version ' + EA.APP_VERSION; } catch (e) {}</script>
 </body>
 </html>

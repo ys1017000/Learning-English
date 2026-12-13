@@ -274,9 +274,26 @@ header .menu-left { display: flex; align-items: center; min-width: 0; }
 .menu-head b { color: var(--primary); font-size: 1rem; }
 .menu-close { background: none; border: none; font-size: 1.3rem; color: var(--text-muted); cursor: pointer; padding: 4px 6px; }
 .menu-sec { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); padding: 0.8rem 1rem 0.25rem; }
-.menu-drawer a { display: block; padding: 0.6rem 1rem; color: var(--text); text-decoration: none; font-size: 0.95rem; border-left: 4px solid transparent; }
-.menu-drawer a.active { background: #eef2ff; color: var(--primary); font-weight: 700; border-left-color: var(--primary); }
-.menu-sep { border: none; border-top: 1px solid var(--border); margin: 0.7rem 0; }
+.menu-drawer { padding-left: 0.6rem; padding-right: 0.6rem; }
+.menu-head { padding: 0 0.4rem 0.5rem; }
+.menu-link { display: flex; align-items: center; gap: 10px; padding: 0.6rem 0.6rem; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 0.95rem; font-weight: 700; }
+.menu-link .mi, .nav-cat .mi { font-size: 1.2rem; width: 1.6rem; text-align: center; flex: 0 0 auto; }
+.menu-link .ml, .nav-cat .ml { min-width: 0; }
+.menu-link.active { background: #eef2ff; color: var(--primary); }
+.menu-link:active { background: #eef2ff; }
+.menu-sep { border: none; border-top: 1px solid var(--border); margin: 0.5rem 0.2rem; }
+details.nav-cat { border-radius: 12px; }
+details.nav-cat > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 0.65rem 0.6rem; font-weight: 800; font-size: 0.98rem; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+details.nav-cat > summary::-webkit-details-marker { display: none; }
+details.nav-cat > summary::after { content: '▸'; margin-left: 0.3rem; color: var(--text-muted); transition: transform 0.15s; }
+details.nav-cat[open] > summary::after { transform: rotate(90deg); }
+details.nav-cat[open] > summary { background: #f1f2fd; }
+details.nav-cat .nav-n { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); font-weight: 700; }
+details.nav-cat .nav-items { padding: 0.15rem 0 0.4rem 0.6rem; border-left: 2px solid #c7d2fe; margin-left: 1.3rem; }
+details.nav-cat .nav-items .menu-link { padding-top: 0.45rem; padding-bottom: 0.45rem; font-size: 0.92rem; }
+.home-nav details.nav-cat { border: 1px solid var(--border); margin-bottom: 0.45rem; background: #fff; }
+.home-nav details.nav-cat > summary { font-size: 1.02rem; }
+.home-nav .menu-link::after { content: '›'; margin-left: auto; color: var(--text-muted); }
 body.menu-open { overflow: hidden; }
 
 /* 🎙️ 声で答えたときの録音が 👂 で聞けるとき */
