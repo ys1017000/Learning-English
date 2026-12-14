@@ -276,6 +276,51 @@
       ["It's really sincere of you to tell me that.", "そう話してくれるのは、すごく誠実だと思う。（It's ～ of you to …）", "自分のDMの言葉", 2]
       ] }
   ];
+  // 🔁 先週のカード（2026-12-14〜20）：第6週カード（後半は日曜の話し合いで出せなかった）＋日曜の話し合いカードを、
+  // 種類が偏らないように混ぜて月〜土に同じくらいずつ。日曜は全部を通しで（言えなかったものから）
+  var W6_CARDS = [
+      ["I wasn't sure how to act around you.", "どう接したらいいか分からなかった（act around 人：〜の前でふるまう）", "第6週・不安を伝える"],
+      ["I felt like you were keeping some distance.", "距離を置かれている気がした（keep distance：距離を置く）", "第6週・不安を伝える"],
+      ["I didn't want to get my hopes up.", "期待しすぎないようにしてた（get one's hopes up：期待をふくらませる）", "第6週・不安を伝える"],
+      ["I was a little anxious about it.", "それがちょっと不安だった（anxious：アンクシャス）", "第6週・不安を伝える"],
+      ["I guess I got ahead of myself.", "早とちりしちゃったみたい（get ahead of oneself：先走る）", "第6週・すれ違いを防ぐ"],
+      ["I might have misunderstood you.", "私が誤解してたかも（might have＋過去分詞：〜したかも）", "第6週・すれ違いを防ぐ"],
+      ["Sorry, I didn't quite get that.", "ごめん、ちょっとよく分からなかった（get：理解する／not quite：完全には〜ない）", "第6週・すれ違いを防ぐ"],
+      ["It's difficult to keep guessing what you're thinking.", "何を考えてるか推測し続けるのはしんどい（keep -ing：〜し続ける）", "第6週・すれ違いを防ぐ"],
+      ["I'd rather you tell me directly.", "はっきり言ってくれるほうがいい（I'd rather you ～：あなたに〜してほしい）", "第6週・すれ違いを防ぐ"],
+      ["That's not necessarily a bad thing.", "それは必ずしも悪いことじゃないよ（necessarily：ネセセラリィ）", "第6週・すれ違いを防ぐ"],
+      ["I'm sorry if that caused any misunderstandings.", "誤解させていたらごめん（cause：引き起こす）", "第6週・謝る"],
+      ["I'm sorry if I hurt your feelings unintentionally.", "意図せず傷つけていたらごめん（unintentionally：アンインテンショナリィ）", "第6週・謝る"],
+      ["Sorry, I can be a bit too spontaneous sometimes.", "ごめん、ときどき思いつきで動きすぎちゃうんだ（spontaneous：スパンテイニアス）", "第6週・謝る"],
+      ["I genuinely care about you.", "心から大切に思ってる（genuinely：ジェニュインリィ）", "第6週・気遣う"],
+      ["I totally get why you feel that way.", "そう感じる理由、すごくよく分かる（get：分かる／totally：完全に）", "第6週・気遣う"],
+      ["You can be honest with me.", "正直に言っていいよ（be honest with 人）", "第6週・気遣う"],
+      ["I want to share my feelings without holding back.", "遠慮せずに気持ちを伝えたい（hold back：遠慮する・抑える）", "第6週・気遣う"],
+      ["I'll try to be more open with you.", "もっとオープンに話すようにするね（open：隠さない）", "第6週・気遣う"],
+      ["Honestly, I'm not completely comfortable with that.", "正直、それはあまり気が進まないかな（やわらかく断る）", "第6週・やわらかく断る"],
+      ["It's totally fine if you're busy.", "忙しかったら全然大丈夫だよ（相手の断りを受け止める）", "第6週・やわらかく断る"],
+      ["Maybe another time?", "また今度にしない？（やわらかく断る・延期）", "第6週・やわらかく断る"],
+      ["Take your time.", "ゆっくりでいいよ（急がなくていい）", "第6週・ペースを尊重"],
+      ["I don't want to put pressure on you.", "プレッシャーをかけたくない（put pressure on 人）", "第6週・ペースを尊重"],
+      ["I don't want to rush you.", "急かしたくないんだ（rush：急かす）", "第6週・ペースを尊重"]
+  ];
+  (function () {
+    var seen = {}, groups = [], gi = {};
+    W6_CARDS.concat(SPECIAL[0].cards).forEach(function (c) {
+      var k = String(c[0]).toLowerCase(); if (seen[k]) return; seen[k] = 1;
+      var g = c[2] || '';
+      if (!(g in gi)) { gi[g] = groups.length; groups.push([]); }
+      groups[gi[g]].push([c[0], c[1], c[2]]);
+    });
+    // 種類ごとに、その種類のカードを期間全体に等間隔でばらまく（どの日にも、いろいろな種類が同じ割合で入る）
+    var keyed = [];
+    groups.forEach(function (g, gn) { g.forEach(function (c, i) { keyed.push({ c: c, k: (i + 0.5) / g.length, gn: gn }); }); });
+    keyed.sort(function (a, b) { return a.k - b.k || a.gn - b.gn; });
+    var mixed = keyed.map(function (x) { return x.c; });
+    SPECIAL.push({ id: 'lastweek-review', from: '2026-12-14', to: '2026-12-20', finalAll: true,
+      title: '🔁 先週のカード', detail: '第6週カードと日曜の話し合いカードを、種類を混ぜて毎日同じくらいずつ。日本語を見て3秒以内に英語で言う → 音読×3。',
+      cards: mixed });
+  })();
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
   function specialDays(sp) { var out = [], k = sp.from; while (k <= sp.to && out.length < 60) { out.push(k); k = addDaysKey(k, 1); } return out; }
   // その日の差し替えカード（期間外は null）
