@@ -457,9 +457,11 @@
         ' <span class="rm-badge">' + esc(cur.t) + '</span></span><button class="tiny-btn" data-act="closeRun">✕ やめる</button></div>' +
         '<div class="rm-ja">' + esc(EA.splitJa(c.ja).main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill" id="timerFill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + EA.drillSecs() + '秒以内に声に出して言ってみよう</p>' +
-        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + linkNoteHtml(c.en) + nuanceHtml(c.en) + '<div class="muted note-line" id="noteLine" style="white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' + (c.tag ? '<div class="muted" style="text-align:center;">' + esc(c.tag) + '</div>' : '') + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') +
-        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + pinBtn(c.en, null) + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + EA.chunkBtnHtml(c.en, c.ja) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
+        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + '<div class="muted note-line" id="noteLine" style="white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' +
+        '<div class="ans-tools"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
+        EA.moreBoxHtml(linkNoteHtml(c.en) + nuanceHtml(c.en) + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') + (c.tag ? '<div class="muted more-tag">🏷 ' + esc(c.tag) + '</div>' : ''),
+          pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集">✏️ 補足を編集</button>') +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div id="preArea" style="text-align:center;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
         '<button class="btn" data-act="reveal" id="revealBtn">答えを見る</button>';
@@ -478,7 +480,7 @@
     function linkNoteHtml(en) {
       if (!EA.soundNotes) return '';
       const n = EA.soundNotes(en).filter(x => x[1]);
-      return n.length ? '<div class="muted no-wt" style="text-align:center; font-size:0.82rem; margin-top:0.15rem;">🔗 ' + n.map(x => esc(x[0]) + ' → ' + esc(x[1]) + '（' + esc(x[2]) + '）').join('　') + '</div>' : '';
+      return n.length ? '<div class="muted no-wt link-note" style="font-size:0.82rem; margin-top:0.3rem;">🔗 ' + n.map(x => esc(x[0]) + ' → ' + esc(x[1]) + '（' + esc(x[2]) + '）').join('　') + '</div>' : '';
     }
     const nuanceHtml = en => EA.nuanceHtml(en);
     function usageHtml(en) { const u = EA.usageFor(en); return u ? '<div class="usage-line">🎬 場面：' + esc(u) + '</div>' : ''; }

@@ -37,6 +37,7 @@
     quiz: { label: '❓ クイズで確認', href: 'quiz.html' },
     weak: { label: '🎯 弱点を復習', href: 'quiz.html?mode=weak' },
     chunk: { label: '🧩 今日の3文を始める', href: 'chunk.html?daily=1' },
+    kc: { label: '🧩 かたまりで言うを始める', href: 'katamari.html?daily=1' },
     kobun1: { label: '🗣 構文暗唱（中学レベル・10文）', href: 'quiz.html?format=drill&genre=' + encodeURIComponent('構文暗唱・中学レベル') },
     kobun2: { label: '🗣 構文暗唱（高校基礎・10文）', href: 'quiz.html?format=drill&genre=' + encodeURIComponent('構文暗唱・高校基礎') }
   };
@@ -504,6 +505,10 @@
         links: [], deck: 'lunch'
       });
       if (sp) { slots[slots.length - 1].title = sp.title + sc.length + '枚'; slots[slots.length - 1].detail = sp.detail + (dow > 1 && specialDays(sp).indexOf(spk) > 0 ? '前日の分も軽く復習。' : ''); }
+      // 🧩 かたまりで言う（毎日3分）：今日のカードのうち、まだスッと出ない文を、かたまりに分けて言ってからつなげる（katamari.html が終わったら完了にする）
+      if (!buffer) slots.push({ id: 'kc', when: '昼のあと（3分）', title: '🧩 かたまりで言う（5文）',
+        detail: '今日のカードから、まだスッと出ない文を5つ。日本語のかたまり → 英語のかたまりを1つずつ言ってから、つなげて全部。',
+        links: ['kc'] });
       // カードで一言日記（毎日5分）。木曜は夜のライティングがあるので出さない
       if (dow !== 4) slots.push({
         id: 'diary1', when: '夜（5分）', title: '✍ カードで一言日記',

@@ -252,7 +252,7 @@
     // まとめの各文：🔊・☆📍・🧩 と、開くと補足（ニュアンス・言いかえ・文法・場面）
     function sumExtra(en, ja) {
       const more = EA.nuanceHtml(en) + (EA.usageFor && EA.usageFor(en) ? '<div class="muted" style="font-size:0.8rem;">🎬 ' + esc(EA.usageFor(en)) + '</div>' : '');
-      return '<div class="pt-sumtools" style="display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:0.25rem;"><button class="icon-btn" data-act="sayEn" data-en="' + esc(en) + '" aria-label="読み上げ">🔊</button>' + favPinHtml(en, ja) + EA.chunkBtnHtml(en, ja) + '</div>' +
+      return '<div class="pt-sumtools" style="display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:0.25rem;"><button class="icon-btn" data-act="sayEn" data-en="' + esc(en) + '" aria-label="読み上げ">🔊</button>' + favPinHtml(en, ja) + '</div>' +
         (more ? '<details class="pt-more"><summary style="font-size:0.8rem; cursor:pointer;">🔍 補足を見る</summary>' + more + '</details>' : '');
     }
     function sceneHtml(p, x) { const n = PT.noteOf(p, x); return n && n.scene ? '<div class="pt-scene">🎬 ' + esc(n.scene) + '</div>' : ''; }
@@ -350,11 +350,11 @@
       if (slot.pr.card) {
         const tip = tipText(p, x), jaTxt = PT.jaOf(p, x);
         // ロードマップのカードと同じ補足（💡 型の補足 ＋ 🔍 ニュアンス・🔄 言いかえ・📖 文法・🗣 話し言葉／✉️ 書き言葉・🎬 場面）
-        $('ptTip').innerHTML = (tip ? '<div class="pt-tip note-line">💡 ' + esc(tip) + '</div>' : '') + EA.nuanceHtml(en) +
-          (EA.usageFor && EA.usageFor(en) ? '<div class="muted usage-line" style="font-size:0.82rem; text-align:left; margin-top:0.3rem;">🎬 ' + esc(EA.usageFor(en)) + '</div>' : '');
+        $('ptTip').innerHTML = (tip ? '<div class="pt-tip note-line">💡 ' + esc(tip) + '</div>' : '') +
+          EA.moreBoxHtml(EA.nuanceHtml(en) + (EA.usageFor && EA.usageFor(en) ? '<div class="usage-line">🎬 ' + esc(EA.usageFor(en)) + '</div>' : ''), '');
         // 🔊 お手本 ／ 🎙️ 発音チェック ／ 🔴 録音 ／ 👂 自分の声 → 自分で判定して次へ
         $('ptBtns').innerHTML = '<div class="pt-tools"><button class="icon-btn" data-act="sayAgain" aria-label="お手本をもう一回聞く">🔊</button><button class="icon-btn" data-act="saySlow" aria-label="ゆっくり聞く">🐢</button>' +
-          (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + EA.chunkBtnHtml(en, jaTxt) + favPinHtml(en, jaTxt) + '</div>' +
+          (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + favPinHtml(en, jaTxt) + '</div>' +
           '<div class="muted" id="ptVoiceNote" style="font-size:0.75rem; text-align:center; margin-bottom:0.4rem;">🎙️ 発音チェック ・ 🔴 録音 → 👂 自分の声で聞き比べ ・ 🔁 もう一回（記録しない）</div>' +
           '<div class="pt-row"><button class="btn" data-act="cardOk" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="cardNg" style="background:#be123c;">❌ 出なかった</button></div>';
         if ($('ptMic')) EA.attachPronunciation($('ptMic'), () => en, { onResult: r => heard(r), onError: m => { $('ptScore').textContent = m; } });

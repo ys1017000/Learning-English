@@ -2753,6 +2753,23 @@
     }
     return nuanceMap[usageKey(en)] || (writtenOf(en) ? nuanceMap[usageKey(writtenOf(en))] || '' : '');
   }
+  /* ---------- 🔍 くわしく（v181）：答えの下の補足をひとつの折りたたみにまとめる ----------
+     話し言葉／書き言葉・ニュアンス・言いかえ・文法・場面・音のつながり・型の入れ替えを中に入れて、見出しに入っているものの名前を並べる。
+     開いた／閉じたは端末に覚える（english_app_more_open）。tools は中の先頭に出すボタン（📍 ✏️ など） */
+  const MORE_KEY = 'english_app_more_open';
+  const MORE_LABELS = [['style-line', '話し方'], ['nuance-line', 'ニュアンス'], ['swap-line', '言いかえ'], ['grammar-line', '文法'], ['usage-line', '場面'], ['link-note', '音'], ['fr-box', '型']];
+  function moreBoxHtml(inner, tools, tag) {
+    inner = inner || ''; tools = tools || '';
+    if (!inner.trim() && !tools.trim()) return '';
+    const labels = MORE_LABELS.filter(l => inner.indexOf(l[0]) >= 0).map(l => l[1]);
+    let open = false; try { open = localStorage.getItem(MORE_KEY) === '1'; } catch (e) {}
+    return '<details class="more-box no-wt"' + (open ? ' open' : '') + '><summary><span>🔍 くわしく</span><span class="more-tags">' + esc(labels.join('・')) + '</span></summary>' +
+      (tools ? '<div class="more-tools">' + tools + '</div>' : '') + inner + '</details>';
+  }
+  if (typeof document !== 'undefined') document.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details.more-box')) return;
+    try { localStorage.setItem(MORE_KEY, d.open ? '1' : '0'); } catch (er) {}
+  }, true);
   /* ---------- 🧩 かたまりで練習（v180） ----------
      カードの文を意味のかたまりに分けて、「日本語のかたまり → 英語のかたまり」を1つずつ言ってから、最後に全部つなげて言う。
      かたまりの日本語は chunkcard-data.js（CARD_CHUNKS）。無い文は自動で区切って、日本語は自動翻訳 */
@@ -4526,7 +4543,7 @@
     // 赤い取り消し線の意味を添える（聞き落とされた単語）
     if (words.some(w => w.status === 'miss')) {
       const n = document.createElement('div'); n.className = 'chip-legend';
-      n.textContent = '赤い取り消し線＝聞き取ってもらえなかった単語。like you（ライキュー）のように前の単語とつながる所は聞き落とされやすいので、少しはっきり言ってみよう。';
+      n.textContent = '赤い線＝聞き取れなかった単語（つながる所は少しはっきり）';
       container.appendChild(n);
     }
   }
@@ -4598,9 +4615,10 @@
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
         '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
-        '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : '') +
-        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + chunkBtnHtml(p[1], p[2]) + '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
+        '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' +
+        '<div class="ans-tools"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
+        moreBoxHtml(usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : ''), '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>') +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
@@ -4742,7 +4760,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v180';
+  const APP_VERSION = 'v181';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4754,7 +4772,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
@@ -4770,7 +4788,7 @@
      [リンク, アイコン, ラベル] */
   const MENU_TOP = [['index.html', '🏠', 'ホーム'], ['roadmap.html', '🔥', '今日の練習']];
   const MENU_CATS = [
-    { id: 'speak', icon: '🗣️', title: '話す', items: [['pattern.html', '🔁', '型練習'], ['chunk.html', '🧩', '長い文の練習'], ['kudaki.html', '🔄', 'かみくだき英語'], ['answer.html', '💬', '質問への答え方'], ['writing.html', '✍️', '英作文']] },
+    { id: 'speak', icon: '🗣️', title: '話す', items: [['pattern.html', '🔁', '型練習'], ['katamari.html', '🧩', 'かたまりで言う'], ['chunk.html', '🧩', '長い文の練習'], ['kudaki.html', '🔄', 'かみくだき英語'], ['answer.html', '💬', '質問への答え方'], ['writing.html', '✍️', '英作文']] },
     { id: 'card', icon: '🃏', title: 'カード・クイズ', items: [['quiz.html', '❓', 'クイズ・声に出すカード'], ['sukima.html', '⏰', 'すきま復習'], ['quiz.html?format=drill&genre=PREMEET', '📅', '会う前のカード'], ['nuancequiz.html', '🔍', 'ニュアンスクイズ']] },
     { id: 'listen', icon: '🎧', title: '聞く・読む', items: [['listen.html', '🎧', '聞き流し'], ['longlisten.html', '🎙️', '長文リスニング・シャドーイング'], ['rephrase.html', '👂', '聞いて言い直す'], ['reading.html', '📰', '長文を読む']] },
     { id: 'learn', icon: '📚', title: '学ぶ・調べる', items: [['grammar.html', '📖', '文法ノート'], ['search.html', '🔍', '検索']] },

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - かたまりで言う</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=26">
+  <style>
+    .km-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .km-dots { display: flex; gap: 5px; justify-content: center; margin: 0.7rem 0 0.2rem; }
+    .km-dots span { width: 10px; height: 10px; border-radius: 50%; background: #e9d5ff; }
+    .km-dots span.done { background: #a78bfa; }
+    .km-dots span.now { background: #6d28d9; }
+    .km-dots span.all { width: 18px; border-radius: 4px; }
+    .km-step { text-align: center; font-size: 0.8rem; color: #6d28d9; font-weight: 800; margin-top: 0.4rem; }
+    .km-built { text-align: center; color: #64748b; font-size: 0.9rem; min-height: 1.3em; margin-top: 0.3rem; }
+    .km-built b { color: #6d28d9; }
+    .km-q { text-align: center; font-size: 1.6rem; font-weight: 800; line-height: 1.45; margin: 0.9rem 0 0.4rem; }
+    .km-q small { display: block; font-size: 0.7rem; font-weight: normal; color: #94a3b8; }
+    .km-full-ja { text-align: center; color: #64748b; font-size: 0.85rem; }
+    .km-a { text-align: center; font-size: 1.3rem; font-weight: 800; color: #6d28d9; margin: 0.4rem 0; }
+    .km-a .icon-btn { font-size: 1rem; padding: 0 0.3rem; min-height: 0; vertical-align: middle; }
+    .km-row { display: flex; gap: 8px; margin-top: 0.75rem; }
+    .km-row .btn { flex: 1; margin: 0; }
+    .km-pairs { margin: 0.5rem 0; }
+    .km-pair { display: flex; justify-content: space-between; gap: 8px; padding: 0.3rem 0; border-bottom: 1px dashed #e9d5ff; font-size: 0.9rem; }
+    .km-pair b { color: #6d28d9; }
+    .km-pair span { color: #475569; text-align: right; }
+    .km-deck { display: flex; flex-direction: column; gap: 8px; margin-top: 0.75rem; }
+    .km-deck .btn { margin: 0; text-align: left; }
+    .km-deck .btn small { display: block; font-weight: normal; opacity: 0.85; font-size: 0.78rem; }
+    .km-res { padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=109"></script>
+  <script src="roadmap-data.js?v=22"></script>
+  <script src="chunkcard-data.js?v=1"></script>
+  <script>
+  /* 🧩 かたまりで言う
+     カードの文を意味のかたまりに分けて「日本語のかたまり → 英語のかたまり」を1つずつ言い、最後に全部つなげて言う。
+     毎日のメニュー（ロードマップの「🧩 かたまりで言う」）からは ?daily=1 で開き、今日のカードから5文。終わるとその枠を完了にする。
+     記録：localStorage english_app_katamari ＝ { 英文: { n: 回数, ok: 最後につなげて言えたか, d: 日付 } }（この端末だけ） */
+  (function () {
+    const $ = id => document.getElementById(id), esc = EA.esc;
+    const KEY = 'english_app_katamari', N = 5, today = EA.dateKey();
+    const params = new URLSearchParams(location.search), daily = params.get('daily') === '1';
+    let run = null;
+    function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+    function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+    function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    /* ---------- 文を集める ---------- */
+    function roadCtx() {
+      if (!window.RM) return null;
+      const rd = EA.getRoadmap(); if (!rd.start) return null;
+      const p = RM.position(rd.start, today); if (p.state !== 'active') return null;
+      const by = RM.cardsByWeek(EA.getCustomPhrases());
+      return { rd, p, by };
+    }
+    // 今日のカード（新しいカード＋前日の復習＋言えなかったカード）
+    function todayCards(ctx) {
+      if (!ctx) return [];
+      const d = RM.lunchDeck(ctx.p, ctx.by, ctx.rd.start, ctx.rd.cardLog || {}, today), seen = {}, out = [];
+      d.new.concat(d.review, d.carry).forEach(c => { if (c && !seen[c.en]) { seen[c.en] = 1; out.push(c); } });
+      return out;
+    }
+    function weekCards(ctx) {
+      if (!ctx) return [];
+      const sp = RM.specialUpTo(today);   // 差し替え期間中は、その期間の今日までのカード
+      return sp && sp.length ? sp : (ctx.by[ctx.p.week] || []);
+    }
+    function shaky(ctx, en) { const e = ctx && ctx.rd.cardLog && ctx.rd.cardLog[en]; return !!e && (e.ok === false || e.f === false); }
+    // かたまりが2つ以上ある文だけ。言えなかったカード → 手作りのかたまりがある文 → ここで最近やっていない文 の順
+    function pick(cards, ctx, n) {
+      const log = load(), C = window.CARD_CHUNKS || {};
+      const ok = cards.filter(c => EA.cardChunks(c.en).length >= 2);
+      const score = c => (shaky(ctx, c.en) ? 0 : 2) + (C[c.en] ? 0 : 1) + (log[c.en] && log[c.en].d === today ? 4 : 0) + (log[c.en] && log[c.en].ok ? 1 : 0);
+      const list = shuffle(ok).sort((a, b) => score(a) - score(b));
+      return n ? list.slice(0, n) : list;
+    }
+    function allFallback() {
+      // ロードマップが無いときは、手作りのかたまりがある文から
+      const C = window.CARD_CHUNKS || {}, byEn = {};
+      EA.getAllPhrases().forEach(p => { byEn[p[1]] = p[2]; });
+      if (window.RM && RM.allCards) RM.allCards().forEach(c => { if (!byEn[c[0]]) byEn[c[0]] = c[1]; });
+      return Object.keys(C).map(en => ({ en, ja: byEn[en] || C[en].split('|').map(x => x.split('=')[1]).join('') }));
+    }
+
+    /* ---------- 画面 ---------- */
+    function renderSetup() {
+      const ctx = roadCtx(), tc = todayCards(ctx), wk = weekCards(ctx);
+      const tN = pick(tc, ctx).length, wWeak = pick(wk.filter(c => shaky(ctx, c.en)), ctx).length, wN = pick(wk, ctx).length;
+      let html = '<h2>🧩 かたまりで言う</h2>' +
+        '<p class="muted">すぐに出てこない文は、意味のかたまりに分けて言う。<br>「分からなかった」→ <b>I wasn\'t sure</b>、「君が怒ってるのかどうか」→ <b>if you were upset</b>、最後につなげて全部。</p>' +
+        '<div class="km-deck">';
+      if (tN) html += '<button class="btn" data-deck="today5">▶ 今日のカードから' + Math.min(N, tN) + '文<small>まだスッと出ないカードを優先</small></button>';
+      if (tN > N) html += '<button class="btn btn-secondary" data-deck="today">今日のカード全部（' + tN + '文）</button>';
+      if (wWeak) html += '<button class="btn btn-secondary" data-deck="weak">🎯 今週の言えなかったカード（' + wWeak + '文）</button>';
+      if (wN) html += '<button class="btn btn-secondary" data-deck="week5">🔀 今週のカードからランダム' + Math.min(N, wN) + '文</button>';
+      if (!tN && !wN) html += '<button class="btn" data-deck="any5">▶ ' + N + '文やってみる</button>';
+      html += '</div>';
+      const log = load(), doneToday = Object.keys(log).filter(k => log[k].d === today).length;
+      if (doneToday) html += '<p class="muted" style="margin-top:0.75rem;">今日やった文：' + doneToday + '文</p>';
+      $('box').innerHTML = html;
+    }
+    function start(deck) {
+      const ctx = roadCtx();
+      let list = [];
+      if (deck === 'today5') list = pick(todayCards(ctx), ctx, N);
+      else if (deck === 'today') list = pick(todayCards(ctx), ctx);
+      else if (deck === 'weak') list = pick(weekCards(ctx).filter(c => shaky(ctx, c.en)), ctx);
+      else if (deck === 'week5') list = pick(weekCards(ctx), ctx, N);
+      if (!list.length) list = pick(allFallback(), null, N);
+      if (!list.length) { EA.toast('かたまりに分けられる文がありません'); return; }
+      run = { list, i: 0, step: 0, shown: false, results: [], deck };
+      newSentence();
+    }
+    async function newSentence() {
+      const c = run.list[run.i];
+      run.pairs = EA.cardChunks(c.en).map(x => x.slice());
+      run.step = 0; run.shown = false;
+      render();
+      // 手作りのかたまりが無い文は、かたまりの日本語を自動翻訳で
+      for (const pq of run.pairs) {
+        if (pq[1] == null) {
+          const r = await EA.translate(pq[0].replace(/[,.!?]+$/, ''), 'en|ja');
+          pq[1] = r && r.ok ? r.text : '（訳が取れませんでした）'; pq.auto = true;
+          if (run && run.list[run.i] === c) render();
+        }
+      }
+    }
+    function render() {
+      if (!run) { renderSetup(); return; }
+      if (run.i >= run.list.length) { renderEnd(); return; }
+      const c = run.list[run.i], n = run.pairs.length, last = run.step >= n, ja = EA.splitJa(c.ja).main;
+      const pq = last ? [c.en, ja] : run.pairs[run.step];
+      const dots = '<div class="km-dots">' + run.pairs.map((x, k) => '<span class="' + (k < run.step ? 'done' : k === run.step ? 'now' : '') + '"></span>').join('') + '<span class="all' + (last ? ' now' : '') + '"></span></div>';
+      const built = run.step ? '<div class="km-built">' + (last ? '' : '<b>' + esc(run.pairs.slice(0, run.step).map(x => x[0]).join(' ')) + '</b> ＋ …') + '</div>' : '<div class="km-built"></div>';
+      let html = '<div class="km-top"><span class="muted">🧩 ' + (run.i + 1) + '/' + run.list.length + '文</span><button class="tiny-btn" data-act="quit">✕ やめる</button></div>' + dots +
+        '<div class="km-step">' + (last ? '🏁 つなげて全部' : 'かたまり ' + (run.step + 1) + ' / ' + n) + '</div>' + built +
+        '<div class="km-q">' + (pq[1] ? esc(pq[1]) : '<span class="muted">…</span>') + (!last && pq.auto ? '<small>（自動翻訳）</small>' : '') + '</div>' +
+        (last ? '<div class="km-full-ja">' + run.pairs.map(x => esc(x[1] || '')).join(' ／ ') + '</div>' : '');
+      if (!run.shown) {
+        html += (last && EA.recognitionSupported ? EA.answerMicHtml() : '') + '<div id="kmHeard"></div>' +
+          '<button class="btn btn-secondary" data-act="show" style="margin-top:0.6rem;">💡 答えを見る</button>';
+      } else {
+        html += '<div class="km-a">' + esc(pq[0]) + ' <button class="icon-btn" data-say="' + esc(pq[0]) + '" aria-label="もう一回聞く">🔊</button><button class="icon-btn" data-say="' + esc(pq[0]) + '" data-slow="1" aria-label="ゆっくり">🐢</button></div><div id="kmHeard"></div>';
+        html += last ? '<div class="km-row"><button class="btn" data-act="said" data-ok="1" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="said" data-ok="0" style="background:#be123c;">❌ まだ</button></div>'
+          : '<div class="km-row"><button class="btn" data-act="next">' + (run.step + 1 < n ? '▶ 次のかたまり' : '▶ つなげて言う') + '</button></div>';
+      }
+      $('box').innerHTML = html;
+      const mic = $('box').querySelector('.vt-ans');
+      if (mic) EA.attachAnswerMic(mic, {
+        getRef: () => c.en, judgeOnly: true,
+        onHeard: r => { run.shown = true; render(); EA.showHeard(null, $('kmHeard'), r); EA.speak(c.en, 'en-US'); },
+        onError: m => EA.toast(m)
+      });
+    }
+    function finishSentence(ok) {
+      const c = run.list[run.i], log = load(), e = log[c.en] || { n: 0 };
+      log[c.en] = { n: (e.n || 0) + 1, ok: !!ok, d: today }; save(log);
+      run.results.push({ c, ok, pairs: run.pairs });
+      const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
+      run.i += 1;
+      if (run.i >= run.list.length) { markRoadmap(); render(); EA.scrollToCard($('box'), true); return; }
+      newSentence(); EA.scrollToCard($('box'), false);
+    }
+    // 毎日のメニューの「🧩 かたまりで言う」を完了に
+    function markRoadmap() {
+      if (!window.RM) return;
+      try {
+        const rd = EA.getRoadmap(); if (!rd.start) return;
+        const p = RM.position(rd.start, today); if (p.state !== 'active') return;
+        const slot = RM.planFor(p, RM.cardsByWeek(EA.getCustomPhrases()), rd.start).find(s => s.id === 'kc'); if (!slot) return;
+        rd.done[today] = Array.from(new Set((rd.done[today] || []).concat('kc'))); EA.saveRoadmap(rd);
+        run.marked = true;
+      } catch (e) {}
+    }
+    function renderEnd() {
+      const r = run.results, okN = r.filter(x => x.ok).length, ng = r.filter(x => !x.ok);
+      let html = '<h2>📋 ふり返り</h2><p>つなげて言えた：<b>' + okN + '/' + r.length + '</b>文</p>' +
+        (run.marked ? '<p class="muted">✅ 今日のメニューの「🧩 かたまりで言う」を完了にしました</p>' : '') +
+        r.map(x => '<div class="km-res">' + (x.ok ? '⭕ ' : '❌ ') + '<b>' + esc(x.c.en) + '</b> <button class="icon-btn" data-say="' + esc(x.c.en) + '" aria-label="読み上げ" style="font-size:0.9rem; padding:0 0.3rem; min-height:0;">🔊</button>' +
+          '<div class="km-pairs">' + x.pairs.map(pq => '<div class="km-pair"><b>' + esc(pq[0]) + '</b><span>' + esc(pq[1] || '') + '</span></div>').join('') + '</div></div>').join('') +
+        (ng.length ? '<button class="btn" data-act="again" data-only="ng" style="margin-top:0.75rem;">🔁 ❌の文だけもう一回</button>' : '') +
+        (daily ? '<a class="btn' + (ng.length ? ' btn-secondary' : '') + '" href="roadmap.html" style="margin-top:0.5rem; display:block; text-align:center;">🔥 今日の練習に戻る</a>' : '<button class="btn btn-secondary" data-act="home" style="margin-top:0.5rem;">おわる</button>');
+      $('box').innerHTML = html;
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-act], [data-deck], [data-say]'); if (!t) return;
+      if (t.dataset.say) { EA.speak(t.dataset.say, 'en-US', t.dataset.slow ? 0.7 : 1); return; }
+      if (t.dataset.deck) { start(t.dataset.deck); return; }
+      const a = t.dataset.act;
+      if (a === 'quit') { if (daily) { location.href = 'roadmap.html'; return; } run = null; render(); return; }
+      if (a === 'show') { run.shown = true; render(); const c = run.list[run.i]; EA.speak(run.step >= run.pairs.length ? c.en : run.pairs[run.step][0], 'en-US'); return; }
+      if (a === 'next') { run.step += 1; run.shown = false; render(); return; }
+      if (a === 'said') { finishSentence(t.dataset.ok === '1'); return; }
+      if (a === 'again') { const list = run.results.filter(x => !x.ok).map(x => x.c); run = { list, i: 0, step: 0, shown: false, results: [], deck: run.deck }; newSentence(); return; }
+      if (a === 'home') { run = null; render(); }
+    });
+
+    EA.updateStreakBadge();
+    if (daily) start('today5'); else render();
+  })();
+  </script>
+</body>
+</html>
