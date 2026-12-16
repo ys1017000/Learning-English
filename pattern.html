@@ -52,6 +52,7 @@
     .tiny-btn:disabled { color: var(--text-muted); }
     .pt-groups { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
     .pt-groups .chip { font-size: 0.8rem; padding: 4px 10px; }
+    .pt-select { width: 100%; font-size: 16px; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); }
     .pt-res { text-align: center; font-weight: 700; min-height: 1.4em; margin: 0.4rem 0; }
     .pt-tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     .pt-tbl th, .pt-tbl td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.25rem; text-align: left; vertical-align: top; }
@@ -124,6 +125,7 @@
     </section>
   </div>
   <script src="common.js?v=109"></script>
+  <script src="roadmap-data.js?v=22"></script>
   <script src="pattern-data.js?v=15"></script>
   <script src="usage-data.js?v=39"></script>
   <script src="nuance-data.js?v=4"></script>
@@ -192,8 +194,11 @@
       let html = curGroup() === '想像の would / could'
         ? '<button class="btn" data-act="compareWant" style="margin-bottom:0.5rem;">🆚 want と would を言い比べる（同じ言葉で2周）</button>' : '';
       let g = '';
+      const rmView = !!RM_GROUPS[curGroup()];
+      if (rmView) html += '<div class="muted" style="font-size:0.78rem; margin:0.2rem 0;">' + esc(groupName(curGroup())) + '（カードに多く出てくる順）</div>';
+      if (rmView && !inGroup().length) html += '<p class="muted">まだ型が見つかりません。ロードマップでカードを練習すると、ここに出ます。</p>';
       inGroup().forEach(p => {
-        if (p.group !== g) { g = p.group; html += '<div class="muted" style="font-size:0.75rem; margin-top:0.3rem;">' + esc(g) + '</div>'; }
+        if (!rmView && p.group !== g) { g = p.group; html += '<div class="muted" style="font-size:0.75rem; margin-top:0.3rem;">' + esc(g) + '</div>'; }
         const w = weakness(p.id);
         const mark = w ? (w.weak ? '<span class="pt-weak">🔥</span>' : '<span style="color:var(--ok);">✔</span>') : '';
         html += '<button class="pt-item' + (selected === p.id ? ' sel' : '') + '" data-pid="' + p.id + '"><span><span class="c">' + esc(PT.frame(p)) + '</span><br><span class="j">' + esc(p.head) + '</span></span>' + mark + '</button>';
@@ -209,12 +214,43 @@
     }
 
     /* ---------- ジャンルの選択（端末に記憶） ---------- */
-    function curGroup() { const g = EA.getPrefs().patGroup; return PT.GROUPS.includes(g) ? g : ''; }
-    function inGroup() { const g = curGroup(); return g ? P.filter(p => p.group === g) : P; }
-    function renderGroupChips(id) {
+    // 📅 ロードマップから：今週のカード／これまで練習したカード（cardLog）に出てくる型（多く出てくる順）
+    const RM_GROUPS = { RM_WEEK: '📅 今週のカードの型', RM_ALL: '📅 これまで練習したカードの型' };
+    let rmCache = null;
+    function rmIds(key) {
+      if (!rmCache) {
+        rmCache = { RM_WEEK: [], RM_ALL: [] };
+        try {
+          if (window.RM && PT.patternsInCards) {
+            const rd = EA.getRoadmap(), today = EA.dateKey(), by = RM.cardsByWeek(EA.getCustomPhrases());
+            let week = [];
+            const sp = RM.specialFor(today) ? RM.specialFor(today).cards.map(c => (EA.spokenOf && EA.spokenOf(c[0])) || c[0]) : null;
+            if (sp) week = sp;
+            else if (rd.start) { const ps = RM.position(rd.start, today); if (ps.state === 'active') week = (by[ps.week] || []).map(c => c.en); }
+            const done = Object.keys(rd.cardLog || {});
+            rmCache.RM_WEEK = PT.patternsInCards(week).map(x => x.id);
+            rmCache.RM_ALL = PT.patternsInCards(done.length ? done : week).map(x => x.id);
+          }
+        } catch (e) {}
+      }
+      return rmCache[key] || [];
+    }
+    function curGroup() { const g = EA.getPrefs().patGroup; return PT.GROUPS.includes(g) || RM_GROUPS[g] ? g : ''; }
+    function groupName(g) { return RM_GROUPS[g] || g; }
+    function inGroup() {
       const g = curGroup();
-      $(id).innerHTML = '<button class="chip' + (g ? '' : ' active') + '" data-group="">すべて</button>' +
-        PT.GROUPS.map(x => '<button class="chip' + (g === x ? ' active' : '') + '" data-group="' + esc(x) + '">' + esc(x) + '</button>').join('');
+      if (RM_GROUPS[g]) return rmIds(g).map(id => P.find(p => p.id === id)).filter(Boolean);
+      return g ? P.filter(p => p.group === g) : P;
+    }
+    // ジャンルはプルダウンで選ぶ（📅 ロードマップから → ジャンル）
+    function renderGroupChips(id) {
+      const g = curGroup(), wN = rmIds('RM_WEEK').length, aN = rmIds('RM_ALL').length;
+      $(id).innerHTML = '<select class="pt-select" data-groupsel="1" aria-label="型のジャンル">' +
+        '<option value=""' + (g ? '' : ' selected') + '>すべての型</option>' +
+        ((wN || aN) ? '<optgroup label="📅 ロードマップから">' +
+          (wN ? '<option value="RM_WEEK"' + (g === 'RM_WEEK' ? ' selected' : '') + '>' + RM_GROUPS.RM_WEEK + '</option>' : '') +
+          (aN ? '<option value="RM_ALL"' + (g === 'RM_ALL' ? ' selected' : '') + '>' + RM_GROUPS.RM_ALL + '</option>' : '') + '</optgroup>' : '') +
+        '<optgroup label="ジャンル">' + PT.GROUPS.map(x => '<option value="' + esc(x) + '"' + (g === x ? ' selected' : '') + '>' + esc(x) + '</option>').join('') + '</optgroup></select>';
     }
 
     /* ---------- 🔁 連続で言う：実行 ---------- */
@@ -392,7 +428,7 @@
         '<p class="muted">英文を見たら、日本語に訳す前に「イメージ」をタップ。' + QUIZ_SECS + '秒以内に選べたら ⚡ です（時間が過ぎても答えられます）。</p>' +
         '<div class="pt-note" style="margin-bottom:0.75rem;">' + prepRows + '</div>' +
         '<div class="pt-label">ジャンル（前置詞が入る型だけ出ます）</div><div class="pt-groups" id="quizGroups"></div>' +
-        (gIds.length ? '<button class="btn" data-act="quizStart" data-scope="group">▶ 10問（' + esc(curGroup() || '全部の型') + 'から）</button>'
+        (gIds.length ? '<button class="btn" data-act="quizStart" data-scope="group">▶ 10問（' + esc(groupName(curGroup()) || '全部の型') + 'から）</button>'
           : '<p class="muted">このジャンルには前置詞の型がありません。ほかのジャンルを選んでください。</p>') +
         (wk.length ? '<button class="btn btn-secondary" data-act="quizStart" data-scope="weak" style="margin-top:0.5rem;">🔥 苦手な型だけ（' + wk.length + '）</button>' : '');
       renderGroupChips('quizGroups');
@@ -464,6 +500,10 @@
     }
 
     /* ---------- クリック ---------- */
+    document.addEventListener('change', e => {
+      const sel = e.target.closest && e.target.closest('[data-groupsel]'); if (!sel) return;
+      EA.setPref('patGroup', sel.value); if (tab === 'quiz') renderQuizStart(); else renderSetup();
+    });
     document.addEventListener('click', e => {
       const t = e.target.closest('[data-tab], [data-act], [data-pid], [data-secs], [data-count], [data-group], [data-mode]');
       if (!t) return;

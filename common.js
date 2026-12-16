@@ -2779,6 +2779,7 @@
      ・行の頭に【ニュアンス】【文法】【発音】【場面】【例文】【メモ】と書くと、そのカテゴリに入る（「実際のフレーズ例」のような見出しの行も、次の行からのカテゴリになる） */
   const NOTE_TAGS = { 'ニュアンス': 'nuance', '使い分け': 'nuance', '文法': 'grammar', '発音': 'sound', '音': 'sound', '場面': 'usage', '例文': 'examples', 'フレーズ': 'examples', 'メモ': 'memo' };
   const NOTE_KW = [
+    ['nuance', /イメージ|ニュアンス|響き|印象|距離感|使い分け|という意味|意味で使|意味になる/],
     ['grammar', /文法|過去分詞|現在完了|不定詞|動名詞|主語|目的語|語順|前置詞|助動詞|形容詞|副詞|名詞|動詞|単数|複数|〜ing|～ing|be動詞|時制/],
     ['sound', /発音|聞こえ|リンキング|音がつなが|音が消え|弱く言|アクセント|カタカナ/],
     ['nuance', /ニュアンス|違い|使い分け|響き|印象|感じ|柔らか|やわらか|かため|かたい|カジュアル|丁寧|ていねい|距離感|自然体|ネイティブ|よく使|の方が|より|強い|弱い|直接的|遠回し|関係性|空気感/],
@@ -2828,7 +2829,9 @@
   const MORE_SEC_KEY = 'english_app_more_sec';
   function moreSecOpen() { try { return JSON.parse(localStorage.getItem(MORE_SEC_KEY) || '{}') || {}; } catch (e) { return {}; } }
   function moreSec(key, head, body, open) {
-    return '<details class="more-sec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary>' + head + '</summary><div class="more-body">' + body + '</div></details>';
+    // 見出し（アイコン＋名前）は改行させず、ヒント（sec-hint）だけを縮める
+    const m = /^(.*?)(<span class="sec-hint">.*<\/span>)?$/.exec(head) || [head, head, ''];
+    return '<details class="more-sec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary><span class="sec-label">' + m[1] + '</span>' + (m[2] || '') + '</summary><div class="more-body">' + body + '</div></details>';
   }
   function moreDetailsHtml(en, opts) {
     opts = opts || {};
@@ -2846,7 +2849,7 @@
     if (nu || ng.nuance) secs.push(['nuance', '🔍 <b>ニュアンス</b>', (nu ? esc(nu) : '') + memo('nuance'), 'ニュアンス']);
     // 🔀 ほかの言い方（例文）：補足に書いた「問題文の一部を変えた文」など
     if (ng.examples) secs.push(['examples', '🔀 <b>ほかの言い方（例文）</b><span class="sec-hint">' + ng.examples.length + '文</span>',
-      ng.examples.map(x => '<div class="sec-row sec-ex"><span>' + esc(x[0]) + '</span> <button type="button" class="icon-btn style-say" data-stylesay="' + esc(x[0]) + '" aria-label="読み上げ">🔊</button>' + (x[1] ? '<div class="muted" style="font-size:0.8rem;">' + esc(x[1]) + '</div>' : '') + '</div>').join(''), '例文']);
+      ng.examples.map(x => '<div class="sec-row sec-ex"><span>' + esc(x[0]) + '</span> <button type="button" class="icon-btn style-say" data-stylesay="' + esc(x[0]) + '" aria-label="読み上げ">🔊</button>' + (x[1] ? '<div class="muted" style="font-size:0.8rem;">' + esc(x[1]) + '</div>' : '<div class="muted ex-autotr" data-autotr="' + esc(x[0]) + '" style="font-size:0.8rem;">訳：…</div>') + '</div>').join(''), '例文']);
     const sw = swapHtml(en);
     if (sw) secs.push(['swap', '🔄 <b>言いかえ・反対</b><span class="sec-hint">' + esc(swapFor(en).map(h => h.word).join('・')) + '</span>', sw.replace('🔄 <b>言いかえ・反対</b>', ''), '言いかえ']);
     const gs = grammarFor(en);
@@ -3095,6 +3098,17 @@
       const j = out.querySelector('.swap-outja'); if (j) j.innerHTML = ja ? '訳：' + esc(ja) + ' <small>（自動翻訳）</small>' : '訳：（翻訳できませんでした）';
     });
   }, true);
+  // 訳の無い例文（.ex-autotr）は、画面に出たら自動翻訳で埋める（swapTranslate のキャッシュを使う）
+  function fillAutoTr(root) {
+    (root || document).querySelectorAll('.ex-autotr:not([data-done])').forEach(el => {
+      el.setAttribute('data-done', '1');
+      swapTranslate(el.getAttribute('data-autotr')).then(ja => { el.innerHTML = ja ? esc(ja) + ' <small style="opacity:0.7;">（自動翻訳）</small>' : ''; });
+    });
+  }
+  if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+    const startObs = () => { new MutationObserver(() => { if (document.querySelector('.ex-autotr:not([data-done])')) fillAutoTr(); }).observe(document.body, { childList: true, subtree: true }); fillAutoTr(); };
+    if (document.body) startObs(); else document.addEventListener('DOMContentLoaded', startObs);
+  }
   const SWAP_EXKEY = 'english_app_swap_ex';
   async function swapExample(word) {
     const w = String(word || '').toLowerCase().trim();
@@ -4891,7 +4905,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v183';
+  const APP_VERSION = 'v184';
   window.EA = {
     speakThen,
     APP_VERSION,
