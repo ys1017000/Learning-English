@@ -2770,6 +2770,59 @@
     const d = e.target; if (!d.matches || !d.matches('details.more-box')) return;
     try { localStorage.setItem(MORE_KEY, d.open ? '1' : '0'); } catch (er) {}
   }, true);
+  /* ---------- 💡 補足の仕分け（v183） ----------
+     自分で書いた補足（✏️補足）の長い文を、くわしく のカテゴリに分けて出す。保存してある文は変えない（表示だけ分ける）。
+     ・1行目が「relaxed：くつろいだ」のような短いメモなら、それだけをカードに出す（head）
+     ・英語の文（• I want to … など、3語以上）＋次の行の（日本語訳）→ 🔀 ほかの言い方（例文）
+     ・使い分け・響き・距離感などの説明 → 🔍 ニュアンス／文法の説明 → 📖 文法／音の説明 → 🔗 発音／場面の説明 → 🎬 場面
+     ・どれでもないもの → 📝 メモ
+     ・行の頭に【ニュアンス】【文法】【発音】【場面】【例文】【メモ】と書くと、そのカテゴリに入る（「実際のフレーズ例」のような見出しの行も、次の行からのカテゴリになる） */
+  const NOTE_TAGS = { 'ニュアンス': 'nuance', '使い分け': 'nuance', '文法': 'grammar', '発音': 'sound', '音': 'sound', '場面': 'usage', '例文': 'examples', 'フレーズ': 'examples', 'メモ': 'memo' };
+  const NOTE_KW = [
+    ['grammar', /文法|過去分詞|現在完了|不定詞|動名詞|主語|目的語|語順|前置詞|助動詞|形容詞|副詞|名詞|動詞|単数|複数|〜ing|～ing|be動詞|時制/],
+    ['sound', /発音|聞こえ|リンキング|音がつなが|音が消え|弱く言|アクセント|カタカナ/],
+    ['nuance', /ニュアンス|違い|使い分け|響き|印象|感じ|柔らか|やわらか|かため|かたい|カジュアル|丁寧|ていねい|距離感|自然体|ネイティブ|よく使|の方が|より|強い|弱い|直接的|遠回し|関係性|空気感/],
+    ['usage', /場面|シーン|ときに使|ときに言|使う場面/]
+  ];
+  const isEnLine = t => /^[A-Za-z"'“(]/.test(t) && (t.match(/[A-Za-z]+/g) || []).length >= 3 && (t.replace(/[^\x00-\x7F]/g, '').length / t.length) > 0.85;
+  function noteSplit(note) {
+    const raw = String(note || '').replace(/\r/g, '');
+    const lines = raw.split('\n').map(x => x.trim());
+    const nonEmpty = lines.filter(Boolean);
+    if (nonEmpty.length <= 1 && raw.length <= 80) return { head: raw.trim(), groups: {} };
+    const groups = {}, add = (k, v) => { (groups[k] = groups[k] || []).push(v); };
+    let head = '', ctx = '', i = 0;
+    // 1行目：短いメモならカードに残す
+    const first = nonEmpty[0] || '';
+    if (first && first.length <= 40 && !isEnLine(first.replace(/^[•・\-*]\s*/, ''))) { head = first; i = lines.indexOf(first) + 1; }
+    for (; i < lines.length; i++) {
+      let t = lines[i]; if (!t) continue;
+      // 【カテゴリ】の指定
+      const tg = /^[【\[]([^】\]]+)[】\]]\s*(.*)$/.exec(t);
+      if (tg) { const k = Object.keys(NOTE_TAGS).find(x => tg[1].indexOf(x) >= 0); if (k) { ctx = NOTE_TAGS[k]; t = tg[2]; if (!t) continue; } }
+      // 見出しの行（「実際のフレーズ例」など）
+      if (t.length <= 16 && !/[。、.!?！？]/.test(t) && !/[A-Za-z]/.test(t)) {
+        const k = Object.keys(NOTE_TAGS).find(x => t.indexOf(x) >= 0);
+        if (k || /例$/.test(t)) { ctx = k ? NOTE_TAGS[k] : 'examples'; continue; }
+      }
+      const b = t.replace(/^[•・\-*]\s*/, '');
+      // 英語の例文（同じ行のカッコか、次の行が訳）
+      const inl = /^(.*?[.!?])\s*[（(]([^（）()]*[぀-ヿ一-鿿][^（）()]*)[）)]\s*$/.exec(b);
+      if (inl && isEnLine(inl[1])) { add('examples', [inl[1].trim(), inl[2].trim()]); continue; }
+      if (isEnLine(b)) {
+        let ja = '';
+        const nx = (lines[i + 1] || '').trim();
+        if (nx && !isEnLine(nx.replace(/^[•・\-*]\s*/, '')) && /[぀-ヿ一-鿿]/.test(nx) && (/^[（(]/.test(nx) || nx.length <= 50)) { ja = nx.replace(/^[（(]|[）)]$/g, '').trim(); i++; }
+        add('examples', [b, ja]); continue;
+      }
+      // 説明の行：カテゴリの言葉で分ける（見出しのあとは、そのカテゴリを優先）
+      let k = ctx && ctx !== 'examples' ? ctx : '';
+      if (!k) { const hit = NOTE_KW.find(x => x[1].test(t)); k = hit ? hit[0] : (/^[A-Za-z][A-Za-z ']{1,30}\s{2,}|\t/.test(t) ? 'nuance' : 'memo'); }
+      add(k, t);
+    }
+    return { head, groups };
+  }
+  function noteHead(note) { return noteSplit(note).head; }
   // 「🔍 くわしく」の中身を、カテゴリごとの折りたたみ（発音・話し方・ニュアンス・言いかえ・文法・場面・型）にする（v182）
   // 各カテゴリの開閉も端末に覚える（english_app_more_sec：{ カテゴリ: 1 }）。opts: { tag: タグ, extra: [[キー, 見出し, 中身]] }
   const MORE_SEC_KEY = 'english_app_more_sec';
@@ -2780,22 +2833,30 @@
   function moreDetailsHtml(en, opts) {
     opts = opts || {};
     const o = moreSecOpen(), secs = [];
+    const ng = opts.note ? noteSplit(opts.note).groups : {};
+    const memo = k => (ng[k] || []).length ? '<div class="sec-memo">📝 ' + ng[k].map(x => esc(x)).join('<br>') + '</div>' : '';
     const sn = soundNotes(en).filter(x => x[1]);
-    if (sn.length) secs.push(['sound', '🔗 <b>発音</b><span class="sec-hint">' + esc(sn.map(x => x[0] + ' → ' + x[1]).join('・')) + '</span>',
-      sn.map(x => '<div class="sec-row"><b>' + esc(x[0]) + '</b> → ' + esc(x[1]) + '<div class="muted" style="font-size:0.8rem;">' + esc(x[2]) + '</div></div>').join(''), '発音']);
+    if (sn.length || ng.sound) secs.push(['sound', '🔗 <b>発音</b><span class="sec-hint">' + esc(sn.map(x => x[0] + ' → ' + x[1]).join('・')) + '</span>',
+      sn.map(x => '<div class="sec-row"><b>' + esc(x[0]) + '</b> → ' + esc(x[1]) + '<div class="muted" style="font-size:0.8rem;">' + esc(x[2]) + '</div></div>').join('') + memo('sound'), '発音']);
     const w = writtenOf(en), sp = w ? '' : spokenOf(en);
     if (w || sp) secs.push(['style', (w ? '✉️ <b>DM・書き言葉</b>' : '🗣 <b>話し言葉</b>'),
       '<div class="sec-row">' + esc(w || sp) + ' <button type="button" class="icon-btn style-say" data-stylesay="' + esc(w || sp) + '" aria-label="読み上げ">🔊</button></div><div class="muted" style="font-size:0.8rem;">' +
       (w ? '会話ではカードの言い方で。DMやメールなど書くときは、こちらのかための言い方も使える。' : 'この文は書き言葉寄りでかため。会話ではこちらが自然。') + '</div>', '話し方']);
     const nu = nuanceFor(en);
-    if (nu) secs.push(['nuance', '🔍 <b>ニュアンス</b>', esc(nu), 'ニュアンス']);
+    if (nu || ng.nuance) secs.push(['nuance', '🔍 <b>ニュアンス</b>', (nu ? esc(nu) : '') + memo('nuance'), 'ニュアンス']);
+    // 🔀 ほかの言い方（例文）：補足に書いた「問題文の一部を変えた文」など
+    if (ng.examples) secs.push(['examples', '🔀 <b>ほかの言い方（例文）</b><span class="sec-hint">' + ng.examples.length + '文</span>',
+      ng.examples.map(x => '<div class="sec-row sec-ex"><span>' + esc(x[0]) + '</span> <button type="button" class="icon-btn style-say" data-stylesay="' + esc(x[0]) + '" aria-label="読み上げ">🔊</button>' + (x[1] ? '<div class="muted" style="font-size:0.8rem;">' + esc(x[1]) + '</div>' : '') + '</div>').join(''), '例文']);
     const sw = swapHtml(en);
     if (sw) secs.push(['swap', '🔄 <b>言いかえ・反対</b><span class="sec-hint">' + esc(swapFor(en).map(h => h.word).join('・')) + '</span>', sw.replace('🔄 <b>言いかえ・反対</b>', ''), '言いかえ']);
-    grammarFor(en).forEach((g, i) => secs.push(['grammar', '📖 <b>文法</b>：' + esc(g[0]), esc(g[1]), i ? '' : '文法']));
+    const gs = grammarFor(en);
+    gs.forEach((g, i) => secs.push(['grammar', '📖 <b>文法</b>：' + esc(g[0]), esc(g[1]), i ? '' : '文法']));
+    if (ng.grammar) secs.push(['grammar', '📖 <b>文法</b>：メモ', memo('grammar'), gs.length ? '' : '文法']);
     const us = usageFor(en);
-    if (us) secs.push(['usage', '🎬 <b>場面</b><span class="sec-hint">' + esc(us) + '</span>', esc(us), '場面']);
+    if (us || ng.usage) secs.push(['usage', '🎬 <b>場面</b><span class="sec-hint">' + esc(us || '') + '</span>', (us ? esc(us) : '') + memo('usage'), '場面']);
     const fr = (typeof window !== 'undefined' && window.FR) ? FR.altsHtml(en) : '';
     if (fr) secs.push(['frame', '🔁 <b>型（入れかえ）</b>', fr, '型']);
+    if (ng.memo) secs.push(['memo', '📝 <b>メモ</b>', ng.memo.map(x => esc(x)).join('<br>'), 'メモ']);
     (opts.extra || []).forEach(x => secs.push([x[0], x[1], x[2], x[3] || '']));
     const inner = secs.map(x => moreSec(x[0], x[1], x[2], !!o[x[0]])).join('') + (opts.tag ? '<div class="muted more-tag">🏷 ' + esc(opts.tag) + '</div>' : '');
     return { html: inner, labels: secs.map(x => x[3]).filter(Boolean) };
@@ -3015,8 +3076,14 @@
     // 反対の言葉：その言葉を読み上げて、意味を出す
     if (b.hasAttribute('data-swapword')) {
       const w = b.getAttribute('data-swapword'), ja = b.getAttribute('data-swapja');
-      if (out) { out.hidden = false; out.innerHTML = '🔊 <b>' + esc(w) + '</b>' + (ja ? '<span class="swap-outja">' + esc(ja) + '</span>' : ''); }
+      if (out) { out.hidden = false; out.innerHTML = '🔊 <b>' + esc(w) + '</b>' + (ja ? '<span class="swap-outja">' + esc(ja) + '</span>' : '') + '<span class="swap-outex">例文：…</span>'; }
       try { speak(w, 'en-US'); } catch (er) {}
+      // 例文：仲間の言葉のデータ → アプリの中の短い文 → 辞書APIの例文（訳は自動翻訳）
+      swapExample(w).then(ex => {
+        if (!out || out.textContent.indexOf(w) < 0) return;
+        const el = out.querySelector('.swap-outex'); if (!el) return;
+        el.innerHTML = ex ? '例：' + esc(ex.en) + ' <button type="button" class="icon-btn style-say" data-stylesay="' + esc(ex.en) + '" aria-label="例文を読み上げ">🔊</button>' + (ex.ja ? '<span class="swap-outja">' + esc(ex.ja) + (ex.auto ? ' <small>（自動翻訳）</small>' : '') + '</span>' : '') : '';
+      });
       return;
     }
     // 言いかえ：入れ替えた文を読み上げて、その日本語訳も出す（自動翻訳・端末に保存）
@@ -3028,6 +3095,27 @@
       const j = out.querySelector('.swap-outja'); if (j) j.innerHTML = ja ? '訳：' + esc(ja) + ' <small>（自動翻訳）</small>' : '訳：（翻訳できませんでした）';
     });
   }, true);
+  const SWAP_EXKEY = 'english_app_swap_ex';
+  async function swapExample(word) {
+    const w = String(word || '').toLowerCase().trim();
+    let c = {}; try { c = JSON.parse(localStorage.getItem(SWAP_EXKEY) || '{}'); } catch (e) {}
+    if (c[w]) return c[w];
+    let ex = null;
+    try { await famLoad(); const f = famFor(w); const it = f && f.items.find(x => x.ex && x.w.toLowerCase() === w); if (it) ex = { en: it.ex, ja: it.exJa }; } catch (e) {}
+    if (!ex) { const a = famAppExample(w, ''); if (a && a.ex) ex = { en: a.ex, ja: a.exJa }; }
+    if (!ex && !/\s/.test(w)) {
+      try {
+        const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(w));
+        if (r.ok) {
+          const d = await r.json(); let e1 = '';
+          (d || []).some(en => (en.meanings || []).some(m => (m.definitions || []).some(df => { if (df.example && df.example.length < 90) { e1 = df.example; return true; } return false; })));
+          if (e1) { const t = await translate(e1, 'en|ja'); ex = { en: e1.charAt(0).toUpperCase() + e1.slice(1), ja: t && t.ok ? t.text : '', auto: true }; }
+        }
+      } catch (e) {}
+    }
+    if (ex) { c[w] = ex; try { localStorage.setItem(SWAP_EXKEY, JSON.stringify(c)); } catch (e) {} }
+    return ex;
+  }
   const SWAP_TRKEY = 'english_app_swap_tr';
   async function swapTranslate(en) {
     let c = {}; try { c = JSON.parse(localStorage.getItem(SWAP_TRKEY) || '{}'); } catch (e) {}
@@ -4657,10 +4745,10 @@
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
         '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
-        '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' +
+        '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (noteHead(j.note) ? '' : ' display:none;') + '">💡 ' + esc(noteHead(j.note)) + '</div><div class="dr-noteedit"></div>' +
         '<div class="ans-tools"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
-        moreBoxFor(p[1], '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>') +
+        '<div class="dr-more">' + moreBoxFor(p[1], '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>', { note: j.note }) + '</div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
@@ -4769,8 +4857,9 @@
         if (!setJaEdit(p[1], nja)) { toast('保存できませんでした'); return; }
         p[2] = nja;
         const note = splitJa(nja).note, nl = box.querySelector('.dr-note');
-        nl.textContent = '💡 ' + note; nl.style.display = note ? '' : 'none';
+        nl.textContent = '💡 ' + noteHead(note); nl.style.display = noteHead(note) ? '' : 'none';
         box.querySelector('.dr-noteedit').innerHTML = '';
+        const dm = box.querySelector('.dr-more'); if (dm) dm.innerHTML = moreBoxFor(p[1], '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>', { note });
         toast('✏️ 補足を保存しました（次からこの内容で出ます）');
       }
       else if (a === 'play' && p) speak(p[1], 'en-US', 1);
@@ -4802,7 +4891,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v182';
+  const APP_VERSION = 'v183';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4814,7 +4903,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
