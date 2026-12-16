@@ -460,8 +460,7 @@
         '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + '<div class="muted note-line" id="noteLine" style="white-space:pre-wrap;' + (EA.splitJa(c.ja).note ? '' : ' display:none;') + '">💡 ' + esc(EA.splitJa(c.ja).note) + '</div><div id="noteEdit"></div>' +
         '<div class="ans-tools"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
-        EA.moreBoxHtml(linkNoteHtml(c.en) + nuanceHtml(c.en) + usageHtml(c.en) + (window.FR ? FR.altsHtml(c.en) : '') + (c.tag ? '<div class="muted more-tag">🏷 ' + esc(c.tag) + '</div>' : ''),
-          pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集">✏️ 補足を編集</button>') +
+        EA.moreBoxFor(c.en, pinBtn(c.en, null) + '<button class="tiny-btn" data-act="editNote" aria-label="日本語と補足を編集" title="日本語と補足を編集">✏️ 補足を編集</button>', { tag: c.tag }) +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div id="preArea" style="text-align:center;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
         '<button class="btn" data-act="reveal" id="revealBtn">答えを見る</button>';

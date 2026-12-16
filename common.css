@@ -361,3 +361,23 @@ details.more-box .more-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-
 details.more-box .usage-line { text-align: left; }
 details.more-box .more-tag { font-size: 0.75rem; margin-top: 0.3rem; }
 .word-chips .chip-legend { font-size: 0.72rem; }
+
+/* 🔍 くわしく の中のカテゴリ（v182）：文法と同じ ▶ 見出し → タップで開く */
+details.more-sec { margin-top: 0.35rem; border-radius: 8px; background: #fff; border: 1px solid #e5e7eb; }
+details.more-sec > summary { list-style: none; cursor: pointer; padding: 0.4rem 0.6rem; font-size: 0.86rem; color: #334155; display: flex; align-items: baseline; gap: 4px; min-width: 0; -webkit-tap-highlight-color: transparent; }
+details.more-sec > summary::-webkit-details-marker { display: none; }
+details.more-sec > summary::before { content: '▶'; font-size: 0.65rem; color: var(--text-muted); margin-right: 4px; transition: transform 0.15s; flex: 0 0 auto; }
+details.more-sec[open] > summary::before { transform: rotate(90deg); }
+details.more-sec .sec-hint { margin-left: 6px; font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+details.more-sec[open] .sec-hint { display: none; }
+details.more-sec .more-body { padding: 0 0.7rem 0.55rem; font-size: 0.86rem; line-height: 1.6; color: #334155; }
+details.more-sec .more-body .sec-row { margin-top: 0.15rem; }
+details.more-sec .more-body .swap-line { margin-top: 0; background: none; border-left: none; padding: 0; }
+details.more-sec .more-body .fr-box { margin: 0; border: none; padding: 0; background: none; }
+details.more-sec[data-sec="sound"] { border-left: 3px solid #94a3b8; }
+details.more-sec[data-sec="style"] { border-left: 3px solid #3b82f6; }
+details.more-sec[data-sec="nuance"] { border-left: 3px solid #8b5cf6; }
+details.more-sec[data-sec="swap"] { border-left: 3px solid #14b8a6; }
+details.more-sec[data-sec="grammar"] { border-left: 3px solid #22c55e; }
+details.more-sec[data-sec="usage"] { border-left: 3px solid #f59e0b; }
+details.more-sec[data-sec="frame"] { border-left: 3px solid #6366f1; }

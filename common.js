@@ -2770,6 +2770,48 @@
     const d = e.target; if (!d.matches || !d.matches('details.more-box')) return;
     try { localStorage.setItem(MORE_KEY, d.open ? '1' : '0'); } catch (er) {}
   }, true);
+  // 「🔍 くわしく」の中身を、カテゴリごとの折りたたみ（発音・話し方・ニュアンス・言いかえ・文法・場面・型）にする（v182）
+  // 各カテゴリの開閉も端末に覚える（english_app_more_sec：{ カテゴリ: 1 }）。opts: { tag: タグ, extra: [[キー, 見出し, 中身]] }
+  const MORE_SEC_KEY = 'english_app_more_sec';
+  function moreSecOpen() { try { return JSON.parse(localStorage.getItem(MORE_SEC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function moreSec(key, head, body, open) {
+    return '<details class="more-sec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary>' + head + '</summary><div class="more-body">' + body + '</div></details>';
+  }
+  function moreDetailsHtml(en, opts) {
+    opts = opts || {};
+    const o = moreSecOpen(), secs = [];
+    const sn = soundNotes(en).filter(x => x[1]);
+    if (sn.length) secs.push(['sound', '🔗 <b>発音</b><span class="sec-hint">' + esc(sn.map(x => x[0] + ' → ' + x[1]).join('・')) + '</span>',
+      sn.map(x => '<div class="sec-row"><b>' + esc(x[0]) + '</b> → ' + esc(x[1]) + '<div class="muted" style="font-size:0.8rem;">' + esc(x[2]) + '</div></div>').join(''), '発音']);
+    const w = writtenOf(en), sp = w ? '' : spokenOf(en);
+    if (w || sp) secs.push(['style', (w ? '✉️ <b>DM・書き言葉</b>' : '🗣 <b>話し言葉</b>'),
+      '<div class="sec-row">' + esc(w || sp) + ' <button type="button" class="icon-btn style-say" data-stylesay="' + esc(w || sp) + '" aria-label="読み上げ">🔊</button></div><div class="muted" style="font-size:0.8rem;">' +
+      (w ? '会話ではカードの言い方で。DMやメールなど書くときは、こちらのかための言い方も使える。' : 'この文は書き言葉寄りでかため。会話ではこちらが自然。') + '</div>', '話し方']);
+    const nu = nuanceFor(en);
+    if (nu) secs.push(['nuance', '🔍 <b>ニュアンス</b>', esc(nu), 'ニュアンス']);
+    const sw = swapHtml(en);
+    if (sw) secs.push(['swap', '🔄 <b>言いかえ・反対</b><span class="sec-hint">' + esc(swapFor(en).map(h => h.word).join('・')) + '</span>', sw.replace('🔄 <b>言いかえ・反対</b>', ''), '言いかえ']);
+    grammarFor(en).forEach((g, i) => secs.push(['grammar', '📖 <b>文法</b>：' + esc(g[0]), esc(g[1]), i ? '' : '文法']));
+    const us = usageFor(en);
+    if (us) secs.push(['usage', '🎬 <b>場面</b><span class="sec-hint">' + esc(us) + '</span>', esc(us), '場面']);
+    const fr = (typeof window !== 'undefined' && window.FR) ? FR.altsHtml(en) : '';
+    if (fr) secs.push(['frame', '🔁 <b>型（入れかえ）</b>', fr, '型']);
+    (opts.extra || []).forEach(x => secs.push([x[0], x[1], x[2], x[3] || '']));
+    const inner = secs.map(x => moreSec(x[0], x[1], x[2], !!o[x[0]])).join('') + (opts.tag ? '<div class="muted more-tag">🏷 ' + esc(opts.tag) + '</div>' : '');
+    return { html: inner, labels: secs.map(x => x[3]).filter(Boolean) };
+  }
+  function moreBoxFor(en, tools, opts) {
+    const d = moreDetailsHtml(en, opts);
+    if (!d.html && !tools) return '';
+    let open = false; try { open = localStorage.getItem(MORE_KEY) === '1'; } catch (e) {}
+    return '<details class="more-box no-wt"' + (open ? ' open' : '') + '><summary><span>🔍 くわしく</span><span class="more-tags">' + esc(d.labels.join('・')) + '</span></summary>' +
+      (tools ? '<div class="more-tools">' + tools + '</div>' : '') + d.html + '</details>';
+  }
+  if (typeof document !== 'undefined') document.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details.more-sec')) return;
+    const o = moreSecOpen(), k = d.getAttribute('data-sec'); if (d.open) o[k] = 1; else delete o[k];
+    try { localStorage.setItem(MORE_SEC_KEY, JSON.stringify(o)); } catch (er) {}
+  }, true);
   /* ---------- 🧩 かたまりで練習（v180） ----------
      カードの文を意味のかたまりに分けて、「日本語のかたまり → 英語のかたまり」を1つずつ言ってから、最後に全部つなげて言う。
      かたまりの日本語は chunkcard-data.js（CARD_CHUNKS）。無い文は自動で区切って、日本語は自動翻訳 */
@@ -4618,7 +4660,7 @@
         '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' +
         '<div class="ans-tools"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
-        moreBoxHtml(usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : ''), '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>') +
+        moreBoxFor(p[1], '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>') +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
@@ -4760,7 +4802,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v181';
+  const APP_VERSION = 'v182';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4772,7 +4814,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

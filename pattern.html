@@ -351,7 +351,7 @@
         const tip = tipText(p, x), jaTxt = PT.jaOf(p, x);
         // ロードマップのカードと同じ補足（💡 型の補足 ＋ 🔍 ニュアンス・🔄 言いかえ・📖 文法・🗣 話し言葉／✉️ 書き言葉・🎬 場面）
         $('ptTip').innerHTML = (tip ? '<div class="pt-tip note-line">💡 ' + esc(tip) + '</div>' : '') +
-          EA.moreBoxHtml(EA.nuanceHtml(en) + (EA.usageFor && EA.usageFor(en) ? '<div class="usage-line">🎬 ' + esc(EA.usageFor(en)) + '</div>' : ''), '');
+          EA.moreBoxFor(en, '');
         // 🔊 お手本 ／ 🎙️ 発音チェック ／ 🔴 録音 ／ 👂 自分の声 → 自分で判定して次へ
         $('ptBtns').innerHTML = '<div class="pt-tools"><button class="icon-btn" data-act="sayAgain" aria-label="お手本をもう一回聞く">🔊</button><button class="icon-btn" data-act="saySlow" aria-label="ゆっくり聞く">🐢</button>' +
           (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + favPinHtml(en, jaTxt) + '</div>' +
