@@ -125,6 +125,11 @@
   </div>
   <script src="common.js?v=109"></script>
   <script src="pattern-data.js?v=15"></script>
+  <script src="usage-data.js?v=39"></script>
+  <script src="nuance-data.js?v=4"></script>
+  <script src="swap-data.js?v=1"></script>
+  <script src="chunkcard-data.js?v=1"></script>
+  <script src="grammar-tips-data.js?v=2"></script>
   <script>
   (function () {
     const $ = id => document.getElementById(id);
@@ -238,6 +243,18 @@
         '<button class="tiny-btn" data-act="stop">✕ やめる</button></div>' +
         '<div class="pt-frame" style="margin-top:0.5rem;">' + esc(p.pre ? p.pre + ' ' : '') + '<span class="slot">　</span>' + esc(p.post) + '</div>';
     }
+    // ☆ お気に入り・📍 会うとき使う（声に出すカードと同じ。お気に入りはクイズの「⭐ お気に入り」で練習できる）
+    function favPinHtml(en, ja) {
+      const f = EA.isFavorite(en), pn = EA.isPinned(en);
+      return '<button class="icon-btn" data-act="fav" data-en="' + esc(en) + '" aria-pressed="' + f + '" aria-label="お気に入り">' + (f ? '★' : '☆') + '</button>' +
+        '<button class="icon-btn" data-act="pin" data-en="' + esc(en) + '" data-ja="' + esc(ja || '') + '" aria-pressed="' + pn + '" aria-label="会うとき使う（ピン留め）">' + (pn ? '📌' : '📍') + '</button>';
+    }
+    // まとめの各文：🔊・☆📍・🧩 と、開くと補足（ニュアンス・言いかえ・文法・場面）
+    function sumExtra(en, ja) {
+      const more = EA.nuanceHtml(en) + (EA.usageFor && EA.usageFor(en) ? '<div class="muted" style="font-size:0.8rem;">🎬 ' + esc(EA.usageFor(en)) + '</div>' : '');
+      return '<div class="pt-sumtools" style="display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:0.25rem;"><button class="icon-btn" data-act="sayEn" data-en="' + esc(en) + '" aria-label="読み上げ">🔊</button>' + favPinHtml(en, ja) + EA.chunkBtnHtml(en, ja) + '</div>' +
+        (more ? '<details class="pt-more"><summary style="font-size:0.8rem; cursor:pointer;">🔍 補足を見る</summary>' + more + '</details>' : '');
+    }
     function sceneHtml(p, x) { const n = PT.noteOf(p, x); return n && n.scene ? '<div class="pt-scene">🎬 ' + esc(n.scene) + '</div>' : ''; }
     function tipText(p, x) { const n = PT.noteOf(p, x); return n && n.tip ? n.tip : ''; }
     function dots() {
@@ -253,7 +270,7 @@
         const okN = slot.pr.card ? slot.res.filter(Boolean).length : null;
         $('slotRun').innerHTML = head(p) +
           '<h2 style="margin-top:0.8rem;">' + (slot.pr.card ? '結果：' + okN + '/' + slot.items.length + ' 言えた' : 'どうだった？') + '</h2>' +
-          '<div class="pt-list" style="margin-bottom:0.6rem;">' + slot.items.map((x, k) => '<div class="pt-note" style="margin:0;">' + (slot.pr.card ? (slot.res[k] ? '⭕ ' : '❌ ') : '') + '<b>' + esc(PT.sentence(p, x[1])) + '</b>' + (slot.heard && slot.heard[k] != null ? ' <span class="muted" style="font-size:0.75rem;">🎙️' + slot.heard[k] + '点</span>' : '') + '<br><span class="muted">' + esc(PT.jaOf(p, x)) + '</span>' + (tipText(p, x) ? '<div style="font-size:0.78rem; margin-top:0.2rem;">💡 ' + esc(tipText(p, x)) + '</div>' : '') + '</div>').join('') + '</div>' +
+          '<div class="pt-list" style="margin-bottom:0.6rem;">' + slot.items.map((x, k) => '<div class="pt-note" style="margin:0;">' + (slot.pr.card ? (slot.res[k] ? '⭕ ' : '❌ ') : '') + '<b>' + esc(PT.sentence(p, x[1])) + '</b>' + (slot.heard && slot.heard[k] != null ? ' <span class="muted" style="font-size:0.75rem;">🎙️' + slot.heard[k] + '点</span>' : '') + '<br><span class="muted">' + esc(PT.jaOf(p, x)) + '</span>' + (tipText(p, x) ? '<div style="font-size:0.78rem; margin-top:0.2rem;">💡 ' + esc(tipText(p, x)) + '</div>' : '') + sumExtra(PT.sentence(p, x[1]), PT.jaOf(p, x)) + '</div>').join('') + '</div>' +
           '<div class="pt-note">📝 型のポイント：' + esc(p.note) + '</div>' +
           (slot.pr.card
             ? ((okN < slot.items.length ? '<button class="btn" data-act="retryMiss" style="margin-top:0.75rem;">🔁 言えなかった文だけもう一回</button>' : '') +
@@ -331,11 +348,13 @@
       const bar = $('ptBar'); if (bar) { bar.style.transition = 'none'; bar.style.width = '0%'; }
       if (slot.pr.speak) EA.speak(en, 'en-US', 1);
       if (slot.pr.card) {
-        const tip = tipText(p, x);
-        if (tip) $('ptTip').innerHTML = '<div class="pt-tip">💡 ' + esc(tip) + '</div>';
+        const tip = tipText(p, x), jaTxt = PT.jaOf(p, x);
+        // ロードマップのカードと同じ補足（💡 型の補足 ＋ 🔍 ニュアンス・🔄 言いかえ・📖 文法・🗣 話し言葉／✉️ 書き言葉・🎬 場面）
+        $('ptTip').innerHTML = (tip ? '<div class="pt-tip note-line">💡 ' + esc(tip) + '</div>' : '') + EA.nuanceHtml(en) +
+          (EA.usageFor && EA.usageFor(en) ? '<div class="muted usage-line" style="font-size:0.82rem; text-align:left; margin-top:0.3rem;">🎬 ' + esc(EA.usageFor(en)) + '</div>' : '');
         // 🔊 お手本 ／ 🎙️ 発音チェック ／ 🔴 録音 ／ 👂 自分の声 → 自分で判定して次へ
         $('ptBtns').innerHTML = '<div class="pt-tools"><button class="icon-btn" data-act="sayAgain" aria-label="お手本をもう一回聞く">🔊</button><button class="icon-btn" data-act="saySlow" aria-label="ゆっくり聞く">🐢</button>' +
-          (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
+          (EA.recognitionSupported ? '<button class="icon-btn btn-record" id="ptMic" aria-label="発音をチェック">🎙️</button>' : '') + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + EA.chunkBtnHtml(en, jaTxt) + favPinHtml(en, jaTxt) + '</div>' +
           '<div class="muted" id="ptVoiceNote" style="font-size:0.75rem; text-align:center; margin-bottom:0.4rem;">🎙️ 発音チェック ・ 🔴 録音 → 👂 自分の声で聞き比べ ・ 🔁 もう一回（記録しない）</div>' +
           '<div class="pt-row"><button class="btn" data-act="cardOk" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="cardNg" style="background:#be123c;">❌ 出なかった</button></div>';
         if ($('ptMic')) EA.attachPronunciation($('ptMic'), () => en, { onResult: r => heard(r), onError: m => { $('ptScore').textContent = m; } });
@@ -471,6 +490,13 @@
       if (a === 'cardReveal') { revealBeat(); return; }
       if (a === 'cardOk' || a === 'cardNg') { cardAnswer(a === 'cardOk'); return; }
       if (a === 'retry') { EA.stopRecorder(); if ('speechSynthesis' in window) speechSynthesis.cancel(); clearTimers(); nextBeat(); return; }
+      if (a === 'fav' || a === 'pin') {
+        const en = t.dataset.en, on = a === 'fav' ? EA.toggleFavorite(en) : EA.togglePin(en, t.dataset.ja || '');
+        t.setAttribute('aria-pressed', on); t.textContent = a === 'fav' ? (on ? '★' : '☆') : (on ? '📌' : '📍');
+        EA.toast(a === 'fav' ? (on ? '⭐ お気に入りに入れました' : 'お気に入りから外しました') : (on ? '📍 会うとき使うフレーズにピン留めしました' : 'ピン留めを外しました'));
+        return;
+      }
+      if (a === 'sayEn') { EA.speak(t.dataset.en, 'en-US', 1); return; }
       if (a === 'sayAgain') { const p = slot.queue[slot.qi]; EA.speak(PT.sentence(p, slot.cur.x[1]), 'en-US', 1); return; }
       if (a === 'saySlow') { const p = slot.queue[slot.qi]; EA.speak(PT.sentence(p, slot.cur.x[1]), 'en-US', 0.7); return; }
       if (a === 'cardDone') {

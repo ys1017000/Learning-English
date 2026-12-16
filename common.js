@@ -976,7 +976,23 @@
     if (/ed$/.test(w)) { out.push(w.slice(0, -2)); out.push(w.slice(0, -1)); if (/(.)\1ed$/.test(w)) out.push(w.slice(0, -3)); }
     if (/ing$/.test(w)) { out.push(w.slice(0, -3)); out.push(w.slice(0, -3) + 'e'); if (/(.)\1ing$/.test(w)) out.push(w.slice(0, -4)); }
     if (/ly$/.test(w)) out.push(w.slice(0, -2));
+    if (WT_IRREG[w]) out.push(WT_IRREG[w]);
+    if (/n't$/.test(w)) out.push(w.slice(0, -3));
     return out;
+  }
+  // 不規則動詞（過去形・過去分詞 → 原形）
+  const WT_IRREG = {};
+  ('go:went,gone|see:saw,seen|think:thought|feel:felt|get:got,gotten|make:made|take:took,taken|say:said|tell:told|know:knew,known|come:came|give:gave,given|find:found|leave:left|mean:meant|keep:kept|bring:brought|buy:bought|catch:caught|teach:taught|sit:sat|stand:stood|understand:understood|begin:began,begun|become:became|eat:ate,eaten|drink:drank,drunk|write:wrote,written|speak:spoke,spoken|break:broke,broken|choose:chose,chosen|forget:forgot,forgotten|hear:heard|hold:held|lose:lost|meet:met|pay:paid|run:ran|send:sent|sleep:slept|spend:spent|win:won|wear:wore,worn|fall:fell,fallen|hide:hid,hidden|lead:led|sell:sold|do:did,done,does|have:had,has|be:was,were,been,is,am,are|grow:grew,grown|fly:flew,flown|drive:drove,driven|ride:rode,ridden|rise:rose,risen|shake:shook,shaken|steal:stole,stolen|swim:swam,swum|throw:threw,thrown|wake:woke,woken|build:built|feed:fed|fight:fought|hang:hung|lay:laid|lend:lent|light:lit|seek:sought|shoot:shot|shine:shone|sing:sang,sung|sink:sank,sunk|spin:spun|stick:stuck|strike:struck|swear:swore,sworn|tear:tore,torn|bear:bore,born|bite:bit,bitten|blow:blew,blown|draw:drew,drawn|forgive:forgave,forgiven|freeze:froze,frozen|hit:hit|let:let|put:put|set:set|cut:cut|shut:shut|quit:quit|read:read|deal:dealt|dream:dreamt|learn:learnt|mislead:misled|overcome:overcame|undergo:underwent,undergone|withdraw:withdrew,withdrawn|wind:wound|bend:bent|bet:bet|cost:cost|hurt:hurt|spread:spread|split:split|upset:upset')
+    .split('|').forEach(x => { const [b, fs] = x.split(':'); fs.split(',').forEach(f => { if (f !== b && !WT_IRREG[f]) WT_IRREG[f] = b; }); });
+  // 熟語の型のための集合：be 動詞、所有格（one's）、間に入ってもよい言葉（take good care of の good など）
+  const WT_BE = new Set(['be', 'am', 'is', 'are', 'was', 'were', 'been', 'being', "i'm", "you're", "we're", "they're", "he's", "she's", "it's", "that's", "isn't", "aren't", "wasn't", "weren't"]);
+  const WT_POSS = new Set(['my', 'your', 'his', 'her', 'our', 'their', 'its', "one's", 'someone\'s']);
+  const WT_FILL = new Set(['good', 'great', 'better', 'best', 'really', 'very', 'so', 'extra', 'special', 'more', 'much', 'real', 'close', 'full', 'little', 'quite', 'pretty', 'just', 'all', 'even', 'also', 'still', 'never', 'always', 'too', 'totally', 'completely', 'actually', 'finally', 'a', 'an', 'the', 'some', 'any', 'my', 'your', 'his', 'her', 'our', 'their', 'not', 'n\'t', 'nice', 'huge', 'big', 'lot', 'bit']);
+  function wtTokEq(alts, tok) {
+    if (alts.includes(tok)) return true;
+    if (alts.includes('be') && WT_BE.has(tok)) return true;
+    if ((alts.includes("one's") || alts.includes('my')) && WT_POSS.has(tok)) return true;
+    return tok.length >= 4 && wtLemmas(tok).some(l => l.length >= 2 && alts.includes(l));
   }
   // 型（"a|b * c"）が単語列のどこかに合えば、その範囲を返す
   function wtMatch(pat, toks) {
@@ -989,19 +1005,48 @@
           const alts = nx.split('|'); let f = -1;
           for (let g = ti; g <= Math.min(ti + 3, toks.length - 1); g++) if (alts.includes(toks[g])) { f = g; break; }
           if (f < 0) ok = false; else { ti = f + 1; k++; }
-        } else if (ti < toks.length && P[k].split('|').includes(toks[ti])) ti++;
-        else ok = false;
+        } else if (ti < toks.length && wtTokEq(P[k].split('|'), toks[ti])) ti++;
+        else if (k > 0) {
+          // 型の途中なら、good / really / a などを2語まで飛ばしてよい（take good care of、make a big decision）
+          const alts = P[k].split('|'); let f = -1;
+          for (let g = ti; g <= Math.min(ti + 2, toks.length - 1); g++) { if (wtTokEq(alts, toks[g])) { f = g; break; } if (!WT_FILL.has(toks[g])) break; }
+          if (f < 0) ok = false; else ti = f + 1;
+        } else ok = false;
       }
       if (ok) return [st, ti - 1];
     }
     return null;
   }
+  // カードの補足に書いてある「（take good care of：大事にする）」のような英語の言い回しも熟語として使う
+  let wtHintIds = null;
+  function wtHintIdioms() {
+    if (wtHintIds) return wtHintIds;
+    const out = [], seen = new Set();
+    const add = ja => {
+      const re = /[（(]([A-Za-z][^：:（）()]*?)[：:]([^）)]*)[）)]/g; let m;
+      while ((m = re.exec(String(ja || '')))) {
+        const toks = m[1].toLowerCase().replace(/[’]/g, "'").replace(/[～〜~]\s*ing\b/g, ' * ').replace(/[～〜~…]/g, ' * ')
+          .replace(/\b(someone|somebody|something|sb|sth|人|物|もの)\b/g, ' * ').replace(/[^a-z'*| ]/g, ' ').split(/\s+/).filter(Boolean);
+        while (toks[0] === '*') toks.shift();
+        while (toks[toks.length - 1] === '*') toks.pop();
+        const pat = toks.filter((t, i) => !(t === '*' && toks[i - 1] === '*')).join(' ');
+        if (pat.split(' ').filter(t => t !== '*').length < 2 || seen.has(pat)) continue;
+        seen.add(pat); out.push([pat, m[2].split('／')[0].trim()]);
+      }
+    };
+    try { getAllPhrases().forEach(p => add(p[2])); } catch (e) {}
+    try { if (window.RM && RM.allCards) RM.allCards().forEach(c => add(c[1])); } catch (e) {}
+    wtHintIds = out;
+    return out;
+  }
   function wtIdioms(sentence, wi) {
     const toks = wtToks(sentence), out = [], seen = new Set();
-    (window.WT_IDIOMS || []).forEach(([pat, ja]) => {
+    (window.WT_IDIOMS || []).concat(wtHintIdioms()).forEach(([pat, ja]) => {
       const r = wtMatch(pat, toks);
-      if (r && wi >= r[0] && wi <= r[1]) { const t = toks.slice(r[0], r[1] + 1).join(' '); if (!seen.has(t)) { seen.add(t); out.push([t, ja]); } }
+      if (r && wi >= r[0] && wi <= r[1]) { const t = toks.slice(r[0], r[1] + 1).join(' '); if (!seen.has(t)) { seen.add(t); out.push([t, ja, r]); } }
     });
+    // 長い熟語の中に入っている短い熟語（take good care of の中の take good care）は出さない
+    for (let i = out.length - 1; i >= 0; i--) { const a = out[i][2]; if (out.some((o, j) => j !== i && o[2][0] <= a[0] && o[2][1] >= a[1] && (o[2][1] - o[2][0]) > (a[1] - a[0]))) out.splice(i, 1); }
     // マイ単語・フレーズの短い表現（2〜4語）で、この文に入っているもの
     try {
       getAllPhrases().forEach(p => {
@@ -1009,7 +1054,7 @@
         const en = String(p[1] || ''); if (/[～~]/.test(en)) return;
         const pt = wtToks(en); if (pt.length < 2 || pt.length > 4) return;
         const r = wtMatch(pt.join(' '), toks);
-        if (r && wi >= r[0] && wi <= r[1] && !seen.has(pt.join(' '))) { seen.add(pt.join(' ')); out.push([en.replace(/[.!?]+$/, ''), splitJa(p[2]).main]); }
+        if (r && wi >= r[0] && wi <= r[1] && !seen.has(pt.join(' '))) { seen.add(pt.join(' ')); out.push([en.replace(/[.!?]+$/, ''), splitJa(p[2]).main, r]); }
       });
     } catch (e) {}
     return out.sort((a, b) => b[0].split(' ').length - a[0].split(' ').length).slice(0, 3);
@@ -1033,6 +1078,29 @@
   }
   // 辞書にない単語の品詞は、無料の英英辞書（dictionaryapi.dev）から調べて端末に覚えておく
   const WT_POSCACHE = 'english_app_wtpos';
+  // 原形をさがす：不規則動詞の表 → -ed / -ing / -s / -ly を外した形を辞書APIで確かめる（結果は端末に保存）
+  const WT_BASECACHE = 'english_app_wt_base';
+  async function wtBaseForm(w) {
+    const key = String(w || '').toLowerCase().replace(/[’]/g, "'").replace(/[^a-z'-]/g, '');
+    if (!key) return w;
+    if (WT_IRREG[key]) return WT_IRREG[key];
+    const cands = wtLemmas(key).filter(x => x !== key && x.length >= 3 && !/'/.test(x));
+    if (!cands.length) return key;
+    let c = {}; try { c = JSON.parse(localStorage.getItem(WT_BASECACHE) || '{}'); } catch (e) {}
+    if (c[key]) return c[key];
+    let found = key;
+    for (const k of cands.slice(0, 4)) {
+      try {
+        const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tm = ctl ? setTimeout(() => ctl.abort(), 4000) : 0;
+        const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), ctl ? { signal: ctl.signal } : {});
+        if (tm) clearTimeout(tm);
+        if (r.ok) { found = k; break; }
+      } catch (e) { break; }
+    }
+    c[key] = found; try { localStorage.setItem(WT_BASECACHE, JSON.stringify(c)); } catch (e) {}
+    return found;
+  }
   async function wtFetchPos(w) {
     const key = String(w || '').toLowerCase().replace(/[^a-z'-]/g, '');
     if (!key) return '';
@@ -1148,13 +1216,21 @@
       if (m && !m.querySelector('.ps:not(.id)')) { const b = m.querySelector('b'); if (b) b.insertAdjacentHTML('afterend', '<span class="ps">' + esc(p) + '</span>'); place(); }
     });
     if (!loc) {
-      const key = word.toLowerCase();
+      // interpreted → interpret のように、原形を辞書APIで確かめてから、原形を翻訳する（活用形のままだと変な訳になりやすい）
+      const base = await wtBaseForm(word);
+      if (document.getElementById('wtPop') !== pop) return;
+      const key = base.toLowerCase();
       let c = {}; try { c = JSON.parse(localStorage.getItem(WT_CACHE) || '{}'); } catch (e) {}
       let ja = c[key];
-      if (!ja) { const r = await translate(word, 'en|ja'); ja = r && r.ok ? r.text : ''; if (ja) { c[key] = ja; try { localStorage.setItem(WT_CACHE, JSON.stringify(c)); } catch (e) {} } }
+      if (!ja) { const r = await translate(base, 'en|ja'); ja = r && r.ok ? r.text : ''; if (ja) { c[key] = ja; try { localStorage.setItem(WT_CACHE, JSON.stringify(c)); } catch (e) {} } }
       if (document.getElementById('wtPop') !== pop) return;
-      pop.innerHTML = body(ja ? esc(ja) + ' <span style="opacity:0.6;font-size:0.7rem;">（自動翻訳）</span>' : '<span style="opacity:0.7;">辞書にない単語です（翻訳もできませんでした）</span>');
+      const baseNote = key !== word.toLowerCase() ? ' <span style="opacity:0.75;font-size:0.75rem;">（原形 <b>' + esc(base) + '</b>）</span>' : '';
+      pop.innerHTML = body(ja ? esc(ja) + baseNote + ' <span style="opacity:0.6;font-size:0.7rem;">（自動翻訳）</span>' : '<span style="opacity:0.7;">辞書にない単語です（翻訳もできませんでした）</span>');
       place();
+    } else if (loc.k && loc.k !== word.toLowerCase().replace(/[’]/g, "'") && !/'/.test(word)) {
+      // 辞書で原形が見つかったときは、原形も出す（felt → feel）
+      const m = pop.querySelector('.wd, :scope > div:not(.id):not(.bt)');
+      if (m) m.insertAdjacentHTML('beforeend', ' <span style="opacity:0.75;font-size:0.75rem;">（原形 <b>' + esc(loc.k) + '</b>）</span>');
     }
   }
   /* ---------- ✂️ チャンク（意味のかたまり）に区切る・音の変化のヒント ----------
@@ -2675,8 +2751,130 @@
       nuanceMap = {};
       Object.keys(src).forEach(k => { nuanceMap[usageKey(k)] = String(src[k]); });
     }
-    return nuanceMap[usageKey(en)] || '';
+    return nuanceMap[usageKey(en)] || (writtenOf(en) ? nuanceMap[usageKey(writtenOf(en))] || '' : '');
   }
+  /* ---------- 🧩 かたまりで練習（v180） ----------
+     カードの文を意味のかたまりに分けて、「日本語のかたまり → 英語のかたまり」を1つずつ言ってから、最後に全部つなげて言う。
+     かたまりの日本語は chunkcard-data.js（CARD_CHUNKS）。無い文は自動で区切って、日本語は自動翻訳 */
+  function cardChunks(en) {
+    const C = (typeof window !== 'undefined' && window.CARD_CHUNKS) || {};
+    let v = C[en];
+    if (!v) { const k = Object.keys(C).find(x => usageKey(x) === usageKey(en)); if (k) v = C[k]; }
+    if (v) return v.split('|').map(x => { const i = x.indexOf('='); return [x.slice(0, i), x.slice(i + 1)]; });
+    const auto = chunkSplit(en);
+    return auto.length >= 2 ? auto.map(c => [c, null]) : [];
+  }
+  function chunkBtnHtml(en, ja) {
+    if (cardChunks(en).length < 2) return '';
+    return '<button class="icon-btn chunk-btn" data-chunken="' + esc(en) + '" data-chunkja="' + esc(ja || '') + '" aria-label="かたまりに分けて練習" title="かたまりに分けて練習">🧩</button>';
+  }
+  const CHUNK_TRKEY = 'english_app_chunk_tr';
+  async function chunkJa(text) {
+    let c = {}; try { c = JSON.parse(localStorage.getItem(CHUNK_TRKEY) || '{}'); } catch (e) {}
+    if (c[text]) return c[text];
+    try {
+      const r = await translate(text.replace(/[,.!?]+$/, ''), 'en|ja'); const ja = r && r.ok ? r.text : '';
+      if (ja) { const ks = Object.keys(c); if (ks.length > 600) delete c[ks[0]]; c[text] = ja; try { localStorage.setItem(CHUNK_TRKEY, JSON.stringify(c)); } catch (e) {} }
+      return ja;
+    } catch (e) { return ''; }
+  }
+  function chunkRender(area) {
+    const st = area._ck, n = st.pairs.length, last = st.i >= n, done = st.i > n;
+    if (done) {
+      area.innerHTML = '<div class="ck-head">🧩 かたまりで練習 ・ おわり</div>' +
+        '<div class="ck-list">' + st.pairs.map(pq => '<div class="ck-item"><span class="ck-en">' + esc(pq[0]) + '</span> <button type="button" class="icon-btn ck-say" data-cksay="' + esc(pq[0]) + '">🔊</button><span class="ck-ja">' + esc(pq[1] || '…') + '</span></div>').join('') + '</div>' +
+        '<div class="ck-full"><b>' + esc(st.en) + '</b> <button type="button" class="icon-btn ck-say" data-cksay="' + esc(st.en) + '">🔊</button></div>' +
+        '<div class="ck-row"><button type="button" class="tiny-btn" data-ck="again">🔁 もう一回</button><button type="button" class="tiny-btn" data-ck="close">✕ 閉じる</button></div>';
+      return;
+    }
+    const pq = last ? [st.en, st.ja] : st.pairs[st.i];
+    const dots = '<div class="ck-dots">' + st.pairs.concat([0]).map((x, k) => '<span class="' + (k < st.i ? 'done' : k === st.i ? 'now' : '') + (k === n ? ' all' : '') + '"></span>').join('') + '</div>';
+    area.innerHTML = '<div class="ck-head">🧩 ' + (last ? 'ぜんぶ つなげて言う' : 'かたまり ' + (st.i + 1) + ' / ' + n) + dots + '</div>' +
+      (last ? '<div class="ck-prev">' + st.pairs.map(x => esc(x[1] || '…')).join(' ／ ') + '</div>' : (st.i > 0 ? '<div class="ck-prev">ここまで：' + esc(st.pairs.slice(0, st.i).map(x => x[0]).join(' ')) + '</div>' : '')) +
+      '<div class="ck-q">' + (pq[1] ? esc(pq[1]) : '<span class="muted">（訳を調べています…）</span>') + (pq[1] && !last && st.auto ? '<small>（自動翻訳）</small>' : '') + '</div>' +
+      (st.shown ? '<div class="ck-a">' + esc(pq[0]) + ' <button type="button" class="icon-btn ck-say" data-cksay="' + esc(pq[0]) + '">🔊</button></div>' +
+        '<div class="ck-row"><button type="button" class="btn" data-ck="next">' + (last ? '✅ できた' : (st.i + 1 < n ? '▶ 次のかたまり' : '▶ つなげて言う')) + '</button></div>'
+        : '<div class="muted" style="font-size:0.8rem; text-align:center;">日本語を見て、このかたまりだけ英語で言ってみよう</div><div class="ck-row"><button type="button" class="btn btn-secondary" data-ck="show">💡 答えを見る</button></div>');
+  }
+  async function chunkOpen(btn) {
+    const row = btn.parentElement; let area = row.nextElementSibling;
+    if (area && area.classList.contains('chunk-area')) { area.remove(); btn.classList.remove('on'); return; }
+    const en = btn.getAttribute('data-chunken'), ja = btn.getAttribute('data-chunkja');
+    const pairs = cardChunks(en); if (pairs.length < 2) return;
+    area = document.createElement('div'); area.className = 'chunk-area no-wt';
+    row.insertAdjacentElement('afterend', area); btn.classList.add('on');
+    area._ck = { en, ja: splitJa(ja).main || '', pairs, i: 0, shown: false, auto: pairs.some(x => x[1] == null) };
+    chunkRender(area);
+    if (area._ck.auto) {
+      for (const pq of pairs) { if (pq[1] == null) { pq[1] = await chunkJa(pq[0]); if (area.isConnected) chunkRender(area); } }
+    }
+  }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.chunk-btn, [data-ck], .ck-say'); if (!t) return;
+    e.preventDefault(); e.stopPropagation();
+    if (t.classList.contains('chunk-btn')) { chunkOpen(t); return; }
+    if (t.classList.contains('ck-say')) { try { speak(t.getAttribute('data-cksay'), 'en-US'); } catch (er) {} return; }
+    const area = t.closest('.chunk-area'); if (!area || !area._ck) return;
+    const st = area._ck, a = t.getAttribute('data-ck');
+    if (a === 'show') { st.shown = true; chunkRender(area); try { speak(st.i >= st.pairs.length ? st.en : st.pairs[st.i][0], 'en-US'); } catch (er) {} return; }
+    if (a === 'next') { st.i += 1; st.shown = false; chunkRender(area); return; }
+    if (a === 'again') { st.i = 0; st.shown = false; chunkRender(area); return; }
+    if (a === 'close') { const b = area.previousElementSibling && area.previousElementSibling.querySelector('.chunk-btn'); if (b) b.classList.remove('on'); area.remove(); }
+  }, true);
+  /* ---------- 🗣 話し言葉と ✉️ 書き言葉（v180） ----------
+     DMから作ったカードは、書き言葉（かため）のままだと会話で使いにくい。
+     カードは話し言葉にして、書き言葉（DMの元の言い方）は答えの下に「✉️ DM・書き言葉なら」で出す。
+     { 書き言葉: 話し言葉 }。ロードマップの内蔵カードは RM 側でこの表を使って話し言葉に置きかえる */
+  const SPOKEN = {
+    "Can you be more explicit?": "Can you say it more clearly?",
+    "You didn't say it explicitly, so I wasn't sure.": "You didn't really say it, so I wasn't sure.",
+    "I'm trying to consciously adapt to your style.": "I'm really trying to match your style.",
+    "I'm sorry if that caused any misunderstandings.": "Sorry if that was confusing.",
+    "I had mistakenly thought we were already together.": "I kind of thought we were already together.",
+    "I didn't want to sound insincere.": "I didn't want to sound fake.",
+    "I'd like to add a little more context.": "Let me explain a bit more.",
+    "I'll ask you directly instead of making assumptions.": "I'll just ask you instead of guessing.",
+    "Everything was unfamiliar to me at first.": "Everything was new to me at first.",
+    "I sometimes interpreted things in my own way.": "Sometimes I took things my own way.",
+    "However, I want to be more open with you.": "But I want to be more open with you.",
+    "The image you have of me is a little different from who I am.": "The way you see me isn't really who I am.",
+    "That's largely due to my lack of communication.": "That's mostly because I didn't explain enough.",
+    "In my opinion, it's more complicated than that.": "I think it's more complicated than that.",
+    "I haven't communicated my thoughts clearly enough.": "I haven't really told you what I think.",
+    "I want us to talk openly and directly.": "I want us to just talk honestly.",
+    "I'm quite conscious of how I behave.": "I'm pretty careful about how I act.",
+    "I'm sorry if I hurt your feelings unintentionally.": "Sorry if I hurt your feelings. I didn't mean to.",
+    "I never intended to put pressure on you.": "I never meant to pressure you.",
+    "I've become more conscious of how you see me.": "I care more about how you see me now.",
+    "I felt uncertain about your views.": "I wasn't sure what you thought.",
+    "I find it hard to relate to that idea.": "I can't really relate to that.",
+    "Is it something about the atmosphere I create?": "Is it something about the vibe I give off?",
+    "I hurt you unintentionally.": "I didn't mean to hurt you.",
+    "Being polite and being close are not mutually exclusive.": "You can be polite and close at the same time.",
+    "Distance can make a relationship challenging.": "Being far apart can be tough on a relationship.",
+    "It takes a considerable amount of effort.": "It takes a lot of effort.",
+    "I'm still unsure about some things.": "I'm still not sure about some things.",
+    "I think maybe it's because we haven't learned enough about each other's culture yet.": "Maybe it's because we don't know each other's culture well yet.",
+    "I was getting increasingly unsure.": "I was getting more and more unsure.",
+    "I struggle to express my feelings in English.": "It's hard for me to say how I feel in English.",
+    "I want us to be compatible in the long run.": "I want us to be a good match in the long run.",
+    "It's really sincere of you to tell me that.": "I really appreciate you telling me that."
+  };
+  const WRITTEN = {}; Object.keys(SPOKEN).forEach(k => { WRITTEN[usageKey(SPOKEN[k])] = k; });
+  function spokenOf(en) { const k = Object.keys(SPOKEN).find(w => usageKey(w) === usageKey(en)); return k ? SPOKEN[k] : ''; }
+  function writtenOf(en) { return WRITTEN[usageKey(en)] || ''; }
+  function styleHtml(en, tag) {
+    const t = tag === 'span' ? 'span' : 'div', w = writtenOf(en), sp = w ? '' : spokenOf(en);
+    if (!w && !sp) return '';
+    const other = w || sp;
+    return '<' + t + ' class="style-line no-wt">' + (w ? '✉️ <b>DM・書き言葉なら</b>：' : '🗣 <b>話すときは</b>：') + esc(other) +
+      ' <button type="button" class="icon-btn style-say" data-stylesay="' + esc(other) + '" aria-label="読み上げ">🔊</button>' +
+      '<span class="style-note">' + (w ? '会話ではカードの言い方で。DMやメールなど書くときは、こちらのかための言い方も使える。' : 'この文は書き言葉寄りでかため。会話ではこちらが自然。') + '</span></' + t + '>';
+  }
+  if (typeof document !== 'undefined') document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.style-say'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); try { speak(b.getAttribute('data-stylesay'), 'en-US'); } catch (er) {}
+  }, true);
   // 📖 文法のミニ解説（grammar-tips-data.js の型に当てはまるものを最大2つ）
   let grammarRe = null;
   function grammarFor(en) {
@@ -2746,21 +2944,44 @@
     return '<' + t + ' class="swap-line no-wt">🔄 <b>言いかえ・反対</b>' + hs.map(h =>
       '<span class="swap-row"><span class="swap-key">' + esc(h.word) + '</span>' +
       (h.alt.length ? '<span class="swap-alts">≒ ' + h.alt.map(a => '<button type="button" class="swap-chip" data-swap="' + esc(a[2]) + '">' + esc(a[0]) + (a[1] ? '<small>' + esc(a[1]) + '</small>' : '') + '</button>').join('') + '</span>' : '') +
-      (h.opp.length ? '<span class="swap-opp">↔ 反対：' + h.opp.map(o => '<b>' + esc(o[0]) + '</b>' + (o[1] ? '（' + esc(o[1]) + '）' : '')).join('・') + '</span>' : '') +
+      (h.opp.length ? '<span class="swap-opp">↔ 反対：' + h.opp.map(o => '<button type="button" class="swap-chip opp" data-swapword="' + esc(o[0]) + '" data-swapja="' + esc(o[1] || '') + '">' + esc(o[0]) + (o[1] ? '<small>' + esc(o[1]) + '</small>' : '') + '</button>').join('') + '</span>' : '') +
       (h.tip ? '<span class="swap-tip">💡 ' + esc(h.tip) + '</span>' : '') + '</span>').join('') +
       '<span class="swap-out" hidden></span></' + t + '>';
   }
   if (typeof document !== 'undefined') document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.swap-chip'); if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    const box = b.closest('.swap-line'), out = box && box.querySelector('.swap-out'), sen = b.getAttribute('data-swap');
+    const box = b.closest('.swap-line'), out = box && box.querySelector('.swap-out');
     box.querySelectorAll('.swap-chip.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
-    if (out) { out.hidden = false; out.textContent = '🔊 ' + sen; }
+    // 反対の言葉：その言葉を読み上げて、意味を出す
+    if (b.hasAttribute('data-swapword')) {
+      const w = b.getAttribute('data-swapword'), ja = b.getAttribute('data-swapja');
+      if (out) { out.hidden = false; out.innerHTML = '🔊 <b>' + esc(w) + '</b>' + (ja ? '<span class="swap-outja">' + esc(ja) + '</span>' : ''); }
+      try { speak(w, 'en-US'); } catch (er) {}
+      return;
+    }
+    // 言いかえ：入れ替えた文を読み上げて、その日本語訳も出す（自動翻訳・端末に保存）
+    const sen = b.getAttribute('data-swap');
+    if (out) { out.hidden = false; out.innerHTML = '🔊 ' + esc(sen) + '<span class="swap-outja">訳：…</span>'; }
     try { speak(sen, 'en-US'); } catch (er) {}
+    swapTranslate(sen).then(ja => {
+      if (!out || out.textContent.indexOf(sen) < 0) return;
+      const j = out.querySelector('.swap-outja'); if (j) j.innerHTML = ja ? '訳：' + esc(ja) + ' <small>（自動翻訳）</small>' : '訳：（翻訳できませんでした）';
+    });
   }, true);
+  const SWAP_TRKEY = 'english_app_swap_tr';
+  async function swapTranslate(en) {
+    let c = {}; try { c = JSON.parse(localStorage.getItem(SWAP_TRKEY) || '{}'); } catch (e) {}
+    if (c[en]) return c[en];
+    try {
+      const r = await translate(en, 'en|ja'); const ja = r && r.ok ? r.text : '';
+      if (ja) { const ks = Object.keys(c); if (ks.length > 400) delete c[ks[0]]; c[en] = ja; try { localStorage.setItem(SWAP_TRKEY, JSON.stringify(c)); } catch (e) {} }
+      return ja;
+    } catch (e) { return ''; }
+  }
   function nuanceHtml(en, tag) {
     const t = nuanceFor(en);
-    return (t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '') + swapHtml(en, tag) + grammarHtml(en, tag);
+    return styleHtml(en, tag) + (t ? '<' + (tag || 'div') + ' class="nuance-line no-wt">🔍 <b>ニュアンス</b>：' + esc(t) + '</' + (tag || 'div') + '>' : '') + swapHtml(en, tag) + grammarHtml(en, tag);
   }
   // el に「🎬 場面：…」を出す（無ければ隠す）。el が無ければ、anchor の直後に作る
   function renderUsage(target, en) {
@@ -4377,8 +4598,8 @@
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
         '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
-        '<div class="muted dr-note" style="text-align:center; white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : '') +
-        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button><button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
+        '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (j.note ? '' : ' display:none;') + '">💡 ' + esc(j.note) + '</div><div class="dr-noteedit"></div>' + usageLine(p[1]) + (window.FR ? FR.altsHtml(p[1]) : '') +
+        '<div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0.6rem 0;"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button>' + chunkBtnHtml(p[1], p[2]) + '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集" style="white-space:nowrap;">✏️ 補足</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
         '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
@@ -4521,7 +4742,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v179';
+  const APP_VERSION = 'v180';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4533,7 +4754,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

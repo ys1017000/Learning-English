@@ -327,7 +327,9 @@
   function specialCards(k) {
     var sp = specialFor(k); if (!sp) return null;
     var days = specialDays(sp), idx = days.indexOf(k);
-    var cards = sp.cards.map(function (c, i) { return { en: c[0], ja: c[1], tag: c[2] || '', day: c[3], w: 0, num: i + 1, sp: sp.id }; });
+    // DMから作ったかための文は、話し言葉にして出す（書き言葉は答えの下に「✉️ DM・書き言葉なら」で出る。EA.spokenOf）
+    var spoken = function (en) { try { return (root.EA && root.EA.spokenOf && root.EA.spokenOf(en)) || en; } catch (e) { return en; } };
+    var cards = sp.cards.map(function (c, i) { return { en: spoken(c[0]), ja: c[1], tag: c[2] || '', day: c[3], w: 0, num: i + 1, sp: sp.id }; });
     if (sp.finalAll && idx === days.length - 1) return cards;
     if (sp.dayTags) return cards.filter(function (c) { return c.day != null ? c.day === idx : (sp.dayTags[idx] || []).indexOf(c.tag) >= 0; });
     return splitEven(cards, days.length - (sp.finalAll ? 1 : 0))[idx] || [];
@@ -571,7 +573,9 @@
     parseKey: parseKey, keyOf: keyOf, dowOf: dowOf, mondayOf: mondayOf, nextMondayKey: nextMondayKey, addDaysKey: addDaysKey,
     position: position, weekDates: weekDates, monthWeeks: monthWeeks,
     cardsByWeek: cardsByWeek, dailyPick: dailyPick, dailyPool: dailyPool, dayCards: dayCards, lunchDeck: lunchDeck, weekDeck: weekDeck, weakDeck: weakDeck, checkDeck: checkDeck, weekScore: weekScore,
-    planFor: planFor, dayStatus: dayStatus, firstDow: firstDow, specialCards: specialCards, specialFor: specialFor, specialUpTo: specialUpTo
+    planFor: planFor, dayStatus: dayStatus, firstDow: firstDow, specialCards: specialCards, specialFor: specialFor, specialUpTo: specialUpTo,
+    // 内蔵のカード全部（[英文, 日本語, タグ]）。単語タップの熟語さがし・チャンク練習などで使う
+    allCards: function () { var out = WEEK1_CARDS.slice(); SPECIAL.forEach(function (sp) { out = out.concat(sp.cards); }); return out; }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = RM; else root.RM = RM;
 })(typeof window !== 'undefined' ? window : this);

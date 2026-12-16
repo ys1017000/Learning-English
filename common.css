@@ -307,6 +307,9 @@ body.menu-open { overflow: hidden; }
 .swap-chip small { font-weight: normal; color: #64748b; font-size: 0.72rem; }
 .swap-chip.on { background: #ccfbf1; }
 .swap-opp { display: block; color: #9f1239; margin-top: 2px; }
+.swap-chip.opp { border-color: #fda4af; color: #9f1239; }
+.swap-chip.opp.on { background: #ffe4e6; }
+.swap-outja { display: block; font-weight: normal; color: #334155; font-size: 0.82rem; margin-top: 2px; }
 .swap-tip { display: block; color: #475569; font-size: 0.8rem; margin-top: 2px; }
 .swap-out { display: block; margin-top: 0.35rem; padding: 0.3rem 0.5rem; background: #fff; border-radius: 6px; font-weight: 700; color: #0f766e; }
 .nuance-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #3b0764; background: #f5f3ff; border-left: 3px solid #8b5cf6; border-radius: 6px; padding: 0.4rem 0.65rem; margin-top: 0.45rem; word-break: break-word; font-weight: normal; }
@@ -314,3 +317,31 @@ body.menu-open { overflow: hidden; }
 .grammar-line details + details { margin-top: 0.3rem; border-top: 1px dashed #bbf7d0; padding-top: 0.3rem; }
 .grammar-line summary { cursor: pointer; }
 .grammar-line .grammar-body { margin-top: 0.25rem; }
+
+/* 💡 補足（自分で書いたメモも）は左揃え（v180） */
+.note-line { text-align: left; margin-top: 0.35rem; padding: 0.35rem 0.6rem; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 6px; font-size: 0.88rem; line-height: 1.55; }
+.style-line { display: block; font-size: 0.85rem; line-height: 1.5; text-align: left; color: #1e3a8a; background: #eff6ff; border-left: 3px solid #3b82f6; border-radius: 6px; padding: 0.4rem 0.65rem; margin-top: 0.45rem; font-weight: normal; }
+.style-line .icon-btn { font-size: 0.9rem; padding: 0 0.3rem; min-height: 0; }
+.style-note { display: block; color: #475569; font-size: 0.78rem; }
+
+/* 🧩 かたまりで練習（v180） */
+.chunk-btn.on { background: #ede9fe; }
+.chunk-area { background: #faf5ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 0.6rem 0.7rem; margin: 0.2rem 0 0.6rem; text-align: left; }
+.ck-head { font-weight: 800; color: #6d28d9; font-size: 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ck-dots { display: inline-flex; gap: 4px; }
+.ck-dots span { width: 9px; height: 9px; border-radius: 50%; background: #e9d5ff; }
+.ck-dots span.done { background: #a78bfa; }
+.ck-dots span.now { background: #6d28d9; }
+.ck-dots span.all { border-radius: 3px; width: 14px; }
+.ck-prev { font-size: 0.8rem; color: #64748b; margin-top: 0.3rem; }
+.ck-q { font-size: 1.25rem; font-weight: 800; text-align: center; margin: 0.6rem 0 0.4rem; color: var(--text); }
+.ck-q small { display: block; font-size: 0.7rem; font-weight: normal; color: #94a3b8; }
+.ck-a { font-size: 1.15rem; font-weight: 800; text-align: center; color: #6d28d9; margin-bottom: 0.4rem; }
+.ck-row { display: flex; gap: 6px; justify-content: center; margin-top: 0.3rem; }
+.ck-row .btn { margin: 0; }
+.ck-list { margin-top: 0.4rem; }
+.ck-item { padding: 0.25rem 0; border-bottom: 1px dashed #e9d5ff; }
+.ck-en { font-weight: 700; color: #6d28d9; }
+.ck-ja { display: block; font-size: 0.82rem; color: #475569; }
+.ck-full { margin: 0.5rem 0 0.3rem; text-align: center; }
+.chunk-area .icon-btn { font-size: 0.95rem; padding: 0 0.35rem; min-height: 0; }
