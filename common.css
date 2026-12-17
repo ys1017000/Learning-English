@@ -402,6 +402,8 @@ details.more-box .more-tags { flex: 1 1 auto; }
 .fuu-cheer.show { transform: translateY(0); }
 .fuu-cheer .fc-bar { display: flex; align-items: center; gap: 10px; justify-content: center; background: #D9F7E8; border-top: 3px solid #A6E8C8; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
 .fuu-cheer.combo .fc-bar, .fuu-cheer.done .fc-bar { background: #FFF4D6; border-top-color: #FFD98A; }
+.fuu-cheer.oops .fc-bar { background: #EAF1FF; border-top-color: #BFD3F7; }
+.fuu-cheer.oops .fc-bar b { color: #2C4A8A; font-size: 1.05rem; }
 .fuu-cheer .fc-bar b { font-size: 1.15rem; color: #0F6E4A; font-weight: 900; }
 .fuu-cheer.combo .fc-bar b, .fuu-cheer.done .fc-bar b { color: #8A5A00; }
 .fuu-cheer .fc-conf { position: relative; height: 0; }

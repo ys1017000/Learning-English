@@ -14,6 +14,31 @@
   <link rel="stylesheet" href="common.css?v=26">
   <style>
     /* ホームの「今日のメニュー」：タップでその枠へ */
+    /* 🗺 今日のみちのり（v191） */
+    .mc-path { position: relative; margin: 0.6rem 0 0.4rem; }
+    .mc-road { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .mc-road path { fill: none; stroke: #DAD5F5; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1 16; }
+    .mc-node { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); -webkit-tap-highlight-color: transparent; }
+    .mc-node.l { flex-direction: row; }
+    .mc-node.r { flex-direction: row-reverse; }
+    .mc-node.l .mc-label { position: absolute; left: calc(100% - 4px); padding-left: 10px; }
+    .mc-node.r .mc-label { position: absolute; right: calc(100% - 4px); padding-right: 10px; text-align: right; }
+    .mc-dot { width: 60px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #EEEBF7; box-shadow: 0 5px 0 #D6D1EE; transition: transform 0.1s; }
+    .mc-node:active .mc-dot { transform: translateY(3px); box-shadow: 0 2px 0 #D6D1EE; }
+    .mc-node.done .mc-dot { background: #22B07D; box-shadow: 0 5px 0 #178A60; }
+    .mc-node.next .mc-dot { width: 74px; height: 70px; background: #5A50F0; box-shadow: 0 6px 0 #3B33C9; outline: 5px solid #E3DFFB; }
+    .mc-em { font-size: 1.6rem; line-height: 1; }
+    .mc-node.todo .mc-em { filter: grayscale(0.6); opacity: 0.8; }
+    .mc-label { display: flex; flex-direction: column; gap: 2px; width: max-content; max-width: 40vw; font-size: 0.85rem; line-height: 1.35; }
+    .mc-label b { font-weight: 800; }
+    .mc-t { color: var(--text-muted); font-size: 0.75rem; }
+    .mc-sub { color: #178A60; font-size: 0.75rem; font-weight: 700; }
+    .mc-go { display: inline-block; background: #FFC94A; color: #4A3500; font-weight: 900; font-size: 0.8rem; padding: 4px 10px; border-radius: 10px; box-shadow: 0 3px 0 #D9A21E; width: max-content; }
+    .mc-node.r .mc-go { align-self: flex-end; }
+    .mc-extra { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0.5rem 0 0.75rem; font-size: 0.78rem; }
+    .mc-extra a { padding: 0.35rem 0.6rem; border-radius: 99px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; }
+    .mc-extra a.done { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 600; }
+    @media (prefers-reduced-motion: reduce) { .mc-dot { transition: none; } }
     .rm-home-slots { flex-wrap: wrap; }
     .rm-home-slots a { flex: 1 1 28%; text-align: center; font-size: 0.8rem; padding: 0.45rem 0.2rem; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; }
     .rm-home-slots a:active { background: #eef2ff; }
@@ -311,6 +336,32 @@
       if (face === 'normal' && (h >= 23 || h < 5)) { face = 'sleepy'; msg += '<br>むりせず、ねてもいいよ'; }
       box.innerHTML = EA.fuu(face, 84) + '<div class="fh-bubble">' + msg + '</div>';
     }
+    // 🗺 今日のみちのり：メインの枠を道でつないで、左右ジグザグに並べる（終わった＝緑のチェック、次＝大きい紫＋はじめる、まだ＝グレー）。
+    // おまけの枠（＋）は下に小さいチップで。タップ先は今までと同じ（カードの枠はすぐ始まる）
+    function slotHref(s) { return 'roadmap.html?' + (s.deck ? 'start=' + encodeURIComponent(s.deck) + '&' : '') + 'slot=' + encodeURIComponent(s.id); }
+    const SLOT_ICON = { am: '☀️', noon: '🍱', kc: '🧩', night: '🌙', p1: '📝', p2: '🔁', p3: '🗣' };
+    function slotEmoji(s) { return (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0] || SLOT_ICON[s.id] || ''; }
+    function slotShort(s) { const t = String(s.title || '').replace(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u, '').replace(/（.*?）/g, ''); return t.length > 14 ? t.slice(0, 13) + '…' : t; }
+    function pathHtml(slots, done) {
+      const main = slots.filter(s => !s.extra), extra = slots.filter(s => s.extra);
+      const next = main.findIndex(s => !done.includes(s.id)), ROW = 92, H = main.length * ROW;
+      const xs = main.map((s, i) => (i % 2 ? 66 : 34)), ys = main.map((s, i) => i * ROW + ROW / 2);
+      let d = '';
+      xs.forEach((x, i) => { if (!i) d += 'M' + x + ' ' + ys[i]; else { const my = (ys[i - 1] + ys[i]) / 2; d += ' C' + xs[i - 1] + ' ' + my + ' ' + x + ' ' + my + ' ' + x + ' ' + ys[i]; } });
+      let html = '<div class="mc-path" style="height:' + H + 'px">' +
+        '<svg class="mc-road" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg>';
+      main.forEach((s, i) => {
+        const isDone = done.includes(s.id), isNext = i === next, cls = isDone ? 'done' : isNext ? 'next' : 'todo';
+        const left = xs[i] < 50;
+        const icon = isDone ? '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '<span class="mc-em">' + (slotEmoji(s) || '•') + '</span>';
+        const label = '<span class="mc-label"><b>' + EA.esc(s.when) + '</b>' + (isDone ? '<span class="mc-sub">できた</span>' : '<span class="mc-t">' + EA.esc(slotShort(s)) + '</span>' + (isNext ? '<span class="mc-go">▶ はじめる</span>' : '')) + '</span>';
+        html += '<a href="' + slotHref(s) + '" class="mc-node ' + cls + (left ? ' l' : ' r') + '" style="left:' + xs[i] + '%;top:' + (ys[i]) + 'px" aria-label="' + EA.esc(s.when + '：' + (s.title || '') + (isDone ? '（できた）' : '')) + '">' +
+          '<span class="mc-dot">' + icon + '</span>' + label + '</a>';
+      });
+      html += '</div>';
+      if (extra.length) html += '<div class="mc-extra"><span class="muted">おまけ</span>' + extra.map(s => '<a href="' + slotHref(s) + '" class="' + (done.includes(s.id) ? 'done' : '') + '">' + (done.includes(s.id) ? '✔ ' : (slotEmoji(s) ? slotEmoji(s) + ' ' : '')) + EA.esc(s.when) + '</a>').join('') + '</div>';
+      return html;
+    }
     function renderRoad() {
       const box = document.getElementById('roadBody');
       const rd = EA.getRoadmap(), today = EA.dateKey(), p = RM.position(rd.start, today);
@@ -323,12 +374,7 @@
       } else {
         const W = RM.WEEKS[p.week - 1], slots = RM.planFor(p, RM.cardsByWeek(EA.getCustomPhrases()), rd.start), done = rd.done[today] || [];
         box.innerHTML = '<div class="muted">第' + p.week + '週 / 12 ・ ' + EA.esc(W.theme) + '</div>' +
-          '<div class="rm-home-slots">' + slots.map(s => {
-            // タップでその枠へ。カードの練習がある枠（昼・🌙 親密な時間など）はすぐ始まる
-            const href = 'roadmap.html?' + (s.deck ? 'start=' + encodeURIComponent(s.deck) + '&' : '') + 'slot=' + encodeURIComponent(s.id);
-            const em = (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0];
-            return '<a href="' + href + '" class="' + (done.includes(s.id) ? 'done' : '') + '">' + (done.includes(s.id) ? '✔ ' : (em ? em + ' ' : '')) + EA.esc(s.when) + '</a>';
-          }).join('') + '</div>' +
+          pathHtml(slots, done) +
           '<a href="roadmap.html" class="btn">▶ 今日のメニューを開く</a>';
       }
     }

@@ -2809,7 +2809,7 @@
     const sz = size || 80;
     return '<svg class="fuu" viewBox="0 0 120 120" width="' + sz + '" height="' + sz + '" aria-hidden="true">' + FUU_BODY + (FUU_FACE[expr] || FUU_FACE.normal) + '</svg>';
   }
-  const CHEER_WORDS = { ok: ['言えた！', 'いいね！', 'その調子！', 'ばっちり！', 'ナイス！'], combo: ['3回つづけて言えた！', 'のってきたね！'], done: ['ぜんぶ終わり！おつかれさま'] };
+  const CHEER_WORDS = { ok: ['言えた！', 'いいね！', 'その調子！', 'ばっちり！', 'ナイス！'], combo: ['3回つづけて言えた！', 'のってきたね！'], done: ['ぜんぶ終わり！おつかれさま'], oops: ['おしい！次は言えるよ', 'だいじょうぶ、また出てくるよ', '答えを声に出してみよう', 'ドンマイ！'] };
   let cheerTimer = 0;
   function cheer(kind) {
     if (typeof document === 'undefined') return;
@@ -2817,14 +2817,14 @@
     let el = document.getElementById('fuuCheer');
     if (!el) { el = document.createElement('div'); el.id = 'fuuCheer'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
     const words = CHEER_WORDS[kind], w = words[Math.floor(Math.random() * words.length)];
-    const bits = kind === 'ok' ? 6 : 14, colors = ['#FFC94A', '#FF7A8A', '#5A50F0', '#22B07D', '#8EC5FF'];
+    const bits = kind === 'oops' ? 0 : kind === 'ok' ? 6 : 14, colors = ['#FFC94A', '#FF7A8A', '#5A50F0', '#22B07D', '#8EC5FF'];
     let conf = '';
     for (let i = 0; i < bits; i++) conf += '<i style="left:' + Math.round(8 + Math.random() * 84) + '%;background:' + colors[i % colors.length] + ';animation-delay:' + (Math.random() * 0.15).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 90) + 'deg)"></i>';
     el.className = 'fuu-cheer ' + kind;
-    el.innerHTML = '<div class="fc-conf" aria-hidden="true">' + conf + '</div><div class="fc-bar">' + fuu(kind === 'ok' ? 'happy' : 'cheer', kind === 'ok' ? 46 : 56) + '<b>' + esc(w) + '</b></div>';
+    el.innerHTML = '<div class="fc-conf" aria-hidden="true">' + conf + '</div><div class="fc-bar">' + fuu(kind === 'ok' ? 'happy' : kind === 'oops' ? 'oops' : 'cheer', kind === 'combo' || kind === 'done' ? 56 : 46) + '<b>' + esc(w) + '</b></div>';
     void el.offsetWidth; el.classList.add('show');
     clearTimeout(cheerTimer);
-    cheerTimer = setTimeout(() => el.classList.remove('show'), kind === 'ok' ? 1100 : 1800);
+    cheerTimer = setTimeout(() => el.classList.remove('show'), kind === 'ok' || kind === 'oops' ? 1100 : 1800);
   }
   /* ---------- 🔍 くわしく（v181）：答えの下の補足をひとつの折りたたみにまとめる ----------
      話し言葉／書き言葉・ニュアンス・言いかえ・文法・場面・音のつながり・型の入れ替えを中に入れて、見出しに入っているものの名前を並べる。
@@ -4872,7 +4872,7 @@
       stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
       st.res.push({ p, ok });
       // 🫧 ふぅ のお祝い（3回つづけて言えたら少し大きく）
-      if (ok) { st.combo = (st.combo || 0) + 1; cheer(st.combo % 3 === 0 ? 'combo' : 'ok'); } else st.combo = 0;
+      if (ok) { st.combo = (st.combo || 0) + 1; cheer(st.combo % 3 === 0 ? 'combo' : 'ok'); } else { st.combo = 0; cheer('oops'); }
       st.tried.add(p[1]);
       if (st.round === 1 && opts.record) recordResult(p, ok, 'recall');
       st.i++;
@@ -4984,7 +4984,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v190';
+  const APP_VERSION = 'v191';
   window.EA = {
     speakThen,
     APP_VERSION,

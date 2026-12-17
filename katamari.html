@@ -210,7 +210,7 @@
       if (a === 'quit') { if (daily) { location.href = 'roadmap.html'; return; } run = null; render(); return; }
       if (a === 'show') { run.shown = true; render(); const c = run.list[run.i]; EA.speak(run.step >= run.pairs.length ? c.en : run.pairs[run.step][0], 'en-US'); return; }
       if (a === 'next') { run.step += 1; run.shown = false; render(); return; }
-      if (a === 'said') { if (t.dataset.ok === '1') EA.cheer('ok'); finishSentence(t.dataset.ok === '1'); return; }
+      if (a === 'said') { EA.cheer(t.dataset.ok === '1' ? 'ok' : 'oops'); finishSentence(t.dataset.ok === '1'); return; }
       if (a === 'again') { const list = run.results.filter(x => !x.ok).map(x => x.c); run = { list, i: 0, step: 0, shown: false, results: [], deck: run.deck }; newSentence(); return; }
       if (a === 'home') { run = null; render(); }
     });
