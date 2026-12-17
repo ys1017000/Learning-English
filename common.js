@@ -2826,6 +2826,56 @@
     clearTimeout(cheerTimer);
     cheerTimer = setTimeout(() => el.classList.remove('show'), kind === 'ok' || kind === 'oops' ? 1100 : 1800);
   }
+  /* ---------- 🫧 言えた／おしい のシート（v193）：⭕❌のあと、画面の下半分に ふぅ を大きく出して「つぎのカードへ」で進む ----------
+     opts: { ok, combo(つづけて言えた数), en(❌のときに聞き直す英語), left(あと何枚), last(この回の最後), onNext } */
+  let sheetOpen = null;
+  function resultSheet(opts) {
+    if (typeof document === 'undefined') { opts.onNext && opts.onNext(); return; }
+    closeSheet(false);
+    const ok = !!opts.ok, combo = opts.combo || 0, big = ok && combo >= 3 && combo % 3 === 0;
+    const kind = !ok ? 'oops' : big ? 'combo' : 'ok';
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const title = !ok ? pick(CHEER_WORDS.oops) : big ? combo + '回つづけて言えた！' : pick(['言えた！すごい', 'いいね！', 'その調子！', 'ばっちり！', 'ナイス！']);
+    const sub = !ok ? 'この文は、あとでもう一度出てくるよ' : (big ? 'この調子でいこう' : combo >= 2 ? combo + '回つづけて言えた' : 'よく言えたね') + (opts.left ? ' ・ あと ' + opts.left + ' 枚' : '');
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const colors = ['#FFC94A', '#FF7A8A', '#5A50F0', '#22B07D', '#8EC5FF'];
+    let conf = '';
+    const n = !ok ? 0 : big ? 42 : 24;
+    for (let i = 0; i < n; i++) {
+      const left = Math.round(Math.random() * 96), top = reduce ? Math.round(4 + Math.random() * 46) + '%' : '-24px';
+      conf += '<i style="left:' + left + '%;top:' + top + ';background:' + colors[i % colors.length] + ';animation-delay:' + (Math.random() * 0.35).toFixed(2) + 's;animation-duration:' + (1.3 + Math.random() * 0.9).toFixed(2) + 's;--r:' + Math.round(180 + Math.random() * 540) + 'deg;--x:' + Math.round(-60 + Math.random() * 120) + 'px;' + (i % 3 === 0 ? 'border-radius:50%;width:9px;height:9px;' : '') + '"></i>';
+    }
+    const wrap = document.createElement('div');
+    wrap.id = 'fuuSheet'; wrap.className = 'fuu-sheet ' + kind;
+    wrap.innerHTML = (n ? '<div class="fs-conf" aria-hidden="true">' + conf + '</div>' : '') + '<div class="fs-back"></div>' +
+      '<div class="fs-panel" role="dialog" aria-live="assertive" aria-label="' + esc(title) + '"><div class="fs-in">' +
+      '<div class="fs-row">' + fuu(ok ? (big ? 'cheer' : 'happy') : 'oops', 78) + '<div class="fs-txt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></div>' +
+      (!ok && opts.en ? '<div class="fs-ans"><span>' + esc(opts.en) + '</span><button type="button" class="fs-say" aria-label="もう一回聞く">🔊</button></div>' : '') +
+      '<button type="button" class="fs-next">' + (opts.last ? '結果を見る' : 'つぎのカードへ') + '</button></div></div>';
+    document.body.appendChild(wrap);
+    const next = () => { if (sheetOpen !== wrap) return; closeSheet(true); opts.onNext && opts.onNext(); };
+    wrap.querySelector('.fs-next').onclick = next;
+    const say = wrap.querySelector('.fs-say'); if (say) say.onclick = () => speak(opts.en, 'en-US', 0.85);
+    wrap.onkeydown = e => { if (e.key === 'Escape') next(); };
+    sheetOpen = wrap;
+    void wrap.offsetWidth; wrap.classList.add('show');
+    setTimeout(() => { const b = wrap.querySelector('.fs-next'); if (b && sheetOpen === wrap) b.focus({ preventScroll: true }); }, 60);
+    if (reduce && n) setTimeout(() => { const c = wrap.querySelector('.fs-conf'); if (c) c.remove(); }, 1400);
+  }
+  function closeSheet(anim) {
+    const w = sheetOpen || (typeof document !== 'undefined' && document.getElementById('fuuSheet'));
+    sheetOpen = null; if (!w) return;
+    w.classList.remove('show');
+    if (anim) setTimeout(() => w.remove(), 200); else w.remove();
+  }
+  // 問題中の上の段：✕ ＋ 進みぐあいのバー ＋ 何枚目（quitAttr は ✕ ボタンにつける data-…）
+  function drillTop(i, n, quitAttr) {
+    const pct = n ? Math.round(i / n * 100) : 0;
+    return '<div class="dr-top"><button type="button" class="dr-x" ' + quitAttr + ' aria-label="やめる">✕</button>' +
+      '<div class="dr-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="dr-count">' + (i + 1) + '/' + n + '</span></div>';
+  }
+  function drillFocus(on) { if (typeof document !== 'undefined') document.body.classList.toggle('drill-focus', !!on); if (!on) closeSheet(false); }
   /* ---------- 🔍 くわしく（v181）：答えの下の補足をひとつの折りたたみにまとめる ----------
      話し言葉／書き言葉・ニュアンス・言いかえ・文法・場面・音のつながり・型の入れ替えを中に入れて、見出しに入っているものの名前を並べる。
      開いた／閉じたは端末に覚える（english_app_more_open）。tools は中の先頭に出すボタン（📍 ✏️ など） */
@@ -4803,6 +4853,7 @@
       box.style.display = '';
       if (!items.length) { box.innerHTML = '<p class="muted">練習できる文がありません。</p>'; return; }
       if (st.phase === 'roundEnd' || st.phase === 'review') {
+        drillFocus(st.phase === 'roundEnd');
         const h = st.hist[st.hist.length - 1], miss = st.res.filter(r => !r.ok);
         const pool = st.quit ? items.filter(p => st.tried.has(p[1])) : items;   // 途中でやめたときは、答えたカードだけ
         const still = st.phase === 'review' ? pool.filter(p => !st.hist.some(x => x.okSet.includes(p[1]))) : miss.map(r => r.p);
@@ -4830,17 +4881,17 @@
         return;
       }
       const p = st.queue[st.i], j = ja(p);
-      box.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px;"><span class="muted">' + esc(opts.title || '') + ' ・ ' + st.round + '回目 ・ ' + (st.i + 1) + '/' + st.queue.length + '</span>' +
-        '<button class="tiny-btn dr-quit" data-dr="quit" style="white-space:nowrap; flex-shrink:0; padding:4px 12px;">✕ やめる</button></div>' +
+      drillFocus(true);
+      box.innerHTML = drillTop(st.i, st.queue.length, 'data-dr="quit"') + '<div class="muted dr-sub">' + esc(opts.title || '') + ' ・ ' + st.round + '回目</div>' +
         '<div style="display:flex; justify-content:flex-end; gap:6px; margin-top:0.35rem;">' + favBtn(p[1]) + pinBtn(p[1]) + restBtn(p[1]) + '</div>' +
         '<div class="rm-ja">' + esc(j.main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + secs + '秒以内に声に出して言ってみよう</p>' +
-        '<div class="dr-reveal" style="display:none;"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
+        '<div class="dr-reveal" style="display:none;"><div class="ans-card"><div class="rm-en">' + (window.FR ? FR.enHtml(p[1]) : esc(p[1])) + '</div>' +
+        '<div class="ans-tools"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div></div>' +
         '<div class="muted dr-note note-line" style="white-space:pre-wrap;' + (noteHead(j.note) ? '' : ' display:none;') + '">💡 ' + esc(noteHead(j.note)) + '</div><div class="dr-noteedit"></div>' +
-        '<div class="ans-tools"><button class="icon-btn" data-dr="play" aria-label="英語を再生">🔊</button><button class="icon-btn" data-dr="slow" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record dr-mic" aria-label="発音をチェック">🎙️</button>' + recordBtnsHtml() + '<button class="icon-btn" data-dr="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
         '<div class="word-chips dr-chips"></div><div class="mini-score dr-score" style="text-align:center;"></div>' +
         '<div class="dr-more">' + moreBoxFor(p[1], '<button class="tiny-btn" data-dr="note" aria-label="日本語と補足を編集">✏️ 補足を編集</button>', { note: j.note }) + '</div>' +
-        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-dr="ok" style="background:#16a34a; flex:1;">⭕ ' + secs + '秒以内に言えた</button><button class="btn" data-dr="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
+        '<div class="judge-row"><button class="btn judge-ok" data-dr="ok">⭕ ' + secs + '秒以内に言えた</button><button class="btn judge-ng" data-dr="ng">❌ 出なかった</button></div></div>' +
         '<div class="dr-pre" style="text-align:center;">' + ((recognitionSupported || recordSupported) ? answerMicHtml() : '') + '<div class="mini-score dr-premsg"></div></div>' +
         '<button class="btn dr-revealbtn" data-dr="reveal">答えを見る</button>';
       const f = box.querySelector('.rm-timer-fill');
@@ -4872,17 +4923,20 @@
       stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
       st.res.push({ p, ok });
       // 🫧 ふぅ のお祝い（3回つづけて言えたら少し大きく）
-      if (ok) { st.combo = (st.combo || 0) + 1; cheer(st.combo % 3 === 0 ? 'combo' : 'ok'); } else { st.combo = 0; cheer('oops'); }
+      st.combo = ok ? (st.combo || 0) + 1 : 0;
       st.tried.add(p[1]);
       if (st.round === 1 && opts.record) recordResult(p, ok, 'recall');
       st.i++;
-      if (st.i < st.queue.length) { render(); scrollToCard(box, false); return; }
+      const more = st.i < st.queue.length;
+      if (!more) afterRound();   // 記録はすぐ。画面は「結果を見る」を押してから
+      resultSheet({ ok, combo: st.combo, en: p[1], left: st.queue.length - st.i, last: !more, onNext: () => { render(); if (more) scrollToCard(box, false); } });
+    }
+    function afterRound() {
       const okSet = st.res.filter(r => r.ok).map(r => r.p[1]);
       st.hist.push({ round: st.round, said: okSet.length, total: st.res.length, okSet });
       const miss = st.res.filter(r => !r.ok).length;
       st.phase = miss === 0 || st.round >= MAX_ROUND ? 'review' : 'roundEnd';
       if (st.phase === 'review') { const s = getStore(); touchToday(s); saveStore(s); updateStreakBadge(); }
-      render();
     }
     function stopAll() {
       stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
@@ -4899,7 +4953,7 @@
     }
     // 閉じる：ページ側に閉じ方があればそれを使い、なければページを読み直して最初の画面に戻る
     function close() {
-      stopAll();
+      stopAll(); drillFocus(false);
       if (opts.onClose) { opts.onClose(); return; }
       box.style.display = 'none'; box.innerHTML = '';
       location.reload();
@@ -4984,7 +5038,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v192';
+  const APP_VERSION = 'v193';
   // 🗺 今日のみちのり（ホームとロードマップで共通）：メインの枠を道でつなぐ。hrefOf(slot) でタップ先を決める
   const SLOT_ICON = { am: '☀️', noon: '🍱', kc: '🧩', night: '🌙', p1: '📝', p2: '🔁', p3: '🗣' };
   function slotEmoji(s) { return (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0] || SLOT_ICON[s.id] || ''; }
@@ -5020,7 +5074,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, roadPath, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, resultSheet, closeSheet, drillTop, drillFocus, roadPath, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

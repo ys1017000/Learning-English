@@ -450,3 +450,52 @@ details.more-box .more-tags { flex: 1 1 auto; }
 @keyframes rmFlash { 0% { box-shadow: 0 0 0 4px #5A50F0; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .rm-slot.flash { animation: none; outline: 3px solid #5A50F0; } }
 .rm-slot { scroll-margin-top: 80px; }
+
+/* 🫧 問題中（v193）：上は ✕＋進みぐあいだけにして集中。答えは白いカード、⭕❌は立体ボタン、結果は下からシート */
+body.drill-focus > header, body.drill-focus #tabChips, body.drill-focus #viewToday, body.drill-focus #viewWeeks { display: none !important; }
+body.drill-focus .container { padding-top: 0.75rem; }
+.dr-top { display: flex; align-items: center; gap: 12px; margin-bottom: 0.4rem; }
+.dr-x { background: none; border: none; font-size: 1.5rem; line-height: 1; color: #8B87A8; padding: 6px 4px; min-height: 44px; min-width: 36px; cursor: pointer; }
+.dr-prog { flex: 1; height: 14px; border-radius: 99px; background: #E9E6F5; overflow: hidden; }
+.dr-prog i { display: block; height: 100%; border-radius: 99px; background: #22B07D; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.12); transition: width 0.3s ease-out; }
+.dr-count { font-weight: 800; color: #178A60; font-size: 0.9rem; min-width: 3.2em; text-align: right; }
+.dr-sub { font-size: 0.78rem; margin-bottom: 0.3rem; }
+.ans-card { background: #fff; border: 2px solid #E3DFFB; border-radius: 18px; padding: 14px 14px 12px; margin: 0.6rem 0 0.5rem; }
+.ans-card .rm-en { margin-top: 0; }
+.ans-card .ans-tools { justify-content: center; flex-wrap: nowrap; gap: 6px; margin-top: 0.6rem; }
+.ans-card .ans-tools .icon-btn { flex: 1 1 0; min-width: 0; max-width: 50px; width: auto; height: 44px; min-height: 44px; border-radius: 14px; border: 2px solid #E3DFFB; background: #fff; box-shadow: 0 3px 0 #E3DFFB; font-size: 1.15rem; padding: 0; }
+.ans-card .ans-tools .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E3DFFB; }
+.judge-row { display: flex; gap: 10px; margin-top: 0.85rem; }
+.judge-row .btn { flex: 1; border-radius: 16px; font-weight: 800; border: none; color: #fff; }
+.judge-row .judge-ok { background: #22B07D; box-shadow: 0 5px 0 #178A60; }
+.judge-row .judge-ng { background: #E5484D; box-shadow: 0 5px 0 #B3262B; }
+.judge-row .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+.fuu-sheet { position: fixed; inset: 0; z-index: 950; pointer-events: none; }
+.fuu-sheet .fs-back { position: absolute; inset: 0; background: rgba(30, 25, 70, 0.12); opacity: 0; transition: opacity 0.2s; pointer-events: auto; }
+.fuu-sheet.show .fs-back { opacity: 1; }
+.fuu-sheet .fs-panel { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: auto; background: #D9F7E8; border-top: 4px solid #A6E8C8; border-radius: 22px 22px 0 0; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform 0.24s cubic-bezier(.2,.9,.3,1.1); }
+.fuu-sheet.show .fs-panel { transform: translateY(0); }
+.fuu-sheet .fs-in { max-width: 560px; margin: 0 auto; }
+.fuu-sheet .fs-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.fuu-sheet .fs-txt { display: flex; flex-direction: column; gap: 4px; }
+.fuu-sheet .fs-txt b { font-size: 1.4rem; font-weight: 900; color: #0F6E4A; line-height: 1.25; }
+.fuu-sheet .fs-txt span { font-size: 0.85rem; font-weight: 700; color: #2E5E4B; }
+.fuu-sheet .fs-ans { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; font-weight: 800; color: #3B33C9; }
+.fuu-sheet .fs-ans span { flex: 1; }
+.fuu-sheet .fs-say { border: none; background: #EAF1FF; border-radius: 10px; width: 40px; height: 40px; font-size: 1.1rem; cursor: pointer; }
+.fuu-sheet .fs-next { display: block; width: 100%; border: none; border-radius: 16px; padding: 15px; font-size: 1.05rem; font-weight: 900; color: #fff; background: #1A8A5C; box-shadow: 0 5px 0 #0F5E3E; cursor: pointer; }
+.fuu-sheet .fs-next:active { transform: translateY(3px); box-shadow: 0 2px 0 #0F5E3E; }
+.fuu-sheet.combo .fs-panel { background: #FFF4D6; border-top-color: #FFD98A; }
+.fuu-sheet.combo .fs-txt b { color: #8A5A00; } .fuu-sheet.combo .fs-txt span { color: #6B5320; }
+.fuu-sheet.oops .fs-panel { background: #EAF1FF; border-top-color: #BFD3F7; }
+.fuu-sheet.oops .fs-txt b { color: #2C4A8A; } .fuu-sheet.oops .fs-txt span { color: #3E5480; }
+.fuu-sheet.oops .fs-next { background: #4B6BD6; box-shadow: 0 5px 0 #2F4CA8; }
+.fuu-sheet.show .fuu { animation: fuuPop 0.45s cubic-bezier(.3,1.6,.5,1); }
+.fs-conf { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+.fs-conf i { position: absolute; width: 9px; height: 14px; border-radius: 3px; animation: fsFall 1.8s cubic-bezier(.25,.6,.5,1) forwards; }
+@keyframes fsFall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(var(--x, 0), 105vh) rotate(var(--r, 360deg)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fuu-sheet .fs-panel, .fuu-sheet .fs-back, .dr-prog i { transition: none; }
+  .fs-conf i { animation: none; }
+  .fuu-sheet.show .fuu { animation: none; }
+}

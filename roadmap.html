@@ -447,6 +447,7 @@
     }
     function renderRun() {
       const box = $('runBox');
+      EA.drillFocus(!!run && run.phase !== 'review');
       if (!run) { box.style.display = 'none'; box.innerHTML = ''; return; }
       box.style.display = '';
       const title = run.label || RUN_TITLE[run.kind];
@@ -462,15 +463,16 @@
         return;
       }
       const cur = run.queue[run.i], c = cur.c;
-      box.innerHTML = '<div style="display:flex; justify-content:space-between; align-items:center;"><span class="muted">' + esc(title) + (run.kind === 'check' ? '' : ' ・ ' + run.round + '回目') + ' ・ ' + (run.i + 1) + '/' + run.queue.length +
-        ' <span class="rm-badge">' + esc(cur.t) + '</span></span><button class="tiny-btn" data-act="closeRun">✕ やめる</button></div>' +
+      box.innerHTML = EA.drillTop(run.i, run.queue.length, 'data-act="closeRun"') + '<div class="muted dr-sub">' + esc(title) + (run.kind === 'check' ? '' : ' ・ ' + run.round + '回目') +
+        ' <span class="rm-badge">' + esc(cur.t) + '</span></div>' +
         '<div class="rm-ja">' + esc(EA.splitJa(c.ja).main) + '</div><div class="rm-timer" aria-hidden="true"><div class="rm-timer-fill" id="timerFill"></div></div>' +
         '<p class="muted" style="text-align:center;">日本語を見て、' + EA.drillSecs() + '秒以内に声に出して言ってみよう</p>' +
-        '<div id="revealArea" style="display:none;"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' + '<div class="muted note-line" id="noteLine" style="white-space:pre-wrap;' + (EA.noteHead(EA.splitJa(c.ja).note) ? '' : ' display:none;') + '">💡 ' + esc(EA.noteHead(EA.splitJa(c.ja).note)) + '</div><div id="noteEdit"></div>' +
-        '<div class="ans-tools"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div>' +
+        '<div id="revealArea" style="display:none;"><div class="ans-card"><div class="rm-en" id="enText">' + (window.FR ? FR.enHtml(c.en) : esc(c.en)) + '</div>' +
+        '<div class="ans-tools"><button class="icon-btn" id="playEn" aria-label="英語を再生">🔊</button><button class="icon-btn" id="slowEn" aria-label="ゆっくり再生">🐢</button><button class="icon-btn btn-record" id="micBtn" aria-label="声に出して発音チェック">🎙️</button>' + EA.recordBtnsHtml() + '<button class="icon-btn" data-act="retry" aria-label="この文をもう一回チャレンジ（記録しない）" title="もう一回チャレンジ（記録しない）">🔁</button></div></div>' +
+        '<div class="muted note-line" id="noteLine" style="white-space:pre-wrap;' + (EA.noteHead(EA.splitJa(c.ja).note) ? '' : ' display:none;') + '">💡 ' + esc(EA.noteHead(EA.splitJa(c.ja).note)) + '</div><div id="noteEdit"></div>' +
         '<div class="word-chips" id="chips"></div><div class="mini-score" id="micScore" style="text-align:center;"></div>' +
         '<div id="moreWrap">' + moreFor(c) + '</div>' +
-        '<div style="display:flex; gap:8px; margin-top:0.75rem;"><button class="btn" data-act="ok" style="background:#16a34a; flex:1;">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn" data-act="ng" style="background:#be123c; flex:1;">❌ 出なかった</button></div></div>' +
+        '<div class="judge-row"><button class="btn judge-ok" data-act="ok">⭕ ' + EA.drillSecs() + '秒以内に言えた</button><button class="btn judge-ng" data-act="ng">❌ 出なかった</button></div></div>' +
         '<div id="preArea" style="text-align:center;">' + ((EA.recognitionSupported || EA.recordSupported) ? EA.answerMicHtml() : '') + '<div class="mini-score" id="preMsg"></div></div>' +
         '<button class="btn" data-act="reveal" id="revealBtn">答えを見る</button>';
       const f = $('timerFill');
@@ -513,7 +515,7 @@
       EA.stopRecorder();
       run.res.push({ c, ok });
       // 🫧 ふぅ のお祝い（3回つづけて言えたら少し大きく）
-      if (ok) { run.combo = (run.combo || 0) + 1; EA.cheer(run.combo % 3 === 0 ? 'combo' : 'ok'); } else { run.combo = 0; EA.cheer('oops'); }
+      run.combo = ok ? (run.combo || 0) + 1 : 0;
       if (ok && !run.said[c.en]) run.said[c.en] = round;
       // 🌙 親密な時間はロードマップのカード記録には入れない（間隔反復・苦手の記録だけ）
       if (!run.free && !['close', 'daily', 'nightrev'].includes(run.kind)) update(r => {
@@ -523,8 +525,9 @@
       });
       if (round === 1 && !run.free) EA.recordResult(itemFor(c), ok, 'recall');
       run.i += 1;
-      if (run.i >= run.queue.length) endRound();
-      renderRun(); EA.scrollToCard($('runBox'), false);
+      const more = run.i < run.queue.length, r0 = run;
+      if (!more) endRound();   // 記録はすぐ。画面は「結果を見る」を押してから
+      EA.resultSheet({ ok, combo: run.combo, en: c.en, left: run.queue.length - run.i, last: !more, onNext: () => { if (run !== r0) return; renderRun(); if (more) EA.scrollToCard($('runBox'), false); } });
     }
     function endRound() {
       const said = run.res.filter(r => r.ok).length, total = run.res.length;

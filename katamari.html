@@ -103,6 +103,7 @@
 
     /* ---------- 画面 ---------- */
     function renderSetup() {
+      EA.drillFocus(false);
       const ctx = roadCtx(), tc = todayCards(ctx), wk = weekCards(ctx);
       const tN = pick(tc, ctx).length, wWeak = pick(wk.filter(c => shaky(ctx, c.en)), ctx).length, wN = pick(wk, ctx).length;
       let html = '<h2>🧩 かたまりで言う</h2>' +
@@ -151,7 +152,8 @@
       const pq = last ? [c.en, ja] : run.pairs[run.step];
       const dots = '<div class="km-dots">' + run.pairs.map((x, k) => '<span class="' + (k < run.step ? 'done' : k === run.step ? 'now' : '') + '"></span>').join('') + '<span class="all' + (last ? ' now' : '') + '"></span></div>';
       const built = run.step ? '<div class="km-built">' + (last ? '' : '<b>' + esc(run.pairs.slice(0, run.step).map(x => x[0]).join(' ')) + '</b> ＋ …') + '</div>' : '<div class="km-built"></div>';
-      let html = '<div class="km-top"><span class="muted">🧩 ' + (run.i + 1) + '/' + run.list.length + '文</span><button class="tiny-btn" data-act="quit">✕ やめる</button></div>' + dots +
+      EA.drillFocus(true);
+      let html = EA.drillTop(run.i, run.list.length, 'data-act="quit"') + '<div class="muted dr-sub">🧩 かたまりで言う</div>' + dots +
         '<div class="km-step">' + (last ? '🏁 つなげて全部' : 'かたまり ' + (run.step + 1) + ' / ' + n) + '</div>' + built +
         '<div class="km-q">' + (pq[1] ? esc(pq[1]) : '<span class="muted">…</span>') + (!last && pq.auto ? '<small>（自動翻訳）</small>' : '') + '</div>' +
         (last ? '<div class="km-full-ja">' + run.pairs.map(x => esc(x[1] || '')).join(' ／ ') + '</div>' : '');
@@ -160,7 +162,7 @@
           '<button class="btn btn-secondary" data-act="show" style="margin-top:0.6rem;">💡 答えを見る</button>';
       } else {
         html += '<div class="km-a">' + esc(pq[0]) + ' <button class="icon-btn" data-say="' + esc(pq[0]) + '" aria-label="もう一回聞く">🔊</button><button class="icon-btn" data-say="' + esc(pq[0]) + '" data-slow="1" aria-label="ゆっくり">🐢</button></div><div id="kmHeard"></div>';
-        html += last ? '<div class="km-row"><button class="btn" data-act="said" data-ok="1" style="background:#16a34a;">⭕ 言えた</button><button class="btn" data-act="said" data-ok="0" style="background:#be123c;">❌ まだ</button></div>'
+        html += last ? '<div class="judge-row"><button class="btn judge-ok" data-act="said" data-ok="1">⭕ 言えた</button><button class="btn judge-ng" data-act="said" data-ok="0">❌ まだ</button></div>'
           : '<div class="km-row"><button class="btn" data-act="next">' + (run.step + 1 < n ? '▶ 次のかたまり' : '▶ つなげて言う') + '</button></div>';
       }
       $('box').innerHTML = html;
@@ -177,8 +179,13 @@
       run.results.push({ c, ok, pairs: run.pairs });
       const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge();
       run.i += 1;
-      if (run.i >= run.list.length) { markRoadmap(); render(); EA.scrollToCard($('box'), true); return; }
-      newSentence(); EA.scrollToCard($('box'), false);
+      run.combo = ok ? (run.combo || 0) + 1 : 0;
+      const more = run.i < run.list.length, r0 = run;
+      if (!more) markRoadmap();   // 記録はすぐ。画面は「つぎへ」を押してから
+      EA.resultSheet({ ok, combo: run.combo, en: c.en, left: run.list.length - run.i, last: !more, onNext: () => {
+        if (run !== r0) return;
+        if (more) { newSentence(); EA.scrollToCard($('box'), false); } else { render(); EA.scrollToCard($('box'), true); }
+      } });
     }
     // 毎日のメニューの「🧩 かたまりで言う」を完了に
     function markRoadmap() {
@@ -192,6 +199,7 @@
       } catch (e) {}
     }
     function renderEnd() {
+      EA.drillFocus(false);
       const r = run.results, okN = r.filter(x => x.ok).length, ng = r.filter(x => !x.ok);
       let html = '<h2>📋 ふり返り</h2><p>つなげて言えた：<b>' + okN + '/' + r.length + '</b>文</p>' +
         (run.marked ? '<p class="muted">✅ 今日のメニューの「🧩 かたまりで言う」を完了にしました</p>' : '') +
@@ -210,7 +218,7 @@
       if (a === 'quit') { if (daily) { location.href = 'roadmap.html'; return; } run = null; render(); return; }
       if (a === 'show') { run.shown = true; render(); const c = run.list[run.i]; EA.speak(run.step >= run.pairs.length ? c.en : run.pairs[run.step][0], 'en-US'); return; }
       if (a === 'next') { run.step += 1; run.shown = false; render(); return; }
-      if (a === 'said') { EA.cheer(t.dataset.ok === '1' ? 'ok' : 'oops'); finishSentence(t.dataset.ok === '1'); return; }
+      if (a === 'said') { finishSentence(t.dataset.ok === '1'); return; }
       if (a === 'again') { const list = run.results.filter(x => !x.ok).map(x => x.c); run = { list, i: 0, step: 0, shown: false, results: [], deck: run.deck }; newSentence(); return; }
       if (a === 'home') { run = null; render(); }
     });
