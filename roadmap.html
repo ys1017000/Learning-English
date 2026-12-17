@@ -181,6 +181,14 @@
         (s.detail ? '<div class="muted">' + esc(s.detail) + '</div>' : '') +
         (links ? '<div class="rm-links">' + links + '</div>' : '') + deckBtn + '</div></div>';
     }
+    // 🗺 みちのりの丸をタップ → 下のその枠までスクロールして少し光らせる
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#slot-"]'); if (!a) return;
+      e.preventDefault();
+      const el = document.querySelector('.rm-slot[data-slot-id="' + CSS.escape(a.getAttribute('href').slice(6)) + '"]'); if (!el) return;
+      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    });
     function renderToday() {
       const box = $('viewToday');
       if (editStart || !rd.start) {
@@ -213,6 +221,7 @@
         '<div class="muted">' + esc(W.focus) + '</div>' + dayChips(p) + '</div>';
       if (W.buffer) html += '<div class="notice" style="background:#ecfeff; color:#155e75;">今週は調整週です。新しい内容は入れず、復習・録音の聞き返し・書き直しだけにします。</div>';
       html += '<div class="section-title" style="margin-top:0;">' + esc(RM.DOW_JA[p.dow - 1]) + '曜日（' + esc(fmt(today).split('（')[0]) + '）のメニュー' + (minimal ? ' ― 最低ライン' : '') + '</div>';
+      html += '<div class="card" style="padding-bottom:0.5rem;">' + EA.roadPath(slots, doneIds, s => '#slot-' + s.id) + '</div>';
       html += slots.map(s => slotHtml(s, doneIds.includes(s.id), p)).join('');
       if (!W.buffer && !cards.length && !RM.specialFor(today)) html += '<div class="notice">第' + p.week + '週のカードがまだありません。別のチャットで作ったカードのJSONを、<a href="index.html">ホーム</a>の「バックアップ読み込み」から<b>統合</b>で取り込むと、ここに自動で並びます。</div>';
       html += '<div class="bar-row" style="display:flex; gap:6px; margin:0.75rem 0;">' +

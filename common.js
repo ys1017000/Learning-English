@@ -4984,7 +4984,31 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v191';
+  const APP_VERSION = 'v192';
+  // 🗺 今日のみちのり（ホームとロードマップで共通）：メインの枠を道でつなぐ。hrefOf(slot) でタップ先を決める
+  const SLOT_ICON = { am: '☀️', noon: '🍱', kc: '🧩', night: '🌙', p1: '📝', p2: '🔁', p3: '🗣' };
+  function slotEmoji(s) { return (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0] || SLOT_ICON[s.id] || ''; }
+  function slotShort(s) { const t = String(s.title || '').replace(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u, '').replace(/（.*?）/g, ''); return t.length > 14 ? t.slice(0, 13) + '…' : t; }
+  function roadPath(slots, done, hrefOf) {
+    const main = slots.filter(s => !s.extra), extra = slots.filter(s => s.extra);
+    const next = main.findIndex(s => !done.includes(s.id)), ROW = 92, H = main.length * ROW;
+    const xs = main.map((s, i) => (i % 2 ? 66 : 34)), ys = main.map((s, i) => i * ROW + ROW / 2);
+    let d = '';
+    xs.forEach((x, i) => { if (!i) d += 'M' + x + ' ' + ys[i]; else { const my = (ys[i - 1] + ys[i]) / 2; d += ' C' + xs[i - 1] + ' ' + my + ' ' + x + ' ' + my + ' ' + x + ' ' + ys[i]; } });
+    let html = '<div class="mc-path" style="height:' + H + 'px">' +
+      '<svg class="mc-road" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" vector-effect="non-scaling-stroke"/></svg>';
+    main.forEach((s, i) => {
+      const isDone = done.includes(s.id), isNext = i === next, cls = isDone ? 'done' : isNext ? 'next' : 'todo';
+      const left = xs[i] < 50;
+      const icon = isDone ? '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : '<span class="mc-em">' + (slotEmoji(s) || '•') + '</span>';
+      const label = '<span class="mc-label"><b>' + esc(s.when) + '</b>' + (isDone ? '<span class="mc-sub">できた</span>' : '<span class="mc-t">' + esc(slotShort(s)) + '</span>' + (isNext ? '<span class="mc-go">▶ はじめる</span>' : '')) + '</span>';
+      html += '<a href="' + hrefOf(s) + '" class="mc-node ' + cls + (left ? ' l' : ' r') + '" style="left:' + xs[i] + '%;top:' + (ys[i]) + 'px" aria-label="' + esc(s.when + '：' + (s.title || '') + (isDone ? '（できた）' : '')) + '">' +
+        '<span class="mc-dot">' + icon + '</span>' + label + '</a>';
+    });
+    html += '</div>';
+    if (extra.length) html += '<div class="mc-extra"><span class="muted">おまけ</span>' + extra.map(s => '<a href="' + hrefOf(s) + '" class="' + (done.includes(s.id) ? 'done' : '') + '">' + (done.includes(s.id) ? '✔ ' : (slotEmoji(s) ? slotEmoji(s) + ' ' : '')) + esc(s.when) + '</a>').join('') + '</div>';
+    return html;
+  }
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4996,7 +5020,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, roadPath, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,
