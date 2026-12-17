@@ -954,7 +954,12 @@
   }
   function wtWrap(el) {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [];
-    while (walk.nextNode()) { const n = walk.currentNode; if (!n.parentElement.closest('button,.wt,.no-wt,.kana-auto,.kana-line,.ll-who') && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n); }
+    while (walk.nextNode()) {
+      const n = walk.currentNode, pe = n.parentElement, okEl = pe.closest('.wt-ok');
+      // .wt-ok の中（くわしく の中身など）は .no-wt があってもタップできる。ボタン・カタカナの中はそのまま除く
+      const blk = okEl ? pe.closest('button,.wt,.kana-auto,.kana-line,.ll-who') : pe.closest('button,.wt,.no-wt,.kana-auto,.kana-line,.ll-who');
+      if (!(blk && (!okEl || okEl.contains(blk))) && /[A-Za-z]/.test(n.nodeValue)) nodes.push(n);
+    }
     nodes.forEach(n => {
       const frag = document.createDocumentFragment();
       n.nodeValue.split(/([A-Za-z][A-Za-z'’]*)/).forEach((part, i) => {
@@ -2866,7 +2871,7 @@
   function moreSec(key, head, body, open) {
     // 見出し（アイコン＋名前）は改行させず、ヒント（sec-hint）だけを縮める
     const m = /^(.*?)(<span class="sec-hint">.*<\/span>)?$/.exec(head) || [head, head, ''];
-    return '<details class="more-sec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary><span class="sec-label">' + m[1] + '</span>' + (m[2] || '') + '</summary><div class="more-body">' + body + '</div></details>';
+    return '<details class="more-sec" data-sec="' + key + '"' + (open ? ' open' : '') + '><summary><span class="sec-label">' + m[1] + '</span>' + (m[2] || '') + '</summary><div class="more-body wt-en wt-ok">' + body + '</div></details>';
   }
   function moreDetailsHtml(en, opts) {
     opts = opts || {};
@@ -2907,7 +2912,12 @@
     return '<details class="more-box no-wt"' + (open ? ' open' : '') + '><summary><span>🔍 くわしく</span><span class="more-tags">' + esc(d.labels.join('・')) + '</span></summary>' +
       (tools ? '<div class="more-tools">' + tools + '</div>' : '') + d.html + '</details>';
   }
-  try { localStorage.removeItem(MORE_SEC_KEY); } catch (e) {}   // v182〜v185 で覚えていたカテゴリの開閉は使わない
+  try { localStorage.removeItem(MORE_SEC_KEY); } catch (e) {}
+  // くわしく のカテゴリを開いたら、中の英語を単語ごとにタップできるようにする（開いたときに1回だけ）
+  if (typeof document !== 'undefined') document.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('details.more-sec') || !d.open) return;
+    const b = d.querySelector('.more-body.wt-ok'); if (b && !b.dataset.wt) { b.dataset.wt = '1'; wtWrap(b); wtListen(); }
+  }, true);   // v182〜v185 で覚えていたカテゴリの開閉は使わない
   /* ---------- 🧩 かたまりで練習（v180） ----------
      カードの文を意味のかたまりに分けて、「日本語のかたまり → 英語のかたまり」を1つずつ言ってから、最後に全部つなげて言う。
      かたまりの日本語は chunkcard-data.js（CARD_CHUNKS）。無い文は自動で区切って、日本語は自動翻訳 */
@@ -3048,6 +3058,7 @@
   // 🔄 言いかえ・反対（swap-data.js の window.SWAP）。英文の中の言葉を自動で探す（最大3つ、文の順）
   const SWAP_GUARD = {
     'very': { after: /^\s+much\b/i },
+    'really': { after: /^\s+(\w+ing|want|wanted|like|liked|love|loved|need|needed|appreciate|mean|meant|think|thought|hope|care|cared|miss|missed|enjoy|enjoyed|get|got|try|tried|know|knew|feel|felt|believe|wish)\b/i },   // really が動詞にかかるとき（so / very に変えられない）
     'kind of': { before: /\b(what|this|that|any|some|the|a|every|all|which|my|your|our|his|her|their)\s+$/i },
     'sort of': { before: /\b(what|this|that|any|some|the|a|every|all|which|my|your|our|his|her|their)\s+$/i },
     'a little': { after: /^\s+(bit|while|more|less|longer|\w+er)\b/i },
@@ -3124,6 +3135,7 @@
     // 言いかえ：入れ替えた文を読み上げて、その日本語訳も出す（自動翻訳・端末に保存）
     const sen = b.getAttribute('data-swap');
     if (out) { out.hidden = false; out.innerHTML = '🔊 ' + esc(sen) + '<span class="swap-outja">訳：…</span>'; }
+    if (out && out.closest('.wt-ok')) { wtWrap(out); wtListen(); }
     try { speak(sen, 'en-US'); } catch (er) {}
     swapTranslate(sen).then(ja => {
       if (!out || out.textContent.indexOf(sen) < 0) return;
@@ -4937,7 +4949,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v187';
+  const APP_VERSION = 'v188';
   window.EA = {
     speakThen,
     APP_VERSION,
