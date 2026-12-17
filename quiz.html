@@ -104,7 +104,7 @@
       let m = /^第\d+週カード\d+[（(](.+?)[）)]/.exec(ex);
       if (m) return m[1];
       m = /^〔(.+?)〕/.exec(ex);
-      if (m) return m[1];
+      if (m) return /^親密な時間/.test(m[1]) ? '親密な時間' : m[1];   // 🌙 親密な時間は細かい分類をまとめて1つ
       if (/^DM \d+\/\d+/.test(ex)) return 'DMの表現';
       if (/DM \d+\/\d+ の返信/.test(ex)) return 'DMの返信';
       if (/^第\d+週カード/.test(ex)) return 'ロードマップ（分類なし）';
@@ -115,11 +115,12 @@
     const SUBG_KEY = 'english_app_quiz_subgroup';
     let subGrp = '';
     try { subGrp = localStorage.getItem(SUBG_KEY) || ''; } catch (e) {}
-    const GROUP_ORDER = ['🙋 自分の言葉（日記から）', '📩 DM', '📖 文法・言い方の型', '❓ 質問の言い方', '💬 気持ち・場面', '🗨️ 会話アプリの文', '📱 他アプリから', '🔤 単語'];
+    const GROUP_ORDER = ['🌙 親密な時間', '🙋 自分の言葉（日記から）', '📩 DM', '📖 文法・言い方の型', '❓ 質問の言い方', '💬 気持ち・場面', '🗨️ 会話アプリの文', '📱 他アプリから', '🔤 単語'];
     function subGroupOf(p) {
       const ex = String(p[3] || ''), t = subTag(p);
       const w = /^第(\d+)週カード/.exec(ex);
       if (w) return '📅 第' + w[1] + '週のカード';
+      if (t === '親密な時間') return '🌙 親密な時間';
       if (/^DMの/.test(t)) return '📩 DM';   // DMの表現・DMの返信・DMの形容詞
       if (/^質問/.test(t)) return '❓ 質問の言い方';
       if (/^自分の言葉/.test(t)) return '🙋 自分の言葉（日記から）';
