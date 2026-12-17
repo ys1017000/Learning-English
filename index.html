@@ -27,6 +27,7 @@
   </header>
   <div class="container">
     <div id="homeView">
+    <div class="fuu-hello" id="fuuHello"></div>
     <div class="card" id="quoteCard" style="border-color:#fde68a; background:#fffbeb;">
       <div class="muted" style="font-size:0.8rem; font-weight:700; color:#92400e;">💬 今日の名言</div>
       <div id="quoteEn" class="en-text" style="font-size:1.05rem; font-weight:600; margin-top:0.35rem;"></div>
@@ -207,7 +208,7 @@
       renderWeaknesses();
       renderDue();
       renderNext();
-      renderRoad();
+      renderRoad(); renderHello();
     }
 
     function renderCalendar(history) {
@@ -286,6 +287,30 @@
         : '今日復習するフレーズはありません。練習したフレーズは、忘れかけたころにここへ戻ってきます。';
     }
 
+    // 🫧 ふぅ のお出迎え：時間帯・今日のメニューの残り・連続日数で言うことが変わる
+    function renderHello() {
+      const box = document.getElementById('fuuHello'); if (!box) return;
+      const h = new Date().getHours(), streak = EA.calcStreak(EA.getStore().history);
+      let face = 'normal', msg = '';
+      const hi = h < 5 ? 'まだ起きてるの？' : h < 11 ? 'おはよう！' : h < 18 ? 'おかえり！' : 'こんばんは！';
+      try {
+        const rd = EA.getRoadmap(), today = EA.dateKey();
+        if (rd.start && window.RM) {
+          const p = RM.position(rd.start, today);
+          if (p.state === 'active') {
+            const slots = RM.planFor(p, RM.cardsByWeek(EA.getCustomPhrases()), rd.start), done = rd.done[today] || [];
+            // 数えるのは毎日のメインの枠だけ（＋のおまけ枠は入れない）
+            const left = slots.filter(s => !s.extra && !done.includes(s.id)).length;
+            if (!left) { face = 'cheer'; msg = '今日のメニューはぜんぶできた！<br>おつかれさま'; }
+            else msg = hi + '<br>今日はあと <em>' + left + 'つ</em> で完了だよ';
+          }
+        }
+      } catch (e) {}
+      if (!msg) msg = hi + '<br>今日もちょっとだけ英語しよう';
+      if (face !== 'cheer' && streak >= 3 && streak % 7 === 0) { face = 'cheer'; msg += '<br><em>' + streak + '日</em> つづいてるね！'; }
+      if (face === 'normal' && (h >= 23 || h < 5)) { face = 'sleepy'; msg += '<br>むりせず、ねてもいいよ'; }
+      box.innerHTML = EA.fuu(face, 84) + '<div class="fh-bubble">' + msg + '</div>';
+    }
     function renderRoad() {
       const box = document.getElementById('roadBody');
       const rd = EA.getRoadmap(), today = EA.dateKey(), p = RM.position(rd.start, today);

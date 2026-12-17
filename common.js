@@ -2793,6 +2793,39 @@
     }
     return nuanceMap[usageKey(en)] || (writtenOf(en) ? nuanceMap[usageKey(writtenOf(en))] || '' : '');
   }
+  /* ---------- 🫧 マスコット「ふきだしの ふぅ」（v190） ----------
+     アプリのアイコン（吹き出し＋ハート）のキャラ。SVG なのでデータはほぼ増えない。
+     EA.fuu(表情, 大きさpx)：表情＝ normal（ふつう）/ happy（うれしい）/ cheer（おうえん）/ oops（おしい）/ sleepy（ねむい）
+     EA.cheer(kind)：カードで言えたときの小さなお祝い（下から帯＋紙吹雪、1.2秒で消える）。kind＝ ok / combo（3回つづけて）/ done（ぜんぶ終わり） */
+  const FUU_BODY = '<path d="M42 84 L34 106 L60 88 Z" fill="#fff" stroke="#4f46e5" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="18" width="96" height="72" rx="34" fill="#fff" stroke="#4f46e5" stroke-width="4"/><path d="M44 86 L56 86" stroke="#fff" stroke-width="6"/><ellipse cx="34" cy="64" rx="7" ry="4" fill="#FFB8AC"/><ellipse cx="86" cy="64" rx="7" ry="4" fill="#FFB8AC"/>';
+  const FUU_FACE = {
+    normal: '<circle cx="46" cy="52" r="5" fill="#2E2A5A"/><circle cx="74" cy="52" r="5" fill="#2E2A5A"/><path d="M54 62 Q60 68 66 62" fill="none" stroke="#2E2A5A" stroke-width="3" stroke-linecap="round"/><path d="M98 10 C94 4 86 6 87 12 C88 17 98 22 98 22 C98 22 108 17 109 12 C110 6 102 4 98 10 Z" fill="#FF7A8A"/>',
+    happy: '<path d="M40 54 Q46 45 52 54" fill="none" stroke="#2E2A5A" stroke-width="3.5" stroke-linecap="round"/><path d="M68 54 Q74 45 80 54" fill="none" stroke="#2E2A5A" stroke-width="3.5" stroke-linecap="round"/><path d="M52 62 Q60 74 68 62 Z" fill="#E5607F" stroke="#2E2A5A" stroke-width="3" stroke-linejoin="round"/><path d="M98 10 C94 4 86 6 87 12 C88 17 98 22 98 22 C98 22 108 17 109 12 C110 6 102 4 98 10 Z" fill="#FF7A8A"/>',
+    cheer: '<circle cx="46" cy="50" r="6" fill="#2E2A5A"/><circle cx="74" cy="50" r="6" fill="#2E2A5A"/><circle cx="48" cy="48" r="2" fill="#fff"/><circle cx="76" cy="48" r="2" fill="#fff"/><path d="M53 61 Q60 70 67 61" fill="none" stroke="#2E2A5A" stroke-width="3" stroke-linecap="round"/><path d="M100 4 L102 10 L108 12 L102 14 L100 20 L98 14 L92 12 L98 10 Z" fill="#FFC94A"/><path d="M8 40 L16 26 M112 40 L104 26" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>',
+    oops: '<circle cx="46" cy="52" r="5" fill="#2E2A5A"/><circle cx="74" cy="52" r="5" fill="#2E2A5A"/><path d="M38 42 L52 46 M82 42 L68 46" stroke="#2E2A5A" stroke-width="3" stroke-linecap="round"/><path d="M54 66 Q60 61 66 66" fill="none" stroke="#2E2A5A" stroke-width="3" stroke-linecap="round"/><path d="M100 64 Q104 72 100 76 Q96 72 100 64 Z" fill="#8EC5FF"/>',
+    sleepy: '<path d="M40 53 L52 53 M68 53 L80 53" stroke="#2E2A5A" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="66" rx="4" ry="3" fill="#2E2A5A"/><text x="92" y="22" font-size="16" font-weight="700" fill="#8A85B5" font-family="sans-serif">z</text><text x="102" y="12" font-size="12" font-weight="700" fill="#8A85B5" font-family="sans-serif">z</text>'
+  };
+  function fuu(expr, size) {
+    const sz = size || 80;
+    return '<svg class="fuu" viewBox="0 0 120 120" width="' + sz + '" height="' + sz + '" aria-hidden="true">' + FUU_BODY + (FUU_FACE[expr] || FUU_FACE.normal) + '</svg>';
+  }
+  const CHEER_WORDS = { ok: ['言えた！', 'いいね！', 'その調子！', 'ばっちり！', 'ナイス！'], combo: ['3回つづけて言えた！', 'のってきたね！'], done: ['ぜんぶ終わり！おつかれさま'] };
+  let cheerTimer = 0;
+  function cheer(kind) {
+    if (typeof document === 'undefined') return;
+    kind = CHEER_WORDS[kind] ? kind : 'ok';
+    let el = document.getElementById('fuuCheer');
+    if (!el) { el = document.createElement('div'); el.id = 'fuuCheer'; el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    const words = CHEER_WORDS[kind], w = words[Math.floor(Math.random() * words.length)];
+    const bits = kind === 'ok' ? 6 : 14, colors = ['#FFC94A', '#FF7A8A', '#5A50F0', '#22B07D', '#8EC5FF'];
+    let conf = '';
+    for (let i = 0; i < bits; i++) conf += '<i style="left:' + Math.round(8 + Math.random() * 84) + '%;background:' + colors[i % colors.length] + ';animation-delay:' + (Math.random() * 0.15).toFixed(2) + 's;transform:rotate(' + Math.round(Math.random() * 90) + 'deg)"></i>';
+    el.className = 'fuu-cheer ' + kind;
+    el.innerHTML = '<div class="fc-conf" aria-hidden="true">' + conf + '</div><div class="fc-bar">' + fuu(kind === 'ok' ? 'happy' : 'cheer', kind === 'ok' ? 46 : 56) + '<b>' + esc(w) + '</b></div>';
+    void el.offsetWidth; el.classList.add('show');
+    clearTimeout(cheerTimer);
+    cheerTimer = setTimeout(() => el.classList.remove('show'), kind === 'ok' ? 1100 : 1800);
+  }
   /* ---------- 🔍 くわしく（v181）：答えの下の補足をひとつの折りたたみにまとめる ----------
      話し言葉／書き言葉・ニュアンス・言いかえ・文法・場面・音のつながり・型の入れ替えを中に入れて、見出しに入っているものの名前を並べる。
      開いた／閉じたは端末に覚える（english_app_more_open）。tools は中の先頭に出すボタン（📍 ✏️ など） */
@@ -4838,6 +4871,8 @@
       const p = st.queue[st.i];
       stopRecorder(); if (activeRec && activeRec.listening) activeRec.abort();
       st.res.push({ p, ok });
+      // 🫧 ふぅ のお祝い（3回つづけて言えたら少し大きく）
+      if (ok) { st.combo = (st.combo || 0) + 1; cheer(st.combo % 3 === 0 ? 'combo' : 'ok'); } else st.combo = 0;
       st.tried.add(p[1]);
       if (st.round === 1 && opts.record) recordResult(p, ok, 'recall');
       st.i++;
@@ -4949,7 +4984,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v189';
+  const APP_VERSION = 'v190';
   window.EA = {
     speakThen,
     APP_VERSION,
@@ -4961,7 +4996,7 @@
     downloadBackup, importBackup,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
-    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
+    nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,
     getPins, savePins, isPinned, togglePin, markPinUsed,
     getKeepsakes, saveKeepsakes, addKeepsake, hasKeepsake,
     getLists, saveLists, getPlan, savePlan, clearPlan,

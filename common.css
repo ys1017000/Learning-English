@@ -396,3 +396,25 @@ details.more-sec .sec-label:not(:only-child) { white-space: nowrap; flex: 0 0 au
 details.more-sec .sec-label:only-child { flex: 1 1 auto; min-width: 0; }
 details.more-box > summary > span:first-child { white-space: nowrap; flex: 0 0 auto; }
 details.more-box .more-tags { flex: 1 1 auto; }
+
+/* 🫧 ふぅ（v190）：言えたときの小さなお祝い・ホームのお出迎え */
+.fuu-cheer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; pointer-events: none; transform: translateY(110%); transition: transform 0.25s ease-out; }
+.fuu-cheer.show { transform: translateY(0); }
+.fuu-cheer .fc-bar { display: flex; align-items: center; gap: 10px; justify-content: center; background: #D9F7E8; border-top: 3px solid #A6E8C8; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); }
+.fuu-cheer.combo .fc-bar, .fuu-cheer.done .fc-bar { background: #FFF4D6; border-top-color: #FFD98A; }
+.fuu-cheer .fc-bar b { font-size: 1.15rem; color: #0F6E4A; font-weight: 900; }
+.fuu-cheer.combo .fc-bar b, .fuu-cheer.done .fc-bar b { color: #8A5A00; }
+.fuu-cheer .fc-conf { position: relative; height: 0; }
+.fuu-cheer .fc-conf i { position: absolute; bottom: 0; width: 8px; height: 12px; border-radius: 3px; opacity: 0; }
+.fuu-cheer.show .fc-conf i { animation: fuuConf 0.9s ease-out forwards; }
+@keyframes fuuConf { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(-120px) rotate(200deg); } }
+.fuu-cheer.show .fuu { animation: fuuPop 0.4s cubic-bezier(.3,1.6,.5,1); }
+@keyframes fuuPop { from { transform: scale(0.6); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fuu-cheer { transition: none; } .fuu-cheer.show .fc-conf i, .fuu-cheer.show .fuu { animation: none; } }
+.fuu-hello { display: flex; align-items: flex-end; gap: 10px; padding: 0.2rem 0.1rem 0.8rem; }
+.fuu-hello .fuu { flex: 0 0 auto; }
+.fuu-hello .fh-bubble { background: #fff; border: 2px solid #E3DFFB; border-radius: 18px 18px 18px 4px; padding: 0.65rem 0.85rem; font-weight: 700; line-height: 1.55; margin-bottom: 1rem; font-size: 0.95rem; }
+.fuu-hello .fh-bubble em { font-style: normal; color: #E5607F; }
+@keyframes fuuBob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.fuu-hello .fuu { animation: fuuBob 1.6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .fuu-hello .fuu { animation: none; } }

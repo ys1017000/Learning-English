@@ -503,6 +503,8 @@
       const c = run.queue[run.i].c, round = run.round;
       EA.stopRecorder();
       run.res.push({ c, ok });
+      // 🫧 ふぅ のお祝い（3回つづけて言えたら少し大きく）
+      if (ok) { run.combo = (run.combo || 0) + 1; EA.cheer(run.combo % 3 === 0 ? 'combo' : 'ok'); } else run.combo = 0;
       if (ok && !run.said[c.en]) run.said[c.en] = round;
       // 🌙 親密な時間はロードマップのカード記録には入れない（間隔反復・苦手の記録だけ）
       if (!run.free && !['close', 'daily', 'nightrev'].includes(run.kind)) update(r => {
