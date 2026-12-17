@@ -2861,7 +2861,8 @@
     if (fr) secs.push(['frame', '🔁 <b>型（入れかえ）</b>', fr, '型']);
     if (ng.memo) secs.push(['memo', '📝 <b>メモ</b>', ng.memo.map(x => esc(x)).join('<br>'), 'メモ']);
     (opts.extra || []).forEach(x => secs.push([x[0], x[1], x[2], x[3] || '']));
-    const inner = secs.map(x => moreSec(x[0], x[1], x[2], !!o[x[0]])).join('') + (opts.tag ? '<div class="muted more-tag">🏷 ' + esc(opts.tag) + '</div>' : '');
+    // 中のカテゴリは毎回閉じた状態で出す（くわしく を開けば、見出しで何があるか分かる）。開け閉めは覚えない（v186）
+    const inner = secs.map(x => moreSec(x[0], x[1], x[2], false)).join('') + (opts.tag ? '<div class="muted more-tag">🏷 ' + esc(opts.tag) + '</div>' : '');
     return { html: inner, labels: secs.map(x => x[3]).filter(Boolean) };
   }
   function moreBoxFor(en, tools, opts) {
@@ -2871,11 +2872,7 @@
     return '<details class="more-box no-wt"' + (open ? ' open' : '') + '><summary><span>🔍 くわしく</span><span class="more-tags">' + esc(d.labels.join('・')) + '</span></summary>' +
       (tools ? '<div class="more-tools">' + tools + '</div>' : '') + d.html + '</details>';
   }
-  if (typeof document !== 'undefined') document.addEventListener('toggle', e => {
-    const d = e.target; if (!d.matches || !d.matches('details.more-sec')) return;
-    const o = moreSecOpen(), k = d.getAttribute('data-sec'); if (d.open) o[k] = 1; else delete o[k];
-    try { localStorage.setItem(MORE_SEC_KEY, JSON.stringify(o)); } catch (er) {}
-  }, true);
+  try { localStorage.removeItem(MORE_SEC_KEY); } catch (e) {}   // v182〜v185 で覚えていたカテゴリの開閉は使わない
   /* ---------- 🧩 かたまりで練習（v180） ----------
      カードの文を意味のかたまりに分けて、「日本語のかたまり → 英語のかたまり」を1つずつ言ってから、最後に全部つなげて言う。
      かたまりの日本語は chunkcard-data.js（CARD_CHUNKS）。無い文は自動で区切って、日本語は自動翻訳 */
@@ -4905,7 +4902,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v185';
+  const APP_VERSION = 'v186';
   window.EA = {
     speakThen,
     APP_VERSION,
