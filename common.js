@@ -947,6 +947,7 @@
       '#wtPop{position:absolute;z-index:9999;max-width:min(320px,92vw);background:#1e293b;color:#fff;border-radius:10px;padding:0.55rem 0.7rem;font-size:0.85rem;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,0.25);}' +
       '#wtPop b{color:#fde68a;}#wtPop .id{border-bottom:1px solid #475569;margin-bottom:0.35rem;padding-bottom:0.35rem;}#wtPop .id b{color:#a5f3fc;}#wtPop .id1{font-size:0.95rem;}#wtPop .wd{opacity:0.85;font-size:0.8rem;}' +
       '#wtPop .ps{display:inline-block;font-size:0.68rem;line-height:1.3;padding:0 0.35rem;margin-left:0.3rem;border-radius:4px;background:#475569;color:#e2e8f0;vertical-align:1px;font-weight:normal;}#wtPop .ps.id{background:#0e7490;border:none;margin-bottom:0;padding-bottom:0;}#wtPop .bt{display:flex;gap:6px;margin-top:0.4rem;}#wtPop button{background:#334155;color:#fff;border:none;border-radius:6px;padding:0.2rem 0.5rem;font-size:0.8rem;cursor:pointer;}' +
+      '#wtPop .ipa{font-size:0.85rem;color:#cbd5e1;margin-top:0.15rem;}#wtPop .ipa:empty{display:none;}#wtPop .ipa-t{font-family:"Lucida Sans Unicode","Arial Unicode MS","Noto Sans",sans-serif;color:#fde68a;}#wtPop .ipa-r{font-size:0.7rem;opacity:0.7;margin-left:6px;}' +
       '#wtPop .fm,#wtPop .fx{border-top:1px solid #475569;margin-top:0.4rem;padding-top:0.35rem;}#wtPop .fmh{font-size:0.72rem;color:#94a3b8;font-weight:700;}#wtPop .fmi{font-size:0.82rem;padding:1px 0;}#wtPop .fmi b{color:#e2e8f0;}#wtPop .fmi.me b{color:#fde68a;}#wtPop .fmi .ps{margin-left:0;min-width:3.2em;text-align:center;}' +
       '#wtPop .fxe{font-size:0.88rem;color:#fff;}#wtPop .fxj{font-size:0.78rem;color:#cbd5e1;}#wtPop .fxs{padding:0 0.35rem;font-size:0.78rem;}#wtPop{max-height:70vh;overflow-y:auto;}';
     document.head.appendChild(st);
@@ -1101,6 +1102,33 @@
     c[key] = found; try { localStorage.setItem(WT_BASECACHE, JSON.stringify(c)); } catch (e) {}
     return found;
   }
+  // 🔤 発音記号（IPA）：dictionaryapi.dev の phonetics から。アメリカ英語（音声ファイル名に -us）を優先。端末に保存（english_app_wt_ipa）
+  const WT_IPACACHE = 'english_app_wt_ipa';
+  async function wtFetchIpa(w) {
+    const key = String(w || '').toLowerCase().replace(/[’]/g, "'").replace(/[^a-z'-]/g, '');
+    if (!key) return null;
+    let c = {}; try { c = JSON.parse(localStorage.getItem(WT_IPACACHE) || '{}'); } catch (e) {}
+    if (c[key] !== undefined) return c[key];
+    let out = null;
+    for (const k of [key].concat(wtLemmas(key).filter(x => x !== key && x.length >= 2)).slice(0, 3)) {
+      try {
+        const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const tm = ctl ? setTimeout(() => ctl.abort(), 5000) : 0;
+        const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(k), ctl ? { signal: ctl.signal } : {});
+        if (tm) clearTimeout(tm);
+        if (!r.ok) continue;
+        const j = await r.json(), ph = [];
+        (Array.isArray(j) ? j : []).forEach(e => { (e.phonetics || []).forEach(x => { if (x && x.text) ph.push(x); }); if (e.phonetic) ph.push({ text: e.phonetic }); });
+        if (!ph.length) continue;
+        const us = ph.find(x => /-us\./.test(x.audio || '')), uk = ph.find(x => /-uk\./.test(x.audio || ''));
+        const pick = us || ph[0];
+        out = { ipa: pick.text, w: k, region: us ? 'アメリカ' : (uk && pick === uk ? 'イギリス' : '') };
+        break;
+      } catch (e) { return null; }
+    }
+    c[key] = out; try { localStorage.setItem(WT_IPACACHE, JSON.stringify(c)); } catch (e) {}
+    return out;
+  }
   async function wtFetchPos(w) {
     const key = String(w || '').toLowerCase().replace(/[^a-z'-]/g, '');
     if (!key) return '';
@@ -1195,8 +1223,9 @@
     // 熟語に入っている語なら、熟語の意味を先に大きく出す（単語の意味はその下に）
     const idHtml = ids.map((x, i) => '<div class="id' + (i === 0 ? ' id1' : '') + '">💡 <b>' + esc(x[0]) + '</b><span class="ps id">熟語</span>　' + esc(x[1]) + '</div>').join('');
     let pos = loc && loc.pos ? loc.pos : '';
+    let ipaHtml = '';
     const body = mean => (ids.length ? idHtml : '') + '<div' + (ids.length ? ' class="wd"' : '') + '><b>' + esc(word) + '</b>' + (pos ? '<span class="ps">' + esc(pos) + '</span>' : '') + '　' + mean + '</div>' +
-      famHtml(word, sentence) + '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
+      '<div class="ipa">' + ipaHtml + '</div>' + famHtml(word, sentence) + '<div class="bt"><button type="button" data-wtsay="' + esc(word) + '">🔊 単語</button>' + (ids[0] ? '<button type="button" data-wtsay="' + esc(ids[0][0]) + '">🔊 熟語</button>' : '') + '<button type="button" data-wtclose="1">✕</button></div>';
     let mean = loc ? esc(loc.ja) : '<span style="opacity:0.7;">調べています…</span>';
     pop.innerHTML = body(mean);
     document.body.appendChild(pop);
@@ -1209,6 +1238,12 @@
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
     };
     place();
+    // 発音記号（分かったら出す。原形で見つかったときは「（原形の発音）」と書く）
+    wtFetchIpa(word).then(x => {
+      if (!x || document.getElementById('wtPop') !== pop) return;
+      ipaHtml = '<span class="ipa-r" style="margin:0 6px 0 0;">発音</span><span class="ipa-t">' + esc(x.ipa) + '</span>' + (x.region ? '<span class="ipa-r">' + x.region + '</span>' : '') + (x.w !== word.toLowerCase().replace(/[’]/g, "'").replace(/[^a-z'-]/g, '') ? '<span class="ipa-r">原形 ' + esc(x.w) + '</span>' : '');
+      const el = pop.querySelector('.ipa'); if (el) { el.innerHTML = ipaHtml; place(); }
+    });
     // 品詞が分からない単語は辞書APIで調べる（分かったら出し直す）
     if (!pos) wtFetchPos(word).then(p => {
       if (!p || document.getElementById('wtPop') !== pop) return;
@@ -4902,7 +4937,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v186';
+  const APP_VERSION = 'v187';
   window.EA = {
     speakThen,
     APP_VERSION,
