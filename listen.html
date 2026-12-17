@@ -20,6 +20,8 @@
     .ls-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
     .ls-now { text-align: center; padding: 1rem 0.25rem; min-height: 8rem; }
     .ls-now .en { font-size: 1.35rem; font-weight: bold; color: var(--primary); line-height: 1.4; }
+    .ls-now .ls-kana { display: block; background: none; color: var(--text-muted); font-size: 1rem; padding: 0; margin-top: 0.15rem; }
+    .ls-now .ls-kana:empty { display: none; }
     .ls-now .ja { font-size: 1rem; color: #334155; margin-top: 0.4rem; }
     .ls-now .st { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; }
     .ls-ctrl { display: flex; gap: 8px; justify-content: center; margin: 0.5rem 0; }
@@ -68,7 +70,10 @@
         if (rd.start && window.RM) {
           const p = RM.position(rd.start, today), by = RM.cardsByWeek(EA.getCustomPhrases());
           if (p.state === 'active') {
-            if (src === 'week') out = (by[p.week] || []).map(c => toItem(c.en, c.ja));
+            // 📅 今週のカード／🍱 昼のカードの「全部」：月〜日の昼のカードを重複なしで（差し替え期間中はその期間のカード全部）
+            const weekAll = () => { const seen = {}, o = []; for (let d = 1; d <= 7; d++) RM.dayCards(by, rd.start, p.week, d).forEach(c => { if (!seen[c.en]) { seen[c.en] = 1; o.push(c); } }); return o; };
+            if (src === 'week') { const wa = weekAll(); out = (wa.length ? wa : (by[p.week] || [])).map(c => toItem(c.en, c.ja)); }
+            else if (cfg.day === 'all') out = weekAll().map(c => toItem(c.en, c.ja));
             else if (cfg.day && cfg.day !== 'today') out = RM.dayCards(by, rd.start, p.week, +cfg.day).map(c => toItem(c.en, c.ja));
             else { const d = RM.lunchDeck(p, by, rd.start, rd.cardLog || {}, today); out = d.new.concat(d.review, d.carry).map(c => toItem(c.en, c.ja)); }
           }
@@ -111,7 +116,8 @@
       if (p.state !== 'active' || RM.WEEKS[p.week - 1].buffer) return '';
       const by = RM.cardsByWeek(EA.getCustomPhrases());
       const opts = [['today', '今日（' + RM.DOW_JA[p.dow - 1] + '）']];
-      for (let d = 1; d <= 5; d++) { if (RM.dayCards(by, rd.start, p.week, d).length) opts.push([String(d), RM.DOW_JA[d - 1] + '曜']); }
+      for (let d = 1; d <= 6; d++) { if (RM.dayCards(by, rd.start, p.week, d).length) opts.push([String(d), RM.DOW_JA[d - 1] + '曜']); }
+      if (opts.length > 2) opts.push(['all', '📚 全部']);
       if (!opts.some(o => o[0] === String(cfg.day))) cfg.day = 'today';
       return '<div style="margin-top:0.4rem;"><span class="muted" style="font-size:0.8rem;">第' + p.week + '週の何曜日？</span>' + chips('day', opts) + '</div>';
     }
@@ -168,6 +174,8 @@
         '<div class="ls-bar"><span style="width:' + Math.round((pl.i + 1) / pl.list.length * 100) + '%"></span></div>' +
         '<div class="ls-now"><div class="st">' + esc(pl.playing ? (pl.step === 'ja-wait' ? '🤔 英語で言ってみよう…' : pl.step === 'shadow' ? '🗣 まねして言ってみよう' : '🔊 再生中') : '⏸ 一時停止中') + '</div>' +
         '<div class="en">' + (showEn ? (window.FR ? FR.enHtml(it.en) : esc(it.en)) : '<span style="color:#cbd5e1;">？？？</span>') + '</div>' +
+        // カタカナは毎回ここで書く（画面を毎回作り直すので、自動のカタカナだと出たり消えたりする）
+        '<div class="kana-line ls-kana">' + (showEn && EA.getPrefs().kana !== false && window.KANA_DICT ? esc(EA.kanaOf(it.en) || '') : '') + '</div>' +
         '<div class="ja">' + esc(it.ja) + '</div></div>' +
         '<div class="ls-ctrl"><button data-act="prev" aria-label="前の文">⏮</button><button class="main" data-act="toggle" aria-label="再生・一時停止">' + (pl.playing ? '⏸' : '▶') + '</button><button data-act="next" aria-label="次の文">⏭</button></div>' +
         '<p class="muted" style="text-align:center; font-size:0.8rem;">' + esc((MODES.find(x => x[0] === cfg.mode) || [, ''])[1]) + ' ・ 1文' + cfg.rep + '回 ・ ' + esc((RATES.find(x => x[0] === cfg.rate) || [, ''])[1]) + '</p>';
