@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 会話の立て直し</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=26">
+  <style>
+    .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
+    .td-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.85rem; cursor: pointer; color: var(--text); min-height: 36px; }
+    .td-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .td-tip { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.7rem; }
+    .td-forms { font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.5rem; }
+    .td-forms div { padding: 2px 0; }
+    .td-forms b { color: var(--primary); }
+    .td-type { display: inline-block; font-size: 0.8rem; font-weight: 700; background: #EEEBF7; color: #3B33C9; border-radius: 99px; padding: 3px 10px; margin: 0.3rem 0; }
+    .td-task { font-size: 1.05rem; font-weight: 800; line-height: 1.6; margin: 0.4rem 0 0.6rem; }
+    .td-listen { display: flex; gap: 10px; justify-content: center; align-items: center; margin: 0.5rem 0; }
+    .td-big { width: 4rem; height: 4rem; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 1.6rem; cursor: pointer; }
+    .td-small { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 1.2rem; cursor: pointer; }
+    .td-hidden { text-align: center; color: #94a3b8; font-size: 0.85rem; margin: 0 0 0.6rem; }
+    .td-partner { background: #f1f5f9; border-radius: 14px; padding: 0.6rem 0.8rem; margin: 0.3rem 0 0.6rem; }
+    .td-partner .en { font-weight: 700; line-height: 1.5; }
+    .td-partner .ja { font-size: 0.85rem; color: var(--text-muted); }
+    .td-heard { text-align: center; font-size: 0.88rem; min-height: 1.2em; margin: 0.2rem 0 0.5rem; }
+    .td-ex { display: flex; align-items: center; gap: 8px; padding: 0.5rem 0; border-bottom: 1px dashed var(--border); }
+    .td-ex:last-child { border-bottom: none; }
+    .td-ex span { flex: 1; font-weight: 700; color: var(--primary); line-height: 1.5; }
+    details.td-hint { margin-bottom: 0.6rem; }
+    details.td-hint summary { cursor: pointer; font-size: 0.88rem; color: var(--primary); font-weight: 700; padding: 0.3rem 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=109"></script>
+  <script src="tatenaoshi-data.js?v=1"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.TATE || [], TY = window.TATE_TYPES || {}, FORMS = window.TATE_FORMS || {};
+    // 記録（この端末だけ）{ id: { n: やった回数, ok: 最後に立て直せたか, d: 日付 } }
+    const KEY = 'english_app_tatenaoshi';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const saveRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    let type = 'all', count = 5, run = null, rec = null;
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const formsHtml = k => '<div class="td-forms">' + (FORMS[k] || []).map(f => '<div><b class="wt-en">' + esc(f[0]) + '</b>　<span class="muted">' + esc(f[1]) + '</span></div>').join('') + '</div>';
+
+    function renderSetup() {
+      stopAll(); run = null; EA.drillFocus(false);
+      const r = getRec(), done = DATA.filter(x => r[x[0]]).length, miss = DATA.filter(x => r[x[0]] && !r[x[0]].ok).length;
+      const chips = (name, opts, cur) => '<div class="td-chips">' + opts.map(o => '<button type="button" data-' + name + '="' + o[0] + '" class="' + (String(cur) === String(o[0]) ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+      $('box').innerHTML = '<h2>🛟 会話の立て直し</h2>' +
+        '<div class="td-tip">会話で<b>詰まったとき・聞き取れなかったとき・答えにくいとき</b>に、止まらずに会話を続ける練習です。<br>うまい英語より、<b>ひとこと目がすぐ出る</b>ことが大事です。</div>' +
+        Object.keys(TY).map(k => '<details class="td-hint"><summary>' + esc(TY[k].label) + ' で使える言い方</summary>' + formsHtml(k) + '</details>').join('') +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">種類</div>' + chips('type', [['all', 'ぜんぶ']].concat(Object.keys(TY).map(k => [k, TY[k].label])), type) +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">何問？</div>' + chips('count', [[5, '5問'], [10, '10問']], count) +
+        '<button class="btn" data-act="start" style="width:100%;">▶ はじめる</button>' +
+        '<p class="muted" style="font-size:0.8rem; margin-top:0.6rem;">やった：' + done + ' / ' + DATA.length + '問' + (miss ? '　・　もう一回の問題：' + miss + '問（先に出ます）' : '') + '</p>' +
+        '<p class="muted" style="font-size:0.75rem;">相手の英文は、会話でよく聞きそうな言い方で作った例です。</p>';
+      EA.wordTap && EA.wordTap($('box'));
+    }
+    function start() {
+      const r = getRec();
+      const pool = DATA.filter(x => type === 'all' || x[1] === type);
+      const missed = shuffle(pool.filter(x => r[x[0]] && !r[x[0]].ok)), fresh = shuffle(pool.filter(x => !r[x[0]])), rest = shuffle(pool.filter(x => r[x[0]] && r[x[0]].ok));
+      run = { list: missed.concat(fresh, rest).slice(0, count), i: 0, shown: false, heard: null, combo: 0, res: [] };
+      renderCard(); setTimeout(() => say(1), 300);
+    }
+    // 相手の声（会話の B の声）で読む
+    function say(rate) { const x = run && run.list[run.i]; if (x && x[2]) { if (rec && rec.listening) rec.abort(); EA.speak(x[2], 'en-US', rate, 'B'); } }
+    function stopAll() { try { window.speechSynthesis.cancel(); } catch (e) {} if (rec && rec.listening) rec.abort(); }
+    function renderCard() {
+      EA.drillFocus(true);
+      const x = run.list[run.i], hasLine = !!x[2];
+      let h = EA.drillTop(run.i, run.list.length, 'data-act="quit"') + '<div class="muted dr-sub">🛟 会話の立て直し</div>' +
+        '<span class="td-type">' + esc((TY[x[1]] || {}).label || '') + '</span>' +
+        (hasLine ? '<div class="td-listen"><button class="td-small" data-act="slow" aria-label="ゆっくり聞く">🐢</button><button class="td-big" data-act="say" aria-label="相手の言葉をもう一回聞く">🔊</button><span style="width:3rem;"></span></div>' : '') +
+        (hasLine && !run.shown ? '<div class="td-hidden">相手の言葉は、文字を隠しています（🔊で聞いてね）</div>' : '') +
+        (hasLine && run.shown ? '<div class="td-partner"><div class="en wt-en">' + esc(x[2]) + '</div><div class="ja">' + esc(x[3]) + '</div></div>' : '') +
+        '<div class="td-task">' + esc(x[4]) + '</div>';
+      if (!run.shown) {
+        h += '<details class="td-hint"><summary>💡 使える言い方のヒント</summary>' + formsHtml(x[1]) + '</details>' +
+          (EA.recognitionSupported ? '<button class="btn btn-record" id="tdMic" style="width:100%; margin-bottom:0.3rem;">🎙️ 声で言ってみる</button><div class="td-heard" id="tdHeard"></div>' : '') +
+          '<button class="btn btn-secondary" data-act="show" style="width:100%;">💡 言い方の例を見る</button>';
+        $('box').innerHTML = h;
+        if (run.heard) $('tdHeard').innerHTML = '🎙️ “' + esc(run.heard) + '”';
+        EA.wordTap && EA.wordTap($('box'));
+        attachMic();
+        return;
+      }
+      h += (run.heard ? '<div class="muted" style="font-size:0.85rem; margin-bottom:0.4rem;">あなたの言い方：“' + esc(run.heard) + '”</div>' : '') +
+        '<div style="font-weight:bold; font-size:0.9rem; margin:0.3rem 0 0.1rem;">言い方の例</div>' +
+        '<div class="ans-card" style="padding:4px 12px;">' + x[5].map((e, k) => '<div class="td-ex"><span class="wt-en">' + esc(e) + '</span><button class="icon-btn" data-ex="' + k + '" aria-label="読み上げ">🔊</button></div>').join('') + '</div>' +
+        '<div class="note-line">💡 ' + esc(x[6]) + '</div>' +
+        '<div class="judge-row"><button class="btn judge-ok" data-act="ok">⭕ 立て直せた</button><button class="btn judge-ng" data-act="ng">❌ 止まっちゃった</button></div>';
+      $('box').innerHTML = h;
+      EA.wordTap && EA.wordTap($('box'));
+    }
+    function attachMic() {
+      const btn = $('tdMic'); if (!btn) return;
+      rec = EA.createRecognizer({
+        lang: 'en-US',
+        onState: on => { btn.classList.toggle('recording', on); btn.textContent = on ? '⏹ 聞き取り中…（言い終わったらタップ）' : '🎙️ もう一回言う'; },
+        onInterim: t => { const el = $('tdHeard'); if (el) el.textContent = t; },
+        onFinal: alts => { run.heard = alts[0]; const el = $('tdHeard'); if (el) el.innerHTML = '🎙️ “' + esc(alts[0]) + '”<div class="muted" style="font-size:0.8rem;">言えたら、例を見てくらべてみよう</div>'; },
+        onError: m => { const el = $('tdHeard'); if (el) el.textContent = m; }
+      });
+      btn.addEventListener('click', () => { if (!rec) return; if (rec.listening) rec.stop(); else { try { window.speechSynthesis.cancel(); } catch (e) {} EA.stopRecorder && EA.stopRecorder(); rec.start(); } });
+    }
+    function answer(ok) {
+      const x = run.list[run.i], r = getRec(), p = r[x[0]] || { n: 0 };
+      p.n++; p.ok = ok; p.d = EA.dateKey(); r[x[0]] = p; saveRec(r);
+      run.res.push({ x, ok });
+      run.combo = ok ? run.combo + 1 : 0;
+      run.i++; run.shown = false; run.heard = null;
+      const more = run.i < run.list.length, r0 = run;
+      if (!more) { const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge(); }
+      EA.resultSheet({ ok, combo: run.combo, en: x[5][0], left: run.list.length - run.i, last: !more, onNext: () => {
+        if (run !== r0) return;
+        if (more) { renderCard(); window.scrollTo(0, 0); setTimeout(() => say(1), 300); } else renderEnd();
+      } });
+    }
+    function renderEnd() {
+      stopAll(); EA.drillFocus(false);
+      const ok = run.res.filter(r => r.ok).length;
+      $('box').innerHTML = '<h2>📋 ふり返り</h2><p style="font-weight:bold;">立て直せた：' + ok + ' / ' + run.res.length + '</p>' +
+        run.res.map(r => '<div class="item-row"><div style="font-weight:bold; font-size:0.9rem;">' + (r.ok ? '⭕ ' : '❌ ') + esc((TY[r.x[1]] || {}).label || '') + '</div>' + (r.x[2] ? '<div class="muted" style="font-size:0.85rem;">' + esc(r.x[2]) + '</div>' : '') + '<div class="en-text" style="font-size:0.9rem;">→ ' + esc(r.x[5][0]) + '</div></div>').join('') +
+        '<p class="muted" style="margin:0.6rem 0;">❌ の問題は、次にやるとき先に出ます。</p>' +
+        '<button class="btn" data-act="start" style="width:100%; margin-bottom:0.5rem;">▶ もう一回（' + count + '問）</button><button class="btn btn-secondary" data-act="setup" style="width:100%;">最初の画面へ</button>';
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const d = t.dataset;
+      if (d.type) { type = d.type; return renderSetup(); }
+      if (d.count) { count = Number(d.count); return renderSetup(); }
+      if (d.ex != null && run) { const x = run.list[run.i]; return EA.speak(x[5][Number(d.ex)], 'en-US', 1); }
+      const a = d.act; if (!a) return;
+      if (a === 'start') start();
+      else if (a === 'setup' || a === 'quit') renderSetup();
+      else if (a === 'say') say(1);
+      else if (a === 'slow') say(0.75);
+      else if (a === 'show') { stopAll(); run.shown = true; renderCard(); }
+      else if (a === 'ok') answer(true);
+      else if (a === 'ng') answer(false);
+    });
+    window.addEventListener('pagehide', stopAll);
+    renderSetup();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>

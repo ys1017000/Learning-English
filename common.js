@@ -5038,7 +5038,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v193';
+  const APP_VERSION = 'v194';
   // 🗺 今日のみちのり（ホームとロードマップで共通）：メインの枠を道でつなぐ。hrefOf(slot) でタップ先を決める
   const SLOT_ICON = { am: '☀️', noon: '🍱', kc: '🧩', night: '🌙', p1: '📝', p2: '🔁', p3: '🗣' };
   function slotEmoji(s) { return (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0] || SLOT_ICON[s.id] || ''; }
@@ -5090,7 +5090,7 @@
      [リンク, アイコン, ラベル] */
   const MENU_TOP = [['index.html', '🏠', 'ホーム'], ['roadmap.html', '🔥', '今日の練習']];
   const MENU_CATS = [
-    { id: 'speak', icon: '🗣️', title: '話す', items: [['pattern.html', '🔁', '型練習'], ['katamari.html', '🧩', 'かたまりで言う'], ['chunk.html', '🧩', '長い文の練習'], ['kudaki.html', '🔄', 'かみくだき英語'], ['answer.html', '💬', '質問への答え方'], ['writing.html', '✍️', '英作文']] },
+    { id: 'speak', icon: '🗣️', title: '話す', items: [['pattern.html', '🔁', '型練習'], ['katamari.html', '🧩', 'かたまりで言う'], ['iikae.html', '🔀', '言い換えチャレンジ'], ['tatenaoshi.html', '🛟', '会話の立て直し'], ['chunk.html', '🧩', '長い文の練習'], ['kudaki.html', '🔄', 'かみくだき英語'], ['answer.html', '💬', '質問への答え方'], ['writing.html', '✍️', '英作文']] },
     { id: 'card', icon: '🃏', title: 'カード・クイズ', items: [['quiz.html', '❓', 'クイズ・声に出すカード'], ['sukima.html', '⏰', 'すきま復習'], ['quiz.html?format=drill&genre=PREMEET', '📅', '会う前のカード'], ['nuancequiz.html', '🔍', 'ニュアンスクイズ']] },
     { id: 'listen', icon: '🎧', title: '聞く・読む', items: [['listen.html', '🎧', '聞き流し'], ['longlisten.html', '🎙️', '長文リスニング・シャドーイング'], ['rephrase.html', '👂', '聞いて言い直す'], ['reading.html', '📰', '長文を読む']] },
     { id: 'learn', icon: '📚', title: '学ぶ・調べる', items: [['grammar.html', '📖', '文法ノート'], ['search.html', '🔍', '検索']] },

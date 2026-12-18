@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>心をつなぐ英語表現 - 言い換えチャレンジ</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="英語表現">
+  <link rel="stylesheet" href="common.css?v=26">
+  <style>
+    .ik-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
+    .ik-chips button { border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 0.35rem 0.75rem; font-size: 0.85rem; cursor: pointer; color: var(--text); min-height: 36px; }
+    .ik-chips button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .ik-tip { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 0.55rem 0.7rem; font-size: 0.85rem; line-height: 1.6; margin-bottom: 0.7rem; }
+    .ik-ja { font-size: 1.6rem; font-weight: 900; text-align: center; margin: 0.6rem 0 0.2rem; }
+    .ik-goal { text-align: center; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.7rem; }
+    .ik-slots { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0.7rem; }
+    .ik-slot { display: flex; align-items: center; gap: 10px; border: 2px dashed #E3DFFB; border-radius: 14px; padding: 0.55rem 0.7rem; min-height: 46px; font-size: 0.95rem; }
+    .ik-slot b { flex-shrink: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #EEEBF7; color: #5A50F0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+    .ik-slot.on { border-style: solid; border-color: #86efac; background: #f0fdf4; }
+    .ik-slot.on b { background: #22B07D; color: #fff; }
+    .ik-heard { text-align: center; font-size: 0.85rem; min-height: 1.2em; margin: 0.2rem 0 0.5rem; }
+    .ik-ex { display: flex; align-items: center; gap: 8px; padding: 0.5rem 0; border-bottom: 1px dashed var(--border); }
+    .ik-ex:last-child { border-bottom: none; }
+    .ik-ex .t { flex: 1; }
+    .ik-ex .en { font-weight: 700; color: var(--primary); }
+    .ik-ex .nu { font-size: 0.8rem; color: var(--text-muted); }
+    .ik-ex.hit .en::after { content: ' ✅ 言えた'; color: #15803d; font-size: 0.75rem; font-weight: 700; }
+    .ik-manual { display: flex; gap: 8px; justify-content: center; margin-bottom: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">心をつなぐ英語表現</a>
+    <span id="streakBadge" class="streak-badge">🔥 0日連続学習</span>
+  </header>
+  <div class="container">
+    <div class="card" id="box" aria-live="polite"></div>
+  </div>
+  <script src="common.js?v=109"></script>
+  <script src="iikae-data.js?v=1"></script>
+  <script>
+  (function () {
+    const $ = id => document.getElementById(id);
+    const esc = EA.esc;
+    const DATA = window.IIKAE || [], SC = window.IIKAE_SCENES || {};
+    // 記録（この端末だけ）{ id: { n: やった回数, ok: 最後に3通り言えたか, d: 日付 } }
+    const KEY = 'english_app_iikae';
+    const getRec = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
+    const saveRec = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+    let scene = 'all', count = 5, run = null, rec = null;
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    function renderSetup() {
+      stopAll(); run = null; EA.drillFocus(false);
+      const r = getRec(), done = DATA.filter(x => r[x[0]]).length, miss = DATA.filter(x => r[x[0]] && !r[x[0]].ok).length;
+      const chips = (name, opts, cur) => '<div class="ik-chips">' + opts.map(o => '<button type="button" data-' + name + '="' + o[0] + '" class="' + (String(cur) === String(o[0]) ? 'on' : '') + '">' + esc(o[1]) + '</button>').join('') + '</div>';
+      $('box').innerHTML = '<h2>🔀 言い換えチャレンジ</h2>' +
+        '<div class="ik-tip">日本語を見て、同じ気持ちを<b>3通りの英語</b>で言ってみる練習です。<br>会話で1つの言い方が出てこなくても、<b>別の言い方で伝えられる</b>ようになります。簡単な英語でOK。</div>' +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">場面</div>' + chips('scene', [['all', 'ぜんぶ']].concat(Object.keys(SC).map(k => [k, SC[k]])), scene) +
+        '<div style="font-weight:bold; font-size:0.9rem; margin-bottom:0.3rem;">何問？</div>' + chips('count', [[5, '5問'], [10, '10問']], count) +
+        '<button class="btn" data-act="start" style="width:100%;">▶ はじめる</button>' +
+        '<p class="muted" style="font-size:0.8rem; margin-top:0.6rem;">やった：' + done + ' / ' + DATA.length + '問' + (miss ? '　・　もう一回の問題：' + miss + '問（先に出ます）' : '') + '</p>';
+    }
+    function start() {
+      const r = getRec();
+      const pool = DATA.filter(x => scene === 'all' || x[1] === scene);
+      const missed = shuffle(pool.filter(x => r[x[0]] && !r[x[0]].ok)), fresh = shuffle(pool.filter(x => !r[x[0]])), rest = shuffle(pool.filter(x => r[x[0]] && r[x[0]].ok));
+      run = { list: missed.concat(fresh, rest).slice(0, count), i: 0, shown: false, said: [], manual: 0, combo: 0, res: [] };
+      renderCard();
+    }
+    function stopAll() { try { window.speechSynthesis.cancel(); } catch (e) {} if (rec && rec.listening) rec.abort(); }
+    // 言えた数：声で言えた（ちがう言い方）＋ 声なしで「言えた」を押した数（3まで）
+    const saidCount = () => Math.min(3, run.said.length + run.manual);
+    function slotsHtml() {
+      let h = '<div class="ik-slots">';
+      for (let k = 0; k < 3; k++) {
+        const t = run.said[k], on = k < saidCount();
+        h += '<div class="ik-slot' + (on ? ' on' : '') + '"><b>' + (on ? '✓' : k + 1) + '</b><span>' + (t ? '“' + esc(t) + '”' : on ? '<span class="muted">（声なしで言えた）</span>' : '<span class="muted">' + (k + 1) + 'つ目の言い方</span>') + '</span></div>';
+      }
+      return h + '</div>';
+    }
+    function renderCard() {
+      EA.drillFocus(true);
+      const x = run.list[run.i];
+      let h = EA.drillTop(run.i, run.list.length, 'data-act="quit"') + '<div class="muted dr-sub">🔀 言い換えチャレンジ ・ ' + esc(SC[x[1]] || '') + '</div>' +
+        '<div class="ik-ja">' + esc(x[2]) + '</div><div class="ik-goal">これを<b>3通り</b>の英語で言ってみよう</div>';
+      if (!run.shown) {
+        h += slotsHtml() +
+          (EA.recognitionSupported ? '<button class="btn btn-record" id="ikMic" style="width:100%; margin-bottom:0.3rem;">🎙️ ' + (saidCount() + 1 > 3 ? 'もう1つ言う' : (saidCount() + 1) + 'つ目を言う') + '</button><div class="ik-heard" id="ikHeard"></div>' : '') +
+          '<div class="ik-manual"><button class="tiny-btn" data-act="manual">✋ 声なしで1つ言えた</button>' + (saidCount() ? '<button class="tiny-btn" data-act="undo">↩ 1つ戻す</button>' : '') + '</div>' +
+          '<button class="btn btn-secondary" data-act="show" style="width:100%;">💡 言い方の例を見る</button>';
+        $('box').innerHTML = h;
+        attachMic();
+        return;
+      }
+      const hit = e => run.said.some(s => EA.compareText(e, s).score >= 80);
+      h += slotsHtml() + '<div style="font-weight:bold; font-size:0.9rem; margin:0.3rem 0 0.1rem;">言い方の例（どれも正解）</div>' +
+        '<div class="ans-card" style="padding:4px 12px;">' + x[3].map((e, k) => '<div class="ik-ex' + (hit(e[0]) ? ' hit' : '') + '"><div class="t"><div class="en wt-en">' + esc(e[0]) + '</div><div class="nu">' + esc(e[1]) + '</div></div><button class="icon-btn" data-ex="' + k + '" aria-label="読み上げ">🔊</button></div>').join('') + '</div>' +
+        '<div class="note-line">💡 ' + esc(x[4]) + '</div>' +
+        '<div class="judge-row"><button class="btn judge-ok" data-act="ok">⭕ 3通り言えた</button><button class="btn judge-ng" data-act="ng">❌ 3つは出なかった</button></div>';
+      $('box').innerHTML = h;
+      EA.wordTap && EA.wordTap($('box'));
+    }
+    function attachMic() {
+      const btn = $('ikMic'); if (!btn) return;
+      rec = EA.createRecognizer({
+        lang: 'en-US',
+        onState: on => { btn.classList.toggle('recording', on); if (on) btn.textContent = '⏹ 聞き取り中…（言い終わったらタップ）'; },
+        onInterim: t => { const el = $('ikHeard'); if (el) el.textContent = t; },
+        onFinal: alts => {
+          const t = alts[0], el = $('ikHeard');
+          if (run.said.some(s => norm(s) === norm(t))) { if (el) el.innerHTML = '“' + esc(t) + '” は、もう言った言い方だよ。<b>別の言い方</b>でいってみよう'; return; }
+          run.said.push(t); renderCard();
+          const el2 = $('ikHeard'); if (el2) el2.innerHTML = saidCount() >= 3 ? '<b style="color:#15803d;">3通り言えた！例を見て、ニュアンスもくらべてみよう</b>' : '<b style="color:#15803d;">いいね！</b> 次は別の言い方で';
+        },
+        onError: m => { const el = $('ikHeard'); if (el) el.textContent = m; }
+      });
+      btn.addEventListener('click', () => { if (!rec) return; if (rec.listening) rec.stop(); else { EA.stopRecorder && EA.stopRecorder(); rec.start(); } });
+    }
+    function answer(ok) {
+      const x = run.list[run.i], r = getRec(), p = r[x[0]] || { n: 0 };
+      p.n++; p.ok = ok; p.d = EA.dateKey(); r[x[0]] = p; saveRec(r);
+      run.res.push({ x, ok, said: run.said.slice() });
+      run.combo = ok ? run.combo + 1 : 0;
+      run.i++; run.shown = false; run.said = []; run.manual = 0;
+      const more = run.i < run.list.length, r0 = run;
+      if (!more) { const s = EA.getStore(); EA.touchToday(s); EA.saveStore(s); EA.updateStreakBadge(); }
+      EA.resultSheet({ ok, combo: run.combo, en: x[3][0][0], left: run.list.length - run.i, last: !more, onNext: () => { if (run !== r0) return; if (more) { renderCard(); window.scrollTo(0, 0); } else renderEnd(); } });
+    }
+    function renderEnd() {
+      stopAll(); EA.drillFocus(false);
+      const ok = run.res.filter(r => r.ok).length;
+      $('box').innerHTML = '<h2>📋 ふり返り</h2><p style="font-weight:bold;">3通り言えた：' + ok + ' / ' + run.res.length + '</p>' +
+        run.res.map(r => '<div class="item-row"><div style="font-weight:bold;">' + (r.ok ? '⭕ ' : '❌ ') + esc(r.x[2]) + '</div><div class="muted" style="font-size:0.85rem;">' + r.x[3].map(e => esc(e[0])).join(' ／ ') + '</div></div>').join('') +
+        '<p class="muted" style="margin:0.6rem 0;">❌ の問題は、次にやるとき先に出ます。</p>' +
+        '<button class="btn" data-act="start" style="width:100%; margin-bottom:0.5rem;">▶ もう一回（' + count + '問）</button><button class="btn btn-secondary" data-act="setup" style="width:100%;">最初の画面へ</button>';
+    }
+
+    document.addEventListener('click', e => {
+      const t = e.target.closest('button'); if (!t) return;
+      const d = t.dataset;
+      if (d.scene) { scene = d.scene; return renderSetup(); }
+      if (d.count) { count = Number(d.count); return renderSetup(); }
+      if (d.ex != null && run) { const x = run.list[run.i]; return EA.speak(x[3][Number(d.ex)][0], 'en-US', 1); }
+      const a = d.act; if (!a) return;
+      if (a === 'start') start();
+      else if (a === 'setup' || a === 'quit') renderSetup();
+      else if (a === 'manual') { if (saidCount() < 3) run.manual++; renderCard(); }
+      else if (a === 'undo') { if (run.manual) run.manual--; else run.said.pop(); renderCard(); }
+      else if (a === 'show') { stopAll(); run.shown = true; renderCard(); }
+      else if (a === 'ok') answer(true);
+      else if (a === 'ng') answer(false);
+    });
+    window.addEventListener('pagehide', stopAll);
+    renderSetup();
+    EA.updateStreakBadge();
+  })();
+  </script>
+</body>
+</html>
