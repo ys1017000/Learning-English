@@ -34,3 +34,14 @@
 - 「英語アプリと同じ機能を日本語アプリにも」と頼まれたら、このリポジトリのコミットとコードを読んで、日本語アプリの作りに合わせて入れる（そのままコピーしない）。逆も同じ。
 - 例：みちのり（v191〜v192）、問題画面と ふぅ のシート（v193）は、日本語アプリの v110 に入れてある。
 - 日本語アプリの決めごとは、そちらの CLAUDE.md を見る（なければユーザーに確認する）。
+
+## プレビュー版（チャットGPT で ためす → Claude が本番に取りこむ）
+- プレビュー版：**ys1017000/Learning-English-Preview**（本番のコピー＋【Preview】の目じるし）。チャットGPT はそこで作業する。ルールはプレビュー側の `AGENTS.md`、変更の記録は `PREVIEW-CHANGES.md`
+- プレビュー専用で**本番に持ちこまないもの**：`AGENTS.md`・`PREVIEW-CHANGES.md`・`.github/`・index.html の【Preview】タイトル／apple-mobile-web-app-title／PREVIEW バッジ・manifest の name／short_name（と JSON の書式のちがい）・バージョン番号（プレビューは `v本番-pN`）
+- **取りこみの手順**
+  1. 本番で `git fetch`。プレビューを clone して、`PREVIEW-CHANGES.md` の「本番へ：まだ」を読む
+  2. `diff -rq --exclude=.git --exclude=.github` で本番とくらべ、上の「持ちこまないもの」以外の差だけを見る
+  3. 中身をこの CLAUDE.md の決めごとで確かめ、よいものを本番に入れる（大きいものはユーザーに確認）
+  4. 本番の手順どおり バージョンを上げ、確認して push
+  5. プレビューの `PREVIEW-CHANGES.md` を「vNNN で取りこみ済み」に直して push。そのあと ユーザー に「プレビューの Actions → Refresh preview from production → Run workflow」を押してもらう（本番の最新をコピーしなおし、目じるしを つけなおす。AGENTS.md と PREVIEW-CHANGES.md は残る）
+- 本番のリポジトリは チャットGPT に さわらせない
