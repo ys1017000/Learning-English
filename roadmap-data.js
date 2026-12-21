@@ -321,6 +321,10 @@
     SPECIAL.push({ id: 'lastweek-review', from: '2026-12-14', to: '2026-12-20', finalAll: true,
       title: '🔁 先週のカード', detail: '第6週カードと日曜の話し合いカードを、種類を混ぜて毎日同じくらいずつ。日本語を見て3秒以内に英語で言う → 音読×3。',
       cards: mixed });
+    // 12/21〜：同じカードをもう一度、軽めに（1日15枚くらい・前日分の復習なし）
+    SPECIAL.push({ id: 'lastweek-again', from: '2026-12-21', to: '2026-12-31', noReview: true,
+      title: '🔁 先週のカード（軽め）', detail: '先週と同じカードを、1日15枚くらいに減らしてもう一度。前日分の復習はなし。日本語を見て3秒以内に英語で言う → 音読×3。',
+      cards: mixed });
   })();
   function specialFor(k) { for (var i = 0; i < SPECIAL.length; i++) if (k && k >= SPECIAL[i].from && k <= SPECIAL[i].to) return SPECIAL[i]; return null; }
   function specialDays(sp) { var out = [], k = sp.from; while (k <= sp.to && out.length < 60) { out.push(k); k = addDaysKey(k, 1); } return out; }
@@ -369,7 +373,7 @@
         out.title = sp.title + '（全部を通しで）';
       } else {
         out.new = sc;
-        if (di > 0) out.review = specialCards(days[di - 1]).filter(function (c) { var e = log[c.en]; return !(e && e.f === true); });
+        if (di > 0 && !sp.noReview) out.review = specialCards(days[di - 1]).filter(function (c) { var e = log[c.en]; return !(e && e.f === true); });
         out.title = sp.title;
       }
       return out;
@@ -504,7 +508,7 @@
         detail: buffer ? '言えなかったものから優先して、日本語を見て3秒以内に英語で言う → 音読×3。' : '日本語を見て3秒以内に英語で言う → 音読×3。言えなかった分だけ、最大3回まで繰り返す。' + (dow > firstDow(startKey, week) ? '前日の分も軽く復習。' : ''),
         links: [], deck: 'lunch'
       });
-      if (sp) { slots[slots.length - 1].title = sp.title + sc.length + '枚'; slots[slots.length - 1].detail = sp.detail + (dow > 1 && specialDays(sp).indexOf(spk) > 0 ? '前日の分も軽く復習。' : ''); }
+      if (sp) { slots[slots.length - 1].title = sp.title + sc.length + '枚'; slots[slots.length - 1].detail = sp.detail + (dow > 1 && !sp.noReview && specialDays(sp).indexOf(spk) > 0 ? '前日の分も軽く復習。' : ''); }
       // 🧩 かたまりで言う（毎日3分）：今日のカードのうち、まだスッと出ない文を、かたまりに分けて言ってからつなげる（katamari.html が終わったら完了にする）
       if (!buffer) slots.push({ id: 'kc', when: '昼のあと（3分）', title: '🧩 かたまりで言う（5文）',
         detail: '今日のカードから、まだスッと出ない文を5つ。日本語のかたまり → 英語のかたまりを1つずつ言ってから、つなげて全部。',
