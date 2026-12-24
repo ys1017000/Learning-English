@@ -567,7 +567,6 @@
     ['i feel so relieved', 'すごくほっとした'],
     ['it was okay|that was okay', 'まあ大丈夫だった'],
     ['spontaneous person', '思いつきで動くタイプの人'],
-    ['in germany', 'ドイツでは'],
     ['in my culture', '私の文化では'],
     ['i miss you', '会いたい'],
     ["set * on fire", "火をつける（be set on fire＝燃やされる）"],
@@ -602,7 +601,6 @@
     ["rising prices", "物価の上昇"],
     ["as a foreigner", "外国人として"],
     ["too old for", "〜には年上すぎる"],
-    ["height difference", "身長差"],
     ["age difference", "年の差"],
     ["get dinner", "夕ごはんを食べに行く"],
     ["said it too directly", "はっきり言いすぎた"]

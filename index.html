@@ -408,6 +408,11 @@
         reader.onload = () => {
           try {
             const r = EA.importBackup(String(reader.result), mode);
+            if (r.renames) {   // 英文が変わった文の記録の引き継ぎファイル
+              const n = r.renames;
+              showBackupStatus('ok', n.again ? '✅ この引き継ぎは、もう終わっています。データは変えていません。' : '✅ 記録を引き継ぎました（英文が変わった ' + n.total + '文のうち、記録があった ' + n.moved + '文）');
+              renderDashboard(); fileInput.value = ''; return;
+            }
             showBackupStatus('ok', '✅ 読み込みました（マイ単語 ' + r.custom + '件 / 学習済み ' + r.studied + '件 / お気に入り ' + r.favorites + '件 / 会話 ' + r.talk + '件' + (r.dm ? ' / DM ' + r.dm + '通' : '') + (r.talks ? ' / お題 ' + r.talks + '件' : '') + '）');
             EA.updateStreakBadge();
             renderDashboard();

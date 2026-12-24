@@ -73,7 +73,7 @@
       ["語彙・コロケーション", "look for some cafes", "カフェを探す（look for ～：～を探す）", "We're looking for some cafes nearby."],
       ["語彙・コロケーション", "Let me know.", "教えてね。（let me know：私に知らせてね）", "Just let me know when you're ready."],
       ["語彙・コロケーション", "anything you'd like to eat", "食べたいものなんでも（anything you'd like：あなたが～したいもの）", "Is there anything you'd like to eat tonight?"],
-      ["文法・表現パターン", "Let's meet in Naka-Meguro.", "中目黒で会おう。（Let's meet in ～：～で会おう）"],
+      ["文法・表現パターン", "Let's meet in Shibuya.", "渋谷で会おう。（Let's meet in ～：～で会おう）"],
       ["文法・表現パターン", "I'll look for some cafes.", "これからカフェを探すね。（I'll + 動詞：これから～するね）"],
       ["文法・表現パターン", "Let me know if you'd like anything.", "何かほしいものがあったら教えてね。（Let me know if ～：もし～なら教えてね）"],
       ["文法・表現パターン", "I hope you're getting some breaks.", "ちゃんと休憩できてるといいな。（I hope you're ～ing：今～しているといいな）"],
@@ -98,7 +98,7 @@
       ["文法・表現パターン", "I would have liked to come.", "行きたかったんだけどね。（I would have liked to ～：～したかったんだけどね）", "I would have liked to see you this weekend."],
       // ---- 文法ノート「I thought ... would be ... to ～」（2026-11-06） ----
       ["文法・表現パターン", "I thought it would be hard to get used to life in Japan.", "日本の生活に慣れるのは大変だと思っていた。（I thought it would be ＋ 形容詞 ＋ to ～：～するのは…だろうと思っていた）"],
-      ["文法・表現パターン", "I thought German would be hard to learn.", "ドイツ語は覚えるのが難しいと思ってた。（hard to learn のあとに it を付けない）"],
+      ["文法・表現パターン", "I thought French would be hard to learn.", "フランス語は覚えるのが難しいと思ってた。（hard to learn のあとに it を付けない）"],
       ["文法・表現パターン", "I thought it would be scary, but it was really fun.", "怖いと思ってたけど、すごく楽しかった。（予想とのギャップ）"],
       ["文法・表現パターン", "I thought it would be stressful to talk in English, but I'm fine with you.", "英語で話すのは緊張すると思ってたけど、あなたとだと平気。"],
       ["文法・表現パターン", "I thought it would be hard to talk about, but I'm glad we did.", "話しにくいと思ってたけど、話せてよかった。（talk about のあとに it を付けない）"],
@@ -110,7 +110,7 @@
       ["文法・表現パターン", "This restaurant is more expensive than I expected.", "このレストラン、思ってたより高い。（長い形容詞は more ～）"],
       ["文法・表現パターン", "I feel much better today.", "今日はだいぶ良くなった。（good / well → better）"],
       ["文法・表現パターン", "I like summer better than winter.", "冬より夏の方が好き。（like A better than B）"],
-      ["文法・表現パターン", "Your English is much better than my German.", "あなたの英語は、私のドイツ語よりずっと上手。（much ＋ 比較級）"],
+      ["文法・表現パターン", "Your English is much better than my French.", "あなたの英語は、私のフランス語よりずっと上手。（much ＋ 比較級）"],
       ["文法・表現パターン", "It's getting colder and colder.", "だんだん寒くなってきたね。（比較級 and 比較級）"],
       ["文法・表現パターン", "The view here is more beautiful than the one at the temple.", "ここからの景色の方が、お寺からの景色より綺麗。"],
       ["文法・表現パターン", "This cafe isn't as crowded as that one.", "このカフェは、あっちほど混んでない。（not as ～ as：～ほど…ではない）"],
@@ -119,7 +119,7 @@
       ["文法・表現パターン", "I'm usually busy on weekdays.", "平日はたいてい忙しい。（be動詞のあとに頻度の副詞）"],
       ["文法・表現パターン", "I go to the gym twice a week.", "週に2回ジムに行く。（twice：2回）"],
       ["文法・表現パターン", "How often do you talk to your family?", "家族とはどのくらいの頻度で話す？（How often：どのくらいの頻度で）"],
-      ["文法・表現パターン", "I sometimes watch German movies.", "ときどきドイツの映画を見る。（sometimes：ときどき）"],
+      ["文法・表現パターン", "I sometimes watch French movies.", "ときどきフランスの映画を見る。（sometimes：ときどき）"],
       ["文法・表現パターン", "I never eat spicy food.", "辛いものは全然食べない。（never だけで否定）"],
       ["文法・表現パターン", "Let's go out together every weekend.", "毎週末、一緒に出かけようね。（every ＋ 単数名詞）"],
       // ---- 文法ノート「頻度」その他の言い方・barely（2026-11-06） ----
@@ -130,7 +130,7 @@
       ["文法・表現パターン", "I go to the movies alone once in a while.", "たまに、一人で映画を見に行く。（once in a while：たまに）"],
       ["文法・表現パターン", "I could barely hear you.", "ほとんど聞こえなかった。（could barely：ほとんど〜できなかった）"],
       // ---- 文法ノート「現在完了」「過去完了」「hope / wish」（2026-11-07） ----
-      ["文法・表現パターン", "I've never been to Germany.", "ドイツには行ったことがない。（have been to：行ったことがある）"],
+      ["文法・表現パターン", "I've never been to France.", "フランスには行ったことがない。（have been to：行ったことがある）"],
       ["文法・表現パターン", "I've just finished work.", "ちょうど仕事が終わったところ。（have just ＋ 過去分詞）"],
       ["文法・表現パターン", "Have you ever tried natto?", "納豆、食べたことある？（Have you ever ～?：〜したことある？）"],
       ["文法・表現パターン", "I've lived in Tokyo for five years.", "東京に5年住んでいる。（for ＋ 期間）"],
@@ -151,7 +151,7 @@
       ["文法・表現パターン", "I hope so too.", "私もそう願ってる。（too は文末）"],
       ["文法・表現パターン", "I hope you feel better soon.", "早く良くなるといいな。（I hope ＋ 現在形）"],
       ["文法・表現パターン", "I wish you were here.", "あなたがここにいたらいいのに。（I wish ＋ 過去形：無理だけど）"],
-      ["文法・表現パターン", "I hope we can go to Germany together someday.", "いつか一緒にドイツに行けたらいいな。（hope：実現しそうな願い）"],
+      ["文法・表現パターン", "I hope we can go to France together someday.", "いつか一緒にフランスに行けたらいいな。（hope：実現しそうな願い）"],
       ["文法・表現パターン", "I wish I could see you today.", "今日会えたらいいのに。（会えないと分かっている）"],
       ["文法・表現パターン", "I'm hoping we can meet next week.", "来週会えたらいいなと思ってる。（控えめな期待）"],
       ["文法・表現パターン", "Fingers crossed for your presentation!", "プレゼン、うまくいくように祈ってる！"],
@@ -209,14 +209,14 @@
       ["文法・表現パターン", "I want to talk to you about our trip.", "旅行のことで話したいことがあるんだ。（to：相手、about：話題）"],
       ["文法・表現パターン", "I'll wait for you at the station.", "駅で待ってるね。（wait for：〜を待つ）"],
       ["文法・表現パターン", "I hope we can live together someday.", "いつか一緒に暮らせたらいいな。（someday：いつか・遠い未来）"],
-      ["文法・表現パターン", "I sometimes cook German food.", "ときどきドイツ料理を作る。（sometimes：ときどき＝頻度）"],
+      ["文法・表現パターン", "I sometimes cook French food.", "ときどきフランス料理を作る。（sometimes：ときどき＝頻度）"],
       ["文法・表現パターン", "Let's have lunch sometime next week.", "来週のどこかでランチしよう。（sometime：〜のどこかで）"],
       ["文法・表現パターン", "One day, I got lost in Kyoto.", "ある日、京都で道に迷ったんだ。（one day：ある日＝過去）"],
       ["文法・表現パターン", "I saw a great movie the other day.", "このあいだ、いい映画を見たよ。（the other day：先日）"],
       ["文法・表現パターン", "Let's do it another day.", "また別の日にしよう。（another day：別の日に＝未来）"],
       ["文法・表現パターン", "One day, I'll visit your hometown.", "いつか、あなたの地元に行くね。（one day：いつか＝未来）"],
       ["文法・表現パターン", "I once lived in Osaka.", "昔、大阪に住んでいたことがある。（once：かつて）"],
-      ["文法・表現パターン", "Let's go to Germany together one of these days.", "近いうちに一緒にドイツに行こうね。（one of these days：近いうちに）"],
+      ["文法・表現パターン", "Let's go to France together one of these days.", "近いうちに一緒にフランスに行こうね。（one of these days：近いうちに）"],
       ["文法・表現パターン", "Call me sometime.", "そのうち電話してね。（sometime：そのうち）"],
       ["文法・表現パターン", "It's been a while! How have you been?", "久しぶり！元気にしてた？（It's been a while：久しぶり）"],
       ["文法・表現パターン", "I haven't done this in a while.", "これやるの久しぶりなんだよね。（haven't ＋ 過去分詞 ＋ in a while）"],
@@ -227,7 +227,7 @@
       ["文法・表現パターン", "How long has it been since we last met?", "最後に会ってからどのくらいぶりだっけ？（How long has it been since ～?）"],
       ["文法・表現パターン", "It's so good to see you again after so long.", "久しぶりに会えて本当にうれしい。（after so long：こんなに長くたって）"],
       ["文法・表現パターン", "I haven't had sushi in ages!", "お寿司、すごく久しぶり！（in ages：ずいぶん長いこと）"],
-      ["文法・表現パターン", "I haven't spoken German in years.", "ドイツ語を話すのは久しぶり。（in years：何年も）"],
+      ["文法・表現パターン", "I haven't spoken French in years.", "フランス語を話すのは久しぶり。（in years：何年も）"],
       ["文法・表現パターン", "I can't stand the heat in Japan.", "日本の暑さには耐えられない。（hot → heat：名詞）"],
       ["文法・表現パターン", "It's so hot today.", "今日はすごく暑い。（hot：形容詞）"],
       ["文法・表現パターン", "I can't stand the cold.", "寒さが苦手。（cold は形容詞も名詞も同じ形）"],
@@ -253,7 +253,7 @@
       ["文法・表現パターン", "I gotta go. Talk to you later!", "もう行かなきゃ。またあとでね！（gotta ＝ have got to）"],
       ["文法・表現パターン", "I can't think of his name.", "彼の名前が思い出せない。（think of：ポンと浮かぶ）"],
       ["文法・表現パターン", "I need some time to think about it.", "少し考える時間がほしい。（think about：じっくり考える）"],
-      ["文法・表現パターン", "I'm thinking of visiting Germany next year.", "来年ドイツに行こうかなと思ってる。（thinking of ～ing：考え中の予定）"],
+      ["文法・表現パターン", "I'm thinking of visiting France next year.", "来年フランスに行こうかなと思ってる。（thinking of ～ing：考え中の予定）"],
       ["文法・表現パターン", "What do you think of my English?", "私の英語どう思う？（What do you think of ～?）"],
       ["文法・表現パターン", "What are you thinking about?", "何考えてるの？（thinking about：あれこれ考える）"],
       ["文法・表現パターン", "I can't think of a good idea.", "いい案が思いつかない。（think of：思いつく）"],
@@ -283,7 +283,7 @@
       ["文法・表現パターン", "I'd rather stay in tonight.", "今夜はどちらかといえば家にいたいな。（I'd rather：やんわり希望）"],
       ["文法・表現パターン", "This ramen is as good as the one in Tokyo.", "このラーメン、東京のと同じくらいおいしい。（as ～ as：同じくらい）"],
       ["文法・表現パターン", "It wasn't as hard as I thought.", "思ったほど難しくなかった。（not as ～ as I thought）"],
-      ["文法・表現パターン", "Japanese summer isn't as dry as German summer.", "日本の夏はドイツの夏ほど乾燥してない。（not as ～ as：〜ほどじゃない）"],
+      ["文法・表現パターン", "Japanese summer isn't as dry as French summer.", "日本の夏はフランスの夏ほど乾燥してない。（not as ～ as：〜ほどじゃない）"],
       ["文法・表現パターン", "Tokyo is twice as expensive as my hometown.", "東京は地元の2倍物価が高い。（twice as ～ as）"],
       ["文法・表現パターン", "I'll reply as soon as I can.", "できるだけ早く返事するね。（as soon as I can）"],
       ["文法・表現パターン", "I'll text you as soon as I get home.", "家に着いたらすぐ連絡するね。（as soon as ＋ 現在形）"],
@@ -352,7 +352,7 @@
       ["文法・表現パターン", "I miss you so much.", "すごく会いたい。（so much は文の最後）"],
       ["文法・表現パターン", "I can't really explain it.", "うまく説明できない。（can't のあとに really）"],
       ["文法・表現パターン", "You speak English very well.", "英語すごく上手だね。（well は目的語のあと）"],
-      ["文法・表現パターン", "We met at a cafe in Naka-Meguro yesterday.", "昨日、中目黒のカフェで会った。（場所 → 時の順）"],
+      ["文法・表現パターン", "We met at a cafe in Shibuya yesterday.", "昨日、渋谷のカフェで会った。（場所 → 時の順）"],
       ["文法・表現パターン", "Sometimes I miss Japanese food.", "ときどき日本食が恋しくなる。（sometimes は文頭もOK）"],
       ["文法・表現パターン", "I've already eaten.", "もう食べたよ。（already は have のあと）"],
       ["文法・表現パターン", "I live in Tokyo.", "東京に住んでるよ。（都市は in）"],
@@ -365,7 +365,7 @@
       ["文法・表現パターン", "I need to finish it by Friday.", "金曜までに終わらせないと。（by：期限）"],
       ["文法・表現パターン", "I'll see you in three days.", "3日後に会おうね。（in：今から〜後）"],
       ["文法・表現パターン", "Can I eat this with chopsticks?", "これ、お箸で食べてもいい？（with：道具）"],
-      ["文法・表現パターン", "She's from Germany.", "彼女はドイツ出身だよ。（from：出身）"],
+      ["文法・表現パターン", "She's from France.", "彼女はフランス出身だよ。（from：出身）"],
       ["文法・表現パターン", "I'm on the train.", "今電車に乗ってるよ。（電車・バスは on、車は in）"],
       ["文法・表現パターン", "I slept well last night.", "昨日はよく眠れた。（SV＋どのように＋いつ）"],
       ["文法・表現パターン", "You look tired today.", "今日は疲れてるみたいだね。（SVC：look ＋ 形容詞）"],
@@ -389,7 +389,7 @@
       ["文法・表現パターン", "I find Japanese really interesting.", "日本語ってすごく面白いと思う。（find ＋ もの ＋ 状態）"],
       ["文法・表現パターン", "This blanket keeps me warm.", "この毛布があると暖かい。（keep ＋ もの・人 ＋ 状態）"],
       ["文法・表現パターン", "Leave the light on, please.", "電気、つけたままにしておいてね。（leave ＋ もの・人 ＋ 状態）"],
-      ["文法・表現パターン", "You can call me Yoh.", "〇〇って呼んでいいよ。（call ＋ 人 ＋ 名前。自分の呼び名に変えて使う）"],
+      ["文法・表現パターン", "You can call me Ken.", "ケンって呼んでいいよ。（call ＋ 人 ＋ 名前。自分の呼び名に変えて使う）"],
       ["文法・表現パターン", "I think you're really talented.", "あなたは本当に才能があると思う。（think ＋ もの・人 ＋ 状態）"],
       ["文法・表現パターン", "I need to get my hair cut.", "髪を切ってもらわなきゃ。（get ＋ もの ＋ 状態・過去分詞）"],
       ["文法・表現パターン", "You always make me smile.", "あなたといると、いつも笑顔になっちゃう。（make ＋人＋動詞の原形：〜させる）"],
@@ -401,7 +401,7 @@
       ["文法・表現パターン", "I want to see the Christmas lights!", "イルミネーション見たい！（見に行こう！）（I want to ～!＝〜したい！（現実））"],
       ["文法・表現パターン", "I'd love to go, but I have work tomorrow.", "行きたいんだけど、明日仕事なんだ。（I'd love to ～, but ...＝〜したいんだけど…（一歩引く））"],
       ["文法・表現パターン", "I'd like to hear your story.", "あなたの話を聞いてみたいな。（I'd like to ～＝〜したいです（ていねい））"],
-      ["文法・表現パターン", "It would be nice to go to Germany together someday.", "いつか一緒にドイツに行けたら素敵だろうな。（It would be nice to ～＝〜できたら素敵だろうな（想像））"],
+      ["文法・表現パターン", "It would be nice to go to France together someday.", "いつか一緒にフランスに行けたら素敵だろうな。（It would be nice to ～＝〜できたら素敵だろうな（想像））"],
       ["文法・表現パターン", "If I were you, I'd take a break.", "俺だったら、ちょっと休むかな。（If I were you, I'd ～＝俺だったら〜かな（想像の中の自分））"],
       ["文法・表現パターン", "I could pick you up at the station.", "よかったら駅まで迎えに行けるよ。（I could ～＝〜できるよ（できなくはない））"],
       ["文法・表現パターン", "I want to run! Let's go!", "走りたい！行こう！（want to＝今すぐ・本当に〜したい）"],
@@ -418,7 +418,7 @@
       ["文法・表現パターン", "I used to play soccer.", "昔はサッカーしてたんだ。（used to＝昔は）"],
       ["文法・表現パターン", "I'm going to visit my parents this weekend.", "今週末は実家に帰るつもり。（be going to＝決めてた予定）"],
       ["文法・表現パターン", "I'll get the check.", "じゃあ、お会計は私が。（I'll＝今決めた「じゃあ〜するね」）"],
-      ["文法・表現パターン", "I hope your audition goes well.", "オーディションうまくいくといいね。（I hope＝ありえることを願う）"],
+      ["文法・表現パターン", "I hope your interview goes well.", "面接うまくいくといいね。（I hope＝ありえることを願う）"],
       ["文法・表現パターン", "Even if it rains, let's go.", "たとえ雨でも行こう。（even if＝たとえ〜でも）"],
       ["文法・表現パターン", "I would stay home.", "私なら家にいるかな。（would＝私なら〜する）"],
       ["文法・表現パターン", "We could go to a cafe.", "カフェに行くのもアリだね。（could＝〜できる・〜するのもアリ）"],
@@ -437,7 +437,7 @@
       ["文法・表現パターン", "The rain kept us inside all day.", "雨のせいで一日中家にいたよ。（keep ～ inside）"],
       ["文法・表現パターン", "This app helps me keep studying English.", "このアプリのおかげで英語の勉強が続いてる。（help me ～）"],
       ["文法・表現パターン", "Spicy food makes me sweat.", "辛いものを食べると汗が出る。（make me sweat）"],
-      ["文法・表現パターン", "Does this place remind you of Germany?", "ここ、ドイツを思い出す？（remind you of ～）"],
+      ["文法・表現パターン", "Does this place remind you of France?", "ここ、フランスを思い出す？（remind you of ～）"],
       ["文法・表現パターン", "It's a five-minute walk to the station.", "5分歩けば駅に着くよ。（a five-minute walk）"],
       ["文法・表現パターン", "That makes me feel better.", "その話を聞いて安心した。（That makes me feel better.）"],
       ["文法・表現パターン", "Did something come up?", "何かあった？（急用でもできた？）"],
@@ -571,7 +571,7 @@
       ["差別・人権・文化を話す", "I understand why you're worried.", "あなたが心配する理由は分かるよ。"],
       ["話し合い・意見の違い", "I may see things differently, but I want to understand you.", "違う見方をすることもあるけど、あなたを理解したい。"],
       ["話し合い・意見の違い", "Can you tell me more about how you feel?", "どんな気持ちなのか、もう少し聞かせてくれる？"],
-      ["自分の経験・自分らしさ", "I don't think our height difference is a problem.", "僕は二人の身長差を問題だとは思っていないよ。"],
+      ["自分の経験・自分らしさ", "I don't think our different schedules are a problem.", "二人の生活リズムの違いは、問題じゃないと思う。"],
       ["自分の経験・自分らしさ", "I like you for who you are.", "ありのままのあなたが好きだよ。"],
       ["不安・悩みを受け止める", "You don't have to pretend to be okay.", "平気なふりをしなくていいよ。"],
       ["不安・悩みを受け止める", "I want to understand how you really feel.", "本当はどう感じているのか理解したい。"],
@@ -589,7 +589,7 @@
       ["短く言える版", "I want to understand.", "理解したいんだ。"],
       ["短く言える版", "I see it differently.", "僕は違う見方をしているよ。"],
       ["短く言える版", "Can you tell me more?", "もう少し聞かせてくれる？"],
-      ["短く言える版", "Our height difference is okay with me.", "僕は身長差を気にしていないよ。"],
+      ["短く言える版", "Our different schedules are okay with me.", "生活リズムが違っても、僕は気にしないよ。"],
       ["短く言える版", "I like you as you are.", "今の君のままが好きだよ。"],
       ["短く言える版", "I'm here to listen.", "話を聞くよ。"],
       ["短く言える版", "You can talk to me.", "僕に話していいんだよ。"],
@@ -606,7 +606,7 @@
       ["短く言える版", "I'm glad you told me.", "話してくれてうれしいよ。"],
       ["短く言える版", "I want to understand you better.", "もっと君のことを理解したい。"],
       ["短く言える版", "I might not understand everything, but I want to understand you.", "全部は理解できないかもしれないけど、君のことを理解したい。"],
-      ["短く言える版", "I don't think our height difference matters.", "僕は二人の身長差は問題じゃないと思うよ。"],
+      ["短く言える版", "I don't think our different schedules matter.", "生活リズムの違いは、大したことじゃないと思う。"],
       ["短く言える版", "I want to understand what it's like for you.", "君にとってどんな感じなのか理解したい。"],
       ["短く言える版", "I see your point.", "君の言いたいことは分かるよ。"],
       ["短く言える版", "I see it a little differently.", "僕は少し違う見方をしているよ。"],
@@ -622,7 +622,7 @@
       ["不安・悩みを受け止める", "I hope you have people around you who listen to you and support you.", "あなたの周りにも、話を聞いて支えてくれる人たちがいるといいな。"],
       ["話し合い・意見の違い", "Let's talk about these things again sometime.", "またいつか、こういうことについて話そうね。"],
       ["差別・人権・文化を話す", "I'll try to learn more English vocabulary related to racism, discrimination, and other social issues.", "人種差別や差別、社会問題に関する英語の語彙をもっと学ぶね。"],
-      ["不安・悩みを受け止める", "It sounds like you went through some really difficult times in Germany.", "ドイツにいたとき、とてもつらい時期を経験したんだね。"],
+      ["不安・悩みを受け止める", "It sounds like you went through some really difficult times back then.", "そのころ、とてもつらい時期を経験したんだね。"],
       ["不安・悩みを受け止める", "I might not fully understand your experiences, but I want to understand you better.", "あなたの経験を完全には理解できないかもしれないけど、もっと理解したい。"],
       ["話し合い・意見の違い", "Could you tell me a little more about that?", "それについて、もう少し聞かせてくれる？"],
       ["else / tell you what", "Would you like anything else?", "ほかに何か欲しい？／ほかに何かいる？"],
@@ -646,7 +646,7 @@
       ["気持ち・関係を伝える", "Even if things don't work out in the end, I don't think I'll regret trying.", "最後にうまくいかなかったとしても、試してみたことを後悔するとは思わない。（even if：たとえ〜でも／regret -ing：〜したことを後悔する）"],
       ["気持ち・関係を伝える", "I don't want to pressure you to develop romantic feelings.", "君に恋愛感情を持つようにプレッシャーをかけたいわけじゃない。（pressure someone to do：人に〜するようプレッシャーをかける）"],
       ["謝る・誤解をとく", "I'm sorry I dismissed something that matters to you.", "あなたにとって大切なことを軽く扱ってしまってごめんね。（dismiss something：物事を軽く扱う・重要でないとする。謝罪では相手の大切な気持ちを認める表現）"],
-      ["差別・人権・文化を話す", "I learned more about German history and culture.", "ドイツの歴史や文化について、もっと学んだよ。（learn more about：〜についてもっと学ぶ）"],
+      ["差別・人権・文化を話す", "I learned more about French history and culture.", "フランスの歴史や文化について、もっと学んだよ。（learn more about：〜についてもっと学ぶ）"],
       ["差別・人権・文化を話す", "Now I understand why it matters to you.", "今なら、なぜそれがあなたにとって大切なのか分かるよ。（why it matters to you：なぜあなたにとって大切なのか）"],
       ["差別・人権・文化を話す", "I want to understand your background better.", "あなたの背景をもっと理解したい。（understand someone's background：相手の育った環境や背景を理解する）"],
       ["謝る・誤解をとく", "I didn't mean to hurt you, but I'm sorry if I did.", "傷つけるつもりはなかったけど、そう感じさせてしまったならごめんね。（I didn't mean to ...：〜するつもりはなかった。意図と相手への影響を分けて伝える表現）"],
@@ -659,14 +659,14 @@
       ["話し合い・意見の違い", "If there's something I don't understand, I'd like to ask you honestly.", "分からないことがあったら、正直に質問したい。（I'd like to ask：質問したい。分からないことを責めずに尋ねる姿勢を伝える）"],
       ["気持ち・関係を伝える", "It felt good talking to you today!", "今日はあなたと話せてよかった。（feel good + -ing：〜してよかった／話せて気持ちがよかった）"],
       ["不安・悩みを受け止める", "Thank you for opening up to me about your family.", "家族のことを打ち明けてくれてありがとう。（open up to someone：人に心を開く・打ち明ける）"],
-      ["不安・悩みを受け止める", "Thank you for sharing what's been going on with your sister.", "妹さんに最近何が起きているのか話してくれてありがとう。（what's been going on with ...：〜に最近何が起きているか・どんな状況か）"],
+      ["不安・悩みを受け止める", "Thank you for sharing what's been going on at work.", "仕事で最近何が起きているのか、話してくれてありがとう。（what's been going on：最近何が起きているか・どんな状況か）"],
       ["自分の経験・自分らしさ", "I went through some pretty difficult times myself.", "私自身もかなり大変な時期を経験した。（go through a difficult time：大変な時期を経験する／myself は「私自身も」）"],
       ["自分の経験・自分らしさ", "Life can feel frustrating and overwhelming sometimes.", "人生はときに、もどかしくていっぱいいっぱいに感じられる。（frustrating：もどかしい／overwhelming：圧倒される・いっぱいいっぱい）"],
-      ["自分の経験・自分らしさ", "Since coming to Japan, I've been feeling much better.", "日本に来てから、ずっと気持ちがかなり楽になっている。（since + -ing / since + 過去の時点：〜して以来／現在完了進行形で変化が続く）"],
+      ["自分の経験・自分らしさ", "Since changing jobs, I've been feeling much better.", "転職してから、ずっと気持ちがかなり楽になっている。（since + -ing / since + 過去の時点：〜して以来／現在完了進行形で変化が続く）"],
       ["自分の経験・自分らしさ", "Sometimes I still feel very different from other people.", "ときどき、ほかの人たちとすごく違うと感じる。（feel different from ...：〜と違うと感じる）"],
       ["自分の経験・自分らしさ", "I'm trying to figure out how to fit into this world.", "この世界にどうやったら馴染めるのか模索している。（figure out how to ...：どうやって〜するかを考えて見つける／fit into：馴染む）"],
-      ["不安・悩みを受け止める", "I really hope your sister starts feeling better soon.", "妹さんが少しでも早く気持ちが楽になるといいな。（hope + 文：〜だといいと願う／start feeling better：調子がよくなり始める）"],
-      ["不安・悩みを受け止める", "I hope she has people around her who support and understand her.", "妹さんを支え、理解してくれる人たちが周りにいてほしい。（people who support and understand her：彼女を支え理解する人たち／who は people を説明）"],
+      ["不安・悩みを受け止める", "I really hope things start getting better soon.", "早く状況がよくなるといいな。（hope + 文：〜だといいと願う／get better：よくなる）"],
+      ["不安・悩みを受け止める", "I hope you have friends who support and understand you.", "あなたを支え、理解してくれる友達がいるといいな。（who support and understand you：あなたを支え理解してくれる）"],
       ["単語・熟語 (形容詞＋名詞)", "make a difficult decision", "難しい決断をする（形容詞 difficult が名詞 decision を説明する）"],
       ["単語・熟語 (形容詞＋名詞)", "feel comfortable", "安心する・落ち着く（feel ＋ 形容詞：〜と感じる）"],
       ["単語・熟語 (形容詞＋名詞)", "a healthy relationship", "健全な関係"],
@@ -688,7 +688,7 @@
       ["構文暗唱・中学レベル", "I can't swim very well.", "泳ぐのはあまり得意じゃない。（can't ＋ 動詞）"],
       ["構文暗唱・中学レベル", "You have to try this!", "これ食べてみて！（have to：〜しなきゃ）"],
       ["構文暗唱・中学レベル", "You don't have to hurry.", "急がなくていいよ。（don't have to：〜しなくていい）"],
-      ["構文暗唱・中学レベル", "I want to go to Germany someday.", "いつかドイツに行きたい。（want to ＋ 動詞）"],
+      ["構文暗唱・中学レベル", "I want to go to France someday.", "いつかフランスに行きたい。（want to ＋ 動詞）"],
       ["構文暗唱・中学レベル", "I like reading books.", "本を読むのが好き。（動名詞 ～ing）"],
       ["構文暗唱・中学レベル", "I went to the store to buy milk.", "牛乳を買いに店に行った。（目的の to）"],
       ["構文暗唱・中学レベル", "This is the best ramen in Tokyo.", "これは東京で一番おいしいラーメン。（最上級）"],
@@ -706,7 +706,7 @@
       ["構文暗唱・中学レベル", "Do you know where the station is?", "駅がどこにあるか知ってる？（間接疑問）"],
       ["構文暗唱・中学レベル", "This is the book I bought yesterday.", "これが昨日買った本。（名詞 ＋ 主語 ＋ 動詞）"],
       ["構文暗唱・中学レベル", "I'm looking forward to seeing you.", "会えるのを楽しみにしてる。（look forward to ～ing）"],
-      ["構文暗唱・高校基礎", "I wish I could speak German.", "ドイツ語が話せたらいいのに。（I wish ＋ 過去形）"],
+      ["構文暗唱・高校基礎", "I wish I could speak French.", "フランス語が話せたらいいのに。（I wish ＋ 過去形）"],
       ["構文暗唱・高校基礎", "If I were you, I would talk to her.", "私があなたなら、彼女と話すよ。（仮定法過去）"],
       ["構文暗唱・高校基礎", "If I had known, I would have helped you.", "知っていたら手伝ったのに。（仮定法過去完了）"],
       ["構文暗唱・高校基礎", "I had my hair cut yesterday.", "昨日髪を切ってもらった。（have ＋ 物 ＋ 過去分詞）"],
@@ -724,12 +724,12 @@
       ["構文暗唱・高校基礎", "I was so tired that I fell asleep.", "疲れすぎて寝てしまった。（so ～ that ...）"],
       ["構文暗唱・高校基礎", "The more you practice, the better you get.", "練習すればするほど上手くなる。（the 比較級, the 比較級）"],
       ["構文暗唱・高校基礎", "This bag is twice as big as mine.", "このかばんは私のかばんの2倍の大きさ。（twice as ～ as）"],
-      ["構文暗唱・高校基礎", "She speaks not only English but also German.", "彼女は英語だけでなくドイツ語も話す。（not only A but also B）"],
+      ["構文暗唱・高校基礎", "She speaks not only English but also French.", "彼女は英語だけでなくフランス語も話す。（not only A but also B）"],
       ["構文暗唱・高校基礎", "It was this cafe that we went to first.", "最初に行ったのはこのカフェだった。（強調構文 It is ～ that）"],
       ["構文暗唱・高校基礎", "I have been waiting for an hour.", "1時間ずっと待ってる。（現在完了進行形）"],
       ["構文暗唱・高校基礎", "By the time I arrived, the movie had started.", "着いたときには映画が始まっていた。（過去完了）"],
-      ["構文暗唱・高校基礎", "The book was written by a German author.", "その本はドイツの作家によって書かれた。（受け身）"],
-      ["構文暗唱・高校基礎", "I'm interested in German culture.", "ドイツの文化に興味がある。（be interested in）"],
+      ["構文暗唱・高校基礎", "The book was written by a French author.", "その本はフランスの作家によって書かれた。（受け身）"],
+      ["構文暗唱・高校基礎", "I'm interested in French culture.", "フランスの文化に興味がある。（be interested in）"],
       ["構文暗唱・高校基礎", "Having finished work, I went home.", "仕事を終えて家に帰った。（分詞構文）"],
       ["構文暗唱・高校基礎", "I don't know whether he will come.", "彼が来るかどうか分からない。（whether：〜かどうか）"],
       ["構文暗唱・高校基礎", "You should have told me.", "言ってくれればよかったのに。（should have ＋ 過去分詞）"],
@@ -747,7 +747,7 @@
       ["会う直前・会ったときの一言", "Thanks for coming all the way here.", "わざわざ来てくれてありがとう。（all the way：はるばる）"],
       ["会う直前・会ったときの一言", "I'm so happy we could meet today.", "今日会えて本当にうれしい。"],
       ["会う直前・会ったときの一言", "How was your day today?", "今日はどんな一日だった？"],
-      ["会う直前・会ったときの一言", "How did your audition go?", "オーディションどうだった？"],
+      ["会う直前・会ったときの一言", "How did your interview go?", "面接どうだった？"],
       ["会う直前・会ったときの一言", "You must be tired. Thanks for coming anyway.", "疲れてるでしょ。それでも来てくれてありがとう。"],
       ["会う直前・会ったときの一言", "Are you hungry?", "お腹すいてる？"],
       ["会う直前・会ったときの一言", "What do you feel like eating?", "何食べたい気分？（feel like ～ing／名詞：〜したい気分）"],
@@ -1416,10 +1416,118 @@
     }
     return d;
   }
-  function getStore() {
+  function getStoreRaw() {
     try { return normalizeStore(JSON.parse(safeGet(KEY_DATA))); } catch (e) { return defaultStore(); }
   }
-  function saveStore(store) { return safeSet(KEY_DATA, JSON.stringify(store)); }
+  function saveStoreRaw(store) { return safeSet(KEY_DATA, JSON.stringify(store)); }
+  // 英文が変わった文の記録を引き継いだあとは、前の英文の記録を画面に出さない。ただし端末には残す（戻せるように。本番の古い版も使えるように）
+  function getStore() {
+    const s = getStoreRaw(), old = oldNames(); if (!old.size) return s;
+    renames.items.forEach(([a, b]) => { if (old.has(a) && s.studied.includes(a) && !s.studied.includes(b)) s.studied.push(b); });
+    ['studied', 'favorites', 'resting'].forEach(k => { s[k] = s[k].filter(x => !old.has(x)); });
+    s.listenFav = s.listenFav.filter(q => !old.has(q.en));
+    ['srs', 'weakPhrases', 'jaEdits'].forEach(k => Object.keys(s[k]).forEach(x => { if (old.has(x)) delete s[k][x]; }));
+    return s;
+  }
+  function saveStore(store) {
+    const old = oldNames(); if (!old.size) return saveStoreRaw(store);
+    const raw = getStoreRaw(), out = Object.assign({}, store);
+    ['studied', 'favorites', 'resting'].forEach(k => { out[k] = (store[k] || []).filter(x => !old.has(x)).concat(raw[k].filter(x => old.has(x))); });
+    out.listenFav = (store.listenFav || []).filter(q => !old.has(q.en)).concat(raw.listenFav.filter(q => old.has(q.en)));
+    ['srs', 'weakPhrases', 'jaEdits'].forEach(k => { const o = {}; Object.keys(store[k] || {}).forEach(x => { if (!old.has(x)) o[x] = store[k][x]; }); Object.keys(raw[k]).forEach(x => { if (old.has(x)) o[x] = raw[k][x]; }); out[k] = o; });
+    return saveStoreRaw(oneStudied(out, renames.items));
+  }
+
+  /* ---------- 英文が変わった文の記録の引き継ぎ ----------
+     前の英文と新しい英文の対応表は、公開コードに書かない（ユーザーだけが持つ「引き継ぎファイル」を設定画面から読み込む）。
+     表は端末の english_app_renames にだけ保存する：{ v, id, st: 'run'|'done', items: [[前の英文, 新しい英文, 新しい日本語]] }
+     st が 'run' のままなら途中で止まった印。次に開いたとき最初からやり直す（何度やっても同じ結果になる足し方だけを使う） */
+  const KEY_RENAMES = 'english_app_renames', KEY_REVIEW = 'feelEnglishStore', RENAME_KEYS = [KEY_DATA, KEY_REVIEW];
+  function checkRenames(v) {
+    if (!v || v.type !== 'renames' || !Array.isArray(v.items) || !v.items.length || v.items.length > 500) return null;
+    const ok = v.items.every(it => Array.isArray(it) && it.length >= 3 && it.slice(0, 3).every(x => typeof x === 'string' && x.trim() && x.length <= 500) && it[0] !== it[1]);
+    const a = new Set(v.items.map(it => it[0])), b = new Set(v.items.map(it => it[1]));
+    if (!ok || a.size !== v.items.length || b.size !== v.items.length || v.items.some(it => a.has(it[1]))) return null;
+    return { type: 'renames', v: 1, id: String(v.id || '').slice(0, 60), st: v.st === 'done' ? 'done' : 'run', items: v.items.map(it => it.slice(0, 3)) };
+  }
+  function readRenames() { try { return checkRenames(JSON.parse(safeGet(KEY_RENAMES))); } catch (e) { return null; } }
+  let renames = readRenames(), oldCache = null, oldCacheKey = null;
+  // 隠す英文。同じ英文がマイ単語にもあるときは、その文は今も使うので隠さない
+  function oldNames() {
+    if (!renames || renames.st !== 'done') return new Set();
+    const c = safeGet(KEY_CUSTOM);
+    if (!oldCache || oldCacheKey !== c) { oldCacheKey = c; const mine = new Set(getCustomPhrases().map(p => p[1])); oldCache = new Set(renames.items.map(it => it[0]).filter(x => !mine.has(x))); }
+    return oldCache;
+  }
+  // 前の英文の記録を、新しい英文に足す（s を書きかえる）。前の記録は消さない。自分で直した日本語（jaEdits）は移さない
+  function renameInto(s, items) {
+    items.forEach(([a, b, ja]) => {
+      const had = s.studied.includes(b) || s.favorites.includes(b) || s.resting.includes(b) || !!s.srs[b] || !!s.weakPhrases[b];
+      if (s.resting.includes(a) && !had) s.resting.push(b);
+      ['studied', 'favorites'].forEach(k => { if (s[k].includes(a) && !s[k].includes(b)) s[k].push(b); });
+      if (s.listenFav.some(q => q.en === a) && !s.listenFav.some(q => q.en === b)) s.listenFav.push({ en: b, ja });
+      if (s.weakPhrases[a]) s.weakPhrases[b] = Math.max(Number(s.weakPhrases[b]) || 0, Number(s.weakPhrases[a]) || 0);
+      const o = s.srs[a], n = s.srs[b];
+      if (o) s.srs[b] = n ? { box: Math.min(o.box, n.box), due: o.due < n.due ? o.due : n.due } : { box: o.box, due: o.due };
+    });
+    return s;
+  }
+  // 前の英文が学習済みなら、新しい英文は重ねて書かない（件数が二重にならないように。読むときに新しい英文として数える）
+  function oneStudied(s, items) {
+    const mine = new Set(getCustomPhrases().map(p => p[1])), done = new Set(s.studied);
+    const twin = new Set(items.filter(it => done.has(it[0]) && !mine.has(it[0])).map(it => it[1]));
+    s.studied = s.studied.filter(x => !twin.has(x)); return s;
+  }
+  // 復習クイズ（review.html）の記録。形がちがうので別に足す
+  function renameReview(r, items) {
+    items.forEach(([a, b]) => {
+      ['seen', 'review'].forEach(k => { if (Array.isArray(r[k]) && r[k].includes(a) && !r[k].includes(b)) r[k].push(b); });
+      const w = r.weakExpressions, p = r.reviewSchedule;
+      if (w && w[a]) w[b] = Math.max(Number(w[b]) || 0, Number(w[a]) || 0);
+      if (p && p[a]) {
+        const o = p[a], n = p[b];
+        if (!n) p[b] = Object.assign({}, o);
+        else { const first = String(o.dueDate || '9') < String(n.dueDate || '9') ? o : n; p[b] = Object.assign({}, first, { stage: Math.min(Number(o.stage) || 0, Number(n.stage) || 0) }); }
+      }
+    });
+    return r;
+  }
+  function runRenames(t) {
+    const before = new Map([KEY_RENAMES].concat(RENAME_KEYS).map(k => [k, safeGet(k)]));
+    const put = (k, v) => { if (!safeSet(k, v)) throw new Error('full'); };
+    try {
+      let rv = null; if (before.get(KEY_REVIEW)) { try { rv = JSON.parse(before.get(KEY_REVIEW)); } catch (e) {} }
+      const next = JSON.stringify(oneStudied(renameInto(getStoreRaw(), t.items), t.items));
+      put(KEY_RENAMES, JSON.stringify(Object.assign({}, t, { st: 'run' })));
+      if (before.get(KEY_DATA)) put(KEY_DATA, next);
+      if (rv && typeof rv === 'object') put(KEY_REVIEW, JSON.stringify(renameReview(rv, t.items)));
+      put(KEY_RENAMES, JSON.stringify(Object.assign({}, t, { st: 'done' })));
+    } catch (e) {
+      // 途中で書けなかったら全部もとへ。先に消して空きを作ってから書き戻す
+      before.forEach((v, k) => { if (safeGet(k) !== v) { try { localStorage.removeItem(k); } catch (x) {} } });
+      before.forEach((v, k) => { if (v != null && safeGet(k) !== v) safeSet(k, v); });
+      return false;
+    }
+    renames = Object.assign({}, t, { st: 'done' }); oldCache = null;
+    return true;
+  }
+  // 引き継ぎファイルを読み込む
+  function importRenames(obj) {
+    const t = checkRenames(obj);
+    if (!t) throw new Error('引き継ぎファイルの中身が正しくありません。データは変わっていません。');
+    t.st = 'run';
+    if (renames && renames.st === 'done' && JSON.stringify(renames.items) === JSON.stringify(t.items)) return Object.assign(renameReport(), { again: true });
+    const known = new Set(BASE_PHRASES.map(p => p[1]));
+    if (t.items.filter(it => known.has(it[1])).length < t.items.length / 2) throw new Error('このファイルは、いまのアプリの版と合いません。アプリを開き直してからもう一度お試しください。データは変わっていません。');
+    if (!runRenames(t)) throw new Error('保存する場所が足りないため、引き継ぎを中止しました。データは引き継ぐ前のままです。');
+    return renameReport();
+  }
+  // 引き継いだ数と、自分で直した日本語があった文（新しい英文には使わない。前の日本語は消さずに見せる）
+  function renameReport() {
+    if (!renames || renames.st !== 'done') return { total: 0, moved: 0, edits: [] };
+    const s = getStoreRaw(), has = a => s.studied.includes(a) || s.favorites.includes(a) || s.resting.includes(a) || !!s.srs[a] || !!s.weakPhrases[a] || s.listenFav.some(q => q.en === a);
+    return { total: renames.items.length, moved: renames.items.filter(it => has(it[0])).length, edits: renames.items.filter(it => s.jaEdits[it[0]]).map(it => ({ en: it[1], ja: it[2], before: s.jaEdits[it[0]] })) };
+  }
 
   function getCustomPhrases() {
     try {
@@ -1428,6 +1536,7 @@
     } catch (e) { return []; }
   }
   function saveCustomPhrases(list) { return safeSet(KEY_CUSTOM, JSON.stringify(list)); }
+  if (renames && renames.st === 'run') runRenames(renames);   // 引き継ぎの途中で閉じたとき：続きからではなく、最初からやり直す
 
   // アプリに同梱した表現（他アプリから選んだ文など）。初回だけマイ単語へ自動で追加する（読み込み操作は不要）
   // 新しく足すときは BUNDLED_PACKS に別の id で追加する。1度入った id は二度と入れ直さない（消した文が戻らないように）
@@ -1473,7 +1582,7 @@
     ["I'm never bored with you.", "あなたといると全然退屈しない（never は be動詞のあと）", "〔他アプリ・ひとこと〕"],
     ["We think differently, and that's okay.", "考え方は違うけど、それでいいよね", "〔他アプリ・ひとこと〕"],
     ["How'd you learn so much about Japan?", "どうやって日本のことをそんなに知ったの？（How'd＝How did）", "〔他アプリ・ひとこと〕"],
-    ["I'm thinking about learning German.", "ドイツ語を習おうかなと思ってる（thinking about＋ing）", "〔他アプリ・ひとこと〕"],
+    ["I'm thinking about learning French.", "フランス語を習おうかなと思ってる（thinking about＋ing）", "〔他アプリ・ひとこと〕"],
     ["I'm thinking we could try that place.", "あのお店に行ってみるのはどうかなと思ってる", "〔他アプリ・ひとこと〕"],
     ["I had some of the best experiences of my life there.", "そこで人生最高の経験をいくつもした", "〔他アプリ・ひとこと〕"],
     ["Don't be jealous!", "やきもち焼かないで！（ジェラス）", "〔他アプリ・ひとこと〕"],
@@ -3698,7 +3807,7 @@
       app: BACKUP_APP_ID,
       version: 9,   // v6: 英語日記に翻訳の参考(ref)を追加 / v7: DMノート(dmNotes)を追加 / v8: お題で話す(talks)を追加 / v9: 型練習の記録(patterns)を追加
       exportedAt: new Date().toISOString(),
-      data: getStore(),
+      data: getStoreRaw(),
       customPhrases: getCustomPhrases(),
       talkLog: getTalkLog(),
       pins: getPins(),
@@ -3755,6 +3864,7 @@
   function importBackup(text, mode) {
     let obj;
     try { obj = JSON.parse(text); } catch (e) { throw new Error('JSONファイルとして読み込めませんでした。'); }
+    if (obj && obj.app === BACKUP_APP_ID && obj.type === 'renames') return { renames: importRenames(obj) };
     if (!obj || obj.app !== BACKUP_APP_ID || typeof obj.data !== 'object') {
       throw new Error('このアプリのバックアップファイルではありません。');
     }
@@ -3763,6 +3873,7 @@
       throw new Error('このファイルは「追加用」です。「統合」で読み込んでください（置き換えると今のデータが消えます）。');
     }
     const inc = normalizeStore(obj.data);
+    if (renames && renames.st === 'done') renameInto(inc, renames.items);   // 前の英文の記録が入った古いバックアップ
     const incCustom = sanitizeCustom(obj.customPhrases);
     const incTalk = sanitizeTalk(obj.talkLog);
     const incPins = sanitizePins(obj.pins), incKeeps = sanitizeKeeps(obj.keepsakes), incLists = sanitizeLists(obj.lists), incPlan = sanitizePlan(obj.plan);
@@ -3785,7 +3896,7 @@
       talks = hasTalks ? incTalks : getTalks();
       patStats = hasPat ? incPat : getPatStats();
     } else {
-      const cur = getStore();
+      const cur = getStoreRaw();
       store = {
         studied: Array.from(new Set(cur.studied.concat(inc.studied))),
         favorites: Array.from(new Set(cur.favorites.concat(inc.favorites))),
@@ -3834,9 +3945,9 @@
       talks = sanitizeTalks(getTalks().concat(incTalks));
       patStats = mergePatStats(getPatStats(), incPat);
     }
-    const okAll = saveStore(store) && saveCustomPhrases(custom) && saveTalkLog(talk) && savePins(pins) && saveKeepsakes(keeps) && saveLists(lists) && (plan ? savePlan(plan) : (clearPlan(), true)) && saveProfile(profile) && saveLetters(letters) && saveDiary(diary) && saveMeetings(meetings) && saveNihongo(nihongo) && saveRoadmap(road) && saveDmNotes(dm) && saveTalks(talks) && savePatStats(patStats);
+    const okAll = saveStoreRaw(renames && renames.st === 'done' ? oneStudied(store, renames.items) : store) && saveCustomPhrases(custom) && saveTalkLog(talk) && savePins(pins) && saveKeepsakes(keeps) && saveLists(lists) && (plan ? savePlan(plan) : (clearPlan(), true)) && saveProfile(profile) && saveLetters(letters) && saveDiary(diary) && saveMeetings(meetings) && saveNihongo(nihongo) && saveRoadmap(road) && saveDmNotes(dm) && saveTalks(talks) && savePatStats(patStats);
     if (!okAll) throw new Error('保存に失敗しました。ブラウザの保存領域を確認してください。');
-    return { custom: custom.length, studied: store.studied.length, favorites: store.favorites.length, talk: talk.length, pins: pins.length, keeps: keeps.length, diary: diary.length, letters: letters.length, dm: dm.length, talks: talks.length };
+    return { custom: custom.length, studied: getStore().studied.length, favorites: getStore().favorites.length, talk: talk.length, pins: pins.length, keeps: keeps.length, diary: diary.length, letters: letters.length, dm: dm.length, talks: talks.length };
   }
 
 
@@ -3971,7 +4082,7 @@
      ・単語ごとのカタカナ ＋ 弱く読む語（to / and / of など）＋ 音のつながり（子音で終わる語 ＋ 母音で始まる語）
      ・辞書にない語は英語のまま。あくまで「目安」 */
   const KANA_WEAK = { a: 'ア', an: 'アン', the: 'ザ', to: 'トゥ', of: 'アヴ', and: 'アン', or: 'オア', for: 'フォー', your: 'ユア', you: 'ユー', at: 'アット', can: 'キャン', are: 'アー', was: 'ワズ', is: 'イズ', i: 'アイ', am: 'アム', as: 'アズ', but: 'バット', from: 'フラム', them: 'ゼム', her: 'ハー', him: 'ヒム', some: 'サム', just: 'ジャスト' };
-  const KANA_EXTRA = { ramen: 'ラーメン', onsen: 'オンセン', sushi: 'スーシ', kawaii: 'カワイイ', natto: 'ナットウ', osechi: 'オセチ', hakone: 'ハコネ', shibuya: 'シブヤ', osaka: 'オーサカ', tokyo: 'トウキョウ', kyoto: 'キョウト', ghibli: 'ジブリ', emoji: 'イモウジ', beanie: 'ビーニー', overthink: 'オウヴァースィンク', overthinking: 'オウヴァースィンキング', stomachache: 'スタマケイク', dont: 'ドウント', didnt: 'ディドゥント', thats: 'ザッツ', youre: 'ユア', ive: 'アイヴ', im: 'アイム', cant: 'キャント', wasnt: 'ワズント', isnt: 'イズント', heyy: 'ヘイ', aww: 'アウ', okay: 'オウケイ', ok: 'オウケイ', btw: 'ビーティーダブリュー', february: 'フェブルエリー', news: 'ヌーズ' };
+  const KANA_EXTRA = { french: 'フレンチ', schedules: 'スケジュールズ', changing: 'チェインジング', jobs: 'ジャブズ', ken: 'ケン', ramen: 'ラーメン', onsen: 'オンセン', sushi: 'スーシ', kawaii: 'カワイイ', natto: 'ナットウ', osechi: 'オセチ', hakone: 'ハコネ', shibuya: 'シブヤ', osaka: 'オーサカ', tokyo: 'トウキョウ', kyoto: 'キョウト', ghibli: 'ジブリ', emoji: 'イモウジ', beanie: 'ビーニー', overthink: 'オウヴァースィンク', overthinking: 'オウヴァースィンキング', stomachache: 'スタマケイク', dont: 'ドウント', didnt: 'ディドゥント', thats: 'ザッツ', youre: 'ユア', ive: 'アイヴ', im: 'アイム', cant: 'キャント', wasnt: 'ワズント', isnt: 'イズント', heyy: 'ヘイ', aww: 'アウ', okay: 'オウケイ', ok: 'オウケイ', btw: 'ビーティーダブリュー', february: 'フェブルエリー', news: 'ヌーズ' };
   const KANA_ROW = { ク: 'k', グ: 'g', ス: 's', ズ: 'z', ト: 't', ド: 'd', プ: 'p', ブ: 'b', フ: 'f', ヴ: 'v', ム: 'm', ル: 'l', ン: 'n' };
   const KANA_GRID = { k: 'カキクケコ', g: 'ガギグゲゴ', s: ['サ', 'スィ', 'ス', 'セ', 'ソ'], z: ['ザ', 'ズィ', 'ズ', 'ゼ', 'ゾ'], t: ['タ', 'ティ', 'トゥ', 'テ', 'ト'], d: ['ダ', 'ディ', 'ドゥ', 'デ', 'ド'], r: 'ラリルレロ', p: 'パピプペポ', b: 'バビブベボ', f: ['ファ', 'フィ', 'フ', 'フェ', 'フォ'], v: ['ヴァ', 'ヴィ', 'ヴ', 'ヴェ', 'ヴォ'], m: 'マミムメモ', l: 'ラリルレロ', n: 'ナニヌネノ' };
   function kanaWord(w) {
@@ -5038,7 +5149,7 @@
 
   /* ---------- 公開 ---------- */
   // アップデートのたびに sw.js の CACHE 名と一緒に上げる
-  const APP_VERSION = 'v196';
+  const APP_VERSION = 'v197';
   // 🗺 今日のみちのり（ホームとロードマップで共通）：メインの枠を道でつなぐ。hrefOf(slot) でタップ先を決める
   const SLOT_ICON = { am: '☀️', noon: '🍱', kc: '🧩', night: '🌙', p1: '📝', p2: '🔁', p3: '🗣' };
   function slotEmoji(s) { return (/^(\p{Extended_Pictographic}\uFE0F?)/u.exec(s.title || '') || [''])[0] || SLOT_ICON[s.id] || ''; }
@@ -5071,7 +5182,7 @@
     isFavorite, toggleFavorite, getSavedQuotes, isQuoteSaved, toggleQuote, rankedVoices, voiceScore, getListenFav, isListenFav, toggleListenFav, isLlFav, toggleLlFav, touchToday, isResting, toggleResting, setResting, markStudied, recordResult, countSpeak, getWeakPhrases, calcStreak, updateStreakBadge,
     splitJa, usageFor, renderUsage, autoSpeak, setGenre, getPhrasesFor, populateGenreSelect, ensureNonEmpty,
     speak, createRecognizer, compareText, bestMatch,
-    downloadBackup, importBackup,
+    downloadBackup, importBackup, renameReport,
     getPrefs, setPref, hasPhrase, addCustomPhrase, updateCustomPhrase, joinJa, setJaEdit, addToReview, getPatStats, recordPattern,
     getTalkLog, saveTalkLog, addTalkEntry, kanaHints, renderKana,
     nuanceFor, nuanceHtml, swapFor, swapHtml, cardChunks, chunkBtnHtml, moreBoxHtml, moreBoxFor, fuu, cheer, resultSheet, closeSheet, drillTop, drillFocus, roadPath, noteSplit, noteHead, spokenOf, writtenOf, styleHtml, grammarFor, grammarHtml, getDuePhrases, daysUntil, parseKey, toast, translate, wordTap, chunkSplit, soundNotes, kanaOf, kanaScan, decodeEntities, normJa,

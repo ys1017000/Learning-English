@@ -184,7 +184,7 @@
     ],
     quiz: [
       { situation: '日本の生活に慣れるのは大変だと思っていたけど、すぐ慣れた。', sentence: 'I thought it ___ hard to get used to life in Japan.', options: ['would be', 'will be', 'is', 'has been'], answer: 'would be', full: 'I thought it would be hard to get used to life in Japan.', why: 'thought（過去）に合わせて、will be が would be になる。' },
-      { situation: 'ドイツ語は覚えるのが難しいと思ってた。', sentence: 'I thought German would be hard to ___.', options: ['learn', 'learn it', 'learning', 'learned'], answer: 'learn', full: 'I thought German would be hard to learn.', why: '主語の German が learn の目的語なので、it を付けない。' },
+      { situation: 'フランス語は覚えるのが難しいと思ってた。', sentence: 'I thought French would be hard to ___.', options: ['learn', 'learn it', 'learning', 'learned'], answer: 'learn', full: 'I thought French would be hard to learn.', why: '主語の French が learn の目的語なので、it を付けない。' },
       { situation: '怖いと思ってたけど、すごく楽しかった！', sentence: 'I thought it would be ___, but it was really fun.', options: ['scary', 'scared', 'fun', 'funny'], answer: 'scary', full: 'I thought it would be scary, but it was really fun.', why: '物事が「怖い」は scary。scared は「（人が）怖がっている」。fun だと but 以下とギャップにならない。' },
       { situation: '英語で話すのは緊張すると思ってたけど、あなたとだと平気。', sentence: "I thought it would be ___ to talk in English, but I'm fine with you.", options: ['stressful', 'stressed', 'stress', 'stressing'], answer: 'stressful', full: "I thought it would be stressful to talk in English, but I'm fine with you.", why: '物事が「ストレスになる」は stressful。stressed は「（人が）ストレスを感じている」。' },
       { situation: '話しにくい話題だと思っていたけど、話せてよかった。', sentence: "I thought it would be hard to talk ___, but I'm glad we did.", options: ['about', 'about it', 'it', 'for'], answer: 'about', full: "I thought it would be hard to talk about, but I'm glad we did.", why: '主語の it（その話題）が talk about の目的語なので、about のあとに it を重ねない。' },
@@ -217,7 +217,7 @@
           { key: 'I like A better than B', kana: '', kanaNote: '', label: 'I like A better than B.', ja: 'BよりAの方が好き', nuance: '好みを比べる定番。I like A more than B. でもOK。',
             ex: ['I like summer better than winter.', '冬より夏の方が好き。'], tone: 'Which do you like better, A or B?（AとB、どっちが好き？）で聞けます。' },
           { key: 'much ＋ 比較級', kana: '', kanaNote: '', label: 'much / a lot / a little ＋ 比較級', ja: 'ずっと～／少し～', nuance: '差の大きさを付け足します。',
-            ex: ['Your English is much better than my German.', 'あなたの英語は、私のドイツ語よりずっと上手。'], tone: 'very better は ×。much better / a lot better / a little better。' },
+            ex: ['Your English is much better than my French.', 'あなたの英語は、私のフランス語よりずっと上手。'], tone: 'very better は ×。much better / a lot better / a little better。' },
           { key: '～er and ～er', kana: '', kanaNote: '', label: '比較級 and 比較級', ja: 'だんだん～', nuance: '変化していく様子を言います。',
             ex: ["It's getting colder and colder.", 'だんだん寒くなってきたね。'], tone: '長い語は more and more interesting（だんだん面白く）。' },
           { key: '～er than I thought', kana: '', kanaNote: '', label: '比較級 ＋ than I thought / than I expected', ja: '思ったより～', nuance: '予想とのギャップ。文法ノート「I thought ... would be」とセットで覚えると便利です。',
@@ -247,7 +247,7 @@
       { situation: 'このレストラン、思ってたより高い。', sentence: 'This restaurant is ___ than I expected.', options: ['more expensive', 'expensiver', 'most expensive', 'expensive'], answer: 'more expensive', full: 'This restaurant is more expensive than I expected.', why: '長い形容詞 expensive は more ～。' },
       { situation: '昨日は熱があったけど、今日はだいぶ良くなった。', sentence: 'I feel much ___ today.', options: ['better', 'gooder', 'more good', 'best'], answer: 'better', full: 'I feel much better today.', why: 'good / well の比較級は better。' },
       { situation: '冬より夏の方が好き。', sentence: 'I like summer ___ than winter.', options: ['better', 'good', 'best', 'well'], answer: 'better', full: 'I like summer better than winter.', why: '好みを比べるときは like A better than B。' },
-      { situation: 'あなたの英語は、私のドイツ語よりずっと上手。', sentence: 'Your English is ___ better than my German.', options: ['much', 'very', 'more', 'so'], answer: 'much', full: 'Your English is much better than my German.', why: '比較級を強めるのは much / a lot。very better とは言わない。' },
+      { situation: 'あなたの英語は、私のフランス語よりずっと上手。', sentence: 'Your English is ___ better than my French.', options: ['much', 'very', 'more', 'so'], answer: 'much', full: 'Your English is much better than my French.', why: '比較級を強めるのは much / a lot。very better とは言わない。' },
       { situation: 'だんだん寒くなってきたね。', sentence: "It's getting ___ and colder.", options: ['colder', 'cold', 'more cold', 'coldest'], answer: 'colder', full: "It's getting colder and colder.", why: '比較級 and 比較級 で「だんだん〜」。' },
       { situation: 'ここからの景色の方が、お寺からの景色より綺麗。', sentence: 'The view here is ___ than the one at the temple.', options: ['more beautiful', 'beautifuler', 'most beautiful', 'beautiful'], answer: 'more beautiful', full: 'The view here is more beautiful than the one at the temple.', why: 'beautiful は長い語なので more ～。' },
       { situation: 'このカフェは、あっちほど混んでない。', sentence: "This cafe isn't ___ crowded as that one.", options: ['as', 'more', 'so much', 'than'], answer: 'as', full: "This cafe isn't as crowded as that one.", why: 'not as ～ as で「〜ほど…ではない」。' }
@@ -269,7 +269,7 @@
           { key: 'often', kana: 'オーフン', kanaNote: '（t は読まないことが多い）', label: 'often（約60%）', ja: 'よく', nuance: '「しょっちゅう」まではいかないけど、よくすること。',
             ex: ['We often go to that cafe.', 'あのカフェにはよく行く。'], tone: 'How often ...?（どのくらいの頻度で？）の質問にも使います。' },
           { key: 'sometimes', kana: 'サムタイムズ', kanaNote: '', label: 'sometimes（約40%）', ja: 'ときどき', nuance: '文の最初や最後にも置ける、自由な語です。',
-            ex: ['I sometimes watch German movies.', 'ときどきドイツの映画を見る。'], tone: 'Sometimes I feel lonely. のように文頭にも置けます。' },
+            ex: ['I sometimes watch French movies.', 'ときどきフランスの映画を見る。'], tone: 'Sometimes I feel lonely. のように文頭にも置けます。' },
           { key: 'rarely / never', kana: 'レアリー / ネヴァー', kanaNote: '', label: 'rarely（約5%） / never（0%）', ja: 'めったに〜ない／全然〜ない', nuance: 'これ自体が否定の意味。not と一緒に使いません。',
             ex: ['I rarely eat breakfast.', '朝ごはんはめったに食べない。'], tone: "I don't never ～. は ×。I never ～. だけでOK。" }
         ]
@@ -325,7 +325,7 @@
       { situation: '平日はたいてい忙しい。（be動詞の文）', sentence: '___ on weekdays.', options: ["I'm usually busy", 'I usually am busy', 'Usually I busy', "I'm busy usually always"], answer: "I'm usually busy", full: "I'm usually busy on weekdays.", why: 'be動詞（am）のあとに頻度の副詞を置く。' },
       { situation: '週に2回ジムに行く。', sentence: 'I go to the gym ___ a week.', options: ['twice', 'two', 'two time', 'second'], answer: 'twice', full: 'I go to the gym twice a week.', why: '2回は twice。3回以上は three times のように言う。' },
       { situation: '家族とはどのくらいの頻度で話す？', sentence: 'How ___ do you talk to your family?', options: ['often', 'many', 'much', 'long'], answer: 'often', full: 'How often do you talk to your family?', why: '頻度を聞くのは How often。How long は「どのくらいの時間」。' },
-      { situation: 'ときどきドイツの映画を見る。', sentence: 'I ___ watch German movies.', options: ['sometimes', 'always', 'never', 'usually not'], answer: 'sometimes', full: 'I sometimes watch German movies.', why: '「ときどき（約40%）」は sometimes。' },
+      { situation: 'ときどきフランスの映画を見る。', sentence: 'I ___ watch French movies.', options: ['sometimes', 'always', 'never', 'usually not'], answer: 'sometimes', full: 'I sometimes watch French movies.', why: '「ときどき（約40%）」は sometimes。' },
       { situation: '辛いものは全然食べない。', sentence: 'I ___ eat spicy food.', options: ['never', "don't never", 'not ever', 'always'], answer: 'never', full: 'I never eat spicy food.', why: 'never だけで否定になる。don\'t never は ×。' },
       { situation: '毎週末、一緒に出かけようね。', sentence: "Let's go out together ___ weekend.", options: ['every', 'all', 'each of', 'always'], answer: 'every', full: "Let's go out together every weekend.", why: 'every ＋ 単数名詞で「毎〜」。every weekends は ×。' },
       { situation: '外食はほとんどしない。', sentence: 'I ___ eat out.', options: ['hardly ever', 'hardly never', 'barely not', 'always'], answer: 'hardly ever', full: 'I hardly ever eat out.', why: 'hardly ever＝めったに〜ない（会話でよく使う）。hardly never は ×。' },
@@ -351,7 +351,7 @@
           { key: 'sometime', kana: 'サムタイム', kanaNote: '（s なし）', label: 'sometime（そのうち・〜のどこかで）', ja: 'そのうち／〜のどこかで', nuance: 'someday より近い未来。軽いお誘いや予定の幅を言うときに使います。',
             ex: ["Let's have lunch sometime next week.", '来週のどこかでランチしよう。'], tone: 'Call me sometime.（そのうち電話してね）。s を付けると sometimes（ときどき＝頻度）になるので注意。' },
           { key: 'one of these days', kana: 'ワン ノヴ ジーズ デイズ', kanaNote: '', label: 'one of these days / someday soon（近いうちに）', ja: '近いうちに（そのうちきっと）', nuance: '「遠くないうちに必ず」という気持ち。文の最初か最後に。',
-            ex: ["Let's go to Germany together one of these days.", '近いうちに一緒にドイツに行こうね。'], tone: 'soon（すぐに）よりは少し先、someday よりは近いイメージ。' }
+            ex: ["Let's go to France together one of these days.", '近いうちに一緒にフランスに行こうね。'], tone: 'soon（すぐに）よりは少し先、someday よりは近いイメージ。' }
         ]
       },
       {
@@ -385,14 +385,14 @@
     ],
     quiz: [
       { situation: 'いつか一緒に暮らせたらいいな。', sentence: 'I hope we can live together ___.', options: ['someday', 'sometimes', 'the other day', 'once'], answer: 'someday', full: 'I hope we can live together someday.', why: '未来の夢・願いは someday。sometimes は「ときどき」で頻度。' },
-      { situation: 'ときどきドイツ料理を作る。', sentence: 'I ___ cook German food.', options: ['sometimes', 'sometime', 'someday', 'one day'], answer: 'sometimes', full: 'I sometimes cook German food.', why: '「ときどき」は頻度なので s つきの sometimes。' },
+      { situation: 'ときどきフランス料理を作る。', sentence: 'I ___ cook French food.', options: ['sometimes', 'sometime', 'someday', 'one day'], answer: 'sometimes', full: 'I sometimes cook French food.', why: '「ときどき」は頻度なので s つきの sometimes。' },
       { situation: '来週のどこかでランチしよう。', sentence: "Let's have lunch ___ next week.", options: ['sometime', 'sometimes', 'the other day', 'once'], answer: 'sometime', full: "Let's have lunch sometime next week.", why: '「〜のどこかで・そのうち」は s なしの sometime。' },
       { situation: 'ある日、京都で道に迷ったんだ。', sentence: '___, I got lost in Kyoto.', options: ['One day', 'Someday', 'Sometime', 'Another day'], answer: 'One day', full: 'One day, I got lost in Kyoto.', why: '過去の「ある日」は one day。someday は未来だけ。' },
       { situation: 'このあいだ、いい映画を見たよ。', sentence: 'I saw a great movie ___.', options: ['the other day', 'another day', 'someday', 'one of these days'], answer: 'the other day', full: 'I saw a great movie the other day.', why: '過去の「先日・このあいだ」は the other day。' },
       { situation: '今日は無理だから、また別の日にしよう。', sentence: "Let's do it ___.", options: ['another day', 'the other day', 'sometimes', 'once'], answer: 'another day', full: "Let's do it another day.", why: '未来の「別の日に」は another day。the other day は過去の「先日」。' },
       { situation: 'いつか、あなたの地元に行くね。', sentence: "___, I'll visit your hometown.", options: ['One day', 'The other day', 'Sometimes', 'Once'], answer: 'One day', full: "One day, I'll visit your hometown.", why: 'one day は未来の「いつか」にも使える。' },
       { situation: '昔、大阪に住んでいたことがある。', sentence: 'I ___ lived in Osaka.', options: ['once', 'sometime', 'someday', 'one of these days'], answer: 'once', full: 'I once lived in Osaka.', why: '過去の文で動詞の前の once は「かつて・昔」。' },
-      { situation: '近いうちに一緒にドイツに行こうね。', sentence: "Let's go to Germany together ___.", options: ['one of these days', 'the other day', 'sometimes', 'once a week'], answer: 'one of these days', full: "Let's go to Germany together one of these days.", why: 'one of these days＝近いうちに（そのうちきっと）。' },
+      { situation: '近いうちに一緒にフランスに行こうね。', sentence: "Let's go to France together ___.", options: ['one of these days', 'the other day', 'sometimes', 'once a week'], answer: 'one of these days', full: "Let's go to France together one of these days.", why: 'one of these days＝近いうちに（そのうちきっと）。' },
       { situation: 'そのうち電話してね。', sentence: 'Call me ___.', options: ['sometime', 'sometimes', 'the other day', 'one day ago'], answer: 'sometime', full: 'Call me sometime.', why: '軽いお誘いの「そのうち」は sometime。' }
     ]
   }, {
@@ -477,7 +477,7 @@
       { situation: '最後に会ってからどのくらいぶりだっけ？', sentence: 'How long has it been ___ we last met?', options: ['since', 'for', 'from', 'after'], answer: 'since', full: 'How long has it been since we last met?', why: 'How long has it been since ～?＝〜してからどのくらいぶり？' },
       { situation: '久しぶりに会えて本当にうれしい。', sentence: "It's so good to see you again ___.", options: ['after so long', 'after long', 'in so long', 'since long'], answer: 'after so long', full: "It's so good to see you again after so long.", why: 'again だけでは久しぶり感が弱い。after so long（こんなに長くたって）で「久しぶり」がはっきりする。' },
       { situation: 'お寿司、すごく久しぶり！（食べる前に）', sentence: "I haven't had sushi in ___!", options: ['ages', 'age', 'long', 'a long'], answer: 'ages', full: "I haven't had sushi in ages!", why: 'in ages＝ずいぶん長いこと。複数形 ages で。' },
-      { situation: 'ドイツ語を話すのは久しぶり。', sentence: "I haven't ___ German in years.", options: ['spoken', 'spoke', 'speak', 'speaking'], answer: 'spoken', full: "I haven't spoken German in years.", why: "haven't のあとは過去分詞（spoken）。in years＝何年も。" },
+      { situation: 'フランス語を話すのは久しぶり。', sentence: "I haven't ___ French in years.", options: ['spoken', 'spoke', 'speak', 'speaking'], answer: 'spoken', full: "I haven't spoken French in years.", why: "haven't のあとは過去分詞（spoken）。in years＝何年も。" },
       { situation: '（10日ぶりに会って）会えてうれしい！元気にしてた？', sentence: "It's so good to see you! How ___ you been?", options: ['have', 'are', 'did', 'do'], answer: 'have', full: "It's so good to see you! How have you been?", why: 'How have you been?＝この前から今まで元気だった？（現在完了）。1〜2週間ぶりにぴったり。' },
       { situation: '（何年かぶりに会って）すっごく久しぶり！', sentence: '___ time no see!', options: ['Long', 'Much', 'Many', 'Far'], answer: 'Long', full: 'Long time no see!', why: 'Long time no see! は長い期間会っていなかったときのあいさつ。' },
       { situation: '（会って）久しぶり！元気そうだね！', sentence: "It's been a while! You look ___!", options: ['great', 'greatly', 'well done', 'greatness'], answer: 'great', full: "It's been a while! You look great!", why: 'look のあとは形容詞 great。You look great! は会ったときの定番のほめ言葉。' }
@@ -634,7 +634,7 @@
         note: '同じ形でも、一緒に使う言葉（ever / never、already / just / yet、for / since）で意味が分かります。',
         forms: [
           { key: '経験：〜したことがある', kana: 'アイヴ ビーン', kanaNote: '（I have は I\'ve と縮める）', label: 'have ＋ 過去分詞（＋ never / ever / before / 回数）', ja: '〜したことがある', nuance: '今までの人生での経験。Have you ever ～? で経験を聞きます。',
-            ex: ["I've never been to Germany.", 'ドイツには行ったことがない。'], tone: '「行ったことがある」は have been to。have gone to は「行ってしまって今ここにいない」の意味。' },
+            ex: ["I've never been to France.", 'フランスには行ったことがない。'], tone: '「行ったことがある」は have been to。have gone to は「行ってしまって今ここにいない」の意味。' },
           { key: '完了：もう〜した', kana: 'オールレディ / ジャスト / イェット', kanaNote: '', label: 'have ＋ already / just ＋ 過去分詞、haven\'t ＋ 過去分詞 ＋ yet', ja: 'もう〜した／ちょうど〜した／まだ〜していない', nuance: '「やり終えて、今その状態にある」こと。',
             ex: ["I've just finished work.", 'ちょうど仕事が終わったところ。'], tone: 'yet は否定文・疑問文の最後に：Have you eaten yet?（もう食べた？）／ I haven\'t eaten yet.（まだ食べてない）' },
           { key: '継続：ずっと〜している', kana: 'フォー / シンス', kanaNote: '', label: 'have ＋ 過去分詞 ＋ for 期間 / since 起点', ja: 'ずっと〜している', nuance: '過去から今まで続いている状態。',
@@ -671,7 +671,7 @@
       'アメリカ英語では Did you eat yet? のように過去形で言うことも多いので、相手が過去形で言っても迷わなくて大丈夫です。'
     ],
     quiz: [
-      { situation: 'ドイツには行ったことがない。', sentence: "I've never ___ to Germany.", options: ['been', 'gone', 'went', 'go'], answer: 'been', full: "I've never been to Germany.", why: '「行ったことがある／ない」は have been to。gone だと「行ってしまった」。' },
+      { situation: 'フランスには行ったことがない。', sentence: "I've never ___ to France.", options: ['been', 'gone', 'went', 'go'], answer: 'been', full: "I've never been to France.", why: '「行ったことがある／ない」は have been to。gone だと「行ってしまった」。' },
       { situation: 'ちょうど仕事が終わったところ。', sentence: "I've just ___ work.", options: ['finished', 'finish', 'finishing', 'been finish'], answer: 'finished', full: "I've just finished work.", why: 'have ＋ just ＋ 過去分詞で「ちょうど〜したところ」。' },
       { situation: '納豆、食べたことある？', sentence: 'Have you ever ___ natto?', options: ['tried', 'try', 'trying', 'tries'], answer: 'tried', full: 'Have you ever tried natto?', why: '経験を聞くのは Have you ever ＋ 過去分詞?' },
       { situation: '東京に5年住んでいる。', sentence: "I've lived in Tokyo ___ five years.", options: ['for', 'since', 'from', 'during'], answer: 'for', full: "I've lived in Tokyo for five years.", why: '期間（five years）の前は for。' },
@@ -761,7 +761,7 @@
           { key: "I'm hoping ～", kana: '', kanaNote: '', label: "I'm hoping ＋ 文", ja: '〜だといいなと思ってる', nuance: '進行形にすると、今まさに期待している気持ちが、少し控えめに伝わります。',
             ex: ["I'm hoping we can meet next week.", '来週会えたらいいなと思ってる。'], tone: '会う予定を押しつけずに提案するときにも使えます。' },
           { key: 'I hope we can ～', kana: '', kanaNote: '', label: 'I hope we can ＋ 動詞', ja: '（二人で）〜できたらいいな', nuance: '二人のこれからを願う、恋人同士でよく使う形です。',
-            ex: ['I hope we can go to Germany together someday.', 'いつか一緒にドイツに行けたらいいな。'], tone: 'someday（いつか）、more often（もっと頻繁に）と一緒に使うことが多いです。' }
+            ex: ['I hope we can go to France together someday.', 'いつか一緒にフランスに行けたらいいな。'], tone: 'someday（いつか）、more often（もっと頻繁に）と一緒に使うことが多いです。' }
         ]
       },
       {
@@ -797,7 +797,7 @@
       { situation: '「来週会えたらいいね」と言われて「僕もそう願ってる」', sentence: 'I hope so ___.', options: ['too', 'also', 'either', 'again'], answer: 'too', full: 'I hope so too.', why: '「私も」は文の最後に too。either は否定文の「〜もない」。' },
       { situation: '体調の悪い相手に「早く良くなるといいな」', sentence: 'I hope you ___ better soon.', options: ['feel', 'felt', 'feeling', 'to feel'], answer: 'feel', full: 'I hope you feel better soon.', why: 'I hope のあとは、未来のことでも現在形でよい。' },
       { situation: '会えなくて寂しい。「あなたがここにいたらいいのに」', sentence: 'I wish you ___ here.', options: ['were', 'are', 'will be', 'be'], answer: 'were', full: 'I wish you were here.', why: '現実と違う願いは I wish ＋ 過去形。be動詞は were を使う。' },
-      { situation: '「いつか一緒にドイツに行けたらいいな」（実現できそう）', sentence: 'I ___ we can go to Germany together someday.', options: ['hope', 'wish', 'want', 'hoped'], answer: 'hope', full: 'I hope we can go to Germany together someday.', why: '実現しそうな願いは hope。wish だと「無理だけど」に聞こえる。' },
+      { situation: '「いつか一緒にフランスに行けたらいいな」（実現できそう）', sentence: 'I ___ we can go to France together someday.', options: ['hope', 'wish', 'want', 'hoped'], answer: 'hope', full: 'I hope we can go to France together someday.', why: '実現しそうな願いは hope。wish だと「無理だけど」に聞こえる。' },
       { situation: '「今日会えたらいいのに」（会えないと分かっている）', sentence: 'I wish I ___ see you today.', options: ['could', 'can', 'will', 'am'], answer: 'could', full: 'I wish I could see you today.', why: 'I wish のあとは過去形。can → could。' },
       { situation: '「来週会えたらいいなと思ってる」（控えめに）', sentence: "I'm ___ we can meet next week.", options: ['hoping', 'hope', 'hoped', 'wishing'], answer: 'hoping', full: "I'm hoping we can meet next week.", why: "I'm hoping で「〜だといいなと思ってる」。I'm wishing とはあまり言わない。" },
       { situation: '「プレゼン、うまくいくように祈ってる！」', sentence: '___ crossed for your presentation!', options: ['Fingers', 'Finger', 'Hands', 'Fingered'], answer: 'Fingers', full: 'Fingers crossed for your presentation!', why: '決まり文句の Fingers crossed!（指を交差させて幸運を祈る）。' }
@@ -1241,7 +1241,7 @@
           { key: 'bored / boring', kana: 'ボアード / ボーリング', kanaNote: '', label: "I'm bored.（退屈）／ It's boring.（退屈なもの）", ja: '退屈している／退屈な', nuance: "I'm boring. は「私はつまらない人間」になってしまう！",
             ex: ["I'm bored. Let's go out.", '退屈だな。出かけよう。'], tone: '同じ形：tired / tiring、excited / exciting、surprised / surprising、confused / confusing' },
           { key: 'interested / interesting', kana: 'インタレスティッド', kanaNote: '', label: "I'm interested in ～.／ It's interesting.", ja: '興味がある／おもしろい', nuance: '興味を持っているのは人（-ed）、興味を引くのは物（-ing）。',
-            ex: ["I'm interested in German culture.", 'ドイツの文化に興味がある。'], tone: "I'm interesting in ～（×）" },
+            ex: ["I'm interested in French culture.", 'フランスの文化に興味がある。'], tone: "I'm interesting in ～（×）" },
           { key: 'excited / exciting', kana: '', kanaNote: '', label: "I'm excited.／ It's exciting.", ja: 'ワクワクしている／ワクワクする（もの）', nuance: '彼女の DM の I\'m excited to see you again! も -ed（気持ち）。',
             ex: ["I'm so excited about our trip!", '旅行すごく楽しみ！'], tone: "The trip will be exciting.（旅行はワクワクするものになりそう）" }
         ]
@@ -1290,7 +1290,7 @@
       { situation: '何が違うの？', sentence: "What's the ___?", options: ['difference', 'different', 'differently', 'differ'], answer: 'difference', full: "What's the difference?", why: 'the のあとは名詞。different → difference。' },
       { situation: 'すごく楽しかった！', sentence: 'It was so much ___!', options: ['fun', 'funny', 'funnier', 'fan'], answer: 'fun', full: 'It was so much fun!', why: '楽しい＝fun。much のあとなので名詞の fun。funny は「笑える」。' },
       { situation: '退屈だな。出かけよう。', sentence: "I'm ___. Let's go out.", options: ['bored', 'boring', 'bore', 'boredom'], answer: 'bored', full: "I'm bored. Let's go out.", why: "自分の気持ちは -ed。I'm boring は「私はつまらない人」。" },
-      { situation: 'ドイツの文化に興味がある。', sentence: "I'm ___ in German culture.", options: ['interested', 'interesting', 'interest', 'interests'], answer: 'interested', full: "I'm interested in German culture.", why: '興味を持っている人の気持ち＝-ed。' },
+      { situation: 'フランスの文化に興味がある。', sentence: "I'm ___ in French culture.", options: ['interested', 'interesting', 'interest', 'interests'], answer: 'interested', full: "I'm interested in French culture.", why: '興味を持っている人の気持ち＝-ed。' },
       { situation: 'その映画、おもしろかった。', sentence: 'The movie was really ___.', options: ['interesting', 'interested', 'interest', 'interestingly'], answer: 'interesting', full: 'The movie was really interesting.', why: '興味を引く「もの」は -ing。' },
       { situation: '旅行すごく楽しみ！', sentence: "I'm so ___ about our trip!", options: ['excited', 'exciting', 'excite', 'excitement'], answer: 'excited', full: "I'm so excited about our trip!", why: "ワクワクしている気持ち＝excited。" },
       { situation: '最近ちゃんと健康的に過ごしてる？', sentence: 'Are you staying ___?', options: ['healthy', 'health', 'healthily', 'heal'], answer: 'healthy', full: 'Are you staying healthy?', why: 'stay ＋ 形容詞（〜のままでいる）。-y で形容詞。health は名詞。' },
@@ -1322,7 +1322,7 @@
           { key: "leave", kana: "リーヴ", kanaNote: '', label: "leave ＋ もの・人 ＋ 状態（〜のままにして離れる）", ja: "〜のまま放っておく", nuance: "手を加えずにそのままにする。keep より「放っておく」感じ。",
             ex: ["Leave the light on, please.", "電気、つけたままにしておいてね。"], tone: "Leave me alone.（ほっといて）は強い言い方なので注意。" },
           { key: "call", kana: "コール", kanaNote: '', label: "call ＋ 人・もの ＋ 名前（〜と呼ぶ）", ja: "〜と呼ぶ", nuance: "呼び名・名前をつける。",
-            ex: ["You can call me Yoh.", "ようって呼んでいいよ。"], tone: "What do you call this in English?（これ英語で何て言うの？）" },
+            ex: ["You can call me Ken.", "ケンって呼んでいいよ。"], tone: "What do you call this in English?（これ英語で何て言うの？）" },
           { key: "think", kana: "スィンク", kanaNote: '', label: "think ＋ もの・人 ＋ 状態（〜だと思う）", ja: "〜だと思う（意見）", nuance: "find より「考え・意見」寄り。会話では think (that) ～ の方が多い。",
             ex: ["I think you're really talented.", "あなたは本当に才能があると思う。"], tone: "I think him kind. より I think he's kind. が会話的。" },
           { key: "get", kana: "ゲット", kanaNote: '', label: "get ＋ もの ＋ 状態・過去分詞", ja: "〜にする（〜してもらう）", nuance: "「〜の状態にする」。過去分詞なら「〜してもらう」。",
@@ -1352,7 +1352,7 @@
       { situation: "日本語ってすごく面白いと思う。（勉強してみて感じた）", sentence: "I ___ Japanese really interesting.", options: ["find", "make", "keep", "leave"], answer: "find", full: "I find Japanese really interesting.", why: "自分が体験して「〜だと感じる」のは find。" },
       { situation: "この毛布があると暖かい。", sentence: "This blanket ___ me warm.", options: ["keeps", "finds", "calls", "thinks"], answer: "keeps", full: "This blanket keeps me warm.", why: "「暖かいままにしてくれる」で keep。" },
       { situation: "電気、つけたままにしておいてね。", sentence: "___ the light on, please.", options: ["Leave", "Make", "Find", "Call"], answer: "Leave", full: "Leave the light on, please.", why: "「そのままにしておく」は leave。" },
-      { situation: "ようって呼んでいいよ。", sentence: "You can ___ me Yoh.", options: ["call", "make", "find", "keep"], answer: "call", full: "You can call me Yoh.", why: "呼び名は call ＋人＋名前。" },
+      { situation: "ケンって呼んでいいよ。", sentence: "You can ___ me Ken.", options: ["call", "make", "find", "keep"], answer: "call", full: "You can call me Ken.", why: "呼び名は call ＋人＋名前。" },
       { situation: "そう思わせてしまったならごめん。", sentence: "I'm sorry if I ___ you feel that way.", options: ["made", "found", "kept", "called"], answer: "made", full: "I'm sorry if I made you feel that way.", why: "相手の気持ちを変えてしまった → make（過去形 made）。" },
       { situation: "朝早く起きるのって大変だと思う。", sentence: "I find ___ hard to wake up early.", options: ["it", "that", "this", "me"], answer: "it", full: "I find it hard to wake up early.", why: "find it ＋形容詞＋to ～：〜するのは…だと思う。it は後ろの to ～ の代わり。" },
       { situation: "ここのコーヒー、ちょっと苦いと思った。", sentence: "I ___ the coffee here a little bitter.", options: ["found", "made", "kept", "left"], answer: "found", full: "I found the coffee here a little bitter.", why: "飲んでみて感じた → find の過去形 found。" },
@@ -1394,7 +1394,7 @@
         note: '日本語は「昨日、カフェで」でも、英語は「カフェで、昨日」の順。',
         forms: [
           { key: '場所 → 時', kana: '', kanaNote: '', label: '動詞 ＋ （目的語）＋ 場所 ＋ 時', ja: '…で、いつ', nuance: 'at a cafe（場所）→ yesterday（時）。時は文の最初に出してもOK。',
-            ex: ['We met at a cafe in Naka-Meguro yesterday.', '昨日、中目黒のカフェで会った。'], tone: 'Yesterday, we met at a cafe. も自然。' }
+            ex: ['We met at a cafe in Shibuya yesterday.', '昨日、渋谷のカフェで会った。'], tone: 'Yesterday, we met at a cafe. も自然。' }
         ]
       }
     ],
@@ -1423,7 +1423,7 @@
       { situation: 'すごく会いたい。', sentence: 'I miss you ___.', options: ['so much', 'really', 'always', 'just'], answer: 'so much', full: 'I miss you so much.', why: 'so much は目的語（you）のあと、文の最後。' },
       { situation: 'うまく説明できない。', sentence: "I can't ___ explain it.", options: ['really', 'very much', 'a lot', 'so much'], answer: 'really', full: "I can't really explain it.", why: "can't のあと、動詞の前に really。" },
       { situation: '英語すごく上手だね。', sentence: 'You speak English very ___.', options: ['well', 'good', 'much', 'a lot'], answer: 'well', full: 'You speak English very well.', why: 'well は目的語（English）のあと。speak（動詞）を説明するので well。' },
-      { situation: '昨日、中目黒のカフェで会った。', sentence: 'We met at a cafe in Naka-Meguro ___.', options: ['yesterday', 'the yesterday', 'in yesterday', 'at yesterday'], answer: 'yesterday', full: 'We met at a cafe in Naka-Meguro yesterday.', why: '「場所 → 時」の順で、時は最後。yesterday に前置詞はいらない。' },
+      { situation: '昨日、渋谷のカフェで会った。', sentence: 'We met at a cafe in Shibuya ___.', options: ['yesterday', 'the yesterday', 'in yesterday', 'at yesterday'], answer: 'yesterday', full: 'We met at a cafe in Shibuya yesterday.', why: '「場所 → 時」の順で、時は最後。yesterday に前置詞はいらない。' },
       { situation: 'ときどき日本食が恋しくなる。', sentence: '___ I miss Japanese food.', options: ['Sometimes', 'Too much', 'A lot', 'Very much'], answer: 'Sometimes', full: 'Sometimes I miss Japanese food.', why: 'sometimes は文の最初にも置ける。' },
       { situation: 'もう食べたよ。', sentence: "I've ___ eaten.", options: ['already', 'a lot', 'too much', 'very much'], answer: 'already', full: "I've already eaten.", why: '1語の already は have のあと、過去分詞の前。' }
     ]
@@ -1454,7 +1454,7 @@
           { key: 'for', kana: 'フォー', kanaNote: '', label: 'for ＝ 矢印がそっちを向いている', ja: '〜のために・〜に向けて', nuance: '到着は含まない。「〜のため」「〜宛て」「〜の間（期間）」。',
             ex: ['I bought this for you.', 'これ、あなたに買ったんだ。'], tone: 'leave for Osaka（大阪に向けて出発）/ for three years（3年間）' },
           { key: 'from', kana: 'フロム', kanaNote: '', label: 'from ＝ 出発点', ja: '〜から', nuance: '場所・時間・人の出どころ。',
-            ex: ["She's from Germany.", '彼女はドイツ出身だよ。'], tone: 'a message from her / from Monday to Friday' }
+            ex: ["She's from France.", '彼女はフランス出身だよ。'], tone: 'a message from her / from Monday to Friday' }
         ]
       },
       {
@@ -1514,7 +1514,7 @@
       { situation: '金曜までに終わらせないと。', sentence: 'I need to finish it ___ Friday.', options: ['by', 'until', 'in', 'for'], answer: 'by', full: 'I need to finish it by Friday.', why: '期限「〜までに」は by。until は「〜までずっと」。' },
       { situation: '3日後に会おうね。', sentence: "I'll see you ___ three days.", options: ['in', 'after', 'for', 'on'], answer: 'in', full: "I'll see you in three days.", why: '今から未来の「〜後」は in。' },
       { situation: 'これ、お箸で食べてもいい？', sentence: 'Can I eat this ___ chopsticks?', options: ['with', 'by', 'in', 'on'], answer: 'with', full: 'Can I eat this with chopsticks?', why: '道具を使って → with。' },
-      { situation: '彼女はドイツ出身だよ。', sentence: "She's ___ Germany.", options: ['from', 'of', 'in', 'to'], answer: 'from', full: "She's from Germany.", why: '出どころ・出発点 → from。' },
+      { situation: '彼女はフランス出身だよ。', sentence: "She's ___ France.", options: ['from', 'of', 'in', 'to'], answer: 'from', full: "She's from France.", why: '出どころ・出発点 → from。' },
       { situation: '電車に乗ってるよ。', sentence: "I'm ___ the train.", options: ['on', 'in', 'at', 'by'], answer: 'on', full: "I'm on the train.", why: '電車・バス・飛行機は床に立てる乗り物 → on。車は in。' }
     ]
   }, {
@@ -1606,7 +1606,7 @@
           { key: "I'm thinking of you", kana: 'シンキング オヴ ユー', kanaNote: '', label: "I'm thinking of you.（あなたのことを想ってる）", ja: 'あなたのことを想ってる', nuance: '会えないときや、相手が大変なときの定番のひと言。about でもほぼ同じ意味です。',
             ex: ["I'm thinking of you.", 'あなたのことを想ってるよ。'], tone: 'メッセージの締めに Thinking of you. だけでもOK。お見舞い・お悔やみカードの定番でもあります。' },
           { key: "thinking of ～ing", kana: '', kanaNote: '', label: "I'm thinking of ～ing（〜しようかなと思ってる）", ja: '〜しようかなと思ってる', nuance: 'まだ決めていない予定やアイデアを言うとき。とても便利。about ～ing でもOK。',
-            ex: ["I'm thinking of visiting Germany next year.", '来年ドイツに行こうかなと思ってる。'], tone: "I'm going to ～ は「決めている」、I'm thinking of ～ing は「考え中」。" }
+            ex: ["I'm thinking of visiting France next year.", '来年フランスに行こうかなと思ってる。'], tone: "I'm going to ～ は「決めている」、I'm thinking of ～ing は「考え中」。" }
         ]
       },
       {
@@ -1648,7 +1648,7 @@
     quiz: [
       { situation: '彼の名前が思い出せない。', sentence: "I can't think ___ his name.", options: ['of', 'about', 'to', 'for'], answer: 'of', full: "I can't think of his name.", why: '記憶がポンと出てこない＝think of。' },
       { situation: '少し考える時間がほしい。', sentence: 'I need some time to think ___ it.', options: ['about', 'of', 'to', 'at'], answer: 'about', full: 'I need some time to think about it.', why: '時間をかけてじっくり考える＝think about。' },
-      { situation: '来年ドイツに行こうかなと思ってる。', sentence: "I'm thinking of ___ Germany next year.", options: ['visiting', 'visit', 'to visit', 'visited'], answer: 'visiting', full: "I'm thinking of visiting Germany next year.", why: "thinking of のあとは ～ing。「〜しようかなと思ってる」。" },
+      { situation: '来年フランスに行こうかなと思ってる。', sentence: "I'm thinking of ___ France next year.", options: ['visiting', 'visit', 'to visit', 'visited'], answer: 'visiting', full: "I'm thinking of visiting France next year.", why: "thinking of のあとは ～ing。「〜しようかなと思ってる」。" },
       { situation: '私の英語どう思う？', sentence: '___ do you think of my English?', options: ['What', 'How', 'Which', 'Why'], answer: 'What', full: 'What do you think of my English?', why: '「どう思う？」は What do you think ～?。How は ×。' },
       { situation: '何考えてるの？', sentence: 'What are you thinking ___?', options: ['about', 'of it', 'to', 'for'], answer: 'about', full: 'What are you thinking about?', why: 'あれこれ考えている中身を聞く＝thinking about。' },
       { situation: 'いい案が思いつかない。', sentence: "I can't think ___ a good idea.", options: ['of', 'about', 'on', 'with'], answer: 'of', full: "I can't think of a good idea.", why: 'アイデアが浮かばない＝think of。' },
@@ -1824,7 +1824,7 @@
           { key: 'as ～ as', kana: 'アズ ～ アズ', kanaNote: '（会話では「アズ」が弱く「ァズ」）', label: 'A is as ～ as B.（AはBと同じくらい〜）', ja: '…と同じくらい〜', nuance: '「同じくらい」。少しでも差があると言いたいなら比較級。',
             ex: ['This ramen is as good as the one in Tokyo.', 'このラーメン、東京のと同じくらいおいしい。'], tone: 'as good as は「同じくらいいい」。as well as は「〜も（and と同じ）」の意味でも使うので注意。' },
           { key: 'not as ～ as', kana: '', kanaNote: '', label: "A isn't as ～ as B.（AはBほど〜じゃない）", ja: '…ほど〜じゃない', nuance: '「劣る」をやわらかく言える。相手の物や国を比べるときに角が立ちにくい。',
-            ex: ["Japanese summer isn't as dry as German summer.", '日本の夏はドイツの夏ほど乾燥してない。'], tone: "It wasn't as hard as I thought.（思ったほど難しくなかった）は会話の定番。" },
+            ex: ["Japanese summer isn't as dry as French summer.", '日本の夏はフランスの夏ほど乾燥してない。'], tone: "It wasn't as hard as I thought.（思ったほど難しくなかった）は会話の定番。" },
           { key: 'twice as ～ as', kana: '', kanaNote: '', label: 'twice / three times as ～ as（〜倍…）', ja: '…の2倍（3倍）〜', nuance: '倍数は as の前に置く。',
             ex: ['Tokyo is twice as expensive as my hometown.', '東京は地元の2倍物価が高い。'], tone: 'half as ～ as（半分の〜）もある。' },
           { key: 'the same as', kana: '', kanaNote: '', label: 'the same (～) as …（…と同じ）', ja: '…と同じ', nuance: 'as ～ as の仲間。形容詞を入れずに「同じ」と言うとき。',
@@ -1879,7 +1879,7 @@
       { situation: "できるだけ静かにするね。", sentence: "I'll be as ___ as possible.", options: ["quiet", "quietly", "quieter", "more quiet"], answer: "quiet", full: "I'll be as quiet as possible.", why: "be のあとは形容詞（quiet）。as ～ as の真ん中は、文の形に合わせて形容詞か副詞。" },
       { situation: 'このラーメン、東京のと同じくらいおいしい。', sentence: 'This ramen is ___ good as the one in Tokyo.', options: ['as', 'so', 'more', 'than'], answer: 'as', full: 'This ramen is as good as the one in Tokyo.', why: 'as ～ as＝同じくらい〜。' },
       { situation: '思ったほど難しくなかった。', sentence: "It wasn't as ___ as I thought.", options: ['hard', 'harder', 'hardest', 'more hard'], answer: 'hard', full: "It wasn't as hard as I thought.", why: 'as と as の間は元の形。not as ～ as＝〜ほどじゃない。' },
-      { situation: '日本の夏はドイツの夏ほど乾燥してない。', sentence: "Japanese summer isn't ___ dry as German summer.", options: ['as', 'more', 'than', 'very'], answer: 'as', full: "Japanese summer isn't as dry as German summer.", why: 'not as ～ as で「…ほど〜じゃない」。' },
+      { situation: '日本の夏はフランスの夏ほど乾燥してない。', sentence: "Japanese summer isn't ___ dry as French summer.", options: ['as', 'more', 'than', 'very'], answer: 'as', full: "Japanese summer isn't as dry as French summer.", why: 'not as ～ as で「…ほど〜じゃない」。' },
       { situation: '東京は地元の2倍物価が高い。', sentence: 'Tokyo is ___ as expensive as my hometown.', options: ['twice', 'two', 'double more', 'two times more'], answer: 'twice', full: 'Tokyo is twice as expensive as my hometown.', why: '倍数は as の前：twice as ～ as。' },
       { situation: 'できるだけ早く返事するね。', sentence: "I'll reply as soon as I ___.", options: ['can', 'could be', 'will', 'possible'], answer: 'can', full: "I'll reply as soon as I can.", why: 'as soon as I can＝できるだけ早く。possible なら as soon as possible。' },
       { situation: '家に着いたらすぐ連絡するね。', sentence: "I'll text you as soon as I ___ home.", options: ['get', 'will get', 'got', 'getting'], answer: 'get', full: "I'll text you as soon as I get home.", why: 'as soon as の中は未来でも現在形。' },
@@ -2330,7 +2330,7 @@
       { situation: "雨の日。「雨のせいで一日中家にいたよ」", sentence: '___', options: ["The rain kept us inside all day.", "Because of the rain, we became to stay home.", "Rain made us stay house all day."], answer: "The rain kept us inside all day.", full: "The rain kept us inside all day.", why: "keep 人 inside＝人を中にとどめる。原因（雨）を主語に。" },
       { situation: "「このアプリのおかげで英語の勉強が続いてる」", sentence: '___', options: ["This app helps me keep studying English.", "Thanks to this app, I can continue English study.", "This app makes me continuing English."], answer: "This app helps me keep studying English.", full: "This app helps me keep studying English.", why: "help 人 〜＝人が〜するのを助ける。直訳も通じるが、こちらが短く自然。" },
       { situation: "「辛いものを食べると汗が出る」", sentence: '___', options: ["Spicy food makes me sweat.", "When I eat spicy food, sweat comes out.", "I sweat by spicy food eating."], answer: "Spicy food makes me sweat.", full: "Spicy food makes me sweat.", why: "原因（辛い食べ物）を主語にして make me 〜。" },
-      { situation: "駅前で。「ここ、ドイツを思い出す？」", sentence: '___', options: ["Does this place remind you of Germany?", "Do you remember Germany in this place?", "Is this place remembering Germany?"], answer: "Does this place remind you of Germany?", full: "Does this place remind you of Germany?", why: "場所を主語にして remind you of 〜。" },
+      { situation: "駅前で。「ここ、フランスを思い出す？」", sentence: '___', options: ["Does this place remind you of France?", "Do you remember France in this place?", "Is this place remembering France?"], answer: "Does this place remind you of France?", full: "Does this place remind you of France?", why: "場所を主語にして remind you of 〜。" },
       { situation: "「5分歩けば駅に着くよ」", sentence: '___', options: ["It's a five-minute walk to the station.", "If you walk five minutes, you arrive station.", "Five minutes walking arrives the station."], answer: "It's a five-minute walk to the station.", full: "It's a five-minute walk to the station.", why: "「駅まで5分の歩き」と、距離を名詞にして言うのが定番。" },
       { situation: "「その話を聞いて安心した」", sentence: '___', options: ["That makes me feel better.", "I heard that and became relief.", "I am relief to hear that story."], answer: "That makes me feel better.", full: "That makes me feel better.", why: "聞いた話（that）を主語にして make me feel better。I'm relieved to hear that. も OK。" }
     ]
@@ -2429,7 +2429,7 @@
           { key: "I wish", kana: "アイ ウィッシュ", kanaNote: '', label: "I wish ＋過去形 ＝（無理だけど）〜だったらなあ", ja: "〜だったらなあ", nuance: "現実とちがうことを願う。",
             ex: ["I wish I could see you today.", "今日会えたらなあ。"], tone: "I hope ＝（ありえる）〜だといいな。" },
           { key: "I hope", kana: "アイ ホウプ", kanaNote: '', label: "I hope ＝（ありえる）〜だといいな", ja: "〜だといいな", nuance: "これから起こりうることを願う。",
-            ex: ["I hope your audition goes well.", "オーディションうまくいくといいね。"], tone: "I wish your audition goes well.（×）" },
+            ex: ["I hope your interview goes well.", "面接うまくいくといいね。"], tone: "I wish your interview goes well.（×）" },
           { key: "I'd rather", kana: "アイド ラザー", kanaNote: '', label: "I'd rather ＝ どっちかというと〜したい", ja: "どっちかというと〜したい", nuance: "好みをやわらかく言う。",
             ex: ["I'd rather stay in tonight.", "今夜はどっちかというと家にいたいな。"], tone: "I'd rather not.（できれば遠慮したい）" },
           { key: "even if", kana: "イーヴン イフ", kanaNote: '', label: "even if ＝ たとえ〜でも", ja: "たとえ〜でも", nuance: "if（もし〜なら）より強い気持ち。",
@@ -2466,7 +2466,7 @@
       { situation: "今週末は実家に帰るつもり。（前から決めてた）", sentence: "I'm ___ visit my parents this weekend.", options: ["going to", "will", "would", "used to"], answer: "going to", full: "I'm going to visit my parents this weekend.", why: "前から決めていた予定は be going to。" },
       { situation: "（会計の紙を見て、その場で）じゃあ、お会計は私が。", sentence: "___ get the check.", options: ["I'll", "I'm going to", "I would", "I used to"], answer: "I'll", full: "I'll get the check.", why: "その場で決めたことは will（I'll）。" },
       { situation: "今日会えたらなあ。（でも会えない）", sentence: "I ___ I could see you today.", options: ["wish", "hope", "would", "might"], answer: "wish", full: "I wish I could see you today.", why: "無理なことを願うのは I wish ＋過去形（could）。" },
-      { situation: "オーディションうまくいくといいね。", sentence: "I ___ your audition goes well.", options: ["hope", "wish", "would", "must"], answer: "hope", full: "I hope your audition goes well.", why: "これから起こりうることを願うのは I hope。" },
+      { situation: "面接うまくいくといいね。", sentence: "I ___ your interview goes well.", options: ["hope", "wish", "would", "must"], answer: "hope", full: "I hope your interview goes well.", why: "これから起こりうることを願うのは I hope。" },
       { situation: "今夜はどっちかというと家にいたいな。", sentence: "I'd ___ stay in tonight.", options: ["rather", "better", "like", "prefer"], answer: "rather", full: "I'd rather stay in tonight.", why: "I'd rather ＝どっちかというと〜したい。I'd better は「〜した方がいい（しないとまずい）」で別の意味。" },
       { situation: "たとえ雨でも行こう。", sentence: "___ it rains, let's go.", options: ["Even if", "If only", "Even", "As if"], answer: "Even if", full: "Even if it rains, let's go.", why: "「たとえ〜でも」は even if。" },
       { situation: "疲れてる相手に、やわらかく。「お風呂に入ったら楽になると思うよ」", sentence: "A hot bath ___ help.", options: ["would", "must", "should", "used to"], answer: "would", full: "A hot bath would help.", why: "「（入ったら）楽になると思う」と結果を言うやわらかい提案は would。" },
@@ -2491,7 +2491,7 @@
           { key: "I'd like to", kana: "アイド ライク トゥ", kanaNote: '', label: "I'd like to ～ ＝ （もしよければ）〜したいです", ja: "〜したいです（ていねい）", nuance: "一歩引いた分だけ、大人のていねいさになる。I want to だと少し子どもっぽく直接的。",
             ex: ["I'd like to hear your story.", "あなたの話を聞いてみたいな。"], tone: "お店：I'd like the oden set.（おでんセットをください）" },
           { key: "It would be nice", kana: "イットゥッド ビー ナイス", kanaNote: '', label: "It would be nice to ～ ＝ （想像すると）〜できたら素敵だろうな", ja: "〜できたら素敵だろうな（想像）", nuance: "まだ決まっていない未来を、頭の中で思い描いて言う。誘いの前ふりにもなる。",
-            ex: ["It would be nice to go to Germany together someday.", "いつか一緒にドイツに行けたら素敵だろうな。"], tone: "It'd be fun to ～.（〜したら楽しそう）も同じ形。" },
+            ex: ["It would be nice to go to France together someday.", "いつか一緒にフランスに行けたら素敵だろうな。"], tone: "It'd be fun to ～.（〜したら楽しそう）も同じ形。" },
           { key: "If I were you", kana: "イフ アイ ワー ユー", kanaNote: '', label: "If I were you, I'd ～ ＝ （想像の中で）俺だったら〜するかな", ja: "俺だったら〜かな（想像の中の自分）", nuance: "「あなたの立場の自分」を頭の中で想像してから言う。if がなくても I would ～ だけで同じ気持ちが出る。",
             ex: ["If I were you, I'd take a break.", "俺だったら、ちょっと休むかな。"], tone: "I'd say ～.（俺としては〜かな）も同じ「一歩引いた意見」。" },
           { key: "could", kana: "クッド", kanaNote: '', label: "I could ～ ＝ （その気になれば）〜できるよ", ja: "〜できるよ（できなくはない）", nuance: "can は「できる」と言い切り。could は「もし必要なら」の距離があるので、押しつけない申し出になる。",
@@ -2509,7 +2509,7 @@
       { situation: "走る気持ちはあるけど、靴を持ってない…。", sentence: "I ___ run, but I don't have my shoes.", options: ["would", "want to", "must", "will"], answer: "would", full: "I would run, but I don't have my shoes.", why: "「気持ちはあるけど…」と一歩引くのは would。but のあとに理由が続く。" },
       { situation: "行きたいんだけど、明日仕事なんだ。（やわらかく断る）", sentence: "I ___ love to go, but I have work tomorrow.", options: ["would", "will", "want to", "can"], answer: "would", full: "I would love to go, but I have work tomorrow.", why: "I'd love to ～, but ...（＝I would love to）で「気持ちはあるけど…」。会話では I'd と短く言う。" },
       { situation: "あなたの話を聞いてみたいな。（ていねいに）", sentence: "I ___ to hear your story.", options: ["'d like", "want", "like", "'ll like"], answer: "'d like", full: "I'd like to hear your story.", why: "I'd like to は一歩引いたていねいな「〜したい」。I want to だと直接的すぎる。" },
-      { situation: "いつか一緒にドイツに行けたら素敵だろうな。", sentence: "It ___ be nice to go to Germany together someday.", options: ["would", "will", "must", "should"], answer: "would", full: "It would be nice to go to Germany together someday.", why: "まだ決まっていない未来を想像して言うのは would。" },
+      { situation: "いつか一緒にフランスに行けたら素敵だろうな。", sentence: "It ___ be nice to go to France together someday.", options: ["would", "will", "must", "should"], answer: "would", full: "It would be nice to go to France together someday.", why: "まだ決まっていない未来を想像して言うのは would。" },
       { situation: "俺だったら、ちょっと休むかな。", sentence: "If I were you, I ___ take a break.", options: ["'d", "'ll", "want to", "can"], answer: "'d", full: "If I were you, I'd take a break.", why: "想像の中の自分（If I were you）なので would（'d）。" },
       { situation: "よかったら駅まで迎えに行けるよ。（押しつけずに）", sentence: "I ___ pick you up at the station.", options: ["could", "can't", "would", "must"], answer: "could", full: "I could pick you up at the station.", why: "「もし必要なら、できるよ」と距離を置いた申し出は could。" },
       { situation: "今すぐイルミネーション見たい！見に行こう！", sentence: "I ___ see the Christmas lights! Let's go!", options: ["want to", "would", "'d like to", "could"], answer: "want to", full: "I want to see the Christmas lights! Let's go!", why: "「今すぐ・本当に」のまっすぐな気持ちは want to。Let's go! につながる。" }
@@ -2621,7 +2621,7 @@
         ["I'm expected to pay.", '私が払うのが当然と思われてる。（周りの期待・不満が出やすい）'],
         ["I'm supposed to pay.", '私が払うことになってる。（約束・決まり）'],
         ['Why am I always expected to pay?', 'なんでいつも私が払う前提なの？'],
-        ['You could have at least offered to split the bill!', 'せめて割り勘にしようって言ってくれてもよかったのに！'],
+        ['You could have at least offered to split the bill!', 'せめて割り勘にしケンって言ってくれてもよかったのに！'],
         ["Let's split the bill.", '割り勘にしよう。']
       ]
     },
@@ -2634,7 +2634,7 @@
       { situation: '「なんでいつも私が払うのが当然なの？」', sentence: 'Why am I always ___ to pay?', options: ['expected', 'expecting', 'expect', 'supposing'], answer: 'expected', full: 'Why am I always expected to pay?', why: '「期待される」側なので受け身 be expected to。' },
       { situation: '「明日は雨らしいよ」', sentence: "It's ___ to rain tomorrow.", options: ['supposed', 'expected me', 'suppose', 'supposing'], answer: 'supposed', full: "It's supposed to rain tomorrow.", why: '聞いた話・予報は be supposed to。' },
       { situation: '「昨日電話するはずだったのに、ごめん」', sentence: 'I ___ supposed to call you yesterday.', options: ['was', 'am', 'were', 'have'], answer: 'was', full: 'I was supposed to call you yesterday.', why: 'was supposed to ＝〜するはずだった（のにしなかった）。' },
-      { situation: '「せめて割り勘にしようって言ってくれてもよかったのに！」', sentence: 'You could have at least ___ to split the bill!', options: ['offered', 'offer', 'offering', 'to offer'], answer: 'offered', full: 'You could have at least offered to split the bill!', why: 'could have ＋ 過去分詞で「〜してくれてもよかったのに」。' }
+      { situation: '「せめて割り勘にしケンって言ってくれてもよかったのに！」', sentence: 'You could have at least ___ to split the bill!', options: ['offered', 'offer', 'offering', 'to offer'], answer: 'offered', full: 'You could have at least offered to split the bill!', why: 'could have ＋ 過去分詞で「〜してくれてもよかったのに」。' }
     ]
   }, {
     id: 'how-adj',
@@ -2659,7 +2659,7 @@
           { key: 'How long', kana: 'ハウ ロング', kanaNote: '', label: 'How long ～?', ja: 'どれくらいの時間・長さ？', nuance: 'かかる時間（does it take）、続いている期間（have you ～）。',
             ex: ['How long does it take to get there?', 'そこまでどれくらいかかる？'], tone: 'How long have you lived in Japan?（日本に住んでどれくらい？）' },
           { key: 'How often', kana: 'ハウ オーフン', kanaNote: '', label: 'How often do you ～?', ja: 'どれくらいの頻度で？', nuance: '習慣を聞く。答えは every day / once a week。',
-            ex: ['How often do you go back to Germany?', 'どれくらいの頻度でドイツに帰るの？'], tone: '「何回」そのものなら How many times ～?' },
+            ex: ['How often do you go back to France?', 'どれくらいの頻度でフランスに帰るの？'], tone: '「何回」そのものなら How many times ～?' },
           { key: 'How far', kana: 'ハウ ファー', kanaNote: '', label: 'How far is ～ (from here)?', ja: 'どれくらい遠い？', nuance: '距離。答えは時間でもOK（It\'s 10 minutes on foot.）。',
             ex: ['How far is the station from here?', 'ここから駅まで、どれくらい？'], tone: '' }
         ]
@@ -2695,7 +2695,7 @@
       { situation: '日本の文化について、どれくらい知ってる？', sentence: 'How ___ do you know about Japanese culture?', options: ['much', 'many', 'long', 'often'], answer: 'much', full: 'How much do you know about Japanese culture?', why: '知識は数えないので much。' },
       { situation: '何か国語話せる？', sentence: 'How ___ languages do you speak?', options: ['many', 'much', 'often', 'well'], answer: 'many', full: 'How many languages do you speak?', why: '言語は数えられる（複数形）ので many。' },
       { situation: 'そこまでどれくらいかかる？', sentence: 'How ___ does it take to get there?', options: ['long', 'far', 'much', 'often'], answer: 'long', full: 'How long does it take to get there?', why: 'かかる時間は How long。' },
-      { situation: 'どれくらいの頻度でドイツに帰るの？', sentence: 'How ___ do you go back to Germany?', options: ['often', 'many', 'long', 'far'], answer: 'often', full: 'How often do you go back to Germany?', why: '頻度は How often。' },
+      { situation: 'どれくらいの頻度でフランスに帰るの？', sentence: 'How ___ do you go back to France?', options: ['often', 'many', 'long', 'far'], answer: 'often', full: 'How often do you go back to France?', why: '頻度は How often。' },
       { situation: 'ここから駅まで、どれくらい？（距離）', sentence: 'How ___ is the station from here?', options: ['far', 'long', 'much', 'well'], answer: 'far', full: 'How far is the station from here?', why: '距離は How far。' },
       { situation: 'どれくらい日本語を話せる？', sentence: 'How ___ do you speak Japanese?', options: ['well', 'good', 'much', 'many'], answer: 'well', full: 'How well do you speak Japanese?', why: '動詞（speak）の上手さは副詞 well。good は形容詞。' },
       { situation: '身長はどれくらい？', sentence: 'How ___ are you?', options: ['tall', 'high', 'long', 'big'], answer: 'tall', full: 'How tall are you?', why: '人の身長は tall。high は山や建物の高さ。' },
