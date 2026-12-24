@@ -22,7 +22,7 @@
     { id: 'k-sassuru', cat: '💗 気持ちの機微', ja: '察してほしかった', scene: '言わなくても分かってほしかったとき',
       ng: ['infer', 'perceive'], easy: '言わなくても分かってほしかった', hint: '「私が言わなくても」を足す',
       stiff: 'I wanted you to infer my feelings.', natural: "I hoped you'd understand without me saying it.", simple: 'I wanted you to know.',
-      point: 'ただし相手（ドイツ）の文化では「察する」より「言葉で言う」が大事。I should have said it.（言えばよかったね）もセットで。' },
+      point: 'ただし英語の会話では「察する」より「言葉で言う」が大事。I should have said it.（言えばよかったね）もセットで。' },
     { id: 'k-setsunai', cat: '💗 気持ちの機微', ja: 'なんか切ない', scene: '別れ際や、終わってしまう楽しい時間',
       ng: ['melancholy', 'poignant'], easy: 'うれしいけど、ちょっとさびしい', hint: '2つの気持ちを並べる：happy but sad',
       stiff: 'I feel melancholy.', natural: "It's kind of bittersweet.", simple: "I'm happy, but a little sad.",

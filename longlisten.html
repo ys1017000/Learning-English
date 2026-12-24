@@ -126,8 +126,8 @@
       const rec = getRec();
       const miss = Object.keys(rec.miss).filter(k => W[k] && rec.miss[k] > 0).sort((a, b) => rec.miss[b] - rec.miss[a]);
       let h = '<h2 style="margin:0 0 0.4rem; font-size:1.15rem;">🎧 長文リスニング</h2>' +
-        '<div class="ll-tip">マルちゃんがDMでよく使う<b>形容詞・副詞・動詞</b>をたくさん入れた長文を、<b>英文を見ないで</b>聞く練習です。<br>① 単語の予習 → ② 聞く → ③ 聞こえた単語をタップ → ④ 穴埋めで確認 → ⑤ 英文と訳 → ⑥ かたまりごとにシャドーイング → ⑦ かたまりの書き取り（音の変化）。<br><span class="t-adj">■形容詞</span>　<span class="t-adv">■副詞</span>　<span class="t-verb">■動詞</span>　<span class="ll-dm">DM</span>＝マルちゃんのDMに出てきた語</div>' +
-        '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">文はマルちゃんの話し方をまねて作ったものです（実際のDMではありません）。</p>';
+        '<div class="ll-tip">メッセージでよく使う<b>形容詞・副詞・動詞</b>をたくさん入れた長文を、<b>英文を見ないで</b>聞く練習です。<br>① 単語の予習 → ② 聞く → ③ 聞こえた単語をタップ → ④ 穴埋めで確認 → ⑤ 英文と訳 → ⑥ かたまりごとにシャドーイング → ⑦ かたまりの書き取り（音の変化）。<br><span class="t-adj">■形容詞</span>　<span class="t-adv">■副詞</span>　<span class="t-verb">■動詞</span>　<span class="ll-dm">DM</span>＝メッセージに出てきた語</div>' +
+        '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">文は練習用に作ったものです。</p>';
       const item = p => {
         const r = rec.p[p.id], ts = targets(p), na = ts.filter(k => W[k][0] === 'adj').length, nv = ts.filter(k => W[k][0] === 'adv').length;
         const fav = EA.isLlFav(p.id);

@@ -21,7 +21,7 @@
           { key: 'SVOO', kana: '', kanaNote: '', label: 'S ＋ V ＋ O（人）＋ O（物）（誰が＋あげる＋人に＋物を）', ja: '（人）に（物）を…する', nuance: 'give / send / show / tell / buy など。「人 → 物」の順。',
             ex: ['She gave me a candle for my birthday.', '彼女が誕生日にキャンドルをくれた。'], tone: '物を先にするなら to / for：She gave a candle to me.' },
           { key: 'SVOC', kana: '', kanaNote: '', label: 'S ＋ V ＋ O ＋ C（誰が＋する＋人を＋状態に）', ja: '（人）を〜にする・〜と呼ぶ', nuance: 'make / keep / call / find など。O＝C の関係。',
-            ex: ['You always make me happy.', 'あなたはいつも私を幸せにしてくれる。'], tone: 'They call me Yo-chan.（みんな私をようちゃんって呼ぶ）' }
+            ex: ['You always make me happy.', 'あなたはいつも私を幸せにしてくれる。'], tone: 'They call me Ken.（みんな私をケンって呼ぶ）' }
         ]
       },
       {
@@ -178,7 +178,7 @@
     },
     cautions: [
       'thought のあとは時制をそろえて would にします。I thought it will be hard. は、話し言葉で聞くこともありますが、覚えるのは would の形で。',
-      'to のあとに目的語を重ねない：German was hard to learn it.（×）→ German was hard to learn.（○）',
+      'to のあとに目的語を重ねない：Japanese was hard to learn it.（×）→ Japanese was hard to learn.（○）',
       'scary（物事が怖い）と scared（人が怖がっている）のように、-y / -ful と -ed の形容詞を混ぜないように。I thought it would be stressful.（○）／ I thought it would be stressed.（×）',
       'ギャップを伝えたいときは、but it was easy / but it wasn\'t that bad（そんなに悪くなかった）などを続けます。'
     ],
@@ -655,13 +655,13 @@
       }
     ],
     compare: {
-      lead: '例：「ドイツに行く」',
+      lead: '例：「フランスに行く」',
       rows: [
-        ['I went to Germany last year.', '去年ドイツに行った。（過去：いつのことかを言う）'],
-        ["I've been to Germany.", 'ドイツに行ったことがある。（経験）'],
-        ["I've been to Germany twice.", 'ドイツに2回行ったことがある。（経験の回数）'],
-        ['She has gone to Germany.', '彼女はドイツに行ってしまった。（今ここにいない）'],
-        ["I've lived in Germany for a year.", 'ドイツに1年住んでいる。（今も住んでいる）']
+        ['I went to France last year.', '去年フランスに行った。（過去：いつのことかを言う）'],
+        ["I've been to France.", 'フランスに行ったことがある。（経験）'],
+        ["I've been to France twice.", 'フランスに2回行ったことがある。（経験の回数）'],
+        ['She has gone to France.', '彼女はフランスに行ってしまった。（今ここにいない）'],
+        ["I've lived in France for a year.", 'フランスに1年住んでいる。（今も住んでいる）']
       ]
     },
     cautions: [
@@ -964,7 +964,7 @@
           { key: 'next time', kana: 'ネクスタイム', kanaNote: '（t が続くので前の t が消える）', label: '同じ・似た子音が続く → 前の音が消える', ja: '次回', nuance: 'next の t と time の t が続くので、1回だけ発音します。',
             ex: ['See you next time!', 'また次回ね！'], tone: 'good day（グッデイ）、bad dream（バッドリーム）、last night（ラスナイ）。' },
           { key: 'a lot of', kana: 'アラロヴ', kanaNote: '（アメリカ英語）', label: '母音にはさまれた t → 軽いラ行の音', ja: 'たくさんの', nuance: 'アメリカ英語では、母音にはさまれた t が「ラ」行のような音になります。',
-            ex: ['I have a lot of things to do.', 'やることがたくさんある。'], tone: 'water（ワラー）、better（ベラー）、get it（ゲリッ）。ドイツの人はこの t をはっきり発音することが多いので、聞き比べると面白いです。' },
+            ex: ['I have a lot of things to do.', 'やることがたくさんある。'], tone: 'water（ワラー）、better（ベラー）、get it（ゲリッ）。イギリス英語では t をはっきり発音することが多いので、聞き比べると面白いです。' },
           { key: 'and / of / to', kana: 'ン／ア／タ', kanaNote: '（弱く短く）', label: 'and / of / to / for などは弱く短く', ja: '（文の中で弱くなる短い単語）', nuance: 'and → ン、of → ア(ヴ)、to → タ、for → ファ。',
             ex: ['Can you pass me the salt and pepper?', '塩とこしょう取ってくれる？'], tone: 'salt and pepper → ソルトゥンペッパー、a cup of tea → アカッパティー。' }
         ]
@@ -1128,7 +1128,7 @@
         forms: [
           { key: 'hot → heat', kana: 'ホット → ヒート', kanaNote: '', label: 'hot（暑い）→ heat（暑さ）', ja: '暑い／暑さ', nuance: "It's so hot today. と I can't stand the heat. で使い分け。",
             ex: ["I can't stand the heat in Japan.", '日本の暑さには耐えられない。'], tone: 'heat は「熱」の意味も。heat it up（温め直す）。' },
-          { key: 'humid → humidity', kana: 'ヒューミッド → ヒューミディティ', kanaNote: '', label: 'humid（蒸し暑い）→ humidity（湿気）', ja: '蒸し暑い／湿気', nuance: '日本の夏の話に必須。ドイツは日本より湿気が少ないので話題になりやすい。',
+          { key: 'humid → humidity', kana: 'ヒューミッド → ヒューミディティ', kanaNote: '', label: 'humid（蒸し暑い）→ humidity（湿気）', ja: '蒸し暑い／湿気', nuance: '日本の夏の話に必須。海外から来た人との会話で話題になりやすい。',
             ex: ["The humidity is the worst part of summer here.", 'ここの夏は湿気が一番つらい。'], tone: "It's so humid today.（今日はすごく蒸し暑い）" },
           { key: 'warm → warmth', kana: 'ウォーム → ウォームス', kanaNote: '', label: 'warm（暖かい）→ warmth（暖かさ・ぬくもり）', ja: '暖かい／ぬくもり', nuance: 'warmth は人の「あたたかさ」にも使えます。',
             ex: ['I love the warmth of your hugs.', 'あなたのハグのぬくもりが大好き。'], tone: 'warm の発音は「ウォーム」。worm（ワーム：虫）と区別。' },
@@ -1322,7 +1322,7 @@
           { key: "leave", kana: "リーヴ", kanaNote: '', label: "leave ＋ もの・人 ＋ 状態（〜のままにして離れる）", ja: "〜のまま放っておく", nuance: "手を加えずにそのままにする。keep より「放っておく」感じ。",
             ex: ["Leave the light on, please.", "電気、つけたままにしておいてね。"], tone: "Leave me alone.（ほっといて）は強い言い方なので注意。" },
           { key: "call", kana: "コール", kanaNote: '', label: "call ＋ 人・もの ＋ 名前（〜と呼ぶ）", ja: "〜と呼ぶ", nuance: "呼び名・名前をつける。",
-            ex: ["You can call me Yoh.", "ようって呼んでいいよ。"], tone: "What do you call this in German?（これドイツ語で何て言うの？）" },
+            ex: ["You can call me Yoh.", "ようって呼んでいいよ。"], tone: "What do you call this in English?（これ英語で何て言うの？）" },
           { key: "think", kana: "スィンク", kanaNote: '', label: "think ＋ もの・人 ＋ 状態（〜だと思う）", ja: "〜だと思う（意見）", nuance: "find より「考え・意見」寄り。会話では think (that) ～ の方が多い。",
             ex: ["I think you're really talented.", "あなたは本当に才能があると思う。"], tone: "I think him kind. より I think he's kind. が会話的。" },
           { key: "get", kana: "ゲット", kanaNote: '', label: "get ＋ もの ＋ 状態・過去分詞", ja: "〜にする（〜してもらう）", nuance: "「〜の状態にする」。過去分詞なら「〜してもらう」。",
@@ -1337,7 +1337,7 @@
         ['I find it interesting.', 'それ、面白いと思う。（find：感じる）'],
         ['This keeps me warm.', 'これのおかげで暖かいまま。（keep：保つ）'],
         ['Leave it open.', '開けたままにしておいて。（leave：そのまま）'],
-        ['Call me Yoh.', 'ようって呼んで。（call：呼ぶ）']
+        ['Call me Ken.', 'ケンって呼んで。（call：呼ぶ）']
       ]
     },
     cautions: [
@@ -2229,7 +2229,7 @@
     },
     cautions: ["訳せないときは、いったん日本語をかんたんにする（子どもに言うなら？）。", "熟語や四字熟語は、意味をふつうの言葉に直してから英語にする。", "完璧でなくても、意味が伝われば OK。"],
     quiz: [
-      { situation: "マルちゃんの料理を食べて友達に。「彼女、料理上手なんだ」", sentence: '___', options: ["She's a good cook.", "Her cooking is skillful.", "She is cooking well person."], answer: "She's a good cook.", full: "She's a good cook.", why: "「いい料理人だ」と言いかえる。cook は名詞で「料理する人」。" },
+      { situation: "友達の料理を食べて、ほかの友達に。「彼女、料理上手なんだ」", sentence: '___', options: ["She's a good cook.", "Her cooking is skillful.", "She is cooking well person."], answer: "She's a good cook.", full: "She's a good cook.", why: "「いい料理人だ」と言いかえる。cook は名詞で「料理する人」。" },
       { situation: "「人見知りなんだ」", sentence: '___', options: ["I'm shy around new people.", "I am a person seeing shyness.", "I know people shy."], answer: "I'm shy around new people.", full: "I'm shy around new people.", why: "「知らない人の前だと恥ずかしがる」と言いかえる。" },
       { situation: "「駅まで迎えに行くよ」", sentence: '___', options: ["I'll pick you up at the station.", "I'll go to welcome you at the station.", "I'll greet-go you to the station."], answer: "I'll pick you up at the station.", full: "I'll pick you up at the station.", why: "車や駅で人を「拾う」と考えて pick up。" },
       { situation: "走ってぎりぎり電車に乗れた。「間に合った！」", sentence: '___', options: ["I made it!", "I was in time to it!", "I matched!"], answer: "I made it!", full: "I made it!", why: "「やり遂げた」と考えて I made it!" },
@@ -2283,7 +2283,7 @@
       { situation: "夕方、空を見て。「暗くなってきたね」", sentence: '___', options: ["It's getting dark.", "It is becoming to dark.", "Dark is coming now."], answer: "It's getting dark.", full: "It's getting dark.", why: "だんだん変わる途中は be getting ＋ 形容詞。" },
       { situation: "夜、話していて。「眠くなってきた」", sentence: '___', options: ["I'm getting sleepy.", "I became to sleepy.", "Sleep is coming to me."], answer: "I'm getting sleepy.", full: "I'm getting sleepy.", why: "変化の途中は getting。I'm sleepy now. でも OK。" },
       { situation: "報告。「来月引っ越すことになったんだ」", sentence: '___', options: ["I'm moving next month.", "It became that I move next month.", "I became moving next month."], answer: "I'm moving next month.", full: "I'm moving next month.", why: "決まった予定は進行形（be ＋ 〜ing）で言う。" },
-      { situation: "マルちゃんの日本語を聞いて。「日本語話せるようになったね！」", sentence: '___', options: ["You can speak Japanese now!", "You became to speak Japanese!", "Your Japanese became speaking!"], answer: "You can speak Japanese now!", full: "You can speak Japanese now!", why: "「〜ようになった」は now を付けて「今は〜できる」。became to は ×。" },
+      { situation: "友達の日本語を聞いて。「日本語話せるようになったね！」", sentence: '___', options: ["You can speak Japanese now!", "You became to speak Japanese!", "Your Japanese became speaking!"], answer: "You can speak Japanese now!", full: "You can speak Japanese now!", why: "「〜ようになった」は now を付けて「今は〜できる」。became to は ×。" },
       { situation: "「納豆、好きになってきた」", sentence: '___', options: ["I've started to like natto.", "I became to like natto.", "Natto became my like."], answer: "I've started to like natto.", full: "I've started to like natto.", why: "「好きになり始めた」と考えて start to。become to は ×。" },
       { situation: "レジで店員さんが。「お会計は3000円になります」", sentence: '___', options: ["That'll be 3,000 yen.", "It becomes 3,000 yen.", "Your bill is becoming 3,000 yen."], answer: "That'll be 3,000 yen.", full: "That'll be 3,000 yen.", why: "「それは3000円でしょう」と will で言う。お店の決まり文句。" },
       { situation: "「付き合って1年になるね」", sentence: '___', options: ["We've been together for a year.", "It becomes one year we are dating.", "Our dating became one year."], answer: "We've been together for a year.", full: "We've been together for a year.", why: "「1年間ずっと一緒にいる」と現在完了で言う。" },
@@ -2305,7 +2305,7 @@
           { key: "takes you to", kana: "テイクス ユー トゥ", kanaNote: '', label: "これに乗れば〜に行ける → 物 takes you to 〜", ja: "〜が…へ連れていく", nuance: "乗り物や道を主語にする。",
             ex: ["This bus takes you to Shibuya.", "このバスに乗れば渋谷に行けるよ。"], tone: "This road takes you to the beach.（この道を行けば海に出るよ）" },
           { key: "reminds me of", kana: "リマインズ ミー オヴ", kanaNote: '', label: "〜を見ると…を思い出す → 物 reminds me of 〜", ja: "〜が…を思い出させる", nuance: "思い出のきっかけを主語に。",
-            ex: ["This song reminds me of you.", "この曲を聞くと君を思い出す。"], tone: "This place reminds me of Germany.（ここドイツを思い出すね）" }
+            ex: ["This song reminds me of you.", "この曲を聞くと君を思い出す。"], tone: "This place reminds me of my hometown.（ここ、地元を思い出すね）" }
         ]
       },
       {
@@ -2669,7 +2669,7 @@
         note: 'How ＋ 形容詞 ＋ be動詞 ＋ 主語? の形で、どんな形容詞でも「どれくらい〜？」が作れる。',
         forms: [
           { key: 'How + 形容詞', kana: '', kanaNote: '', label: 'How ＋ 形容詞 ＋ is / was ＋ 主語?', ja: 'どれくらい〜？', nuance: '形容詞を How のすぐ後ろへ。is / was は主語の前。',
-            ex: ['How tall are you?', '身長はどれくらい？'], tone: 'How crowded was the restaurant?（お店、どれくらい混んでた？）／How cold is it in Germany now?（今ドイツはどれくらい寒い？）' },
+            ex: ['How tall are you?', '身長はどれくらい？'], tone: 'How crowded was the restaurant?（お店、どれくらい混んでた？）／How cold is it there now?（そっちは今どれくらい寒い？）' },
           { key: 'How well', kana: 'ハウ ウェル', kanaNote: '', label: 'How well do you ～?', ja: 'どれくらい上手に・よく？', nuance: 'well は good の副詞。動詞の上手さ・よさを聞く。',
             ex: ['How well do you speak Japanese?', 'どれくらい日本語を話せる？'], tone: '' }
         ]

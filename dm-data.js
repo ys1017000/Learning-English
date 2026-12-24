@@ -1,11 +1,12 @@
-/* DMノートの内容データ（相手のDMの英語の傾向）
+/* DMノートの内容データ（メッセージの英語でよく使う型）
+   ★このファイルは公開される。実在の人の名前・日付・体調・予定・場所・出来事や、届いた文そのものは書かない。型と一般的な例だけを書く
    - PATTERNS: DMの中から自動で見つける「型」。re は正規表現の文字列（小文字・アポストロフィは ' に統一してから照合）
-       k: 'form'＝よく使う型 / 'de'＝ドイツ語っぽい言い方 / 'word'＝単語・語彙
+       k: 'form'＝よく使う型 / 'de'＝母語の影響が出やすい言い方 / 'word'＝単語・語彙
        say: [英語, 日本語] … 💾でマイ単語に入れるときの形（無い型は保存ボタンを出さない）
        scene: 返信のヒント（SCENES）につなげる場面
    - SCENES: 見つかった型から出す「返信のヒント」
-   - NOTES: DMを分析したときのメモ（新しいものを先頭に）
-   新しいDMを分析したら、ここに型・返信例・メモを足していく。 */
+   - NOTES: よく使う型の一般的なメモ
+   足すときは、型・返信例・メモを一般的な形にしてから入れる。 */
 (function () {
   var DAY = '(monday|tuesday|wednesday|thursday|friday|saturday|sunday)';
 
@@ -21,7 +22,7 @@
       en: "I'm sorry for letting you know so late.", ja: '連絡が遅くなってごめんね', note: '直前の予定変更・キャンセルの前置き。let you know＝知らせる。',
       say: ["I'm sorry for letting you know so late.", '連絡が遅くなってごめんね。（直前のキャンセル・変更のときに）'] },
     { id: 'really_sorry', k: 'form', scene: 'apology', re: "(i'?m|i am) (really |so |very )?sorry",
-      en: "I'm really sorry!", ja: '本当にごめんね', note: '1通の中で最初と最後の2回謝ることがある。丁寧に謝るタイプ。' },
+      en: "I'm really sorry!", ja: '本当にごめんね', note: '最初と最後の2回謝ると、ていねいな印象になる。' },
     { id: 'would_have_liked', k: 'form', scene: 'missed', re: "would('ve| have) (liked|loved) to",
       en: 'I would have liked to ...', ja: '〜したかったのに（残念）', note: 'できなかったことへの残念な気持ち。文法ノートの would\'ve と同じ形。',
       say: ['I would have liked to come.', '行きたかったんだけどね。（I would have liked to ～：～したかったんだけどね）'] },
@@ -30,19 +31,19 @@
     { id: 'getting_much', k: 'form', scene: 'busy', re: "getting (a little |a bit |a little bit |too )*much",
       en: "It's getting a little bit much.", ja: 'ちょっと手いっぱい', note: '忙しさ・しんどさを軽く伝える言い方。' },
     { id: 'keep_working', k: 'form', scene: 'busy', re: 'keep working on',
-      en: 'keep working on ...', ja: '〜を続けてやる', note: '課題やプレゼンの話でよく出る。' },
+      en: 'keep working on ...', ja: '〜を続けてやる', note: '課題や仕事の話でよく出る。' },
     { id: 'otherwise', k: 'form', scene: 'busy', re: '\\botherwise\\b',
       en: 'otherwise ...', ja: 'そうしないと〜', note: '理由のあとに「じゃないと〜」と足す。' },
     { id: 'on_time', k: 'form', scene: 'busy', re: '(finish|make it|be there|get there).{0,20}on time',
       en: 'finish on time', ja: '間に合う', note: 'on time＝時間どおりに。can\'t finish on time＝間に合わない。',
       say: ["I can't finish it on time.", '間に合わない。（on time：時間どおりに）'] },
     { id: 'worst_over', k: 'form', scene: 'busy', re: 'worst part.{0,40}\\bover\\b',
-      en: 'The worst part is over.', ja: '一番大変なところは終わった', note: '「〜が終わったら会える」の流れで使っている。',
+      en: 'The worst part is over.', ja: '一番大変なところは終わった', note: '忙しさが一段落したときに使う。',
       say: ['The worst part is over.', '一番大変なところは終わった。'] },
     { id: 'assignment', k: 'word', scene: 'busy', re: '\\b(assignments?|homework|presentations?|exams?)\\b',
       en: 'assignments / presentations', ja: '課題・プレゼン', note: '学校の話題。assignment は数えられる（two more assignments）。homework は数えない。' },
     { id: 'day_trip', k: 'word', re: '\\bday ?trip\\b',
-      en: 'day trip', ja: '日帰り旅行', note: '英語では day trip と2語が普通（ドイツ語は Tagesausflug と1語）。',
+      en: 'day trip', ja: '日帰り旅行', note: '英語では day trip と2語が普通。',
       say: ['I have a day trip on Saturday.', '土曜日は日帰り旅行がある。（day trip：日帰り旅行）'] },
 
     // ---- 誘う・代わりの提案 ----
@@ -64,7 +65,7 @@
     { id: 'glad_happy', k: 'form', scene: 'feeling', re: "(i'?m|i am|i was) (so |really )?(glad|happy)",
       en: "I'm so glad / happy ...", ja: 'うれしい', note: '' },
 
-    // ---- 近況・気遣い・移動（2通目 11/7 から） ----
+    // ---- 近況・気遣い・移動 ----
     { id: 'stressful', k: 'form', scene: 'busy', re: '\\bstressful\\b',
       en: 'It was really stressful.', ja: 'すごく大変だった・ストレスだった', note: '忙しさを伝える定番。stressful は「（物事が）ストレスになる」、stressed は「（人が）ストレスを感じている」。',
       say: ['The last few days have been really stressful.', 'ここ数日、本当に大変だった。（The last few days have been ～：ここ数日ずっと～）'] },
@@ -105,31 +106,31 @@
     { id: 'lets_meet_day', k: 'form', scene: 'invite', re: "let'?s meet (on )?" + DAY,
       en: "Let's meet Thursday night!", ja: '木曜の夜に会おうね', note: '曜日の前の on は会話では省略されることが多い。',
       say: ["Let's meet Thursday night!", '木曜の夜に会おうね！'] },
-    // ---- ドイツ語っぽい言い方（意味が分かればOK。まねしなくてよい） ----
+    // ---- 母語の影響が出やすい言い方（意味が分かればOK。まねしなくてよい） ----
     { id: 'have_still', k: 'de', re: '\\bi have still\\b',
-      en: 'I have still ...', ja: 'まだ〜がある', note: 'ドイツ語の ich habe noch の語順。英語では I still have ...（still は have の前）。' },
+      en: 'I have still ...', ja: 'まだ〜がある', note: '語順に注意。英語では I still have ...（still は have の前）。' },
     { id: 'the_last_days', k: 'de', re: '\\bthe last days\\b(?! were)',
-      en: 'the last days', ja: 'ここ数日', note: 'ドイツ語の die letzten Tage。英語では the last few days。' },
+      en: 'the last days', ja: 'ここ数日', note: '英語では the last few days。' },
     { id: 'last_days_were', k: 'de', re: '\\bthe last (few |couple of )?(days|weeks) were\\b',
-      en: 'The last days were ...', ja: 'ここ数日は〜だった（＝The last few days have been ...）', note: 'ドイツ語の Die letzten Tage waren ... の形。英語では今につながるので現在完了 have been、days の前に few を入れるのが普通。' },
+      en: 'The last days were ...', ja: 'ここ数日は〜だった（＝The last few days have been ...）', note: '英語では今につながるので現在完了 have been、days の前に few を入れるのが普通。' },
     { id: 'for_university', k: 'de', re: '\\bfor (the )?university\\b',
-      en: 'for university', ja: '大学の（課題）（＝for school / for uni）', note: 'ドイツ語の für die Uni から。アメリカ英語では for school、イギリス英語では for uni がよく使われる。' },
+      en: 'for university', ja: '大学の（課題）（＝for school / for uni）', note: 'アメリカ英語では for school、イギリス英語では for uni がよく使われる。' },
     { id: 'in_the_moment', k: 'de', re: '\\bin the moment\\b',
-      en: 'in the moment', ja: '今のところ（＝at the moment / right now）', note: 'ドイツ語の im Moment をそのまま訳した形。英語では at the moment が普通。' },
+      en: 'in the moment', ja: '今のところ（＝at the moment / right now）', note: '英語では「今のところ」は at the moment が普通。' },
     { id: 'next_week_day', k: 'de', re: 'next week ' + DAY,
-      en: 'next week Thursday', ja: '来週の木曜（＝next Thursday）', note: 'ドイツ語の nächste Woche Donnerstag の語順。英語では next Thursday / Thursday next week。' },
+      en: 'next week Thursday', ja: '来週の木曜（＝next Thursday）', note: '英語では next Thursday / Thursday next week。' },
     { id: 'until_day', k: 'de', re: '\\buntil (' + DAY.slice(1, -1) + '|tomorrow|next week)\\b',
-      en: 'until Tuesday', ja: '火曜まで（締切の意味なら by Tuesday）', note: 'ドイツ語の bis は「〜まで（ずっと）」と「〜までに（締切）」の両方。英語では締切なら by を使う。' },
+      en: 'until Tuesday', ja: '火曜まで（締切の意味なら by Tuesday）', note: 'until は「〜まで（ずっと）」、by は「〜までに（締切）」。締切なら by を使う。' },
     { id: 'since_years', k: 'de', re: '\\bsince \\d+ (years?|months?|weeks?|days?)\\b',
-      en: 'since 3 years', ja: '3年前から（＝for 3 years）', note: 'ドイツ語の seit の影響。英語では期間には for を使う。' },
+      en: 'since 3 years', ja: '3年前から（＝for 3 years）', note: '英語では期間には for を使う。' },
     { id: 'make_photo', k: 'de', re: '\\bmak(e|ing) (a |some )?(photos?|pictures?)\\b',
-      en: 'make a photo', ja: '写真を撮る（＝take a photo）', note: 'ドイツ語の ein Foto machen から。英語では take a photo。' },
+      en: 'make a photo', ja: '写真を撮る（＝take a photo）', note: '英語では take a photo。' },
     { id: 'handy', k: 'de', re: '\\bhandy\\b',
-      en: 'handy', ja: 'スマホ（＝phone）', note: 'ドイツ語でスマホは Handy。英語の handy は「便利な」なので文脈で判断。' },
+      en: 'handy', ja: 'スマホ（＝phone）', note: 'スマホを handy と呼ぶ言語もある。英語の handy は「便利な」。' },
     { id: 'eventually', k: 'de', re: '\\beventually\\b',
-      en: 'eventually', ja: 'もしかしたら？（文脈で判断）', note: 'ドイツ語の eventuell は「もしかしたら」。英語の eventually は「最終的に」。どちらの意味か文脈で確認。' },
+      en: 'eventually', ja: 'もしかしたら？（文脈で判断）', note: '英語の eventually は「最終的に」。「もしかしたら」のつもりで使う人もいるので、文脈で確認。' },
     { id: 'anyways', k: 'word', re: '\\banyways\\b',
-      en: 'anyways', ja: 'どっちみち・とにかく（＝anyway）', note: 'anyway のくだけた言い方。アメリカの話し言葉に多い（アメリカ留学の影響かも）。自分で書くときは anyway でOK。' },
+      en: 'anyways', ja: 'どっちみち・とにかく（＝anyway）', note: 'anyway のくだけた言い方。アメリカの話し言葉に多い。自分で書くときは anyway でOK。' },
     { id: 'should_together', k: 'form', scene: 'invite', re: "\\bwe should (eat|go|try|do|meet|get)",
       en: 'We should eat it together!', ja: '一緒に食べようよ！（should＝〜しよう・提案）', note: 'should は「〜すべき」ではなく、ここでは軽い提案。乗り気のサイン。',
       say: ['We should try it together!', '一緒に試してみようよ！（We should ～：〜しようよ）'] },
@@ -137,20 +138,20 @@
       en: 'I told myself I need to do it.', ja: 'やらなきゃって自分に言い聞かせた', note: 'tell myself＝自分に言い聞かせる。迷ったけど決めた話で出てくる。',
       say: ['I told myself I need to do it.', 'やらなきゃって自分に言い聞かせた。（tell myself：自分に言い聞かせる）'] },
     { id: 'how_x_work', k: 'form', re: "\\bhow (\\w+ ){1,2}work\\b",
-      en: 'how auditions work', ja: 'オーディションがどういうものか（どう進むのか）', note: 'how ～ work＝〜の仕組み・どう進むのか。how it works（仕組み）もよく使う。' },
+      en: 'how interviews work', ja: '面接がどういうものか（どう進むのか）', note: 'how ～ work＝〜の仕組み・どう進むのか。how it works（仕組み）もよく使う。' },
     { id: 'didnt_take_me', k: 'form', scene: 'tough', re: "\\b(didn'?t|did not) (take|pick|choose|select) me\\b",
       en: "They didn't take me.", ja: '選ばれなかった（落ちた）', note: 'take / pick / choose / select ＋ me で「選ばれる・受かる」。' },
     { id: 'free_day_night', k: 'form', scene: 'invite', re: "\\bi'?m free (this |next )?" + DAY.slice(0, -1) + ")",
-      en: "I'm free this Thursday night!", ja: '今週の木曜の夜は空いてるよ！', note: '自分から空いている日を出してくれている＝会いたいサイン。' },
-    // ---- 11/30 大事な話（正直に話すこと・クリスマスの意味） ----
+      en: "I'm free this Thursday night!", ja: '今週の木曜の夜は空いてるよ！', note: '自分から空いている日を出す言い方。' },
+    // ---- 大事な話（正直に話すこと） ----
     { id: 'all_the_way', k: 'form', scene: 'thanks', re: "\\ball the way\\b",
       en: 'Thank you for coming all the way to meet me!', ja: 'わざわざ（遠くから）会いに来てくれてありがとう！', note: 'all the way＝わざわざ遠くから。来てくれたことへの感謝の定番。',
       say: ['Thank you for coming all the way to meet me!', 'わざわざ会いに来てくれてありがとう！（all the way：わざわざ遠くから）'] },
     { id: 'honest_open', k: 'form', scene: 'serious', re: "\\b(honestly and openly|open and honest|openly and honestly)\\b",
-      en: 'talk honestly and openly about everything', ja: '何でも正直にオープンに話す', note: 'マルちゃんがいちばん大事にしていること。気持ちは推測させず、言葉にしてほしい。',
+      en: 'talk honestly and openly about everything', ja: '何でも正直にオープンに話す', note: '気持ちを推測させず、言葉にして伝え合おう、という話でよく使う。',
       say: ["I think it's important that we can talk honestly and openly about everything.", '何でも正直にオープンに話せることが大事だと思う。（it\'s important that ～）'] },
     { id: 'have_to_guess', k: 'form', scene: 'serious', re: "\\bhave to guess\\b",
-      en: 'I have to guess what the other person is thinking', ja: '相手が何を考えているか推測しなければならない', note: '「察して」は苦手、という気持ち。日本の「言わなくても分かる」とは逆の感覚。',
+      en: 'I have to guess what the other person is thinking', ja: '相手が何を考えているか推測しなければならない', note: '「察して」とは逆の感覚を伝えるときに。',
       say: ["I don't want you to have to guess what I'm thinking.", '私が何を考えているか、あなたに推測させたくない。'] },
     { id: 'in_my_culture', k: 'form', scene: 'serious', re: "\\bin my culture\\b|\\bwe tend to\\b",
       en: 'In my culture, we tend to communicate directly.', ja: '私の文化では、率直に伝える傾向がある', note: 'tend to＝〜しがち・〜する傾向がある。文化の違いを話すときの型。',
@@ -168,24 +169,24 @@
       en: 'I completely understand ... However, I would also like you to understand ...', ja: '〜はよく分かる。でも、〜も分かってほしい', note: 'まず相手の気持ちを認めてから、自分の考えを伝える型。話し合いでそのまま使える。',
       say: ['I completely understand how you feel. However, I would also like you to understand my side.', 'あなたの気持ちはよく分かる。でも、私の側のことも分かってほしい。'] },
     { id: 'rather_than', k: 'form', re: "\\brather than\\b",
-      en: 'Rather than being a romantic occasion, it is a family tradition.', ja: 'ロマンチックなイベントというより、家族の伝統', note: 'A rather than B＝BというよりA。',
-      say: ["For me, Christmas is more about family rather than romance.", '私にとってクリスマスは、恋人より家族の日なんだ。（rather than：〜というより）'] },
+      en: 'Rather than being a competition, it is a game for fun.', ja: '勝負というより、楽しむためのゲーム', note: 'A rather than B＝BというよりA。',
+      say: ["For me, it's about having fun rather than winning.", '私にとっては、勝つことより楽しむこと。（rather than：〜というより）'] },
     { id: 'seriously_considered', k: 'form', re: "\\b(seriously )?considered (going|doing|not|\\w+ing)\\b",
-      en: 'I seriously considered going back.', ja: '帰ることを本気で考えた', note: 'consider ～ing＝〜しようか考える。11/17 の considered not going と同じ型。',
-      say: ['I seriously considered going back.', '帰ろうか本気で考えた。（consider ～ing）'] },
+      en: 'I seriously considered changing jobs.', ja: '転職を本気で考えた', note: 'consider ～ing＝〜しようか考える。',
+      say: ['I seriously considered changing jobs.', '転職しようか本気で考えた。（consider ～ing）'] },
     { id: 'would_rather', k: 'form', re: "\\bi'?d rather\\b|\\bi would rather\\b",
-      en: "I would rather spend Christmas back home.", ja: 'クリスマスはむしろ故郷で過ごしたい', note: 'would rather＝（どちらかなら）むしろ〜したい。back home＝故郷で・実家で。',
+      en: "I would rather spend the weekend at home.", ja: '週末はむしろ家で過ごしたい', note: 'would rather＝（どちらかなら）むしろ〜したい。',
       say: ["I'd rather stay home tonight.", '今夜はむしろ家にいたいな。（would rather）'] },
     { id: 'doesnt_feel_right', k: 'form', re: "\\bdoesn'?t feel right\\b",
-      en: "Being away during this time just doesn't feel right to me.", ja: 'この時期に離れているのは、しっくりこない', note: 'doesn\'t feel right＝しっくりこない・違和感がある。主語は「〜すること」（Being away ...）。',
+      en: "Leaving without saying goodbye just doesn't feel right to me.", ja: 'あいさつなしで帰るのは、しっくりこない', note: 'doesn\'t feel right＝しっくりこない・違和感がある。主語は「〜すること」（Leaving ...）。',
       say: ["It just doesn't feel right.", 'なんだかしっくりこない。'] },
     { id: 'means_so_much', k: 'form', scene: 'serious', re: "\\bmeans? (so much|a lot) to me\\b",
-      en: 'It means so much to me that my friend is coming.', ja: '友達が来てくれることは、私にとってすごく大きな意味がある', note: 'It means so much to me that ～＝〜が本当にうれしい・大切。',
+      en: 'It means so much to me that you came.', ja: '来てくれたことは、私にとってすごく大きな意味がある', note: 'It means so much to me that ～＝〜が本当にうれしい・大切。',
       say: ['It means so much to me that you explained it.', '説明してくれたことが、すごくうれしい。'] },
     { id: 'specifically', k: 'word', re: "\\bspecifically\\b",
-      en: 'He is coming here specifically to visit me.', ja: 'わざわざ私に会うために来てくれる', note: 'specifically＝特に・まさに〜のために。all the way と同じく「わざわざ」の気持ち。' },
+      en: 'I came here specifically to try this cake.', ja: 'このケーキを食べるために、わざわざ来た', note: 'specifically＝特に・まさに〜のために。all the way と同じく「わざわざ」の気持ち。' },
     { id: 'disrespectful', k: 'word', re: "\\bdisrespectful\\b",
-      en: 'I would feel incredibly disrespectful towards him.', ja: '彼に対してすごく失礼だと感じる', note: 'disrespectful＝失礼な。would feel ＝（もしそうしたら）〜と感じるだろう。' },
+      en: 'It would feel disrespectful to leave early.', ja: '早く帰るのは失礼な気がする', note: 'disrespectful＝失礼な。would feel ＝（もしそうしたら）〜と感じるだろう。' },
     { id: 'my_perspective', k: 'form', scene: 'serious', re: "\\bmy perspective\\b|\\bhelps? you understand\\b",
       en: 'I hope this helps you understand my perspective.', ja: 'これで私の考えが少し伝わるといいな', note: 'perspective＝見方・立場。説明のしめくくりの一文。',
       say: ['I hope this helps you understand my perspective.', 'これで私の考えが伝わるといいな。'] },
@@ -193,21 +194,21 @@
       en: "I felt that I hadn't fully expressed my feelings.", ja: '気持ちを十分に伝えきれていなかったと感じた', note: 'hadn\'t expressed＝（その時までに）伝えていなかった。後から補足するときの言い方。',
       say: ["I don't think I fully expressed my feelings.", '気持ちを十分に伝えられなかった気がする。'] },
     { id: 'in_the_recent_years', k: 'de', re: "\\bin the recent years\\b",
-      en: 'in the recent years', ja: '近年（自然な英語は in recent years）', note: 'ドイツ語の in den letzten Jahren から the が入りやすい。読めればOK。' },
+      en: 'in the recent years', ja: '近年（自然な英語は in recent years）', note: 'the が入りやすいところ。読めればOK。' },
     { id: 'towards_him', k: 'de', re: "\\btowards (him|her|you|me)\\b",
-      en: 'towards him', ja: '彼に対して（アメリカ英語なら toward）', note: 'towards はイギリス英語寄り。ドイツの学校英語はイギリス式が多い。' },
-    // ---- 12/1・12/2 週末の写真・出張のねぎらい ----
+      en: 'towards him', ja: '彼に対して（アメリカ英語なら toward）', note: 'towards はイギリス英語寄り。' },
+    // ---- 週末の写真・旅行のねぎらい ----
     { id: 'enjoy_your', k: 'form', scene: 'travel', re: "\\benjoy your \\w+",
-      en: 'Enjoy your business trip in Osaka!', ja: '大阪出張楽しんでね！', note: 'Enjoy your ＋名詞！＝〜を楽しんでね。出かける相手への定番。',
+      en: 'Enjoy your trip!', ja: '旅行楽しんでね！', note: 'Enjoy your ＋名詞！＝〜を楽しんでね。出かける相手への定番。',
       say: ['Enjoy your weekend!', '週末楽しんでね！'] },
     { id: 'tell_me_everything', k: 'form', scene: 'enjoyed', re: "\\btell me everything\\b",
-      en: 'Tell me everything about it later!', ja: 'あとで全部聞かせてね！', note: '相手の話を楽しみにしている気持ち。マルちゃんは after で終えたが、英語では later／afterwards。',
+      en: 'Tell me everything about it later!', ja: 'あとで全部聞かせてね！', note: '相手の話を楽しみにしている気持ち。文の最後は after ではなく later／afterwards。',
       say: ['Tell me everything about it later!', 'あとで全部聞かせてね！'] },
     { id: 'pictures_of', k: 'form', scene: 'enjoyed', re: "\\b(these are )?(some )?pictures of\\b",
       en: 'These are some pictures of my weekend.', ja: 'これ、週末の写真だよ', note: '写真を送るときのひとこと。of のあとに「いつ・どこ」。',
       say: ['These are some pictures of my trip.', 'これ、旅行の写真だよ。'] },
     { id: 'glad_went_well', k: 'form', scene: 'thanks', re: "\\bglad (that )?everything went well\\b|\\bwent well\\b",
-      en: "I'm glad everything went well on your trip!", ja: '出張がうまくいってよかったね！', note: 'went well＝うまくいった。I\'m glad ＋文でねぎらう。',
+      en: "I'm glad everything went well on your trip!", ja: '旅行がうまくいってよかったね！', note: 'went well＝うまくいった。I\'m glad ＋文でねぎらう。',
       say: ["I'm glad everything went well!", '全部うまくいってよかったね！'] },
     { id: 'im_sure_happy', k: 'form', scene: 'busy', re: "\\bi'?m sure (the |they |he |she |you )",
       en: "I'm sure the clients were happy with your work!", ja: 'きっとお客さんも満足してたよ！', note: 'I\'m sure ～＝きっと〜だよ。相手をはげます・ほめるときの型。',
@@ -216,32 +217,32 @@
       en: "I'm excited for the souvenirs!", ja: 'お土産楽しみ！', note: 'excited for ＋名詞／excited to ＋動詞。',
       say: ["I'm excited for our date!", 'デート楽しみ！'] },
     { id: 'so_much_fun_ing', k: 'form', scene: 'enjoyed', re: "\\bso+ much fun\\b",
-      en: 'It was soo much fun shooting!!', ja: '撃つのすごく楽しかった！！', note: 'It was so much fun ～ing＝〜するのがすごく楽しかった。soo は気持ちの強さ。',
+      en: 'It was soo much fun skating!!', ja: 'スケートすごく楽しかった！！', note: 'It was so much fun ～ing＝〜するのがすごく楽しかった。soo は気持ちの強さ。',
       say: ['It was so much fun talking with you!', '話せてすごく楽しかった！'] },
     { id: 'need_to_go_again', k: 'form', scene: 'enjoyed', re: "\\bneed to go (there )?again\\b",
       en: 'I need to go again!!', ja: 'また行かなきゃ！！', note: 'need to ＝〜しなきゃ。楽しかったことを強調する言い方。',
       say: ['We need to go again!', 'また行かなきゃね！'] },
     { id: 'tell_me_what_you_think', k: 'form', scene: 'serious', re: "\\btell me what you think\\b",
-      en: 'Yes, please tell me what you think!', ja: 'うん、どう思うか聞かせてね！', note: '考えを聞きたいときの型。11/30 の「正直に話してほしい」とつながる。',
+      en: 'Yes, please tell me what you think!', ja: 'うん、どう思うか聞かせてね！', note: '考えを聞きたいときの型。',
       say: ['Please tell me what you think.', 'どう思うか聞かせてね。'] },
     { id: 'after_end', k: 'de', re: "\\babout it after[!.]",
-      en: 'Tell me everything about it after!', ja: 'あとで（自然な英語は later / afterwards）', note: 'ドイツ語 danach（そのあとで）の感覚。after は文の最後に単独ではあまり使わない。' },
+      en: 'Tell me everything about it after!', ja: 'あとで（自然な英語は later / afterwards）', note: 'after は文の最後に単独ではあまり使わない。' },
     { id: 'quick_adverb', k: 'de', re: "\\bfalling of+ too quick\\b|\\btoo quick[.!]",
-      en: 'The leaves are falling of too quick.', ja: '葉っぱが落ちるのが早すぎる（自然な英語は falling off too quickly）', note: '動きを説明するときは quickly（副詞）。話し言葉では quick もよく聞く。of は off の打ち間違い。' },
+      en: 'too quick', ja: '早すぎる（動きの説明なら too quickly が自然）', note: '動きを説明するときは quickly（副詞）。話し言葉では quick もよく聞く。' },
     { id: 'didnt_quite_understand', k: 'form', scene: 'unclear', re: "\\bdidn'?t quite understand\\b",
-      en: "Hey, I didn't quite understand what you just said in English!", ja: '今、英語で言ったことがよく分からなかった！', note: 'マルちゃんが「分からなかったらこう言ってね」と書いてくれた文。not quite＝あまり〜ない（やわらかい言い方）。',
+      en: "Hey, I didn't quite understand what you just said in English!", ja: '今、英語で言ったことがよく分からなかった！', note: '分からなかったときに使える文。not quite＝あまり〜ない（やわらかい言い方）。',
       say: ["I didn't quite understand what you just said.", '今言ったこと、よく分からなかった。'] },
     { id: 'appreciate_if', k: 'form', scene: 'unclear', re: "\\b(would|'d) (really )?appreciate it if\\b",
       en: "I would really appreciate it if you didn't just say “I understand.”", ja: '「分かった」とだけ言わないでくれたら、本当にうれしい', note: "I'd appreciate it if ～（過去形）＝〜してくれるとありがたい。ていねいなお願いの型。",
       say: ["I'd really appreciate it if you told me honestly.", '正直に言ってくれたら本当にうれしい。'] },
     { id: 'much_rather', k: 'form', scene: 'unclear', re: "\\b(would|'d) much rather\\b",
-      en: 'I would much rather explain myself again than have misunderstandings.', ja: '誤解したままより、何度でも説明し直したい', note: 'would much rather A than B＝BよりAのほうがずっといい。11/30 の would rather の強め。',
+      en: 'I would much rather explain myself again than have misunderstandings.', ja: '誤解したままより、何度でも説明し直したい', note: 'would much rather A than B＝BよりAのほうがずっといい。would rather の強め。',
       say: ["I'd much rather explain it again.", '何度でも説明し直したい。'] },
     { id: 'read_between_lines', k: 'form', scene: 'unclear', re: "\\bread between the lines\\b",
-      en: "You don't need to read between the lines.", ja: '行間を読まなくていいよ', note: '日本語の「察する」に近い。マルちゃんは「言葉どおりに受け取って」と言っている。',
+      en: "You don't need to read between the lines.", ja: '行間を読まなくていいよ', note: '日本語の「察する」に近い。「言葉どおりに受け取って」と伝えるときに。',
       say: ["You don't need to read between the lines.", '行間を読まなくていいよ。'] },
     { id: 'mean_what_i_say', k: 'form', scene: 'serious', re: "\\bmean what i say\\b",
-      en: 'I genuinely mean what I say.', ja: '本当に思ったことをそのまま言ってる', note: 'mean＝本気でそう言う。genuinely はマルちゃんがよく使う副詞。',
+      en: 'I genuinely mean what I say.', ja: '本当に思ったことをそのまま言ってる', note: 'mean＝本気でそう言う。genuinely＝心から。',
       say: ['I genuinely mean what I say.', '本当に思ったことをそのまま言ってるよ。'] },
     { id: 'small_clarification', k: 'form', scene: 'unclear', re: "\\b(small|quick) clarification\\b",
       en: 'Just a small clarification: ～', ja: 'ちょっと補足だけど：〜', note: 'clarification＝はっきりさせること。説明を足すときの書き出し。',
@@ -259,7 +260,7 @@
       en: "I'm still struggling with this, to be honest.", ja: '正直、まだこのことで悩んでる', note: 'struggle with ～＝〜で苦労する・悩む。',
       say: ["I'm still struggling with it, to be honest.", '正直、まだそのことで悩んでる。'] },
     { id: 'figure_out_whether', k: 'form', scene: 'serious', re: "\\bfigure (it |this )?out\\b",
-      en: "I'm still trying to figure out whether ～", ja: '〜かどうか、まだ考えているところ', note: 'figure out＝考えて答えを出す。マルちゃんが何度も使った。',
+      en: "I'm still trying to figure out whether ～", ja: '〜かどうか、まだ考えているところ', note: 'figure out＝考えて答えを出す。',
       say: ["I'm still trying to figure it out.", 'まだ考えているところ。'] },
     { id: 'put_into_words', k: 'form', scene: 'serious', re: "\\bput (it |this )?into words\\b",
       en: 'This is something I find really difficult to put into words.', ja: 'これは言葉にするのが本当に難しい', note: 'put into words＝言葉にする。',
@@ -274,13 +275,13 @@
       en: 'It feels like a bit of a dilemma.', ja: 'ちょっとジレンマみたいな感じ', note: 'a bit of a ～＝ちょっと〜な感じ。',
       say: ['It feels like a bit of a dilemma.', 'ちょっとジレンマみたいな感じ。'] },
     { id: 'one_wavelength', k: 'de', re: "\\bon one wa(i)?ve ?length\\b",
-      en: 'We have to be on one wavelength.', ja: '同じ波長でいないと（自然な英語は on the same wavelength）', note: 'ドイツ語 auf einer Wellenlänge sein（ひとつの波長の上に）の直訳。waive は wave の打ち間違い。' },
+      en: 'We have to be on one wavelength.', ja: '同じ波長でいないと（自然な英語は on the same wavelength）', note: '英語では same を使う。' },
     { id: 'logic_thing', k: 'de', re: "\\ba (very )?logic thing\\b",
-      en: "It's to be honest a very logic thing.", ja: '正直、すごく当たり前のこと（自然な英語は To be honest, it\'s a very logical thing.）', note: 'ドイツ語 logisch は形容詞なので logic（名詞）と混ざりやすい。to be honest を文の途中に入れるのもドイツ語の語順。' },
+      en: 'a logic thing', ja: '当たり前のこと（自然な英語は a logical thing）', note: 'logic は名詞、logical は形容詞。混ざりやすいので注意。' },
     { id: 'no_backshift', k: 'de', re: "\\bi thought we are\\b",
-      en: 'I thought we are just friends.', ja: 'ただの友達だと思ってた（自然な英語は I thought we were ～）', note: 'ドイツ語では時制をそろえないことがある。英語では thought のあとは were にそろえる。' },
+      en: 'I thought we are late.', ja: '遅刻だと思った（自然な英語は I thought we were ～）', note: '英語では thought のあとは were にそろえる。' },
     { id: 'adj_as_adverb', k: 'de', re: "\\bstarted a little bit confusing\\b",
-      en: 'This whole thing started a little bit confusing.', ja: '始まり方がちょっと曖昧だった（自然な英語は started in a confusing way / was a bit confusing from the start）', note: 'ドイツ語は形容詞と副詞が同じ形。quick（＝quickly）と同じパターン。' },
+      en: 'It started a little bit confusing.', ja: '最初がちょっと分かりにくかった（自然な英語は It was a bit confusing at first.）', note: '形容詞と副詞が混ざりやすいところ。quick（＝quickly）と同じパターン。' },
     { id: 'in_advance', k: 'form', scene: 'sick', re: "\\bin advance\\b",
       en: 'I just wanna let you know in advance ～', ja: '前もって伝えておきたくて', note: 'in advance＝前もって。予定が変わりそうなときの書き出し。wanna は want to のくだけた形。',
       say: ['I just want to let you know in advance.', '前もって伝えておきたくて。'] },
@@ -288,7 +289,7 @@
       en: "Please don't think I'm saying that because I don't wanna meet you!", ja: '会いたくないから言ってるって思わないでね！', note: '誤解されないように先に言っておく型。Please don\'t think ～ because …',
       say: ["Please don't think I'm saying that because I don't want to.", '嫌だから言ってるって思わないでね。'] },
     { id: 'its_best_if', k: 'form', scene: 'cancel', re: "\\bit'?s best if\\b",
-      en: "I'm sorry, I think it's best if I rest tomorrow night!", ja: 'ごめんね、明日の夜は休んだほうがいいと思う', note: "it's best if ～＝〜するのが一番いい。やわらかく断るときに使える。",
+      en: "I think it's best if we leave now.", ja: '今出たほうがいいと思う', note: "it's best if ～＝〜するのが一番いい。やわらかく断るときに使える。",
       say: ["I think it's best if I rest tonight.", '今夜は休んだほうがいいと思う。'] },
     { id: 'reply_to_previous', k: 'form', scene: 'serious', re: "\\b(a )?reply to your (previous|last) message\\b",
       en: 'A reply to your previous message:', ja: '前のメッセージへの返事だよ', note: '話題を切り替えて、前の長文に答えるときの書き出し。',
@@ -297,16 +298,16 @@
       en: "I don't mean to sound rude, but ～", ja: '失礼なことを言いたいわけじゃないんだけど、〜', note: '言いにくいことの前に置くクッション。',
       say: ["I don't mean to sound rude, but I see it differently.", '失礼なつもりはないけど、僕は違う見方をしてる。'] },
     { id: 'just_because', k: 'form', scene: 'serious', re: "\\bjust because\\b",
-      en: "Just because you are kind doesn't necessarily mean that everyone is.", ja: 'あなたが優しいからって、みんながそうとは限らない', note: 'Just because ～ doesn\'t mean …＝〜だからといって…とは限らない。',
+      en: "Just because it's expensive doesn't necessarily mean it's good.", ja: '高いからって、いいものとは限らない', note: 'Just because ～ doesn\'t mean …＝〜だからといって…とは限らない。',
       say: ["Just because it's hard doesn't mean it's impossible.", '難しいからって、無理とは限らない。'] },
     { id: 'any_less', k: 'form', scene: 'serious', re: "\\bany less\\b",
-      en: "It doesn't make them any less German or Japanese.", ja: 'だからといって、ドイツ人や日本人じゃなくなるわけじゃない', note: 'not any less ～＝少しも〜でなくなることはない。',
+      en: "It doesn't make it any less important.", ja: 'だからといって、大事じゃなくなるわけじゃない', note: 'not any less ～＝少しも〜でなくなることはない。',
       say: ["That doesn't make it any less important.", 'だからといって大事さは変わらない。'] },
     { id: 'mutually_exclusive', k: 'word', scene: 'serious', re: "\\bmutually exclusive\\b",
       en: 'They are not mutually exclusive.', ja: 'それは両立する（どちらか一方ではない）', note: 'mutually exclusive＝両立しない。not をつけて「両立できる」。',
       say: ["They're not mutually exclusive.", '両立できるよ。'] },
     { id: 'in_the_long_run', k: 'form', scene: 'serious', re: "\\bin the long run\\b",
-      en: 'whether we are truly compatible in the long run', ja: '長い目で見て本当に相性がいいのか', note: 'in the long run＝長い目で見ると。',
+      en: "It's cheaper in the long run.", ja: '長い目で見れば、そのほうが安い', note: 'in the long run＝長い目で見ると。',
       say: ["I think we'll be fine in the long run.", '長い目で見れば大丈夫だと思う。'] },
     { id: 'come_across', k: 'form', scene: 'serious', re: "\\bcom(e|ing) across\\b",
       en: "I don't really know how to explain this without it coming across the wrong way.", ja: '誤解されずにどう説明したらいいか分からない', note: 'come across＝（相手に）伝わる・受け取られる。',
@@ -315,7 +316,7 @@
       en: 'The closer I become to someone, the less I feel the need to ～', ja: '親しくなるほど、〜する必要を感じなくなる', note: 'the 比較級 ～, the 比較級 …＝〜するほど…。',
       say: ['The closer we get, the more relaxed I feel.', '仲良くなるほど、リラックスできる。'] },
     { id: 'didnt_had', k: 'de', re: "\\bdidn'?t had\\b",
-      en: "I just didn't had the time yet!", ja: 'まだ時間がなかっただけ（自然な英語は I just haven\'t had the time yet.）', note: "didn't のあとは原形 have。ドイツ語の過去形 hatte の感覚で had にしてしまう打ち間違い。" }
+      en: "I just didn't had the time yet!", ja: 'まだ時間がなかっただけ（自然な英語は I just haven\'t had the time yet.）', note: "didn't のあとは原形 have。" }
   ];
 
   var SCENES = [
@@ -361,9 +362,9 @@
       ["Sounds great! I'm looking forward to it.", 'いいね！楽しみにしてるね。'],
       ['Sure! What time is good for you?', 'もちろん！何時がいい？'] ] },
     { id: 'tough', emoji: '💪', label: 'がんばった・うまくいかなかった話を聞いたとき', replies: [
-      ["I'm so proud of you for going even though you were really anxious.", 'すごく不安だったのに、行ったのを本当に誇りに思うよ。'],
+      ["I'm so proud of you for trying.", '挑戦したのを本当に誇りに思うよ。'],
       ['That takes a lot of courage!', 'それって勇気がいることだよね！'],
-      ['Congrats on getting through your first audition!', '初オーディション、乗り切ってえらい！（get through：乗り切る）'],
+      ['Congrats on getting through your first interview!', '初めての面接、乗り切ってえらい！（get through：乗り切る）'],
       ['I hope you keep trying! I\'ll be cheering you on.', '挑戦し続けてね！応援してるよ。'] ] },
     { id: 'missed', emoji: '💭', label: '「会いたかった」と言われたとき', replies: [
       ['Me too! I wanted to see you too.', '私も！私も会いたかったよ。'],
@@ -373,14 +374,14 @@
       ['I miss you too.', '私も会いたいよ。'] ] },
     { id: 'serious', emoji: '🫶', label: '大事な話・自分の考えを説明されたとき', replies: [
       ['Thank you for explaining your feelings so honestly.', '気持ちを正直に説明してくれてありがとう。'],
-      ['Now I understand how important Christmas is to you.', 'クリスマスがどれだけ大事か、今はよく分かったよ。'],
+      ['Now I understand how important this is to you.', 'これがどれだけ大事か、今はよく分かったよ。'],
       ["I'll try to be more open and honest with you.", 'もっと素直に気持ちを話すようにするね。'],
       ["Sometimes it's hard for me to say what I feel in English.", '英語で気持ちを言うのが難しいときがあるんだ。'],
       ["If something bothers me, I'll tell you directly.", '何か気になったら、直接言うね。'],
-      ["I'm really glad your friend is coming to see you.", '友達が会いに来てくれて本当によかったね。'],
-      ["I'm sorry you couldn't go home this year.", '今年帰れなくて残念だったね。'],
+      ["I'm really glad you had fun with your friends.", '友達と楽しめて本当によかったね。'],
+      ["I'm sorry your plans didn't work out.", '予定がだめになって残念だったね。'],
       ['It means a lot that you told me.', '話してくれたことが、すごくうれしい。'],
-      ["Let's find some days for us in December.", '12月に二人の日を見つけよう。'],
+      ["Let's find a day that works for both of us.", '二人とも空いてる日を見つけよう。'],
       ['Thank you for being so patient with me.', 'いつも根気よく付き合ってくれてありがとう。'],
       ["Let me think about it, and I'll reply properly.", '少し考えさせて。ちゃんと返事するね。'] ] },
     { id: 'unclear', emoji: '🤔', label: 'よく分からなかったとき・確認したいとき', replies: [
@@ -402,93 +403,39 @@
   ];
 
   var NOTES = [
-    { d: '2026-12-10', title: '「明日は休むね」と、前のメッセージへの返事（価値観の話）', points: [
-      '体調が戻りきらず、予定を断る連絡：I\'m sorry, I think it\'s best if I rest ～! But we will see each other ～! と、断る → 代わりの日、の順。',
-      '続けて A reply to your previous message: と書き出して、前の長文に答える。',
-      '型：I don\'t mean to sound rude, but ～ / regardless of ～ / doesn\'t make them any less ～ / Just because ～ doesn\'t necessarily mean ～ / are not mutually exclusive / a considerable amount of effort / becoming increasingly unsure / in the long run / talk about all of this in person',
-      '「失礼なつもりはないけど」「必ずしもそうとは限らない」のように、はっきり言いつつクッションを入れる書き方。'
-    ] },
-    { d: '2026-12-08', title: '体調不良の連絡（木曜は会えないかも）', points: [
-      '流れ：体調が悪い → どうなるか分からない → 前もって伝えたい（うつしたくない）→ 良くなったら連絡する → 会いたくないからじゃないよ → 前のメッセージにもちゃんと返事するね。',
-      '型：I\'m not sure how it\'s going to develop / I just wanna let you know in advance / I don\'t wanna infect you / Please don\'t think I\'m saying that because ～',
-      'ドイツ語っぽい・打ち間違い：I just didn\'t had the time yet（＝haven\'t had）。',
-      'アプリでは返信の場面「体調が悪いと言われたとき」を新設。'
-    ] },
-    { d: '2026-12-06', title: '価値観は話題による・礼儀正しさの話', points: [
-      '流れ：違いについては一部賛成 → 社会への価値観は似ていてほしい → 食べ物や好みは違っていい → 礼儀正しさは、意識して相手に合わせている部分もある → 親しくなるほど自然体になる → まだそこまで気を許せていないかも。',
-      '型：I agree with you on some of the things / That shouldn\'t matter / without it coming across the wrong way / doesn\'t necessarily reflect / consciously adapt to / I hope this doesn\'t make me sound fake or insincere / The closer ～, the less ～ / I haven\'t quite reached that level of comfort / without overthinking',
-      '自分の返事（12/7ごろ）：It\'s really sincere of you to ～ / Just so you know, you don\'t have to be so polite with me / It\'s not that I\'m hiding them / I don\'t think we need to rush that / I\'m far from perfect / sound nice in theory'
-    ] },
-    { d: '2026-12-05', title: '自分からの返事（12月上旬の長文と追いDMへ）', points: [
-      '自分で書いた長文。マイ単語に〔DMの返信〕 DM 12月中旬（自分の文）として入れた。',
-      '型：Thank you for trying to meet me halfway / I got that wrong / instead of just nodding along / It\'s not that ～ / instead of making assumptions / I\'d like to add a little more context / I had mistakenly thought ～ / I couldn\'t bring myself to ask / Looking back, ～ / I ended up ～ing / Neither of us knows ～ / There\'s no guarantee ～ / in return'
-    ] },
-    { d: '2026-12-04', title: '「分からなかったら正直に言ってね」と、追いDMの質問', points: [
-      '流れ：同じことを何度か伝えている気がする → 分からないときは「分かった」で終わらせず正直に言ってほしい（何度でも説明したい）→ 言葉の裏を読まなくていい、思ったことをそのまま言っている → ドイツでは気持ちや関係をはっきり言葉にする文化 → でも人それぞれ。',
-      '追いDM（朝）：どんなことなら考えが違っても大丈夫？（話題による）／私のどんなところが好き？ と、具体的な答えを聞きたがる。',
-      '型：I would really appreciate it if ～ / I would much rather ～ than ～ / read between the lines / I genuinely mean what I say / It depends on the topic / One more thing I wonder about is ～ / What do you mean exactly?',
-      'アプリでは返信の場面「よく分からなかったとき・確認したいとき」を新設。分からないときに言う一言を練習しておく。'
-    ] },
-    { d: '2026-12-03', title: 'クリスマスイブの補足と、自分の気持ちを説明する長文', points: [
-      '補足：ドイツで特別なのは24日のイブ（教会・家族の食事・プレゼント）。25日を祝うのはアメリカなど。Just a small clarification: で書き始める。',
-      '長文は、言葉にしにくい気持ちを順番に説明する書き方：始まり → 感じていること → 自分にとって大切なこと → 迷っていること（dilemma）→ 伝わってるといいな。',
-      '型：give it a try / I\'m still struggling with ～ / figure out whether ～ / as honest and open as possible / put into words / I hope what I\'m trying to say makes sense.',
-      'ドイツ語っぽい・打ち間違い：a very logic thing（logical）、on one waive length（on the same wavelength）、I thought we are（were）、started a little bit confusing（形容詞を副詞の代わりに）、hight（height）、feminin（feminine）、know（now）。'
-    ] },
-    { d: '2026-12-03', title: '自分からの長文（クリスマス・お正月への返事）', points: [
-      '11/30 の「正直に話してほしい」に、自分で英語の長文で答えた（日本語訳つき）。推測し続けるのはしんどい → キャンプ以降、距離感が分からず思い込んでいた → これからは遠慮せず伝える → 説明へのお礼 → 日本のクリスマスとお正月 → 年末年始を勝手に楽しみにしていた（早とちり）→ 友達が来てよかった → 年越しのカウントダウン花火の提案 → 真剣に考えているから伝えた。',
-      '自分で使えた表現：It\'s difficult to keep guessing ～ / I want us to be able to talk openly about what\'s on our minds / I felt like you were trying to keep some distance from me / so that I wouldn\'t get my hopes up / These assumptions might have caused stress for both of us / without holding back / I guess I just got ahead of myself / I genuinely care about you and take our relationship seriously.',
-      '文化の説明：初日の出（first sunrise of the year）・初詣（first shrine visit of the year）、イブはカップルの日、大晦日は終夜運転（trains run all night）。'
-    ] },
-    { d: '2026-12-02', title: '出張のねぎらい・射撃が楽しかった・紅葉', points: [
-      '出張報告・お土産・バイク旅の写真への返事。ねぎらいは I\'m glad everything went well / I\'m sure the clients were happy with your work! と I\'m sure でほめる。',
-      '楽しかったことは It was soo much fun shooting!! I need to go again!! と、so の重ね・!! で強調（いつもの傾向）。',
-      '「クリスマスとお正月のことは別で返信するね」に Yes, please tell me what you think! と返してくれた。考えを聞きたい人。',
-      'ドイツ語っぽい・打ち間違い：falling of too quick（＝falling off too quickly）、I\' sure（I\'m）。'
-    ] },
-    { d: '2026-12-01', title: '週末の写真（射撃場・クリスマスマーケット・舞台・日独クリスマス会）', points: [
-      '大阪出張の連絡への返事。Enjoy your business trip in Osaka! Tell me everything about it after! と、まず相手の予定を応援してから自分の近況。',
-      'These are some pictures of my weekend. のあとに、射撃場・クリスマスマーケット・演技の先生の舞台・教会の日独クリスマスイベント（ドイツ語の授業の前に生徒と上司と）。',
-      'ドイツ語っぽい・打ち間違い：Tell me ... after!（英語なら later / afterwards。ドイツ語 danach の感覚）、teachers（teacher\'s）、wen（went）。呼び方は日本語のニックネームで定着。'
-    ] },
-    { d: '2026-11-30', title: '「正直に話してほしい」とクリスマスの意味（5通目・木曜に会ったあと）', points: [
-      '流れは「会いに来てくれたお礼 → 正直にオープンに話すことの大切さ（推測させられるのは苦手）→ してくれることへの感謝 → クリスマスの意味の説明 → 友達を一人にできない理由 → あなたの気持ちも大切」。',
-      'いちばん伝えたいのは「察してではなく、言葉で言ってほしい」。In my culture, we tend to communicate directly. と文化の違いとして説明している。責めているのではなく I hope you can feel comfortable ... と「安心して言ってね」。',
-      '感謝もはっきり言葉にする人：I notice all the things you do for me / I\'m genuinely grateful / Please don\'t ever think that I take your kindness ... for granted。',
-      '話し合いの型：I completely understand ～. However, I would also like you to understand ～.（まず相手を認めてから自分の考え）／ I hope this helps you understand my perspective.',
-      'クリスマスはドイツでは家族・宗教・伝統の日（rather than ... a romantic occasion）。来年以降は帰国したい（I would rather spend Christmas ... back home）。今年は友達が来るので一緒に過ごす。',
-      '最後は Your feelings are important to me, too. と I really hope we can spend some days together in December で締めている。12月に会う日を決める返信が自然。',
-      'ドイツ語っぽい・イギリス寄り：in the recent years（＝in recent years）、towards（米 toward）、cab（can の打ち間違い）。'
-    ] },
-    { d: '2026-11-17', title: 'オーディションの結果と「木曜の夜は空いてる」（4通目）', points: [
-      '流れは「元気？誕生日楽しめた？→ おでんの誘いに乗る（We should eat it together! I\'m free this Thursday night!）→ オーディション前の不安 → 行ってよかった → 落ちたけど前向き」。',
-      '自分から空いている日を出してくれた。会う日を相手から出すのはこれまでと同じで、会いたいサイン。',
-      '弱い気持ち（really bad anxiety / considered not going）も正直に話してくれている。',
-      '型：We should ～（〜しようよ）／ I told myself ～（自分に言い聞かせた）／ how auditions work（どういうものか）／ They didn\'t take me（落ちた）／ anyways（＝anyway、アメリカの話し言葉）。',
-      '返信は「落ちた」に触れず、行ったこと・セリフを忘れなかったことをほめる形にした（That takes a lot of courage! / I\'m so proud of you ...）。'
-    ] },
-    { d: '2026-11-11', title: 'プレゼン続きの近況と「木曜に会おう」（3通目）', points: [
-      '流れは「連絡できなかったお詫び → 応援へのお礼 → 近況（プレゼン2つ終わった・あと3つ）→ 相手への質問（元気？土曜楽しめた？）→ 会う約束」。今回も自分の話のあとに相手のことを聞いてくれる。',
-      'お詫びは I\'m sorry for not texting so much ...（sorry for not ～ing）、お礼は Thank you for wishing me the best for ...。',
-      '相手の予定を覚えていて I hope you had fun with your coworkers on Saturday! と気遣ってくれる。こちらも次に会ったとき・DMで相手の予定（プレゼン）を聞き返すと喜ばれる。',
-      '忙しさは今回も It\'s a lot to do! 😣 と軽く。11月はプレゼンが続くので、ねぎらいの一言（You\'ve been working so hard. / Great job on your presentations!）が使いどころ。',
-      'ドイツ語っぽい言い方：the last days（＝the last few days）、I have still 3 more（＝I still have 3 more）。読めればOK。'
-    ] },
-    { d: '2026-11-07', title: '日帰り旅行の帰りのDM（2通目）', points: [
-      '書き出しは Heyy ＋日本語のニックネーム＋☺️。Heyy / soo のように文字を重ねて、明るい気持ちを出している。',
-      '流れは「自分の近況（忙しかった）→ 相手への質問（仕事どう？元気？）→ 楽しかった話 → これからの予定（何時に着く）」。相手のことも必ず聞いてくれる。',
-      '忙しさは really stressful / a lot to do / until late at night で伝える。前回の It\'s getting a little bit much. と同じく、課題とプレゼンの話。',
-      '楽しかったことは It was soo beautiful!! 😍 のように、強調の so と !! と絵文字で表現する。',
-      'イギリス英語寄り：autumn（アメリカは fall）、university。',
-      'ドイツ語っぽい言い方：The last days were ...（＝The last few days have been ...）、for university（＝for school / uni）。文法ノートの現在完了・There have been と同じ考え方。'
-    ] },
-    { d: '2026-11-06', title: '予定キャンセルのDM（1通目）', points: [
-      '流れは「謝る → 理由 → 残念な気持ち → 代わりの日の提案」。最初と最後の2回謝る丁寧なタイプ。',
-      'I think I actually can\'t ... のように、断るときは I think / actually でやわらげる。',
-      '忙しさは It\'s getting a little bit much. のように軽く伝える。理由のあとに otherwise で「じゃないと〜」を足す。',
+    { d: '', title: '予定を断る・変えるメッセージ', points: [
+      '流れは「謝る → 理由 → 残念な気持ち → 代わりの日の提案」。',
+      'I think I actually can\'t ... のように、I think / actually で断りをやわらげる。',
       '代わりの日は I\'m free ... if you want to meet! と、if you want で相手に選ばせる。',
-      '気持ちは絵文字で補う（😔😣💕😵‍💫）。1通に4〜5個。',
-      'ドイツ語っぽい言い方: in the moment（＝at the moment）、next week Thursday（＝next Thursday）、until Tuesday（締切なら by）。読めれば十分で、まねしなくてよい。'
+      '前もって伝えるなら I just want to let you know in advance。誤解を防ぐなら Please don\'t think I\'m saying that because ～。'
+    ] },
+    { d: '', title: '近況を伝えるメッセージ', points: [
+      '流れは「自分の近況 → 相手への質問 → 楽しかった話 → これからの予定」。自分の話のあとに相手のことを聞くと続く。',
+      '忙しさは really stressful / a lot to do / until late at night。軽く言うなら It\'s getting a little bit much.',
+      '返事が遅れたら Sorry for not texting much ...（sorry for not ～ing）。',
+      '楽しかったことは so / really と !!・絵文字で強調する。'
+    ] },
+    { d: '', title: 'ねぎらう・ほめるメッセージ', points: [
+      'I\'m glad everything went well! / I\'m sure they were happy with your work! と I\'m sure でほめる。',
+      '結果がうまくいかなかった話には、結果より挑戦をほめる（That takes a lot of courage! / I\'m so proud of you for trying.）。'
+    ] },
+    { d: '', title: '自分の考えを説明するメッセージ', points: [
+      '型：I completely understand ～. However, I would also like you to understand ～.（まず相手を認めてから自分の考え）',
+      '長く書くときは「始まり → 感じていること → 大切なこと → 迷っていること → 伝わっているといいな（I hope this makes sense.）」。',
+      'クッション：I don\'t mean to sound rude, but ～ / Just because ～ doesn\'t necessarily mean ～ / To be honest, ～',
+      'しめくくり：I hope this helps you understand my perspective.'
+    ] },
+    { d: '', title: '分からないとき・確認するとき', points: [
+      '「分かった」で終わらせず、I didn\'t quite understand that part. / So you mean ～, right? で確認する。',
+      '型：I would really appreciate it if ～ / I would much rather ～ than ～ / It depends on the topic / One more thing I wonder about is ～'
+    ] },
+    { d: '', title: '勘違いを認めて、気持ちを伝える', points: [
+      '型：I got that wrong / instead of making assumptions / I\'d like to add a little more context / I had mistakenly thought ～ / Looking back, ～ / I ended up ～ing',
+      '気持ち：It\'s difficult to keep guessing ～ / I just got ahead of myself / without holding back / I genuinely care about you.'
+    ] },
+    { d: '', title: '母語の影響が出やすい英語（読めればOK）', points: [
+      'the last days（＝the last few days）、I have still ...（＝I still have ...）、in the recent years（＝in recent years）、next week Thursday（＝next Thursday）。',
+      'until と by：締切なら by。形容詞と副詞：quick / quickly、logic / logical。'
     ] }
   ];
 

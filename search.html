@@ -101,7 +101,7 @@
         out.push({ s: 'rd', en: x[0].replace(/\[\[|\]\]/g, ''), ja: x[1], sub: '📰 長文：' + d.title, note: x[2] || '', rid: d.id }); }));
       (window.LISTEN_LONG || []).forEach(d => d.s.forEach(x => out.push({ s: 'rd', en: x[0].replace(/\{\{(.+?)\}\}/g, (m, a) => a.split('|')[0]), ja: x[1], sub: '🎧 長文リスニング：' + d.title, note: '', lid: d.id })));
       // 📩 DMノートの型
-      if (window.DM && DM.PATTERNS) DM.PATTERNS.forEach(p => out.push({ s: 'dm', en: p.en, ja: p.ja, sub: p.k === 'de' ? 'DM：ドイツ語っぽい言い方' : 'DMノートの型', note: p.note || '' }));
+      if (window.DM && DM.PATTERNS) DM.PATTERNS.forEach(p => out.push({ s: 'dm', en: p.en, ja: p.ja, sub: p.k === 'de' ? 'DM：母語の影響が出やすい言い方' : 'DMノートの型', note: p.note || '' }));
       out.forEach(x => { x.h = norm([x.en, x.ja, x.sub, x.note, x.extra || ''].join(' ')); });
       return out;
     }

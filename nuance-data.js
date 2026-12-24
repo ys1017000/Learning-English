@@ -59,22 +59,22 @@ window.NUANCE = {
   "I'm sorry if I made you feel that way.": "「そう感じさせてしまったなら」。相手の感じ方を受け止める謝り方。I'm sorry you feel that way. は「あなたがそう感じるのは残念」と冷たく聞こえるので注意。",
   "Your feelings matter to me.": "matter は「大事だ・意味がある」。Your feelings are important to me. とほぼ同じだが、matter のほうが口語で気持ちがこもる。",
 
-  /* ---------- 日曜の話し合い：誤解を解く ---------- */
-  "It wasn't about their skin color at all.": "at all で「全然」と強く否定。It had nothing to do with ～（～とは関係ない）も同じくらい強い。",
-  "I was asking about the flags and the hat.": "was asking で「（あのとき）～について聞いていた」。I asked about ～ より、その場面の続きとして説明する感じ。",
+  /* ---------- 話し合い：誤解を解く ---------- */
+  "It wasn't about the price at all.": "at all で「全然」と強く否定。It had nothing to do with ～（～とは関係ない）も同じくらい強い。",
+  "I was asking about the time and the place.": "was asking で「（あのとき）～について聞いていた」。I asked about ～ より、その場面の続きとして説明する感じ。",
   "That's not what I meant.": "「そういう意味じゃなかった」と内容を訂正。I didn't mean it that way. は「そういうつもりで言ったんじゃない」と自分の意図を説明する感じ。",
   "I can see why it sounded that way.": "相手の受け取り方を否定せず「そう聞こえたのもわかる」と認める。誤解を解く前のクッションとして強力。",
   "I didn't explain it well.": "自分の説明不足を認める。It's my fault. より軽く、責任を引き受けつつ話を続けやすい。",
   "I should have explained it right then.": "should have で「すればよかった」と後悔。right then は「その場で」。I wish I had explained it then. はもっと気持ち寄り。",
   "Let me explain what I was thinking.": "Let me ～ は「～させて」と自分から話を進める形で、前向き・少し必死な響き。Can I explain ～? は相手に許可を求める控えめな形。",
-  "I don't judge people by their race or looks.": "judge 人 by ～ で「～で人を判断する」。I don't see people that way. はもっとやわらかい言い方。",
+  "I don't judge people by their looks.": "judge 人 by ～ で「～で人を判断する」。I don't see people that way. はもっとやわらかい言い方。",
   "I work with people from many countries.": "事実を伝えて、偏見がないことを示す。I'm used to working with ～（～と働くのに慣れている）とも言える。",
-  "I just wondered why they stay if they don't like the country.": "just wondered で「ただ不思議に思っただけ」と責める気持ちがないことを示す。I was just curious. も同じ役割。",
+  "I just wondered why they stay if they don't like the job.": "just wondered で「ただ不思議に思っただけ」と責める気持ちがないことを示す。I was just curious. も同じ役割。",
   "Honestly, I still see it a little differently.": "Honestly で本音だと前置きし、a little で衝突をやわらげる。I disagree. と言い切るより角が立たない。",
   "How do you see it?": "相手の見方を聞く。What do you think? より「あなたにはどう見えてる？」と視点に寄った聞き方。",
   "Can you tell me more about that?": "もっと話してほしいという合図。Could you ～? にするとよりていねい。",
   "Which part bothered you?": "bother は「引っかかる・嫌な気持ちにさせる」。What upset you? は「何に傷ついた？」と感情に強く寄る。",
-  "So you mean they're German too, right?": "相手の言葉を言い直して確かめる形（So you mean ～, right?）。理解しようとしている姿勢が伝わる。",
+  "So you mean they're coming too, right?": "相手の言葉を言い直して確かめる形（So you mean ～, right?）。理解しようとしている姿勢が伝わる。",
   "Sorry, I didn't understand. Can you say it another way?": "Sorry で始めると、聞き返しても失礼にならない。Could you rephrase that? は少しかたい。",
   "Next time, could you ask me right away?": "could you でお願いの形にして、責める感じを消している。You should ask me. だと「聞くべきだ」と強い。",
   "We haven't talked much face to face.": "face to face で「直接・対面で」。in person も同じ意味でよく使う。",
@@ -90,7 +90,7 @@ window.NUANCE = {
   "I wasn't trying to criticize anyone.": "wasn't trying to ～ で「～しようとしたわけじゃない」と意図を否定。I didn't criticize anyone. は「してない」と事実の否定で、言い訳っぽく聞こえやすい。",
   "I get why you were upset.": "I get why ～ は「～の理由がわかる」とくだけた共感。I understand why ～ はもう少していねい。",
 
-  /* ---------- 日曜の話し合い：考えを説明する・意見を言う ---------- */
+  /* ---------- 話し合い：考えを説明する・意見を言う ---------- */
   "Can I explain my side?": "疑問文なので「もしよかったら聞いてくれる？」というクッションが入る。相手が怒っているときに慎重に切り出すのにぴったり。Let me explain my side. は「とにかく聞いてほしい」と前のめり。",
   "I'm not saying you're wrong.": "相手を否定していないと先に伝えるクッション。このあとに but ～ で自分の意見を続けることが多い。",
   "Here's what I mean.": "説明を始める合図。Let me explain. より軽く、自然に話をつなげられる。",
@@ -104,7 +104,7 @@ window.NUANCE = {
   "That's just how I see it.": "「それが僕の見方ってだけ」と押しつけない締め。That's just my opinion. も同じ役割。",
   "I'd like to hear your opinion too.": "I'd like to ～ はていねいな「～したい」。What do you think? だけより「あなたの意見も大事」という気持ちが伝わる。",
 
-  /* ---------- 日曜の話し合い：相手の考えを聞く・これから ---------- */
+  /* ---------- 話し合い：相手の考えを聞く・これから ---------- */
   "What made you feel that way?": "What made you ～? は「何があってそう感じたの？」と原因を一緒に探す聞き方。Why do you feel that way? は責めているように聞こえることがあるので、こちらが安全。",
   "Did I get that right?": "相手の話を言い直したあとに「合ってる？」と確認。Is that right? よりも「自分の理解」に焦点があって謙虚。",
   "Let's keep talking about this.": "「これからも話していこう」と関係を続ける前向きな締め。Let's talk about it later. は「あとで」と先送りの意味になるので別物。",
@@ -362,7 +362,7 @@ window.NUANCE = {
   "I smile every time I see your message.": "every time ～ で「～するたびに」。Your messages make me smile. も同じ気持ち。",
   "I really enjoy our talks.": "our talks で「僕たちのおしゃべり」。I like talking with you. とほぼ同じ。",
 
-  /* ---------- 日曜の話し合い・土曜追加（Gemini） ---------- */
+  /* ---------- 話し合い・土曜追加（Gemini） ---------- */
   "I think maybe it's because we haven't learned enough about each other's culture yet.": "I think のあとは「主語＋動詞」が必要なので、because の前に it's（それは）を入れる。I think because ～ は文が欠けている。maybe でさらにやわらかく推測にしている。",
   "I'm not trying to force anything on you.": "not trying to ～ は「今そうしようとしているわけじゃない」と今の意図を否定。force ～ on 人 は put pressure on 人 と同じく on 人 で「人に向けて」。force のほうが「無理やり」感が強い。",
   "I didn't mean to sound like I was judging you.": "didn't mean to ～ は「（過去に）そういう意図で言ったわけじゃない」。sound like ～ で「～のように聞こえる」と、相手の受け取り方を認めている。",
@@ -373,7 +373,7 @@ window.NUANCE = {
   "I'm not sure what you meant by that.": "文の途中の疑問詞のあとは平叙文の語順（what you meant）。What did you mean? と直接聞くより、I'm not sure で自分の理解の問題としてやわらかい。",
   "I don't know if we're on the same page.": "if は「～かどうか」。on the same page は「同じ認識で・話が合っている」。We're not on the same page. と言い切るより、確かめる感じでやさしい。",
 
-  /* ---------- 日曜の話し合い・彼女のDMの言葉 ---------- */
+  /* ---------- 話し合い・メッセージの言葉 ---------- */
   "Our cultures are completely different.": "completely で「まったく」と強める。totally different も同じくらい強い口語。very different は「すごく違う」で少し弱い。",
   "I feel completely comfortable with you.": "comfortable with 人 は「人といて気を張らなくていい」。relaxed は体や気分がゆるんだ状態、comfortable は安心感に重点。",
   "I didn't want to sound insincere.": "insincere は「本心じゃない・口先だけ」。fake はもっとくだけた「うそっぽい」。",

@@ -30,7 +30,7 @@ window.WT_FAM = [
   'v:scare=こわがらせる=You scared me!=びっくりした！|adj:scared=こわい（人）=I\'m kind of scared.=ちょっとこわい|adj:scary=こわい（物）=That movie was scary.=あの映画はこわかった|n:fear=恐れ',
   'v:disappoint=がっかりさせる=I don\'t want to disappoint you.=がっかりさせたくない|adj:disappointed=がっかりした（人）=I was disappointed.=がっかりした|adj:disappointing=がっかりな（物）=The food was disappointing.=料理はいまいちだった|n:disappointment=失望',
   'v:surprise=驚かせる=I wanted to surprise you.=驚かせたかった|adj:surprised=驚いた（人）=I was surprised.=びっくりした|adj:surprising=意外な（物）=That\'s surprising.=意外だね|n:surprise=サプライズ=It\'s a surprise!=サプライズだよ',
-  'v:interest=興味をもたせる|adj:interested=興味がある（人）=I\'m interested in Germany.=ドイツに興味がある|adj:interesting=面白い（物）=That\'s interesting!=面白いね|n:interest=興味=We have similar interests.=趣味が似てるね',
+  'v:interest=興味をもたせる|adj:interested=興味がある（人）=I\'m interested in France.=フランスに興味がある|adj:interesting=面白い（物）=That\'s interesting!=面白いね|n:interest=興味=We have similar interests.=趣味が似てるね',
   'v:bore=退屈させる|adj:bored=退屈した（人）=I\'m bored.=退屈|adj:boring=つまらない（物）=The meeting was boring.=会議はつまらなかった|n:boredom=退屈',
   'v:tire=疲れさせる|adj:tired=疲れた（人）=I\'m a little tired.=ちょっと疲れた|adj:tiring=疲れる（物）=It was a tiring day.=疲れる1日だった',
   'v:embarrass=恥ずかしい思いをさせる|adj:embarrassed=恥ずかしい（人）=I was so embarrassed.=すごく恥ずかしかった|adj:embarrassing=恥ずかしい（物）=That\'s embarrassing.=恥ずかしい|n:embarrassment=恥ずかしさ',

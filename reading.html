@@ -122,7 +122,7 @@
       let h = '<div class="card"><h2 style="margin:0 0 0.4rem; font-size:1.15rem;">📰 長文を読む</h2>' +
         '<div class="rd-tip">DMくらいの長さの英文を、<b>止まらずに最後まで読む</b>練習です。<br>① 時間をはかって通して読む → ② 内容チェック → ③ 1文ずつ確認（訳・メモ・音声）→ ④ 返すならこの一言。<br>分からない単語があっても、まずは「誰が・何があって・どうしたい」の流れだけつかめばOK。</div>' +
         '<div class="section-title" style="margin-top:0.6rem;">💬 DM風の長文（練習用）<span class="muted" style="font-size:0.78rem; font-weight:normal;">　' + doneN + ' / ' + DATA.length + ' 読んだ</span></div>' +
-        '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">マルちゃんのDMの書き方（Heyy・soo・絵文字・ドイツ語っぽい言い方）をまねて作った文です。</p>';
+        '<p class="muted" style="font-size:0.78rem; margin:0 0 0.5rem;">メッセージでよくある書き方（Heyy・soo・絵文字など）で作った練習用の文です。</p>';
       DATA.forEach(d => {
         const it = fromData(d), r = rec[d.id];
         h += '<button type="button" class="rd-item" data-open="' + d.id + '"><b>' + esc(d.title) + '</b><span class="meta"><span class="rd-lv">' + LV(d.lv) + '</span>　' + countWords(it.sents) + '語' +
@@ -204,7 +204,7 @@
       return h;
     }
     function stepSent() {
-      let h = '<div class="rd-tip">英文を読んで意味を考えてから、グレーのところをタップして訳を確認。<b>太字</b>は使える言い方、🇩🇪 はドイツ語っぽい言い方（読めればOK）。<br>👆 英文の単語をタップすると、意味と熟語が出ます。</div>' +
+      let h = '<div class="rd-tip">英文を読んで意味を考えてから、グレーのところをタップして訳を確認。<b>太字</b>は使える言い方、🌍 は英語が母語でない人に多い言い方（読めればOK）。<br>👆 英文の単語をタップすると、意味と熟語が出ます。</div>' +
         '<div class="rd-bar"><button type="button" class="btn btn-secondary" data-all="1">' + (showAll ? '🙈 訳を隠す' : '👀 訳を全部見る') + '</button>' +
         '<button type="button" class="btn btn-secondary" data-play="1">' + (playing ? '⏹ 止める' : '🔊 全文を聞く') + '</button></div>';
       const missing = cur.dmId ? cur.sents.filter(s => !s.ja).length : 0;

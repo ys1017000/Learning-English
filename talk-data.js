@@ -8,7 +8,7 @@
     { id: 'food', label: '🍽 食事' },
     { id: 'travel', label: '🗺 観光・旅行' },
     { id: 'home', label: '🏠 家で過ごす' },
-    { id: 'culture', label: '🇯🇵🇩🇪 日本とドイツ' },
+    { id: 'culture', label: '🌏 文化の違い' },
     { id: 'daily', label: '☀️ 日常・近況' },
     { id: 'values', label: '💭 価値観・将来' }
   ];
@@ -54,13 +54,13 @@
     { id: 'h4', cat: 'home', lv: 2, q: "What's something you want to learn at home?", ja: '家で習ってみたいことは？', pats: ['opinion', 'past', 'reason'],
       model: ['I want to get better at the piano. I took a lesson last week, and it was hard, but fun. I hope I can play a song for you someday.', 'ピアノがもっと上手になりたい。先週レッスンを受けて、難しかったけど楽しかった。いつかあなたに1曲弾いてあげられたらいいな。'] },
 
-    // ---- 日本とドイツ ----
+    // ---- 文化の違い ----
     { id: 'c1', cat: 'culture', lv: 2, q: 'What do you think surprises people from other countries about Japan?', ja: '外国の人が日本で驚くことって何だと思う？', pats: ['opinion', 'example', 'reason'],
       model: ["I think many people are surprised that trains are so quiet. For example, people rarely talk on the phone. I think it's because we care about others.", '電車がすごく静かなことに驚く人が多いと思う。例えば、電話で話す人はほとんどいない。周りの人に気をつかうからだと思う。'] },
-    { id: 'c2', cat: 'culture', lv: 2, q: 'Would you like to experience a German winter?', ja: 'ドイツの冬を体験してみたい？', pats: ['opinion', 'reason', 'question'],
-      model: ["Yes, I'd love to! I think the Christmas markets would be amazing. But I heard it's really cold, so I need a good coat. What's your favorite thing about German winters?", 'うん、ぜひ！クリスマスマーケットは最高だと思う。でもすごく寒いって聞いたから、いいコートが必要だね。ドイツの冬で一番好きなことは何？'] },
-    { id: 'c3', cat: 'culture', lv: 3, q: "What's one thing Japan could learn from Germany?", ja: '日本がドイツから学べることは？', pats: ['opinion', 'example', 'reason'],
-      model: ["I think Japan could learn about work-life balance from Germany. For example, people in Germany take long vacations. I think that's healthy.", '日本はドイツから仕事と生活のバランスを学べると思う。例えばドイツの人は長い休みを取るよね。それって健康的だと思う。'] },
+    { id: 'c2', cat: 'culture', lv: 2, q: 'Would you like to experience a French winter?', ja: 'フランスの冬を体験してみたい？', pats: ['opinion', 'reason', 'question'],
+      model: ["Yes, I'd love to! I think the Christmas markets would be amazing. But I heard it's really cold, so I need a good coat. What's your favorite thing about French winters?", 'うん、ぜひ！クリスマスマーケットは最高だと思う。でもすごく寒いって聞いたから、いいコートが必要だね。フランスの冬で一番好きなことは何？'] },
+    { id: 'c3', cat: 'culture', lv: 3, q: "What's one thing Japan could learn from France?", ja: '日本がフランスから学べることは？', pats: ['opinion', 'example', 'reason'],
+      model: ["I think Japan could learn about work-life balance from France. For example, people in France take long vacations. I think that's healthy.", '日本はフランスから仕事と生活のバランスを学べると思う。例えばフランスの人は長い休みを取るよね。それって健康的だと思う。'] },
     { id: 'c4', cat: 'culture', lv: 3, q: 'What do you like about Japanese culture?', ja: '日本の文化のどこが好き？', pats: ['prefer', 'example', 'reason'],
       model: ['I like that people are polite and kind to each other. For example, people always say thank you at stores. It makes me feel warm.', 'みんなが礼儀正しくて、お互いに親切なところが好き。例えば、お店でいつも「ありがとう」って言うよね。温かい気持ちになる。'] },
 
@@ -78,7 +78,7 @@
     { id: 'v1', cat: 'values', lv: 3, q: "What's important to you in a relationship?", ja: '恋愛で大切にしていることは？', pats: ['opinion', 'reason', 'example'],
       model: ["I think honesty is the most important thing. If we can talk openly, we can solve problems together. For example, I want to tell you when I'm worried.", '一番大切なのは正直さだと思う。本音で話せれば、一緒に問題を解決できるから。例えば、不安なときはちゃんと伝えたい。'] },
     { id: 'v2', cat: 'values', lv: 3, q: 'Where do you see yourself in five years?', ja: '5年後、どうなっていたい？', pats: ['opinion', 'example', 'reason'],
-      model: ['I hope I can speak English more naturally. I also want to travel more, maybe to Germany. I think English will open many doors for me.', 'もっと自然に英語を話せるようになっていたい。旅行もたくさんしたいな、ドイツとか。英語は自分にたくさんの可能性をくれると思う。'] },
+      model: ['I hope I can speak English more naturally. I also want to travel more, maybe to France. I think English will open many doors for me.', 'もっと自然に英語を話せるようになっていたい。旅行もたくさんしたいな、フランスとか。英語は自分にたくさんの可能性をくれると思う。'] },
     { id: 'v3', cat: 'values', lv: 3, q: 'Is it better to live in the city or the countryside?', ja: '住むなら都会と田舎、どっちがいい？', pats: ['opinion', 'reason', 'contrast'],
       model: ["I think the city is better for now because of my job. But in the future, I'd like to live somewhere quieter. It depends on the stage of life.", '仕事があるから、今は都会の方がいいと思う。でも将来は、もっと静かな所に住みたい。人生の時期によるかな。'] },
     { id: 'v4', cat: 'values', lv: 3, q: 'What does a perfect day look like for you?', ja: 'あなたにとって完璧な一日は？', pats: ['prefer', 'example', 'question'],

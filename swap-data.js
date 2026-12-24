@@ -89,7 +89,7 @@ window.SWAP = {
   'cute': ['adorable=すごくかわいい（強い）|sweet=かわいらしい|pretty=かわいい', '', 'cute は「かわいい」。大人の女性には pretty / beautiful も'],
   'sweet': ['kind=優しい|thoughtful=気がきく|lovely=すてきな', 'mean=意地悪な', 'You\'re so sweet.＝「優しいね」。食べ物なら「甘い」'],
   'nice': ['good=いい|lovely=すてきな|great=すごくいい（強い）', 'bad=悪い|terrible=ひどい', ''],
-  'lovely': ['beautiful=きれいな|wonderful=すばらしい|nice=いい（軽め）', 'terrible=ひどい|awful=最悪な', 'イギリス・ドイツの人がよく使う「すてき」'],
+  'lovely': ['beautiful=きれいな|wonderful=すばらしい|nice=いい（軽め）', 'terrible=ひどい|awful=最悪な', 'イギリスの人がよく使う「すてき」'],
   'great': ['amazing=最高の|wonderful=すばらしい|good=いい（弱め）', 'bad=悪い|terrible=ひどい|awful=最悪の', 'good ＜ great ＜ amazing'],
   'amazing': ['incredible=信じられないくらい|awesome=最高（くだけた）|great=すごくいい（弱め）', 'terrible=ひどい|awful=最悪の', ''],
   'wonderful': ['amazing=最高の|lovely=すてきな|great=すごくいい', 'terrible=ひどい|awful=最悪の', ''],
